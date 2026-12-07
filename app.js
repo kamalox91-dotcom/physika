@@ -1340,5 +1340,15 @@
   /* ----- Hors ligne (PWA) ----- */
   if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     navigator.serviceWorker.register('sw.js').catch(()=>{});
+    /* Mise à jour automatique du contenu (PDF) quand une connexion existe */
+    let bar; const show = t => { if(!bar){ bar = document.createElement('div'); bar.style.cssText = 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:#0b1d3a;color:#fff;font:600 13px Inter,sans-serif;padding:8px 14px;border-radius:20px;z-index:99999;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:90vw;text-align:center'; document.body.appendChild(bar); } bar.textContent = t; bar.style.display = 'block'; };
+    navigator.serviceWorker.addEventListener('message', ev => {
+      const m = ev.data || {}; if(m.type !== 'sync') return;
+      if(m.state === 'run') show(`Mise à jour du contenu… ${m.done}/${m.total}`);
+      else if(m.state === 'done'){ show('Contenu à jour ✓'); setTimeout(() => bar && (bar.style.display = 'none'), 2500); }
+      else if(bar) bar.style.display = 'none';
+    });
+    navigator.serviceWorker.ready.then(reg => { if(navigator.onLine && reg.active) reg.active.postMessage({type:'sync'}); }).catch(()=>{});
+    window.addEventListener('online', () => navigator.serviceWorker.ready.then(reg => reg.active && reg.active.postMessage({type:'sync'})).catch(()=>{}));
   }
 })();
