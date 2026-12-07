@@ -1,0 +1,276 @@
+/* =========================================================
+   PhysiKa – données de l'application
+   Pour ajouter du contenu : remplir CONTENT (voir en bas).
+   ========================================================= */
+
+/* ---------- Illustrations (SVG) ---------- */
+const ART = {
+  rotation:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="20" fill="none" stroke="#1f5eff" stroke-width="3"/><circle cx="32" cy="32" r="3" fill="#1f5eff"/><line x1="32" y1="32" x2="46" y2="18" stroke="#ff8a3d" stroke-width="3"/><circle cx="46" cy="18" r="4" fill="#ff8a3d"/><path d="M50 40a20 20 0 0 1-12 10" fill="none" stroke="#00b3a4" stroke-width="3" stroke-linecap="round"/><path d="M36 47l3 3-4 2" fill="none" stroke="#00b3a4" stroke-width="3" stroke-linecap="round"/></svg>`,
+  travail:`<svg viewBox="0 0 64 64"><rect x="10" y="30" width="20" height="16" rx="3" fill="#1f5eff"/><line x1="6" y1="48" x2="58" y2="48" stroke="#5b6b82" stroke-width="3"/><path d="M30 38h22" stroke="#ff8a3d" stroke-width="3.5" stroke-linecap="round"/><path d="M46 32l7 6-7 6" fill="none" stroke="#ff8a3d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><text x="40" y="26" font-size="11" font-weight="700" fill="#ff8a3d" font-family="serif">F</text></svg>`,
+  cinetique:`<svg viewBox="0 0 64 64"><path d="M8 44h36l6-10h6v10" fill="none" stroke="#1f5eff" stroke-width="3" stroke-linejoin="round"/><circle cx="18" cy="46" r="5" fill="#0b1d3a"/><circle cx="46" cy="46" r="5" fill="#0b1d3a"/><path d="M4 30h14M8 22h12M6 38h8" stroke="#00b3a4" stroke-width="3" stroke-linecap="round"/></svg>`,
+  potentielle:`<svg viewBox="0 0 64 64"><path d="M6 52h52" stroke="#5b6b82" stroke-width="3"/><path d="M10 52V16" stroke="#5b6b82" stroke-width="2" stroke-dasharray="3 3"/><circle cx="22" cy="16" r="6" fill="#ff8a3d"/><path d="M22 24v20" stroke="#1f5eff" stroke-width="3"/><path d="M17 39l5 6 5-6" fill="none" stroke="#1f5eff" stroke-width="3" stroke-linejoin="round"/><text x="34" y="30" font-size="12" font-weight="700" fill="#00b3a4" font-family="serif">Ep</text></svg>`,
+  thermique:`<svg viewBox="0 0 64 64"><rect x="27" y="8" width="10" height="36" rx="5" fill="none" stroke="#5b6b82" stroke-width="3"/><circle cx="32" cy="48" r="9" fill="#e5484d"/><rect x="30" y="22" width="4" height="24" fill="#e5484d"/><path d="M46 20q4 4 0 8t0 8M52 18q4 4 0 8t0 8" fill="none" stroke="#ff8a3d" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+  electrostatique:`<svg viewBox="0 0 64 64"><circle cx="18" cy="32" r="9" fill="#e5484d"/><path d="M14 32h8M18 28v8" stroke="#fff" stroke-width="2.5"/><circle cx="46" cy="32" r="9" fill="#1f5eff"/><path d="M42 32h8" stroke="#fff" stroke-width="2.5"/><path d="M27 32h10M27 24q5-6 10 0M27 40q5 6 10 0" fill="none" stroke="#5b6b82" stroke-width="2"/></svg>`,
+  circuit:`<svg viewBox="0 0 64 64"><rect x="10" y="14" width="44" height="36" rx="4" fill="none" stroke="#1f5eff" stroke-width="3"/><rect x="24" y="8" width="16" height="12" fill="#fff" stroke="#0b1d3a" stroke-width="2.5"/><path d="M26 50v-8M32 50v-12" stroke="#0b1d3a" stroke-width="3"/><circle cx="54" cy="32" r="7" fill="#ffd23f" stroke="#0b1d3a" stroke-width="2.5"/></svg>`,
+  aimant:`<svg viewBox="0 0 64 64"><path d="M14 10v22a18 18 0 0 0 36 0V10H38v22a6 6 0 0 1-12 0V10z" fill="#e5484d"/><rect x="14" y="10" width="12" height="9" fill="#d9dee7"/><rect x="38" y="10" width="12" height="9" fill="#d9dee7"/><text x="16" y="17" font-size="7" font-weight="700" fill="#0b1d3a">N</text><text x="41" y="17" font-size="7" font-weight="700" fill="#0b1d3a">S</text></svg>`,
+  solenoide:`<svg viewBox="0 0 64 64"><path d="M10 32h6" stroke="#ff8a3d" stroke-width="3"/><g fill="none" stroke="#1f5eff" stroke-width="3"><ellipse cx="20" cy="32" rx="4" ry="12"/><ellipse cx="28" cy="32" rx="4" ry="12"/><ellipse cx="36" cy="32" rx="4" ry="12"/><ellipse cx="44" cy="32" rx="4" ry="12"/></g><path d="M48 32h8" stroke="#ff8a3d" stroke-width="3"/><path d="M18 52h28M40 48l6 4-6 4" fill="none" stroke="#00b3a4" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+  laplace:`<svg viewBox="0 0 64 64"><path d="M8 20h48M8 44h48" stroke="#5b6b82" stroke-width="3"/><rect x="28" y="16" width="6" height="32" fill="#ff8a3d"/><g fill="#1f5eff"><circle cx="16" cy="32" r="2"/><circle cx="46" cy="32" r="2"/><circle cx="16" cy="12" r="0"/></g><path d="M36 32h16M46 27l6 5-6 5" fill="none" stroke="#e5484d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  oeil:`<svg viewBox="0 0 64 64"><path d="M6 32q26-24 52 0-26 24-52 0z" fill="none" stroke="#1f5eff" stroke-width="3"/><circle cx="32" cy="32" r="9" fill="#00b3a4"/><circle cx="32" cy="32" r="4" fill="#0b1d3a"/><circle cx="35" cy="29" r="1.6" fill="#fff"/></svg>`,
+  miroir:`<svg viewBox="0 0 64 64"><rect x="30" y="8" width="5" height="48" fill="#9fb4d6"/><path d="M30 8v48" stroke="#5b6b82" stroke-width="2"/><path d="M8 14l22 18-22 18" fill="none" stroke="#ffb02e" stroke-width="3" stroke-linejoin="round"/><path d="M30 32H8" stroke="#5b6b82" stroke-width="1.5" stroke-dasharray="3 3"/></svg>`,
+  lentille:`<svg viewBox="0 0 64 64"><path d="M32 8q10 24 0 48q-10-24 0-48z" fill="#bfe3ff" stroke="#1f5eff" stroke-width="2.5"/><path d="M4 22h28l24 14M4 42h28l24-6" fill="none" stroke="#ffb02e" stroke-width="2.5"/><path d="M4 32h56" stroke="#5b6b82" stroke-width="1.5" stroke-dasharray="3 3"/></svg>`,
+  mesure:`<svg viewBox="0 0 64 64"><rect x="10" y="40" width="44" height="12" rx="3" fill="#1f5eff"/><rect x="18" y="44" width="16" height="5" rx="1" fill="#bfe3ff"/><path d="M24 40V28h16v12" fill="none" stroke="#5b6b82" stroke-width="3"/><path d="M20 28h24" stroke="#5b6b82" stroke-width="3"/><circle cx="32" cy="20" r="6" fill="#00b3a4"/></svg>`,
+  gaz:`<svg viewBox="0 0 64 64"><rect x="20" y="16" width="24" height="40" rx="10" fill="#00b3a4"/><rect x="27" y="8" width="10" height="10" fill="#5b6b82"/><g fill="#fff"><circle cx="28" cy="32" r="2.5"/><circle cx="36" cy="38" r="2.5"/><circle cx="30" cy="46" r="2.5"/><circle cx="37" cy="27" r="2.5"/></g></svg>`,
+  solution:`<svg viewBox="0 0 64 64"><path d="M24 8h16M27 8v16L12 52a4 4 0 0 0 4 6h32a4 4 0 0 0 4-6L37 24V8" fill="none" stroke="#5b6b82" stroke-width="3" stroke-linejoin="round"/><path d="M17 44h30l5 8a4 4 0 0 1-4 6H16a4 4 0 0 1-4-6z" fill="#00b3a4" opacity=".8"/><text x="22" y="54" font-size="8" font-weight="700" fill="#fff">Na⁺ Cl⁻</text></svg>`,
+  suivi:`<svg viewBox="0 0 64 64"><path d="M8 54V8M8 54h50" stroke="#5b6b82" stroke-width="2.5"/><path d="M8 54q10-34 26-38t24-2" fill="none" stroke="#1f5eff" stroke-width="3"/><path d="M8 14h50" stroke="#ff8a3d" stroke-width="2" stroke-dasharray="4 3"/><text x="40" y="44" font-size="11" font-weight="700" fill="#0b1d3a" font-family="serif">x(t)</text></svg>`,
+  conductimetrie:`<svg viewBox="0 0 64 64"><path d="M14 30v20a4 4 0 0 0 4 4h28a4 4 0 0 0 4-4V30" fill="none" stroke="#5b6b82" stroke-width="3"/><path d="M15 40h34v10a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4z" fill="#bfe3ff"/><rect x="26" y="10" width="4" height="36" fill="#0b1d3a"/><rect x="34" y="10" width="4" height="36" fill="#0b1d3a"/><path d="M28 10V6h8v4" fill="none" stroke="#ff8a3d" stroke-width="2.5"/></svg>`,
+  acide:`<svg viewBox="0 0 64 64"><rect x="10" y="18" width="12" height="36" rx="3" fill="#e5484d"/><rect x="26" y="18" width="12" height="36" rx="3" fill="#ffb02e"/><rect x="42" y="18" width="12" height="36" rx="3" fill="#1f5eff"/><text x="12" y="13" font-size="9" font-weight="700" fill="#e5484d">H⁺</text><text x="40" y="13" font-size="8" font-weight="700" fill="#1f5eff">HO⁻</text></svg>`,
+  redox:`<svg viewBox="0 0 64 64"><circle cx="18" cy="32" r="11" fill="#ff8a3d"/><circle cx="46" cy="32" r="11" fill="#1f5eff"/><text x="12" y="36" font-size="10" font-weight="800" fill="#fff">Ox</text><text x="39" y="36" font-size="10" font-weight="800" fill="#fff">Red</text><path d="M24 18q8-8 16 0M37 15l3 3-4 2" fill="none" stroke="#00b3a4" stroke-width="2.5" stroke-linecap="round"/><text x="28" y="12" font-size="8" fill="#00b3a4" font-weight="700">e⁻</text></svg>`,
+  dosage:`<svg viewBox="0 0 64 64"><rect x="28" y="4" width="8" height="32" fill="#bfe3ff" stroke="#5b6b82" stroke-width="2"/><path d="M30 36l2 6 2-6" fill="#5b6b82"/><circle cx="32" cy="46" r="1.8" fill="#1f5eff"/><path d="M18 46h28l-4 14H22z" fill="#f107a3" opacity=".7" stroke="#5b6b82" stroke-width="2"/></svg>`,
+  organique:`<svg viewBox="0 0 64 64"><g stroke="#5b6b82" stroke-width="2.5"><line x1="16" y1="32" x2="32" y2="22"/><line x1="32" y1="22" x2="48" y2="32"/><line x1="48" y1="32" x2="48" y2="50"/><line x1="16" y1="32" x2="16" y2="50"/></g><circle cx="16" cy="32" r="6" fill="#0b1d3a"/><circle cx="32" cy="22" r="6" fill="#0b1d3a"/><circle cx="48" cy="32" r="6" fill="#0b1d3a"/><circle cx="48" cy="52" r="5" fill="#e5484d"/><circle cx="16" cy="52" r="4" fill="#d9dee7"/><circle cx="32" cy="10" r="4" fill="#d9dee7"/></svg>`,
+  squelette:`<svg viewBox="0 0 64 64"><path d="M6 40l10-14 12 14 12-14 12 14 8-10" fill="none" stroke="#1f5eff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M28 40v14" stroke="#00b3a4" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+  groupes:`<svg viewBox="0 0 64 64"><path d="M8 40l12-12 12 12" fill="none" stroke="#5b6b82" stroke-width="3" stroke-linejoin="round"/><path d="M32 40h8" stroke="#5b6b82" stroke-width="3"/><circle cx="46" cy="40" r="8" fill="#e5484d"/><text x="42" y="44" font-size="10" font-weight="800" fill="#fff">O</text><circle cx="56" cy="30" r="5" fill="#d9dee7"/></svg>`,
+  onde:`<svg viewBox="0 0 64 64"><path d="M4 32q7-18 14 0t14 0t14 0t14 0" fill="none" stroke="#1f5eff" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="32" r="3" fill="#ff8a3d"/></svg>`,
+  noyau:`<svg viewBox="0 0 64 64"><circle cx="27" cy="28" r="9" fill="#e5484d"/><circle cx="37" cy="28" r="9" fill="#1f5eff"/><circle cx="32" cy="37" r="9" fill="#e5484d"/><path d="M46 46l10 10M50 40l8 2M40 50l2 8" stroke="#ff8a3d" stroke-width="3" stroke-linecap="round"/></svg>`,
+  pendule:`<svg viewBox="0 0 64 64"><path d="M14 8h36" stroke="#0b1d3a" stroke-width="4"/><path d="M32 8l12 34" stroke="#5b6b82" stroke-width="2.5"/><circle cx="44" cy="44" r="8" fill="#1f5eff"/><path d="M20 46q12 10 24 4" fill="none" stroke="#ff8a3d" stroke-width="2.5" stroke-dasharray="4 3"/></svg>`,
+  planete:`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="11" fill="#1f5eff"/><ellipse cx="32" cy="32" rx="26" ry="10" fill="none" stroke="#5b6b82" stroke-width="2"/><circle cx="56" cy="30" r="4" fill="#ff8a3d"/></svg>`,
+  pile:`<svg viewBox="0 0 64 64"><rect x="14" y="18" width="36" height="34" rx="5" fill="#00a37a"/><rect x="26" y="10" width="12" height="8" rx="2" fill="#0b1d3a"/><path d="M34 24l-8 14h8l-4 10" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>`,
+  atome:`<svg viewBox="0 0 64 64"><g fill="none" stroke="#5b8cff" stroke-width="2.5"><ellipse cx="32" cy="32" rx="26" ry="10"/><ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(-60 32 32)"/></g><circle cx="32" cy="32" r="5" fill="#ff8a3d"/></svg>`,
+  livre:`<svg viewBox="0 0 64 64"><path d="M8 14q12-4 24 2v38q-12-6-24-2z" fill="#bfe3ff" stroke="#1f5eff" stroke-width="2.5"/><path d="M56 14q-12-4-24 2v38q12-6 24-2z" fill="#d6f5f1" stroke="#00b3a4" stroke-width="2.5"/></svg>`
+};
+
+/* Icônes des rubriques d'un cours */
+const SEC_ICON = {
+  cours:`<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h6M8 11h6"/></svg>`,
+  resume:`<svg viewBox="0 0 24 24"><path d="M9 4h6M9 4a2 2 0 0 0-2 2v0H5v15h14V6h-2a2 2 0 0 0-2-2"/><path d="M9 12l2 2 4-4"/></svg>`,
+  qcm:`<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.5 12l3 3 6-6"/></svg>`,
+  application:`<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>`,
+  travail:`<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>`,
+  entrainement:`<svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M6 3h12v7a6 6 0 0 1-12 0z"/><path d="M12 16v4M8 21h8"/></svg>`,
+  controles:`<svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>`
+};
+
+/* Rubriques de chaque cours (ordre d'affichage) */
+const SECTIONS = [
+  {id:'cours',        title:'Cours',                 sub:'Le cours complet et détaillé',            color:'#1f5eff', kind:'doc', label:'Cours'},
+  {id:'resume',       title:'Résumé',                sub:"L'essentiel à retenir",                    color:'#00a37a', kind:'doc', label:'Résumé'},
+  {id:'qcm',          title:'QCM – Jeu',             sub:'20 questions pour tester tes acquis',      color:'#e0a100', kind:'qcm', label:'QCM'},
+  {id:'application',  title:"Séries d'application",  sub:'Exercices directs + corrections',          color:'#ff8a3d', kind:'series', label:"Série d'application"},
+  {id:'travail',      title:'Séries de travail',     sub:'Exercices de travail + corrections',       color:'#7b2ff7', kind:'series', label:'Série de travail'},
+  {id:'entrainement', title:"Séries d'entraînement", sub:'Niveau approfondi + corrections',          color:'#e5484d', kind:'series', label:"Série d'entraînement"}
+];
+
+/* ---------- Programme ---------- */
+// sm:true  => leçon propre à la filière Sciences Mathématiques
+const PROGRAM_1BAC = {
+  physique:[
+    {domain:'Mécanique : travail et énergie', items:[
+      {id:'rotation',     title:"Rotation d'un solide autour d'un axe fixe", art:'rotation'},
+      {id:'travail',      title:"Travail et puissance d'une force", art:'travail'},
+      {id:'ec',           title:'Travail et énergie cinétique', art:'cinetique'},
+      {id:'epp',          title:'Travail et énergie potentielle de pesanteur – Énergie mécanique', art:'potentielle'},
+      {id:'einterne',     title:'Travail et énergie interne', art:'thermique', sm:true},
+      {id:'ethermique',   title:'Énergie thermique – Transfert thermique', art:'thermique', sm:true}
+    ]},
+    {domain:'Électricité', items:[
+      {id:'champelec',    title:'Champ électrostatique', art:'electrostatique', sm:true},
+      {id:'epelec',       title:"Énergie potentielle d'une charge électrique dans un champ électrostatique uniforme", art:'electrostatique', sm:true},
+      {id:'transfert',    title:"Transfert d'énergie dans un circuit électrique", art:'circuit'},
+      {id:'comportement', title:"Comportement global d'un circuit électrique", art:'circuit'}
+    ]},
+    {domain:'Magnétisme', items:[
+      {id:'champmag',     title:'Champ magnétique', art:'aimant'},
+      {id:'champcourant', title:'Champ magnétique créé par un courant électrique', art:'solenoide'},
+      {id:'laplace',      title:'Forces électromagnétiques – Loi de Laplace', art:'laplace'}
+    ]},
+    {domain:'Optique', items:[
+      {id:'visibilite',   title:"Conditions de visibilité d'un objet", art:'oeil'},
+      {id:'miroir',       title:'Images formées par un miroir plan', art:'miroir'},
+      {id:'lentille',     title:'Images formées par une lentille mince convergente', art:'lentille'}
+    ]}
+  ],
+  chimie:[
+    {domain:'Mesure en chimie', items:[
+      {id:'importance',   title:'Importance de la mesure en chimie', art:'mesure'},
+      {id:'grandeurs',    title:'Grandeurs physiques liées aux quantités de matière', art:'gaz'},
+      {id:'solutions',    title:'Concentration et solutions électrolytiques', art:'solution'},
+      {id:'suivi',        title:"Suivi d'une transformation chimique", art:'suivi'},
+      {id:'conductimetrie',title:'Mesure des quantités de matière en solution par conductimétrie', art:'conductimetrie'},
+      {id:'acidobase',    title:'Réactions acido-basiques', art:'acide'},
+      {id:'redox',        title:"Réactions d'oxydo-réduction", art:'redox'},
+      {id:'dosage',       title:'Dosages directs', art:'dosage'}
+    ]},
+    {domain:'Chimie organique', items:[
+      {id:'expansion',    title:'Expansion de la chimie organique', art:'organique'},
+      {id:'squelette',    title:'Les molécules organiques et les squelettes carbonés', art:'squelette'},
+      {id:'modification', title:'Modification du squelette carboné', art:'squelette'},
+      {id:'groupes',      title:'Groupes caractéristiques – Réactivité', art:'groupes'}
+    ]}
+  ]
+};
+
+// sm:true  => leçon propre à la filière Sciences Mathématiques (2ème Bac)
+const PROGRAM_2BAC = {
+  physique:[
+    {domain:'Ondes', items:[
+      {id:'ondes-meca',   title:'Ondes mécaniques progressives', art:'onde'},
+      {id:'ondes-perio',  title:'Ondes mécaniques progressives périodiques', art:'onde'},
+      {id:'onde-lum',     title:"Propagation d'une onde lumineuse", art:'lentille'}
+    ]},
+    {domain:'Transformations nucléaires', items:[
+      {id:'radioactivite',title:'Décroissance radioactive', art:'noyau'},
+      {id:'noyaux',       title:'Noyaux, masse et énergie', art:'noyau'}
+    ]},
+    {domain:'Électricité', items:[
+      {id:'rc',           title:'Dipôle RC', art:'circuit'},
+      {id:'rl',           title:'Dipôle RL', art:'solenoide'},
+      {id:'rlc',          title:"Oscillations libres d'un circuit RLC série", art:'circuit'},
+      {id:'rlc-force',    title:'Circuit RLC série en régime sinusoïdal forcé', art:'circuit', sm:true},
+      {id:'modulation',   title:"Ondes électromagnétiques – Modulation d'amplitude", art:'onde'}
+    ]},
+    {domain:'Mécanique', items:[
+      {id:'newton',       title:'Lois de Newton', art:'cinetique'},
+      {id:'chute',        title:"Chute verticale d'un solide", art:'potentielle'},
+      {id:'plan',         title:'Mouvements plans', art:'travail'},
+      {id:'champ-magn',   title:"Mouvement d'une particule chargée dans un champ magnétique uniforme", art:'aimant', sm:true},
+      {id:'satellites',   title:'Satellites et planètes', art:'planete'},
+      {id:'rotation',     title:"Mouvement de rotation d'un solide autour d'un axe fixe", art:'rotation'},
+      {id:'oscillants',   title:'Systèmes mécaniques oscillants', art:'pendule'},
+      {id:'energie-osc',  title:'Aspects énergétiques des oscillations mécaniques', art:'pendule'},
+      {id:'atome-newton', title:"L'atome et la mécanique de Newton", art:'atome', sm:true}
+    ]}
+  ],
+  chimie:[
+    {domain:"Transformations lentes et rapides d'un système chimique", items:[
+      {id:'lentes',       title:'Transformations lentes et transformations rapides', art:'suivi'},
+      {id:'suivi-temp',   title:"Suivi temporel d'une transformation chimique – Vitesse de réaction", art:'suivi'}
+    ]},
+    {domain:"Transformations non totales d'un système chimique", items:[
+      {id:'deux-sens',    title:"Transformations chimiques s'effectuant dans les deux sens", art:'solution'},
+      {id:'equilibre',    title:"État d'équilibre d'un système chimique", art:'conductimetrie'},
+      {id:'acidobase',    title:'Transformations liées aux réactions acido-basiques en solution aqueuse', art:'acide'},
+      {id:'dosage',       title:'Dosage acido-basique', art:'dosage'}
+    ]},
+    {domain:"Sens d'évolution d'un système chimique", items:[
+      {id:'evolution',    title:"Évolution spontanée d'un système chimique", art:'redox'},
+      {id:'piles',        title:"Transformations spontanées dans les piles et production d'énergie", art:'pile'},
+      {id:'forcees',      title:'Transformations forcées – Électrolyse', art:'pile'}
+    ]},
+    {domain:"Méthodes de contrôle de l'évolution des systèmes chimiques", items:[
+      {id:'esterification',title:"Réactions d'estérification et d'hydrolyse", art:'organique'},
+      {id:'controle',     title:"Contrôle de l'évolution d'un système chimique", art:'groupes'}
+    ]}
+  ]
+};
+
+const LEVELS = [
+  {id:'tc',   title:'Tronc Commun',  sub:'Bientôt disponible', cls:'lv-0', art:'atome', ready:false},
+  {id:'1bac', title:'1ère Bac',      sub:'Sciences Expérimentales · Sciences Mathématiques', cls:'lv-1', art:'atome', ready:true,
+   filieres:[
+     {id:'se', tag:'SE', title:'1ère Bac Sciences Expérimentales', sub:'Toutes les leçons de l\'année', sm:false},
+     {id:'sm', tag:'SM', title:'1ère Bac Sciences Mathématiques',  sub:'Toutes les leçons de l\'année', sm:true}
+   ], program:PROGRAM_1BAC},
+  {id:'2bac', title:'2ème Bac',      sub:'Sciences Physiques (PC) · Sciences Mathématiques', cls:'lv-2', art:'atome', ready:true,
+   filieres:[
+     {id:'pc', tag:'PC', title:'2ème Bac Sciences Physiques (PC)', sub:'Toutes les leçons de l\'année', sm:false},
+     {id:'sm', tag:'SM', title:'2ème Bac Sciences Mathématiques', sub:'Toutes les leçons de l\'année', sm:true}
+   ], program:PROGRAM_2BAC}
+];
+
+/* ---------- Contrôles (rubrique à part, au niveau de la filière) ----------
+   Clé : "niveau/filiere/s{semestre}c{numéro}"  ex. '1bac/sm/s1c1'
+   Valeur : [ { enonce:'docs/...pdf', correction:'docs/...pdf' }, ... ]  (Modèle n°1, n°2, ...)
+   Tant qu'il n'y a pas de modèle, la carte affiche « Bientôt ». */
+const SEMESTRES = [
+  {id:1, title:'Semestre 1', controls:[1,2,3]},
+  {id:2, title:'Semestre 2', controls:[1,2,3]}
+];
+const CONTROLES = {};
+
+/* ---------- Contenu ----------
+   Clé : "niveau/filiere/coursId"
+   - cours / resume : { html:'...' }
+   - application / travail / entrainement / controles :
+        [ { enonce:'html ou lien pdf', correction:'html ou lien pdf' }, ... ]
+     (numérotation automatique : Série n°1, n°2, ...)
+   Un champ peut aussi être { pdf:'docs/fichier.pdf' }.
+-------------------------------- */
+const RESUME_ROTATION = `
+<h3>1. Repérage d'un point du solide</h3>
+<p>Un point M du solide, situé à la distance R de l'axe (Δ), décrit un cercle de centre O et de rayon R.</p>
+<div class="box">Abscisse angulaire : <span class="f">θ</span> (rad) &nbsp;·&nbsp; Abscisse curviligne : <span class="f">s = R·θ</span> (m)</div>
+<h3>2. Vitesse angulaire et vitesse linéaire</h3>
+<div class="box">Vitesse angulaire : <span class="f">ω = Δθ / Δt</span> (rad·s⁻¹)<br>Vitesse linéaire d'un point M : <span class="f">v = R·ω</span> (m·s⁻¹)</div>
+<p>Tous les points du solide ont la même vitesse angulaire ω ; leur vitesse linéaire augmente avec la distance R à l'axe.</p>
+<h3>3. Mouvement de rotation uniforme</h3>
+<div class="box key">ω = constante &nbsp;⇒&nbsp; <span class="f">θ(t) = ω·t + θ₀</span><br>
+Période : <span class="f">T = 2π / ω</span> (s) &nbsp;·&nbsp; Fréquence : <span class="f">f = 1 / T</span> (Hz)</div>
+<ul><li>1 tour = 2π rad ; un tr/min = 2π/60 rad·s⁻¹.</li><li>θ₀ : abscisse angulaire à l'instant t = 0.</li></ul>`;
+
+const CONTENT = {
+  '1bac/se/rotation': { resume:'docs/1bac/rotation-resume.pdf' },
+  '1bac/sm/conductimetrie': {
+    cours:[ {enonce:'docs/1bac/sm/conductimetrie/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/1bac/sm/conductimetrie/cours-2.pdf', titre:'version cahier'} ],
+    resume:[ {enonce:'docs/1bac/sm/conductimetrie/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/1bac/sm/conductimetrie/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/1bac/sm/conductimetrie/application-1.pdf', correction:'docs/1bac/sm/conductimetrie/application-1-correction.pdf'}, {enonce:'docs/1bac/sm/conductimetrie/application-2.pdf', correction:'docs/1bac/sm/conductimetrie/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/1bac/sm/conductimetrie/travail-1.pdf', correction:'docs/1bac/sm/conductimetrie/travail-1-correction.pdf'}, {enonce:'docs/1bac/sm/conductimetrie/travail-2.pdf', correction:'docs/1bac/sm/conductimetrie/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/1bac/sm/conductimetrie/entrainement-1.pdf', correction:'docs/1bac/sm/conductimetrie/entrainement-1-correction.pdf'}, {enonce:'docs/1bac/sm/conductimetrie/entrainement-2.pdf', correction:'docs/1bac/sm/conductimetrie/entrainement-2-correction.pdf'} ]
+  },
+  '1bac/sm/epp': {
+    cours:[ {enonce:'docs/1bac/sm/epp/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/1bac/sm/epp/cours-2.pdf', titre:'version cahier'} ],
+    resume:[ {enonce:'docs/1bac/sm/epp/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/1bac/sm/epp/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/1bac/sm/epp/application-1.pdf', correction:'docs/1bac/sm/epp/application-1-correction.pdf'}, {enonce:'docs/1bac/sm/epp/application-2.pdf', correction:'docs/1bac/sm/epp/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/1bac/sm/epp/travail-1.pdf', correction:'docs/1bac/sm/epp/travail-1-correction.pdf'}, {enonce:'docs/1bac/sm/epp/travail-2.pdf', correction:'docs/1bac/sm/epp/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/1bac/sm/epp/entrainement-1.pdf', correction:'docs/1bac/sm/epp/entrainement-1-correction.pdf'}, {enonce:'docs/1bac/sm/epp/entrainement-2.pdf', correction:'docs/1bac/sm/epp/entrainement-2-correction.pdf'} ]
+  },
+  '2bac/pc/rc': {
+    cours:[ {enonce:'docs/2bac/pc/rc/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/pc/rc/cours-2.pdf', titre:'version cahier'} ],
+    resume:[ {enonce:'docs/2bac/pc/rc/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/pc/rc/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/2bac/pc/rc/application-1.pdf', correction:'docs/2bac/pc/rc/application-1-correction.pdf'}, {enonce:'docs/2bac/pc/rc/application-2.pdf', correction:'docs/2bac/pc/rc/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/2bac/pc/rc/travail-1.pdf', correction:'docs/2bac/pc/rc/travail-1-correction.pdf'}, {enonce:'docs/2bac/pc/rc/travail-2.pdf', correction:'docs/2bac/pc/rc/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/2bac/pc/rc/entrainement-1.pdf', correction:'docs/2bac/pc/rc/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/pc/rc/entrainement-2.pdf', correction:'docs/2bac/pc/rc/entrainement-2-correction.pdf'} ]
+  },
+  '2bac/sm/rc': {
+    cours:[ {enonce:'docs/2bac/sm/rc/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/sm/rc/cours-2.pdf', titre:'version activités'} ],
+    resume:[ {enonce:'docs/2bac/sm/rc/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/sm/rc/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/2bac/sm/rc/application-1.pdf', correction:'docs/2bac/sm/rc/application-1-correction.pdf'}, {enonce:'docs/2bac/sm/rc/application-2.pdf', correction:'docs/2bac/sm/rc/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/2bac/sm/rc/travail-1.pdf', correction:'docs/2bac/sm/rc/travail-1-correction.pdf'}, {enonce:'docs/2bac/sm/rc/travail-2.pdf', correction:'docs/2bac/sm/rc/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/2bac/sm/rc/entrainement-1.pdf', correction:'docs/2bac/sm/rc/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/sm/rc/entrainement-2.pdf', correction:'docs/2bac/sm/rc/entrainement-2-correction.pdf'} ]
+  },
+  '2bac/pc/rl': {
+    cours:[ {enonce:'docs/2bac/pc/rl/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/pc/rl/cours-2.pdf', titre:'version activités'} ],
+    resume:[ {enonce:'docs/2bac/pc/rl/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/pc/rl/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/2bac/pc/rl/application-1.pdf', correction:'docs/2bac/pc/rl/application-1-correction.pdf'}, {enonce:'docs/2bac/pc/rl/application-2.pdf', correction:'docs/2bac/pc/rl/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/2bac/pc/rl/travail-1.pdf', correction:'docs/2bac/pc/rl/travail-1-correction.pdf'}, {enonce:'docs/2bac/pc/rl/travail-2.pdf', correction:'docs/2bac/pc/rl/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/2bac/pc/rl/entrainement-1.pdf', correction:'docs/2bac/pc/rl/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/pc/rl/entrainement-2.pdf', correction:'docs/2bac/pc/rl/entrainement-2-correction.pdf'} ]
+  },
+  '2bac/sm/rl': {
+    cours:[ {enonce:'docs/2bac/sm/rl/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/sm/rl/cours-2.pdf', titre:'version activités'} ],
+    resume:[ {enonce:'docs/2bac/sm/rl/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/sm/rl/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/2bac/sm/rl/application-1.pdf', correction:'docs/2bac/sm/rl/application-1-correction.pdf'}, {enonce:'docs/2bac/sm/rl/application-2.pdf', correction:'docs/2bac/sm/rl/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/2bac/sm/rl/travail-1.pdf', correction:'docs/2bac/sm/rl/travail-1-correction.pdf'}, {enonce:'docs/2bac/sm/rl/travail-2.pdf', correction:'docs/2bac/sm/rl/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/2bac/sm/rl/entrainement-1.pdf', correction:'docs/2bac/sm/rl/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/sm/rl/entrainement-2.pdf', correction:'docs/2bac/sm/rl/entrainement-2-correction.pdf'} ]
+  },
+  '2bac/pc/acidobase': {
+    cours:[ {enonce:'docs/2bac/pc/acidobase/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/pc/acidobase/cours-2.pdf', titre:'version activités'} ],
+    resume:[ {enonce:'docs/2bac/pc/acidobase/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/pc/acidobase/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/2bac/pc/acidobase/application-1.pdf', correction:'docs/2bac/pc/acidobase/application-1-correction.pdf'}, {enonce:'docs/2bac/pc/acidobase/application-2.pdf', correction:'docs/2bac/pc/acidobase/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/2bac/pc/acidobase/travail-1.pdf', correction:'docs/2bac/pc/acidobase/travail-1-correction.pdf'}, {enonce:'docs/2bac/pc/acidobase/travail-2.pdf', correction:'docs/2bac/pc/acidobase/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/2bac/pc/acidobase/entrainement-1.pdf', correction:'docs/2bac/pc/acidobase/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/pc/acidobase/entrainement-2.pdf', correction:'docs/2bac/pc/acidobase/entrainement-2-correction.pdf'} ]
+  },
+  '2bac/sm/acidobase': {
+    cours:[ {enonce:'docs/2bac/sm/acidobase/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/sm/acidobase/cours-2.pdf', titre:'version activités'} ],
+    resume:[ {enonce:'docs/2bac/sm/acidobase/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/sm/acidobase/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/2bac/sm/acidobase/application-1.pdf', correction:'docs/2bac/sm/acidobase/application-1-correction.pdf'}, {enonce:'docs/2bac/sm/acidobase/application-2.pdf', correction:'docs/2bac/sm/acidobase/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/2bac/sm/acidobase/travail-1.pdf', correction:'docs/2bac/sm/acidobase/travail-1-correction.pdf'}, {enonce:'docs/2bac/sm/acidobase/travail-2.pdf', correction:'docs/2bac/sm/acidobase/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/2bac/sm/acidobase/entrainement-1.pdf', correction:'docs/2bac/sm/acidobase/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/sm/acidobase/entrainement-2.pdf', correction:'docs/2bac/sm/acidobase/entrainement-2-correction.pdf'} ]
+  },
+  '1bac/sm/rotation': {
+    cours:[ {enonce:'docs/1bac/sm/rotation/cours-1.pdf', titre:'version illustrée'},
+            {enonce:'docs/1bac/sm/rotation/cours-2.pdf', titre:'version cahier'} ],
+    resume:[ {enonce:'docs/1bac/sm/rotation/resume-1.pdf', titre:'manuscrit'},
+             {enonce:'docs/1bac/sm/rotation/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/1bac/sm/rotation/application-1.pdf', correction:'docs/1bac/sm/rotation/application-1-correction.pdf'}, {enonce:'docs/1bac/sm/rotation/application-2.pdf', correction:'docs/1bac/sm/rotation/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/1bac/sm/rotation/travail-1.pdf', correction:'docs/1bac/sm/rotation/travail-1-correction.pdf'}, {enonce:'docs/1bac/sm/rotation/travail-2.pdf', correction:'docs/1bac/sm/rotation/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/1bac/sm/rotation/entrainement-1.pdf', correction:'docs/1bac/sm/rotation/entrainement-1-correction.pdf'}, {enonce:'docs/1bac/sm/rotation/entrainement-2.pdf', correction:'docs/1bac/sm/rotation/entrainement-2-correction.pdf'} ]
+  }
+};

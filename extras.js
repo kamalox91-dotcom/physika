@@ -1,0 +1,1266 @@
+/* PhysiKa – outils pour comprendre et réviser (aucune donnée envoyée, rien n'est suivi).
+   Mini-notation utilisée dans les textes (convertie à l'affichage) :
+     u_C  ->  u indice C        x^{2}  ->  exposant        {{a|b}}  ->  fraction a sur b (empilée)
+*/
+
+/* Flashcards : r = recto (question), v = verso (réponse) */
+const FLASH = {
+'2bac/pc/rc': [
+ {r:"Relation entre l'intensité i et la charge q du condensateur (convention récepteur) ?", v:"i = {{dq|dt}}  (q : charge de l'armature où arrive le courant)"},
+ {r:"Relation entre la charge q et la tension u_C ?", v:"q = C·u_C  (C en farads F, q en coulombs C)"},
+ {r:"Charge par un générateur de courant I_0 (condensateur initialement déchargé) ?", v:"q = I_0·t  et  u_C = {{I_0|C}}·t  → droite de pente {{I_0|C}}"},
+ {r:"Capacité équivalente de deux condensateurs en parallèle ?", v:"C_éq = C_1 + C_2  (elle augmente)"},
+ {r:"Capacité équivalente de deux condensateurs en série ?", v:"{{1|C_éq}} = {{1|C_1}} + {{1|C_2}}  (elle diminue)"},
+ {r:"Équation différentielle de la charge sous une tension E ?", v:"RC·{{du_C|dt}} + u_C = E"},
+ {r:"Solution de l'équation de charge (u_C(0) = 0) ?", v:"u_C(t) = E·(1 − e^{−t/τ})  avec  τ = RC"},
+ {r:"Équation différentielle de la décharge ?", v:"RC·{{du_C|dt}} + u_C = 0"},
+ {r:"Solution de la décharge (u_C(0) = E) ?", v:"u_C(t) = E·e^{−t/τ}"},
+ {r:"Que vaut u_C à t = τ pendant la charge ? pendant la décharge ?", v:"Charge : 0,63·E (63 %).  Décharge : 0,37·E (37 %)."},
+ {r:"Comment lire τ avec la tangente à l'origine ?", v:"La tangente à l'origine de u_C(t) coupe l'asymptote (u = E en charge, u = 0 en décharge) à la date t = τ."},
+ {r:"Au bout de combien de temps la charge est-elle pratiquement terminée ?", v:"Vers t = 5τ : u_C ≈ 0,99·E (régime permanent)."},
+ {r:"Expression de i(t) pendant la charge ?", v:"i(t) = {{E|R}}·e^{−t/τ}  ;  I_0 = {{E|R}} à t = 0^{+}"},
+ {r:"Signe de i pendant la décharge (même orientation que la charge) ?", v:"i < 0 : le courant circule en sens inverse ; i(t) = −{{E|R}}·e^{−t/τ}"},
+ {r:"Quelle grandeur est continue aux bornes d'un condensateur ?", v:"La tension u_C (et donc la charge q). L'intensité i, elle, peut changer brusquement."},
+ {r:"Énergie emmagasinée dans un condensateur ?", v:"E_e = ½·C·u_C^{2} = {{q^{2}|2C}}  (en joules)"},
+ {r:"Si on double la tension, l'énergie est multipliée par… ?", v:"Par 4, car E_e est proportionnelle à u_C^{2}."},
+ {r:"Analyse dimensionnelle de τ = RC ?", v:"[R] = {{V|A}}, [C] = {{A·s|V}} → [RC] = s : τ est un temps."},
+ {r:"Date t_{1/2} où u_C = {{E|2}} pendant la charge ?", v:"t_{1/2} = τ·ln2 ≈ 0,69·τ"},
+ {r:"Comportement d'un condensateur chargé en régime permanent ?", v:"i = 0 : il se comporte comme un interrupteur ouvert ; u_C = E et u_R = 0."},
+ {r:"Influence de R et de C sur la charge ?", v:"τ = RC augmente avec R et avec C : la charge est plus lente. La valeur finale E ne change pas."},
+ {r:"Courbe {{du_C|dt}} = f(u_C) en charge : quelle allure ?", v:"Une droite de pente −{{1|τ}} qui coupe l'axe des u_C en u_C = E."}
+]};
+
+/* L'essentiel (première étape de la révision express) */
+const ESSENTIEL = {
+'2bac/pc/rc': [
+ "i = {{dq|dt}}  et  q = C·u_C ; la tension u_C est toujours continue.",
+ "Charge sous E : RC·{{du_C|dt}} + u_C = E  →  u_C = E·(1 − e^{−t/τ}).",
+ "Décharge : RC·{{du_C|dt}} + u_C = 0  →  u_C = E·e^{−t/τ}.",
+ "τ = RC : 63 % de E en charge, 37 % en décharge ; tangente à l'origine ; régime permanent vers 5τ.",
+ "i(t) = ±{{E|R}}·e^{−t/τ} : maximale à t = 0^{+}, nulle en régime permanent.",
+ "Énergie : E_e = ½·C·u_C^{2} ; parallèle : C_1 + C_2 ; série : {{1|C_éq}} = {{1|C_1}} + {{1|C_2}}."
+]};
+
+/* Fiches méthode : quand l'utiliser, étapes, exemple, piège, où s'entraîner */
+const METHODES = {
+'2bac/pc/rc': [
+ {id:'tau', titre:"Déterminer la constante de temps τ", quand:"Une courbe u_C(t), u_R(t) ou i(t) est donnée, ou bien R et C sont connus.",
+  etapes:["Par le calcul : τ = R·C (R en Ω, C en F → τ en s).",
+   "Méthode des 63 % (charge) : lire la date où u_C = 0,63·E.",
+   "Méthode des 37 % (décharge, ou i(t), ou u_R(t) en charge) : lire la date où la grandeur vaut 0,37 de sa valeur initiale.",
+   "Tangente à l'origine : elle coupe l'asymptote finale à t = τ.",
+   "Si on connaît t_{1/2} (valeur à moitié) : τ = {{t_{1/2}|ln2}}."],
+  exemple:"Charge sous E = 10 V : u_C = 6,3 V à t = 4,0 ms, donc τ = 4,0 ms. Avec R = 1,0 kΩ : C = {{τ|R}} = 4,0 µF.",
+  piege:"Prendre 63 % de la valeur finale et non de la valeur lue au bout de l'écran ; convertir les ms et les µF avant de calculer.",
+  ex:"Application 1 : Ex 6 · Application 2 : Ex 3 et 6 · Travail 1 : Ex 2, 3, 6"},
+ {id:'eqdiff', titre:"Établir l'équation différentielle", quand:"« Établir l'équation vérifiée par u_C (ou q, u_R, i) ».",
+  etapes:["Faire le schéma, orienter i et flécher u_R et u_C en convention récepteur.",
+   "Écrire la loi d'additivité des tensions : u_R + u_C = E (charge) ou u_R + u_C = 0 (décharge).",
+   "Écrire u_R = R·i et i = {{dq|dt}} = C·{{du_C|dt}}.",
+   "Remplacer pour n'avoir qu'une seule inconnue : RC·{{du_C|dt}} + u_C = E."],
+  exemple:"En q : R·{{dq|dt}} + {{q|C}} = E. En i : on dérive R·i + {{q|C}} = E → RC·{{di|dt}} + i = 0. En u_R (charge) : RC·{{du_R|dt}} + u_R = 0. En décharge : même forme avec 0 au second membre.",
+  piege:"Oublier le signe : en décharge, le second membre est 0 et non E. Toujours partir de la loi des mailles.",
+  ex:"Application 1 : Ex 7 · Application 2 : Ex 5 · Travail 1 : Ex 7, 8, 9 · Travail 2 : Ex 3, 5, 11 · Entraînement 1 : Ex 7, 8 · Entraînement 2 : Ex 1, 4, 9, 10"},
+ {id:'solution', titre:"Vérifier une solution et trouver A, B, τ", quand:"On donne u_C(t) = A·e^{−t/τ} + B et on demande les constantes.",
+  etapes:["Calculer {{du_C|dt}} = −{{A|τ}}·e^{−t/τ}.",
+   "Remplacer dans l'équation différentielle et regrouper : A·e^{−t/τ}·(1 − {{RC|τ}}) + B = E.",
+   "L'égalité est vraie à chaque instant : B = E et τ = RC.",
+   "Utiliser la condition initiale (continuité de u_C) : u_C(0) = A + B, d'où A."],
+  exemple:"Charge depuis u_C(0) = 0 : A + E = 0 donc A = −E et u_C = E·(1 − e^{−t/τ}).",
+  piege:"Ne pas prendre u_C(0) = 0 quand le condensateur était déjà chargé (échelon de E_1 vers E_2 : u_C(0) = E_1).",
+  ex:"Application 1 : Ex 7 · Travail 1 : Ex 3 · Entraînement 2 : Ex 6"},
+ {id:'courant', titre:"Charge par un générateur de courant", quand:"Un générateur débite une intensité constante I_0 ; la courbe u_C(t) est une droite.",
+  etapes:["q = I_0·t (car i = {{dq|dt}} = I_0 est constante).",
+   "u_C = {{q|C}} = {{I_0|C}}·t : droite passant par l'origine.",
+   "Mesurer la pente k de la droite (deux points éloignés).",
+   "En déduire C = {{I_0|k}}."],
+  exemple:"I_0 = 20 µA et u_C = 5,0 V à 25 s : k = 0,20 V/s, d'où C = {{20×10^{−6}|0,20}} = 1,0×10^{−4} F = 100 µF.",
+  piege:"La pente s'exprime en V/s : convertir I_0 en ampères. Ne pas confondre cette droite avec une charge sous tension constante.",
+  ex:"Application 1 : Ex 3 · Travail 1 : Ex 1 · Entraînement 1 : Ex 5"},
+ {id:'date', titre:"Calculer une date avec ln", quand:"« À quelle date u_C atteint-elle la valeur U ? »",
+  etapes:["Écrire l'expression de u_C(t) (charge ou décharge).",
+   "Isoler l'exponentielle : charge → e^{−t/τ} = 1 − {{U|E}} ; décharge → e^{−t/τ} = {{U|E}}.",
+   "Prendre le logarithme : charge → t = τ·ln{{E|E − U}} ; décharge → t = τ·ln{{E|U}}.",
+   "Faire l'application numérique avec τ en secondes."],
+  exemple:"Décharge de 10 V jusqu'à 2,0 V avec τ = 20 ms : t = 20×ln5 ≈ 32 ms.",
+  piege:"ln d'un nombre inférieur à 1 est négatif : écrire la fraction dans le bon sens pour obtenir une date positive.",
+  ex:"Application 2 : Ex 3 et 8 · Travail 2 : Ex 2 · Entraînement 1 : Ex 1 et 5"},
+ {id:'droite', titre:"Exploiter la courbe {{du_C|dt}} = f(u_C)", quand:"Un logiciel trace la dérivée en fonction de la tension.",
+  etapes:["Écrire l'équation différentielle sous la forme {{du_C|dt}} = −{{1|τ}}·u_C + {{E|τ}} (charge) ou {{du_C|dt}} = −{{1|τ}}·u_C (décharge).",
+   "Reconnaître une droite : y = a·x + b.",
+   "La pente vaut a = −{{1|τ}}, d'où τ = −{{1|a}}.",
+   "En charge, la droite coupe l'axe des tensions en u_C = E."],
+  exemple:"Pente −250 s^{−1} : τ = {{1|250}} = 4,0 ms.",
+  piege:"La pente se calcule avec les unités des axes (V/s divisé par V = s^{−1}).",
+  ex:"Travail 1 : Ex 5 · Entraînement 2 : Ex 2"},
+ {id:'energie', titre:"Énergie et bilan énergétique", quand:"Énergie stockée, cédée ou dissipée par effet Joule.",
+  etapes:["Énergie à un instant : E_e = ½·C·u_C^{2}.",
+   "Énergie cédée entre deux dates = E_e(t_1) − E_e(t_2).",
+   "Pendant une décharge complète, toute l'énergie initiale est dissipée dans le conducteur ohmique.",
+   "Bilan de charge (si W = E·Q est donnée) : énergie Joule = W − ½·C·E^{2} = ½·C·E^{2}."],
+  exemple:"C = 220 µF sous 12 V : E_e = ½ × 220×10^{−6} × 12^{2} ≈ 16 mJ.",
+  piege:"u_C est au carré : si la tension est divisée par 2, l'énergie est divisée par 4.",
+  ex:"Application 1 : Ex 8 · Travail 1 : Ex 3 · Travail 2 : Ex 4 et 6"},
+ {id:'assoc', titre:"Associations de condensateurs", quand:"Plusieurs condensateurs en série ou en parallèle.",
+  etapes:["Parallèle : C_éq = C_1 + C_2 (même tension pour tous).",
+   "Série : {{1|C_éq}} = {{1|C_1}} + {{1|C_2}} (même charge pour tous).",
+   "Nouvelle constante de temps : τ' = R·C_éq.",
+   "Comparer : parallèle → charge plus lente mais plus d'énergie ; série → charge plus rapide."],
+  exemple:"C_1 = 6,0 µF et C_2 = 12 µF en série : C_éq = {{6,0×12|6,0 + 12}} = 4,0 µF.",
+  piege:"Ne pas inverser les formules des condensateurs et des résistances : c'est l'inverse.",
+  ex:"Application 1 : Ex 4 · Travail 1 : Ex 4 · Travail 2 : Ex 1"}
+]};
+
+/* Coup de pouce par série : [titre, indice 1, indice 2, fiche méthode liée] */
+const AIDES = {
+'2bac/pc/rc': {
+ 'application-1': [
+  ["Vrai ou faux", "Revois les définitions : unité de C, continuité de u_C, valeur de u_C à t = τ.", "Pendant la charge, i diminue (i = {{E|R}}·e^{−t/τ}). L'énergie dépend de u_C^{2}, pas de u_C."],
+  ["Charge et tension", "Utilise q = C·u_C avec C en farads.", "Les deux armatures portent des charges opposées : q_B = −q_A. Puis u = {{q|C}}."],
+  ["Charge à courant constant", "Avec I_0 constante : q = I_0·t.", "C = {{q|u_C}} ; puis t = {{C·u|I_0}}.", 'courant'],
+  ["Associations", "Parallèle : on additionne les capacités ; série : on additionne les inverses.", "Trois identiques en série donnent {{C|3}} ; en parallèle 3C."],
+  ["Constante de temps", "[R] = {{V|A}} et [C] = {{A·s|V}}.", "Charge pratiquement terminée vers 5τ ; R = {{τ|C}}.", 'tau'],
+  ["Exploiter une courbe de charge", "E est la valeur de l'asymptote horizontale.", "Cherche la date où u_C = 0,63·E, puis C = {{τ|R}}.", 'tau'],
+  ["Équation différentielle", "Pars de la loi d'additivité : u_R + u_C = E.", "Remplace u_R = R·C·{{du_C|dt}}, puis injecte la solution proposée.", 'eqdiff'],
+  ["Énergie emmagasinée", "E_e = ½·C·u_C^{2} avec C en F.", "Tension divisée par 2 → énergie divisée par 4. Pour la dernière question : u = √({{2E_e|C}}).", 'energie']
+ ],
+ 'application-2': [
+  ["QCM", "Charge en coulombs ; en régime permanent i = 0.", "τ = RC est proportionnelle à C ; E_e = ½·C·U^{2}."],
+  ["Charge et intensité", "i = {{dq|dt}} : dérive q(t).", "Courant constant → générateur de courant ; u_C = {{q|C}}.", 'courant'],
+  ["Courbe de décharge", "E = valeur à t = 0.", "Date où u_C = 0,37·E → τ ; puis R = {{τ|C}} et t = τ·ln{{E|U}}.", 'date'],
+  ["Intensité pendant la charge", "τ = RC et I_0 = {{E|R}}.", "À t = τ : i = 0,37·I_0 ; u_C = 0,63·E et u_R = 0,37·E.", 'tau'],
+  ["Équation de la décharge", "Loi des mailles sans générateur : u_R + u_C = 0.", "i = C·{{du_C|dt}} est négative : le courant circule dans l'autre sens.", 'eqdiff'],
+  ["Influence de la résistance", "Lis τ sur chaque courbe (63 % de E).", "R = {{τ|C}} : la courbe la plus lente correspond à la plus grande résistance.", 'tau'],
+  ["Flash", "Prêt après environ 5τ.", "E_e = ½·C·U^{2} puis P = {{E_e|Δt}}.", 'energie'],
+  ["Charge à moitié", "Écris E·(1 − e^{−t/τ}) = {{E|2}}.", "e^{−t/τ} = ½ donc t = τ·ln2. À t = τ : u_C = 0,63·E → énergie ≈ 0,63^{2} ≈ 0,40 de l'énergie finale.", 'date']
+ ],
+ 'travail-1': [
+  ["Courant constant puis décharge", "q = I_0·t et q = C·u_C.", "Pente de la droite = {{I_0|C}}. Pour la décharge : t = τ·ln2 et l'énergie est divisée par 4.", 'courant'],
+  ["Oscillogramme de charge", "E = valeur finale lue sur l'écran.", "Tangente à l'origine → τ ; C = {{τ|R}} ; i(0) = {{E|R}}.", 'tau'],
+  ["Étude de la décharge", "Loi des mailles : RC·{{du_C|dt}} + u_C = 0.", "A = E (continuité) et λ = {{1|RC}}. Demi-énergie : e^{−2t/τ} = ½ → t = {{τ·ln2|2}}.", 'solution'],
+  ["Associations et τ", "Lis τ pour les trois courbes, puis C_0 = {{τ_0|R}}.", "La plus grande capacité équivalente (parallèle) donne la charge la plus lente.", 'assoc'],
+  ["Courbe {{du_C|dt}} = f(u_C)", "Écris l'équation différentielle sous la forme y = a·x + b.", "La droite coupe l'axe des u_C en E ; pente = −{{1|τ}}. i = C·{{du_C|dt}}.", 'droite'],
+  ["Charge puis décharge", "Deux constantes de temps : τ_1 = R_1·C et τ_2 = R_2·C.", "30 ms ≥ 5τ_1 → charge terminée. Juste avant : i = 0 ; juste après : i = −{{E|R_2}}.", 'tau'],
+  ["Charge suivie par u_R", "Dérive u_R + u_C = E, puis remplace {{du_C|dt}} = {{i|C}} = {{u_R|RC}}.", "u_R(0^{+}) = E donne A = E. Date où u_R = 0,37·E → τ. Les courbes se coupent quand u_R = u_C = {{E|2}}.", 'eqdiff'],
+  ["Charge étudiée avec q(t)", "u_R = R·{{dq|dt}} et u_C = {{q|C}} dans la loi des mailles.", "Remplace q = α(1 − e^{−t/β}) : α = C·E et β = RC. Q lue sur l'asymptote ; 0,63·Q → τ.", 'solution'],
+  ["Décharge étudiée avec i(t)", "R·i + {{q|C}} = 0, puis dérive : {{dq|dt}} = i.", "Continuité de u_C : u_R(0^{+}) = −E donc A = −{{E|R}}. Tangente à l'origine → τ ; E = R·|i(0)|.", 'eqdiff']
+ ],
+ 'travail-2': [
+  ["Charge et tension", "Les points sont alignés : q = k·u.", "La pente est la capacité C. En série, deux identiques donnent {{C|2}}.", 'assoc'],
+  ["Minuterie", "Charge : u_C = E·(1 − e^{−t/τ}).", "Isole t quand u_C = U_s : t_s = τ·ln{{E|E − U_s}} = τ·ln3 ; puis R = {{t_s|C·ln3}}.", 'date'],
+  ["Courbe i(t) et son équation", "Écris R·i + {{q|C}} = E puis dérive : {{dq|dt}} = i.", "RC·{{di|dt}} + i = 0 ; A = {{E|R}} car u_C(0^{+}) = 0. Tangente à l'origine de i(t) → τ ; C = {{τ|R}}.", 'eqdiff'],
+  ["Défibrillateur", "E_e = ½·C·U_0^{2} et τ = RC.", "À t = τ, u_C = 0,37·U_0 : il reste 0,37^{2} ≈ 0,14 de l'énergie → 86 % cédés. P = {{énergie|τ}}.", 'energie'],
+  ["Décharge suivie par u_R", "Loi des mailles : u_R = −u_C, donc i = −C·{{du_R|dt}}.", "RC·{{du_R|dt}} + u_R = 0 et A = −E (continuité de u_C). Date où |u_R| = 0,37·E → τ.", 'eqdiff'],
+  ["Bilan énergétique", "Q = C·E puis W = E·Q.", "Énergie Joule = W − ½·C·E^{2} : le rendement vaut 50 % quelle que soit R.", 'energie'],
+  ["Deux méthodes", "Méthode A : C = {{I_0·t|u}}.", "Méthode B : 3,8 V ≈ 0,63 × 6,0 V → t_1 = τ ; R = {{τ|C}}.", 'courant'],
+  ["Choisir l'expression", "L'argument de l'exponentielle doit être sans dimension : seul {{t|RC}} convient.", "Teste u_C(0) = 0 et u_C(∞) = E pour les expressions restantes."],
+  ["Résistances série ou parallèle", "Série : R_1 + R_2 ; parallèle : {{R_1·R_2|R_1 + R_2}}.", "I_max = {{E|R_éq}} ; l'énergie finale ½·C·E^{2} ne dépend pas de R."],
+  ["Oscillogramme de décharge", "Utilise les calibres pour convertir les carreaux.", "Date où u_C = 0,37·E → τ ; à 3τ : u_C = E·e^{−3} et l'énergie est multipliée par e^{−6}.", 'tau'],
+  ["Décharge étudiée avec q(t)", "R·{{dq|dt}} + {{q|C}} = 0 (pas de générateur).", "λ = {{1|RC}} et Q_0 = C·E. 0,37·Q_0 → τ. q = {{Q_0|4}} à t = τ·ln4 ; l'énergie est alors divisée par 16.", 'solution']
+ ],
+ 'entrainement-1': [
+  ["Stimulateur cardiaque", "Décharge : u_C = E·e^{−t/τ}.", "U_L = {{E|e}} donne T = τ·ln e = τ. Nombre de battements = {{60|T}} ; R = {{T|C}}.", 'date'],
+  ["Capteur d'humidité", "3,15 V = 0,63 × 5,0 V.", "t_1 = τ → C = {{τ|R}} ; mesure 2 : t_2 = τ'·ln2. Lis HR sur la courbe d'étalonnage.", 'tau'],
+  ["Enregistrement de u_C et u_R", "u_C croît, u_R décroît ; u_C + u_R = E.", "Intersection : u_C = u_R = {{E|2}} → t_0 = τ·ln2. {{du_C|dt}}(0) = {{E|τ}}.", 'tau'],
+  ["Grande capacité par décharge", "Calcule les rapports successifs : ils sont égaux.", "Rapport constant = e^{−10/τ} ; ou lis la date où u_C = 0,37 × 6,0 V. C = {{τ|R}}.", 'tau'],
+  ["Synthèse en trois parties", "Partie 1 : pente de la droite = {{I_0|C}}.", "Partie 2 : t_1 = τ·ln{{E|E − U}} ; partie 3 : t_2 = τ·ln{{E|U}} et énergie perdue = différence des énergies.", 'date'],
+  ["Raisonner sans calculatrice", "τ = RC ne dépend pas de E.", "Énergie à t = τ : (0,63)^{2} ≈ 40 %, pas 63 %. t_{1/2} = 0,69·τ < τ. L'énergie finale ne dépend pas de R."],
+  ["Charge : équation de i", "R·i + {{q|C}} = E, puis dérive avec {{dq|dt}} = i.", "A = {{E|R}} (u_C(0^{+}) = 0) ; ln i = ln{{E|R}} − {{t|τ}}. Avec 2R : I_0 divisée par 2, τ doublée, Q = C·E inchangée.", 'eqdiff'],
+  ["Décharge : équation de u_R", "u_C = −u_R donc i = −C·{{du_R|dt}} ; remplace dans u_R = R·i.", "B = 0 (régime permanent), τ = RC, A = −E. Énergie : e^{−2t/τ} = {{1|100}} → t = τ·ln10.", 'solution']
+ ],
+ 'entrainement-2': [
+  ["Oscillogramme à deux voies", "u_C part de 0 et croît ; u_R part de E et décroît. Équation : RC·{{du_C|dt}} + u_C = E.", "B = E, τ = RC, A = −E. u_R se mesure aux bornes de R avec une masse commune : il faut inverser la voie. Intersection à t = τ·ln2.", 'solution'],
+  ["{{du_C|dt}} = f(u_C) en décharge", "{{du_C|dt}} = −{{1|RC}}·u_C : droite passant par l'origine.", "k = pente = −{{1|τ}} ; i = C·{{du_C|dt}} est négative.", 'droite'],
+  ["Supercondensateur", "Décharge dans R : u_C = E·e^{−t/τ}.", "Δt = τ·ln{{E|U_min}} ; deux supercondensateurs en parallèle doublent C donc τ.", 'date'],
+  ["Équation en q (courbe q(t))", "u_R = R·{{dq|dt}} et u_C = {{q|C}}.", "α = C·E = Q et β = RC. (T) coupe l'asymptote à t = τ ; sa pente = I_0. R = {{E|I_0}}, C = {{Q|E}}.", 'eqdiff'],
+  ["Deux vitesses", "τ_1 = R_1·C et τ_2 = R_2·C.", "t_0 ≥ 5τ_1 → chargé. Pour t ≥ t_0 : u_C = E·e^{−(t − t_0)/τ_2}. Énergie dissipée = ½·C·E^{2} dans chaque phase.", 'energie'],
+  ["Échelon de E_1 à E_2", "u_C est continue : u_C(0^{+}) = E_1.", "B = E_2, τ = RC, A = E_1 − E_2. i(0^{+}) = {{E_2 − E_1|R}}.", 'solution'],
+  ["Demi-charge et capacité", "Pars de E·(1 − e^{−t/τ}) = {{E|2}}.", "t_{1/2} = R·ln2·C : droite de pente R·ln2 → R = {{pente|ln2}}.", 'date'],
+  ["Concevoir une temporisation", "5,7 V ≈ 0,63 × 9,0 V : la temporisation vaut τ.", "R = {{10 s|C}} doit rester ≤ 1,0 MΩ : vérifie chaque condensateur. Remise à zéro : court-circuiter C.", 'tau'],
+  ["Décharge : équation de q", "R·{{dq|dt}} + {{q|C}} = 0 (pas de générateur).", "Q_0 = C·E ; 0,37·Q_0 → τ. Le rapport {{q(t + Δt)|q(t)}} = e^{−Δt/τ} ne dépend pas de t. R // R → τ divisée par 2.", 'solution'],
+  ["Décharge : équation de i", "R·i + {{q|C}} = 0, puis dérive.", "B = 0, τ = RC, A = −{{E|R}}. E = R·|i(0)| ; à 2τ l'énergie est multipliée par e^{−4}. i(0) ne dépend pas de C.", 'eqdiff']
+ ]
+}};
+
+/* Durées conseillées pour le mode examen (minutes) */
+const EXAM_MIN = {application:30, travail:60, entrainement:90};
+
+/* Simulations disponibles par leçon */
+const SIMS = {'2bac/pc/rc':'rc'};
+
+/* ===== 1ère Bac SM – Chimie – Mesure des quantités de matière par conductimétrie ===== */
+FLASH['1bac/sm/conductimetrie'] = [
+ {r:"Qui transporte le courant dans une solution ionique ?", v:"Les ions : les cations dans le sens du courant, les anions en sens inverse."},
+ {r:"Définition de la conductance G d'une portion de solution ?", v:"G = {{I|U}} = {{1|R}}  (en siemens S ; I et U efficaces)"},
+ {r:"Pourquoi alimente-t-on la cellule par une tension alternative (GBF) ?", v:"Pour éviter l'électrolyse de la solution et la polarisation des électrodes."},
+ {r:"Influence de S et de L sur la conductance ?", v:"G est proportionnelle à la surface immergée S et inversement proportionnelle à la distance L."},
+ {r:"Relation entre G et la conductivité σ ?", v:"G = σ·{{S|L}} = σ·k  avec k = {{S|L}} la constante de cellule (en m)"},
+ {r:"Unité de la conductivité σ ?", v:"Le siemens par mètre : S·m^{−1}"},
+ {r:"Facteurs dont dépend σ ?", v:"La nature des ions, leurs concentrations et la température. Pas de la cellule !"},
+ {r:"Loi de Kohlrausch pour une solution d'ions X_i ?", v:"σ = Σ λ_i·[X_i]  (λ en S·m^{2}·mol^{−1}, [X_i] en mol·m^{−3})"},
+ {r:"Convertir 1 mmol·L^{−1} en mol·m^{−3} ?", v:"1 mmol·L^{−1} = 1 mol·m^{−3}  (et 1 mol·L^{−1} = 10^{3} mol·m^{−3})"},
+ {r:"Convertir λ = 7,63 mS·m^{2}·mol^{−1} en unités SI ?", v:"λ = 7,63×10^{−3} S·m^{2}·mol^{−1}"},
+ {r:"Concentrations des ions dans CaCl₂ de concentration C ?", v:"CaCl₂ → Ca²⁺ + 2 Cl⁻ : [Ca²⁺] = C et [Cl⁻] = 2C"},
+ {r:"σ d'une solution de CaCl₂ de concentration C ?", v:"σ = (λ(Ca²⁺) + 2·λ(Cl⁻))·C"},
+ {r:"Pourquoi l'acide chlorhydrique est-il très conducteur ?", v:"λ(H₃O⁺) = 35,0 mS·m^{2}·mol^{−1} est très grande (de même λ(HO⁻) = 19,9 pour la soude)."},
+ {r:"Allure de la courbe d'étalonnage G = f(C) ?", v:"Une droite passant par l'origine (solutions diluées) : G = a·C."},
+ {r:"Conditions pour utiliser une courbe d'étalonnage ?", v:"Même cellule, même température, même soluté, et une concentration dans le domaine de la droite."},
+ {r:"Si G mesurée dépasse la courbe d'étalonnage ?", v:"On dilue la solution d'un facteur F connu, on mesure, puis C = F·C_diluée."},
+ {r:"Électroneutralité d'une solution ?", v:"Σ (charges positives) = Σ (charges négatives), ex. [Na⁺] + 2[Ca²⁺] = [Cl⁻] + 2[SO₄²⁻]"},
+ {r:"Concentration d'un ion après mélange de V_1 et V_2 ?", v:"[X] = {{n(X)|V_1 + V_2}} : chaque ion est dilué dans le volume total."},
+ {r:"Suivi d'une réaction : comment exprimer σ(x) ?", v:"Tableau d'avancement → quantités des ions en fonction de x → [X] = {{n|V}} → σ(x) = σ_0 + β·x."},
+ {r:"Dilution d'un facteur 2 d'une solution diluée : effet sur σ ?", v:"σ est divisée par 2 (proportionnelle à la concentration)."}
+];
+ESSENTIEL['1bac/sm/conductimetrie'] = [
+ "G = {{I|U}} = {{1|R}} (S) ; on utilise une tension alternative pour éviter l'électrolyse.",
+ "G = σ·k avec k = {{S|L}} (m) : G dépend de la cellule, σ seulement de la solution.",
+ "Kohlrausch : σ = Σ λ_i·[X_i], avec [X_i] en mol·m^{−3} (1 mmol·L^{−1} = 1 mol·m^{−3}).",
+ "Écris toujours l'équation de dissolution : CaCl₂ → Ca²⁺ + 2 Cl⁻ donne [Cl⁻] = 2C.",
+ "Étalonnage : G = a·C (droite par l'origine) ; même cellule, même température ; diluer si G est trop grande.",
+ "Réaction suivie par conductimétrie : tableau d'avancement → σ(x) = σ_0 + β·x."
+];
+METHODES['1bac/sm/conductimetrie'] = [
+ {id:'g', titre:"Calculer une conductance G", quand:"On donne U et I (voltmètre et ampèremètre) ou la résistance R.",
+  etapes:["Vérifier que U et I sont des valeurs efficaces (GBF).", "Convertir I en ampères (mA → A).", "G = {{I|U}} en siemens ; R = {{1|G}} en ohms.", "Si la tension ne change pas : I est proportionnelle à G."],
+  exemple:"U = 2,00 V et I = 5,0 mA : G = {{5,0×10^{−3}|2,00}} = 2,5×10^{−3} S = 2,5 mS ; R = 400 Ω.",
+  piege:"G s'exprime en S (pas en Ω) ; ne pas oublier de convertir les mA.", ex:"Application 1 : Ex 2 · Travail 1 : Ex 1 · Travail 2 : Ex 3"},
+ {id:'k', titre:"Constante de cellule et conductivité", quand:"On connaît S et L, ou une solution étalon de conductivité connue.",
+  etapes:["Convertir S en m² (1 cm² = 10^{−4} m²) et L en m.", "k = {{S|L}} (en m).", "σ = {{G|k}} (en S·m^{−1}).", "Avec un étalon : k = {{G_0|σ_0}}, puis σ = {{G|k}} pour une autre solution."],
+  exemple:"S = 2,0 cm² et L = 0,50 cm : k = {{2,0×10^{−4}|0,50×10^{−2}}} = 4,0×10^{−2} m.",
+  piege:"cm² → m² : on multiplie par 10^{−4}, pas par 10^{−2}.", ex:"Application 1 : Ex 3 · Application 2 : Ex 5 · Entraînement 1 : Ex 4"},
+ {id:'kohl', titre:"Calculer σ avec la loi de Kohlrausch", quand:"On connaît le soluté, sa concentration C et les λ.",
+  etapes:["Écrire l'équation de dissolution du soluté.", "En déduire la concentration de chaque ion (coefficients !).", "Convertir en mol·m^{−3} et les λ en S·m^{2}·mol^{−1}.", "σ = Σ λ_i·[X_i]."],
+  exemple:"Na₂SO₄ à 1,0 mmol·L^{−1} : [Na⁺] = 2,0 et [SO₄²⁻] = 1,0 mol·m^{−3} ; σ = 5,01×10^{−3}×2,0 + 16,0×10^{−3}×1,0 ≈ 2,6×10^{−2} S·m^{−1}.",
+  piege:"Oublier le coefficient 2 de Na⁺ ou garder C en mol·L^{−1}.", ex:"Application 1 : Ex 4, 7, 8 · Travail 1 : Ex 3"},
+ {id:'inverse', titre:"Remonter de σ (ou G) à la concentration", quand:"On mesure σ ou G et on cherche C, une masse ou une pureté.",
+  etapes:["Exprimer σ en fonction de C : σ = (Σ ν_i·λ_i)·C.", "C = {{σ|Σ ν_i·λ_i}} en mol·m^{−3}, puis en mol·L^{−1}.", "n = C·V puis m = n·M si on demande une masse.", "Pureté = {{m(soluté)|m(échantillon)}} × 100."],
+  exemple:"KCl : σ = 0,0749 S·m^{−1} → C = {{0,0749|14,98×10^{−3}}} = 5,0 mol·m^{−3} = 5,0×10^{−3} mol·L^{−1}.",
+  piege:"Le résultat de la division est en mol·m^{−3} : diviser par 1000 pour avoir des mol·L^{−1}.", ex:"Application 2 : Ex 4 · Travail 2 : Ex 4 · Entraînement 1 : Ex 6"},
+ {id:'etal', titre:"Exploiter une courbe d'étalonnage", quand:"Des solutions étalons donnent une droite G = f(C).",
+  etapes:["Vérifier l'allure : droite passant par l'origine → G = a·C.", "Calculer la pente a avec deux points éloignés.", "Lire C sur la courbe ou calculer C = {{G|a}}.", "Si G sort du domaine : diluer d'un facteur F, puis C_0 = F·C_lue."],
+  exemple:"a = 0,15 mS·L·mmol^{−1} et G = 0,60 mS : C = {{0,60|0,15}} = 4,0 mmol·L^{−1}.",
+  piege:"Ne jamais extrapoler au-delà des étalons ; garder la même cellule et la même température.", ex:"Application 1 : Ex 6 · Application 2 : Ex 6 · Travail 1 : Ex 2 · Travail 2 : Ex 7 · Entraînement 2 : Ex 4"},
+ {id:'melange', titre:"Conductivité d'un mélange", quand:"On mélange deux solutions (sans réaction).",
+  etapes:["Faire l'inventaire des ions et calculer la quantité n de chacun.", "Diviser par le volume total : [X] = {{n|V_1 + V_2}}.", "Appliquer Kohlrausch avec ces nouvelles concentrations.", "Remarque : σ_mélange ≠ σ_1 + σ_2 (les ions sont dilués)."],
+  exemple:"Volumes égaux : chaque concentration est divisée par 2, donc σ_mél = {{σ_1 + σ_2|2}}.",
+  piege:"Ne pas additionner les conductivités des deux solutions.", ex:"Application 2 : Ex 7 · Travail 1 : Ex 4 · Entraînement 1 : Ex 5, 7"},
+ {id:'avanc', titre:"Suivi d'une réaction par conductimétrie", quand:"Une réaction modifie les ions en solution (précipitation, acide + métal…).",
+  etapes:["Dresser le tableau d'avancement (ions spectateurs compris).", "Exprimer la quantité de chaque ion en fonction de x.", "σ(x) = Σ λ_i·{{n_i(x)|V}} = σ_0 + β·x.", "Utiliser une mesure de σ pour trouver x, ou x_max pour prévoir σ_f."],
+  exemple:"Mg + 2 H₃O⁺ → Mg²⁺ + H₂ + 2 H₂O : chaque mole d'avancement retire 2 H₃O⁺ et ajoute 1 Mg²⁺ → β = {{λ(Mg²⁺) − 2λ(H₃O⁺)|V}} < 0.",
+  piege:"Oublier les ions spectateurs (leur concentration ne change pas, mais ils comptent dans σ).", ex:"Travail 1 : Ex 5 · Travail 2 : Ex 1, 6 · Entraînement 1 : Ex 2, 3 · Entraînement 2 : Ex 1, 2, 5"}
+];
+AIDES['1bac/sm/conductimetrie'] = {
+ 'application-1': [
+  ["Vrai ou faux", "Les porteurs de charge en solution sont les ions.", "Tension continue → électrolyse ; σ ne dépend pas de L ; λ(H₃O⁺) est très grande."],
+  ["Mesure d'une conductance", "G = {{I|U}} avec I en ampères.", "L doublée → G divisée par 2 ; surface immergée divisée par 2 → G divisée par 2.", 'g'],
+  ["Constante de cellule", "k = {{S|L}} avec S en m² et L en m.", "σ = {{G|k}} ; avec une autre cellule : G' = σ·k'.", 'k'],
+  ["Conductivité d'une solution", "NaCl → Na⁺ + Cl⁻ : [Na⁺] = [Cl⁻] = C.", "C en mol·m^{−3}, λ en S·m^{2}·mol^{−1} ; puis G = σ·k.", 'kohl'],
+  ["Comparer des solutions", "Même C : compare les sommes λ(cation) + λ(anion).", "H₃O⁺ et HO⁻ ont des λ très grandes. Pourcentage = {{λ(H₃O⁺)|λ(H₃O⁺) + λ(Cl⁻)}} × 100.", 'kohl'],
+  ["Courbe d'étalonnage", "Droite par l'origine : G = a·C.", "C_S = {{G_S|a}} ; G' hors du domaine des étalons → diluer.", 'etal'],
+  ["Sulfate de cuivre", "n = {{m|M}} puis C = {{n|V}}.", "[Cu²⁺] = [SO₄²⁻] = C ; σ = (λ(Cu²⁺) + λ(SO₄²⁻))·C puis G = σ·k.", 'kohl'],
+  ["Plusieurs ions", "CaCl₂ → Ca²⁺ + 2 Cl⁻.", "σ = (λ(Ca²⁺) + 2λ(Cl⁻))·C ; C' = {{σ'|λ(Ca²⁺) + 2λ(Cl⁻)}}.", 'kohl']
+ ],
+ 'application-2': [
+  ["QCM", "Unités : σ en S·m^{−1}, k en m.", "σ proportionnelle à C ; [Cl⁻] = 2C dans MgCl₂ ; 1,0 mmol·L^{−1} = 1,0 mol·m^{−3}."],
+  ["Unités et conversions", "1 mmol·L^{−1} = 1 mol·m^{−3} ; 1 mol·L^{−1} = 10^{3} mol·m^{−3}.", "1 mS·cm^{−1} = 0,1 S·m^{−1} ; 1 cm² = 10^{−4} m² ; 1 mm = 10^{−3} m."],
+  ["Influence de la cellule", "G = σ·{{S|L}} et σ ne change pas.", "2S → G×2 ; 2L → G÷2 ; 2S et 2L → G inchangée ; {{3|4}} de S → G×{{3|4}}.", 'k'],
+  ["De la conductivité à la masse", "σ = (λ(K⁺) + λ(Cl⁻))·C.", "C en mol·m^{−3} → mol·L^{−1}, puis m = C·V·M.", 'inverse'],
+  ["Étalonner la cellule", "k = {{G_0|σ_0}}.", "S = k·L ; puis σ = {{G|k}} et C = {{σ|λ(Na⁺) + λ(Cl⁻)}}.", 'k'],
+  ["Sérum physiologique", "C_0 = {{9,0 g·L^{−1}|M(NaCl)}}.", "Dilution 100 fois ; C_d lue sur la droite ; C_0 = 100·C_d. Pente a = k·(λ(Na⁺) + λ(Cl⁻)).", 'etal'],
+  ["Mélange de deux solutions", "Calcule n de chaque ion, puis divise par V_1 + V_2.", "σ_mélange n'est pas σ_1 + σ_2 : chaque solution est diluée 2 fois.", 'melange'],
+  ["Loi d'Ohm et conductance", "σ par Kohlrausch, k = {{S|L}}, G = σ·k.", "R = {{1|G}} et I = G·U. Diluer 4 fois et diviser L par 2 → G divisée par 2.", 'k']
+ ],
+ 'travail-1': [
+  ["Étude expérimentale", "G = {{I|U}} pour chaque mesure.", "Exp. 1 : G·L est constant ; exp. 2 : {{G|S}} est constant. Donc G = σ·{{S|L}}.", 'g'],
+  ["Étalonnage et dilution", "Lis C_1 sur la droite (ou C_1 = {{G|a}}).", "C_0 = F·C_1 ; pente a = k·(λ(K⁺) + λ(Cl⁻)) → k.", 'etal'],
+  ["Sulfate de sodium", "Na₂SO₄ → 2 Na⁺ + SO₄²⁻.", "σ = (2λ(Na⁺) + λ(SO₄²⁻))·C → C, puis m = C·V·M et G = σ·{{S|L}}.", 'kohl'],
+  ["Concentration dans un mélange", "Inventaire : Ca²⁺, Na⁺ et Cl⁻ (venant des deux solutions).", "[X] = {{n(X)|V_1 + V_2}} puis isole C_2 dans l'expression de σ.", 'melange'],
+  ["Réaction de précipitation", "Ag⁺ + Cl⁻ → AgCl(s) ; Na⁺ et NO₃⁻ sont spectateurs.", "Tableau d'avancement → ions restants à l'état final → σ_f < σ_i (des ions quittent la solution).", 'avanc'],
+  ["Acide chlorhydrique", "Écris le rapport {{σ(HCl)|σ(NaCl)}} : C se simplifie.", "C = {{σ|λ(H₃O⁺) + λ(Cl⁻)}} ; dilution 4 fois → σ divisée par 4.", 'inverse'],
+  ["Additivité des conductivités", "Écris chaque σ = (λ_cation + λ_anion)·C.", "λ(K⁺) et λ(Cl⁻) s'éliminent dans la combinaison demandée.", 'kohl'],
+  ["Identifier des flacons", "Calcule σ attendue pour chaque soluté à la même concentration.", "Compare avec les mesures : la plus grande σ correspond à l'acide chlorhydrique.", 'kohl']
+ ],
+ 'travail-2': [
+  ["Suivi d'une transformation", "Tableau : n(H₃O⁺) = n_0 − 2x ; n(Mg²⁺) = x ; Cl⁻ spectateur.", "σ(x) = σ_0 − {{2λ(H₃O⁺) − λ(Mg²⁺)|V}}·x ; une mesure de σ donne x, puis V(H₂) = x·V_m.", 'avanc'],
+  ["Eau minérale", "C = {{C_m|M}} pour chaque ion (mmol·L^{−1} = mol·m^{−3}).", "Électroneutralité : compte 2 pour Ca²⁺, Mg²⁺ et SO₄²⁻. 1 S·m^{−1} = 10^{4} µS·cm^{−1}.", 'kohl'],
+  ["Géométrie de la cellule", "S = 2,0 cm × 1,0 cm ; k = {{S|L}}.", "I = G·U et R = {{1|G}} ; hauteur immergée 1,5 cm → S et G multipliées par 0,75.", 'k'],
+  ["Pureté d'un produit", "σ = (λ(NH₄⁺) + λ(Cl⁻))·C → C.", "m = C·V·M puis pureté = {{m|m_échantillon}}. Des impuretés ioniques fausseraient σ.", 'inverse'],
+  ["Trouver un λ", "σ = (λ(Ba²⁺) + 2λ(Cl⁻))·C.", "λ(Ba²⁺) = {{σ|C}} − 2λ(Cl⁻) ; puis Kohlrausch pour Ba(NO₃)₂.", 'kohl'],
+  ["Esprit critique", "Cu²⁺ est remplacé par Zn²⁺ : leurs λ sont voisines.", "La variation relative de σ est très faible : le suivi conductimétrique n'est pas pertinent.", 'avanc'],
+  ["Domaine de validité", "Calcule {{G|C}} pour chaque solution.", "G est proportionnelle à C seulement aux faibles concentrations : il faut diluer la solution B.", 'etal']
+ ],
+ 'entrainement-1': [
+  ["Produit commercial", "Deux dilutions successives : le facteur total est le produit des deux facteurs (par exemple 100 × 10).", "C_S = {{σ|λ(Na⁺) + λ(HO⁻)}} ; C_0 = 1000·C_S ; compare avec {{p·d·ρ_eau|M}}.", 'inverse'],
+  ["Réactif limitant", "Ba²⁺ + SO₄²⁻ → BaSO₄(s) : deux hypothèses selon le réactif limitant.", "Écris σ_f dans chaque cas, calcule C_2, garde la valeur compatible avec son hypothèse (test sur le filtrat).", 'avanc'],
+  ["Zinc et acide chlorhydrique", "Tableau : H₃O⁺ disparaît (2x), Zn²⁺ apparaît (x).", "σ(x) = σ_0 − β·x ; une mesure de σ donne x. Si σ final ≠ σ(x_max), la réaction n'est pas terminée.", 'avanc'],
+  ["Cellule inconnue", "k = {{G_0|σ_0}}, puis S = k·L.", "σ = {{G|k}} puis C = {{σ|λ(Ca²⁺) + 2λ(Cl⁻)}} ; σ dépend de la température.", 'k'],
+  ["Retrouver une composition", "[Cl⁻] = C quel que soit le mélange.", "σ = λ(Cl⁻)·C + α·λ(H₃O⁺)·C + (1 − α)·λ(Na⁺)·C → α.", 'melange'],
+  ["Engrais azoté", "(NH₄)₂SO₄ → 2 NH₄⁺ + SO₄²⁻.", "σ = (2λ(NH₄⁺) + λ(SO₄²⁻))·C → m → pourcentage ; azote : 2 atomes N par formule.", 'inverse'],
+  ["Conductivité imposée", "C_A = {{σ_A|λ(Na⁺) + λ(Cl⁻)}}.", "m = C_A·V·M ; dilution : C_mère·V_prélevé = C_A·V. Volumes égaux → σ_mél = {{σ_A + σ_B|2}}.", 'melange']
+ ],
+ 'entrainement-2': [
+  ["Hydrolyse suivie", "RCl + 2 H₂O → ROH + H₃O⁺ + Cl⁻ : des ions apparaissent.", "σ = {{λ(H₃O⁺) + λ(Cl⁻)|V}}·x ; donc {{x|x_max}} = {{σ|σ_f}}.", 'avanc'],
+  ["Iodure de plomb", "Pb²⁺ + 2 I⁻ → PbI₂(s) ; K⁺ et NO₃⁻ sont spectateurs.", "Réactif limitant par le tableau ; σ_f avec les ions restants dans le volume total.", 'avanc'],
+  ["Électroneutralité", "[Na⁺] + [K⁺] = [Cl⁻] + 2[SO₄²⁻].", "Avec l'expression de σ, tu obtiens deux équations en a et b : résous le système.", 'kohl'],
+  ["Deux cellules", "Pente a = k·(λ(Na⁺) + λ(Cl⁻)).", "k = {{a|λ(Na⁺) + λ(Cl⁻)}} puis L = {{S|k}}. G_B = G_A·{{k_B|k_A}}.", 'etal'],
+  ["Problème inverse", "σ_0 avec C ; tableau d'avancement de Mg + 2 H₃O⁺.", "σ_f = σ_0 − β·x_max → x_max → m = x_max·M(Mg) ; vérifie le réactif limitant.", 'avanc'],
+  ["Vrai ou faux expert", "σ dépend de la nature des ions, pas seulement de la concentration du soluté.", "G dépend de la cellule ; mélange : σ n'est pas la somme ; H₃O⁺ remplacé par Na⁺ : σ diminue."],
+  ["Dilutions successives", "Kohlrausch : σ proportionnelle à {{C_0|F}}, donc σ·F constant.", "Les plus concentrées s'écartent (loi valable pour les solutions diluées). C_0 = {{σ·F|λ(Mg²⁺) + λ(SO₄²⁻)}}.", 'kohl']
+ ]
+};
+SIMS['1bac/sm/conductimetrie'] = 'cond';
+
+/* ===== 1ère Bac SM – Physique – Travail et énergie potentielle de pesanteur, énergie mécanique ===== */
+FLASH['1bac/sm/epp'] = [
+ {r:"Travail du poids entre A et B (axe Oz vers le haut) ?", v:"W(P) = m·g·(z_A − z_B) : il ne dépend pas du chemin suivi."},
+ {r:"Signe du travail du poids quand le corps monte ?", v:"z_B > z_A donc W(P) < 0 : travail résistant."},
+ {r:"Expression de l'énergie potentielle de pesanteur ?", v:"E_pp = m·g·z + C, la constante C dépend de l'état de référence."},
+ {r:"Qu'est-ce que l'état de référence ?", v:"La position choisie où E_pp = 0. Avec z = 0 à la référence : E_pp = m·g·z."},
+ {r:"E_pp d'un corps situé sous l'état de référence ?", v:"Elle est négative (z < 0)."},
+ {r:"Lien entre ΔE_pp et le travail du poids ?", v:"ΔE_pp = −W(P) : la variation ne dépend pas de l'état de référence."},
+ {r:"Énergie cinétique d'un solide en translation ?", v:"E_c = {{1|2}}·m·v^{2} (en J, v en m·s^{−1})"},
+ {r:"Définition de l'énergie mécanique ?", v:"E_m = E_c + E_pp"},
+ {r:"Quand l'énergie mécanique se conserve-t-elle ?", v:"Quand seul le poids travaille (chute libre, glissement sans frottement, pendule sans frottement)."},
+ {r:"Vitesse après une chute de hauteur h, départ au repos, sans frottement ?", v:"v = √(2·g·h) : elle ne dépend pas de la masse."},
+ {r:"Vitesse d'arrivée si on part avec v_0 d'une hauteur h (sans frottement) ?", v:"v = √(v_0^{2} + 2·g·h), quelle que soit la direction de v_0."},
+ {r:"Hauteur maximale d'un corps lancé vers le haut avec v_0 ?", v:"h_max = {{v_0^{2}|2·g}} (au sommet v = 0)"},
+ {r:"Pourquoi la réaction d'un plan lisse ne travaille-t-elle pas ?", v:"Elle est perpendiculaire au déplacement : W(R) = 0. De même pour la tension du fil d'un pendule."},
+ {r:"Élévation d'un pendule écarté d'un angle θ ?", v:"h = ℓ·(1 − cos θ)"},
+ {r:"Vitesse d'un pendule au point le plus bas (lâché sans vitesse de θ_0) ?", v:"v_B = √(2·g·ℓ·(1 − cos θ_0))"},
+ {r:"Variation de E_m en présence de frottements ?", v:"ΔE_m = W(f) < 0 ; si f est constante sur la distance L : W(f) = −f·L."},
+ {r:"Où passe l'énergie mécanique perdue à cause des frottements ?", v:"Elle est transférée au support et à l'air sous forme d'énergie thermique : la chaleur Q. L'énergie totale se conserve."},
+ {r:"Expression de la chaleur Q produite entre A et B ?", v:"Q = |ΔE_m| = E_m(A) − E_m(B) = −W(f) ; si f est constante : Q = f·AB (Q > 0, en J)."},
+ {r:"Pente de la droite E_pp = f(z) (référence z = 0) ?", v:"La pente vaut m·g : on en déduit m = {{pente|g}}."},
+ {r:"Courbe v^{2} = f(z) pour un lancer vertical sans frottement ?", v:"Droite v^{2} = v_0^{2} − 2·g·z : pente −2g et ordonnée à l'origine v_0^{2}."},
+ {r:"Si la hauteur de chute est multipliée par 4, la vitesse d'arrivée… ?", v:"…est multipliée par 2 seulement (v proportionnelle à √h)."}
+];
+ESSENTIEL['1bac/sm/epp'] = [
+ "W(P) = m·g·(z_A − z_B) (axe Oz vers le haut) : moteur en descente, résistant en montée.",
+ "E_pp = m·g·z + C : la valeur dépend de la référence, pas sa variation : ΔE_pp = −W(P).",
+ "E_m = E_c + E_pp avec E_c = {{1|2}}·m·v^{2} ; une seule référence dans tout le calcul.",
+ "Seul le poids travaille (R et T perpendiculaires) → E_m se conserve → v = √(v_0^{2} + 2·g·h).",
+ "Pendule : h = ℓ·(1 − cos θ) ; la masse se simplifie toujours.",
+ "Frottements : ΔE_m = W(f) = −f·L ; chaleur produite Q = |ΔE_m| = f·L, d'où E_m(A) = E_m(B) + Q."
+];
+METHODES['1bac/sm/epp'] = [
+ {id:'wpoids', titre:"Calculer le travail du poids", quand:"Un corps change d'altitude, quel que soit le chemin suivi.",
+  etapes:["Orienter l'axe Oz vers le haut.", "Repérer z_A (départ) et z_B (arrivée).", "W(P) = m·g·(z_A − z_B).", "Conclure : W > 0 moteur (descente), W < 0 résistant (montée)."],
+  exemple:"m = 0,50 kg monte de 3,0 m : W(P) = 0,50×10×(0 − 3,0) = −15 J (travail résistant).",
+  piege:"Le chemin (pente, courbe) ne compte pas : seule la dénivellation intervient.", ex:"Application 1 : Ex 3 · Entraînement 1 : Ex 7"},
+ {id:'epp', titre:"Énergie potentielle et choix de la référence", quand:"On demande E_pp en une position, ou de comparer deux références.",
+  etapes:["Choisir l'état de référence (E_pp = 0) et le dire.", "Mesurer z depuis cette référence (z < 0 en dessous).", "E_pp = m·g·z.", "Pour une variation : ΔE_pp = m·g·(z_f − z_i), la même pour toutes les références."],
+  exemple:"m = 2,0 kg à 1,5 m du sol : référence au sol E_pp = 30 J ; référence à 2,0 m : E_pp = 2,0×10×(1,5 − 2,0) = −10 J.",
+  piege:"Ne jamais mélanger deux références dans un même calcul d'énergie mécanique.", ex:"Application 1 : Ex 1, 2 · Application 2 : Ex 2 · Entraînement 1 : Ex 7"},
+ {id:'conserv', titre:"Trouver une vitesse ou une hauteur par conservation", quand:"Seul le poids travaille (pas de frottement, réaction ou tension perpendiculaires).",
+  etapes:["Faire le bilan des forces et justifier que seul le poids travaille.", "Choisir la référence (souvent le point le plus bas).", "Écrire E_m(A) = E_m(B) : {{1|2}}·m·v_A^{2} + m·g·z_A = {{1|2}}·m·v_B^{2} + m·g·z_B.", "Simplifier par m et isoler l'inconnue."],
+  exemple:"Objet lâché sans vitesse de 3,2 m : m·g·h = {{1|2}}·m·v^{2} → v = √(2×10×3,2) = 8,0 m·s^{−1}.",
+  piege:"La masse et l'inclinaison n'interviennent pas ; seule la dénivellation compte.", ex:"Application 1 : Ex 4, 5, 8 · Application 2 : Ex 4, 5, 7 · Travail 1 : Ex 2, 3 · Travail 2 : Ex 1 · Entraînement 2 : Ex 3"},
+ {id:'pendule', titre:"Le pendule simple", quand:"Une bille au bout d'un fil est écartée d'un angle θ de la verticale.",
+  etapes:["Élévation par rapport au point le plus bas : h = ℓ·(1 − cos θ).", "La tension est perpendiculaire à la vitesse : W(T) = 0.", "Conservation : v_B = √(v_0^{2} + 2·g·h).", "Angle atteint : h' = {{v_B^{2}|2·g}} puis cos θ' = 1 − {{h'|ℓ}}."],
+  exemple:"ℓ = 0,80 m et θ_0 = 60° : h = 0,80×(1 − 0,5) = 0,40 m → v_B = √(2×10×0,40) ≈ 2,8 m·s^{−1}.",
+  piege:"h n'est pas ℓ·cos θ ; et si un clou raccourcit le fil, le rayon change mais pas la hauteur atteinte.", ex:"Application 1 : Ex 6 · Travail 1 : Ex 4 · Travail 2 : Ex 5 · Entraînement 1 : Ex 3 · Entraînement 2 : Ex 2"},
+ {id:'frott', titre:"Frottements et chaleur : calculer Q, f ou une distance d'arrêt", quand:"La vitesse mesurée est plus petite que celle prévue sans frottement.",
+  etapes:["Calculer E_m au départ et à l'arrivée (même référence).", "ΔE_m = E_m(arrivée) − E_m(départ) < 0 ; chaleur produite : Q = |ΔE_m|.", "Q = f·L (f constante, L distance parcourue), soit W(f) = −Q.", "Isoler f, L ou la vitesse inconnue ; bilan : E_m(A) = E_m(B) + Q."],
+  exemple:"m = 2,0 kg descend de 5,0 m sur L = 10 m et arrive à 8,0 m·s^{−1} : E_m passe de 100 J à 64 J → Q = 36 J et f = {{36|10}} = 3,6 N.",
+  piege:"L est la distance parcourue sur la piste, pas la dénivellation ; et W(f) est toujours négatif.", ex:"Application 1 : Ex 7 · Application 2 : Ex 6, 8 · Travail 1 : Ex 5, 7, 9 · Travail 2 : Ex 5, 7, 8 · Entraînement 1 : Ex 1, 4, 6, 8 · Entraînement 2 : Ex 1, 5, 6, 7, 8"},
+ {id:'graphe', titre:"Exploiter un graphe énergétique", quand:"On donne E_pp(z), E_c(z), E_m(d) ou v^{2}(z).",
+  etapes:["Identifier les courbes : E_pp suit l'altitude, E_c la vitesse, E_m = E_c + E_pp.", "E_m horizontale → conservation ; E_m décroissante → frottements.", "Pente de E_pp(z) = m·g ; pente de E_m(d) = −f.", "v^{2} = v_0^{2} − 2·g·z : pente −2g, ordonnée à l'origine v_0^{2}."],
+  exemple:"E_pp = f(z) a pour pente 15 J·m^{−1} : m = {{15|10}} = 1,5 kg.",
+  piege:"Lire les unités des axes (J ou kJ, cm ou m) avant de calculer une pente.", ex:"Application 2 : Ex 3 · Travail 1 : Ex 1, 6 · Travail 2 : Ex 4 · Entraînement 1 : Ex 2, 5 · Entraînement 2 : Ex 4"},
+ {id:'bilan', titre:"Pourcentages, rendements et conversions", quand:"Une partie seulement de l'énergie est transformée (rebond, barrage, muscles).",
+  etapes:["Calculer l'énergie de départ (souvent E_pp = m·g·h ou E_c).", "Énergie utile = rendement × énergie de départ.", "Énergie perdue = départ − utile ; pourcentage = {{perdue|départ}} × 100.", "Convertir si besoin : 1 kcal = 4184 J ; 1 MWh = 3,6×10^{9} J ; P = {{E|Δt}}."],
+  exemple:"1000 kg d'eau tombent de 50 m : E_pp = 5,0×10^{5} J ; rendement 80 % → 4,0×10^{5} J d'énergie électrique.",
+  piege:"Un rendement s'applique à l'énergie, pas à la hauteur ou à la vitesse directement (v varie comme √E).", ex:"Travail 2 : Ex 2, 3, 6 · Entraînement 1 : Ex 7"}
+];
+AIDES['1bac/sm/epp'] = {
+ 'application-1': [
+  ["Vrai ou faux justifié", "E_pp = m·g·z + C : la constante C dépend de la référence.", "Sous la référence E_pp < 0 ; ΔE_pp = −W(P) ne dépend pas de la référence ; en montée sans frottement E_c diminue.", 'epp'],
+  ["Choisir l'état de référence", "E_pp = m·g·z avec z mesuré depuis la référence choisie.", "Référence au plateau : z = 1,80 − 0,75 ; ΔE_pp = m·g·(z_f − z_i) est la même dans les deux cas.", 'epp'],
+  ["Grue de chantier", "W(P) = m·g·(z_A − z_B) : la charge monte, le travail est résistant.", "ΔE_pp = −W(P) ; vitesse constante → ΔE_c = 0, donc W(câble) + W(P) = 0.", 'wpoids'],
+  ["Chute d'une pierre", "Au départ v = 0 : E_m = E_pp = m·g·h.", "E_m se conserve : v = √(2gh) ; à 20 m : E_pp = m·g·z puis E_c = E_m − E_pp.", 'conserv'],
+  ["Plan incliné sans frottement", "h = AB·sin α.", "Conservation : v_B = √(2gh) : ni m ni α n'interviennent, seulement h.", 'conserv'],
+  ["Pendule simple", "h = ℓ·(1 − cos θ_0).", "v_B = √(2gh) ; la tension est perpendiculaire au déplacement. Inverse : h = {{v_B^{2}|2g}} puis cos θ = 1 − {{h|ℓ}}.", 'pendule'],
+  ["Descente d'un skieur", "E_m(départ) = m·g·h ; E_m(arrivée) = ½·m·v².", "W(f) = ΔE_m ; chaleur Q = |ΔE_m| ; f = {{Q|L}} avec L = 200 m ; perte = {{Q|E_m(départ)}}.", 'frott'],
+  ["Lancer vers le haut", "Au sol E_pp = 0 : E_m = ½·m·v_0².", "Au sommet v = 0 : h_max = {{v_0^{2}|2g}} ; E_c = E_pp quand E_pp = {{E_m|2}}.", 'conserv']
+ ],
+ 'application-2': [
+  ["QCM", "E_pp s'exprime en joule ; en montée le poids est résistant.", "Sous la référence E_pp < 0 ; v = √(2gh) ne dépend pas de m ; avec frottements E_m diminue."],
+  ["Tableau d'énergies potentielles", "500 g = 0,500 kg ; E_pp = m·g·(z − z_réf).", "ΔE_pp = m·g·(4,0 − 1,5) dans les deux cas : la variation ne dépend pas de la référence.", 'epp'],
+  ["Exploiter un graphe", "Droite passant par l'origine : E_pp = m·g·z.", "Pente = m·g → m = {{pente|g}} ; z = {{E_pp|m·g}}.", 'graphe'],
+  ["Descente d'un toboggan", "E_m(départ) = m·g·h (+ ½·m·v_0² dans le second cas).", "Conservation : v = √(v_0² + 2gh) ; E_c = ½·m·v².", 'conserv'],
+  ["Au plongeoir", "L'énergie mécanique ne dépend pas de la direction de v_0.", "v = √(v_0² + 2gh) dans les trois cas ; montée au-dessus du plongeoir : {{v_0^{2}|2g}}.", 'conserv'],
+  ["Piste en demi-cercle", "Dénivellation entre A et O : h = R.", "W(f) = E_m(O) − E_m(A) et Q = |ΔE_m| ; même chaleur de O à C : m·g·h_C = E_c(O) − Q.", 'frott'],
+  ["Montagnes russes", "Référence au sol ; E_m = m·g·z_A au départ (la masse se simplifie).", "v = √(2g(z_A − z)) ; D est plus haut que A → impossible ; v_A,min = √(2g(z_D − z_A)).", 'conserv'],
+  ["Caisse sur plan rugueux", "Dénivellation h = AB·sin 30°.", "E_m(B) < E_m(A) → frottements ; Q = E_m(A) − E_m(B) et f = {{Q|AB}}.", 'frott']
+ ],
+ 'travail-1': [
+  ["Lancer vertical : v² = f(z)", "Lis v² sur la courbe : E_c = ½·m·v² et E_pp = m·g·z.", "Conservation → v² = v_0² − 2gz : pente = −2g, ordonnée à l'origine = v_0² ; au sommet v² = 0.", 'graphe'],
+  ["Vitesse d'arrivée au sol", "Écris E_m au départ et à l'arrivée (référence au sol).", "v = √(v_0² + 2gh_0) : m se simplifie et la direction n'intervient pas ; v n'est pas proportionnelle à v_0.", 'conserv'],
+  ["Deux pistes, même dénivellation", "AB = {{h|sin α}}.", "Même h → même v ; E_c = ½·m·v² est proportionnelle à m.", 'conserv'],
+  ["Pendule lancé", "h = ℓ·(1 − cos θ_0).", "v_B = √(v_0² + 2gh) ; puis h' = {{v_B^{2}|2g}} et cos θ_max = 1 − {{h'|ℓ}} : θ_max > θ_0.", 'pendule'],
+  ["Piste avec partie rugueuse", "Quart de cercle lisse : v_B = √(2gR).", "Entre A et C : Q = m·g·R = f·BC → f ; avec f' : d = {{m·g·R|f'}}.", 'frott'],
+  ["Chute avec résistance de l'air", "E_pp diminue, E_c augmente ; E_m est la courbe du haut, qui décroît.", "ΔE_m = −f·d → f ; E_c(sol) = E_m(sol) → v ; compare à √(2gh).", 'graphe'],
+  ["Montée sur plan rugueux", "Sans frottement : ½·m·v_0² = m·g·d·sin α.", "Avec f : ½·m·v_0² = (m·g·sin α + f)·d ; aller-retour : Q = 2f·d ; puis ½·m·v² = ½·m·v_0² − Q.", 'frott'],
+  ["Vrai ou faux expert", "E_m dépend de la référence (E_pp peut être négative) ; les frottements ne font que dissiper.", "v = √(2gh) ne dépend pas de m, mais E_c = ½·m·v² en dépend ; la tension est perpendiculaire au déplacement."],
+  ["Parcours sur trois pistes", "Piste par piste : E_m(sortie) = E_m(entrée) − Q, avec Q = f·L sur une partie rugueuse et Q = 0 sur la rampe lisse.", "E_m(A) = m·g·AB·sin α ; sur BC, E_pp est constante ; sur CD : h = {{E_c(C)|m·g}} ; au retour, x = {{E_c(C)|f'}}.", 'frott']
+ ],
+ 'travail-2': [
+  ["Chronophotographie", "τ = 40 ms = 0,040 s et x en mètres ; v_i = {{x_{i+1} − x_{i−1}|2τ}}.", "Référence en P_0, axe vers le haut : z = −x, donc E_pp = −m·g·x. E_m reste ≈ 0 → prévois v_6 par ½·m·v_6² = m·g·x_6.", 'conserv'],
+  ["Saut à la perche", "E_c = ½·m·v².", "Δz = {{E_c|m·g}} ; avec 80 % : Δz' = {{0,80·E_c|m·g}}, puis altitude = 1,0 m + Δz'.", 'bilan'],
+  ["Les rebonds d'une balle", "Avant le choc v = √(2gh_0) ; après le choc v' = √(2gh_1).", "Fraction conservée : {{h_1|h_0}} ; après n rebonds h_n = h_0·({{h_1|h_0}})^{n}.", 'bilan'],
+  ["Lire un diagramme d'énergie", "E_c diminue quand z augmente, E_pp = m·g·z augmente.", "E_m = E_c + E_pp constante ; pente de E_pp = m·g ; E_c(0) = ½·m·v_0² ; z_max là où E_c = 0.", 'graphe'],
+  ["Se balancer à une liane", "h = ℓ·(1 − cos 60°).", "Sans frottement : même angle de l'autre côté ; ΔE_m = −Q = −900 J : m·g·h' = m·g·h − 900, puis cos θ' = 1 − {{h'|ℓ}}.", 'pendule'],
+  ["Énergie d'un barrage", "m = ρ·V puis E_pp = m·g·h.", "E_él = 0,85·E_pp ; en MWh : diviser par 3,6×10^{9} ; P = {{E_él|Δt}} avec Δt en secondes.", 'bilan'],
+  ["Bilan d'une descente", "z = {{E_pp|m·g}} pour chaque point.", "E_m = E_c + E_pp : là où E_m diminue, il y a frottement ; Q = E_m(B) − E_m(C) et f = {{Q|BC}} ; v = √({{2E_c|m}}).", 'frott'],
+  ["Montagnes russes avec freinage", "Sans frottement : v = √(2g(z_A − z)) ; avec la mesure en C : Q_AC = E_m(A) − E_m(C).", "Sur DE horizontal, toute E_c(D) devient chaleur : Q_DE = F·DE ; bilan E_m(A) = E_m(E) + Q_tot.", 'frott']
+ ],
+ 'entrainement-1': [
+  ["Montée sur plan rugueux", "Entre le bas et l'arrêt : ΔE_m = −f·d, avec E_c finale nulle.", "d = {{m·v_0^{2}|2(m·g·sin α + f)}} ; il redescend si m·g·sin α > f ; aller-retour : Q = 2f·d et ½·m·v² = ½·m·v_0² − Q.", 'frott'],
+  ["Graphes d'un skieur", "E_pp décroît jusqu'à 0, E_c croît, E_m est leur somme.", "f = {{E_m(0) − E_m(L)|L}} ; h = {{E_pp(0)|m·g}} ; sin α = {{h|L}}.", 'graphe'],
+  ["Pendule arrêté par un clou", "v_B = √(2gℓ(1 − cos θ_0)).", "De l'autre côté, le rayon devient r = ℓ − 0,60 m mais la bille remonte à la même hauteur h : cos θ' = 1 − {{h|r}}. Condition : h ≤ r.", 'pendule'],
+  ["Toboggan aquatique", "Sans frottement : v_sortie = √(2g·3,0) et v_eau = √(2g·4,8).", "W(f) = ½·m·v_eau² − m·g·4,8 et Q = |W(f)| ; air négligé → f = {{Q|12}} ; puis ½·m·v_s² = m·g·3,0 − Q.", 'frott'],
+  ["Exploiter v² = f(d)", "Théorème : ½·m·v² = (m·g·sin α − f)·d.", "Pente k = 2(g·sin α − {{f|m}}) → f = m·(g·sin α − {{k|2}}) ; fraction perdue = {{f|m·g·sin α}}.", 'graphe'],
+  ["Va-et-vient sur une piste", "E_c(C) = m·g·h − f·BC.", "À l'arrêt E_m = 0 : Q = m·g·h = f·d_tot → d_tot = {{m·g·h|f}} ; compare d_tot à BC pour trouver le point d'arrêt.", 'frott'],
+  ["Coût énergétique de la remontée", "E_pp = m·g·z : au fond z = −120 m (référence : la surface).", "W(P) = +m·g·120 à la descente, −m·g·120 à la montée ; à vitesse constante W(spéléo) = −W(P) ; E_chim = {{W|0,25}} puis ÷ 4184.", 'bilan'],
+  ["Le parcours d'un skieur", "Une partie à la fois : Q_AB = f·AB, puis E_c(B) = E_m(A) − Q_AB ; sur BC, Q_BC = E_c(B) − E_c(C).", "Arc lisse : z_M = R(1 − cos θ) et v_M² = v_C² − 2gR(1 − cos θ) ; saut : seul le poids travaille, v_E² = v_D² + 2g(z_D − z_E).", 'frott']
+ ],
+ 'entrainement-2': [
+  ["Chute depuis une tour", "Sans air : v = √(2gh).", "Q = E_m(départ) − E_m(arrivée) = F·h → F ; perte = {{Q|E_m(départ)}}.", 'frott'],
+  ["Conservation avec un pendule", "z = ℓ·(1 − cos θ).", "Calcule E_c, E_pp et E_m pour chaque angle : E_m reste ≈ constante. La tension est perpendiculaire à la vitesse : W(T) = 0.", 'pendule'],
+  ["Sur la Terre et sur la Lune", "E_m = ½·m·v_0² : même valeur sur la Terre et sur la Lune.", "h = {{v_0^{2}|2g}} avec g ou g_L ; au sommet E_pp = E_m dans les deux cas ; v_0 = √(2gh).", 'conserv'],
+  ["Comparer deux corps", "Pente de chaque droite = m·g.", "v = √(2gh) est la même ; E_c = m·g·h : le plus lourd arrive avec la plus grande E_c.", 'graphe'],
+  ["Luge puis arrêt", "Référence : le tronçon horizontal ; E_m(départ) = m·g·12.", "À l'arrêt E_m = 0 : Q = m·g·12 = f·(60 + BC) → BC.", 'frott'],
+  ["Skateur dans un demi-cylindre", "Perte sur une traversée = m·g·(R − 2,4).", "En O : E_c = m·g·R − {{perte|2}} ; chaque traversée enlève la même hauteur : h_n = R − n·Δh.", 'frott'],
+  ["Le marteau-pilon", "Avant le choc : v = √(2gh).", "Entre le départ et l'arrêt : Q = m·g·(h + d) = F·d → F = {{m·g·(h + d)|d}}.", 'frott'],
+  ["Le jouet et sa rampe", "Sur AB : Q_AB = f·AB ; sur BC : E_c(C) = E_c(B) − m·g·BC·sin α − f·BC ; dans l'air E_m se conserve.", "Atteindre C : E_c(C) ≥ 0. Second lancer : d = {{E_c(B)|m·g·sin α + f}} ; retour : E_c(B) = (m·g·sin α − f)·d.", 'frott']
+ ]
+};
+SIMS['1bac/sm/epp'] = 'epp';
+
+/* ===== 1ère Bac SM – Physique – Mouvement de rotation d'un solide autour d'un axe fixe ===== */
+FLASH['1bac/sm/rotation'] = [
+ {r:"Quand un solide est-il en rotation autour d'un axe fixe ?", v:"Quand les points de l'axe restent immobiles et que tout autre point décrit un cercle centré sur l'axe, dans un plan perpendiculaire à l'axe."},
+ {r:"Quand un solide est-il en translation ?", v:"Quand tout segment [AB] lié au solide reste parallèle à lui-même : tous les points ont alors le même vecteur vitesse."},
+ {r:"Qu'est-ce qu'un solide indéformable ?", v:"Un solide dont la distance entre deux points quelconques reste constante."},
+ {r:"Abscisse angulaire θ d'un point M ?", v:"θ = (OM_0, OM), angle orienté en radians, à partir de l'origine M_0 choisie sur le cercle."},
+ {r:"Relation entre l'abscisse curviligne s et θ ?", v:"s = r·θ  (s et r en m, θ en rad : jamais en degrés)"},
+ {r:"Combien de radians dans un tour ? dans un demi-tour ?", v:"1 tour = 2π rad ; π rad = 180°."},
+ {r:"Vitesse angulaire moyenne entre t_1 et t_2 ?", v:"ω_m = {{θ_2 − θ_1|t_2 − t_1}} = {{Δθ|Δt}}  (rad·s^{−1})"},
+ {r:"Vitesse angulaire à la date t_i à partir d'un enregistrement (intervalle τ) ?", v:"ω_i ≈ {{θ_{i+1} − θ_{i−1}|2τ}}"},
+ {r:"Relation entre la vitesse linéaire v et ω ?", v:"v = r·ω  (v en m·s^{−1}, r en m, ω en rad·s^{−1})"},
+ {r:"Direction et sens du vecteur vitesse d'un point en rotation ?", v:"Tangent au cercle, dans le sens du mouvement."},
+ {r:"Que peut-on dire de ω et de v pour deux points d'un même solide ?", v:"ω est la même pour tous les points ; v est proportionnelle à r (v = 0 sur l'axe)."},
+ {r:"Équation horaire d'une rotation uniforme ?", v:"θ(t) = ω·t + θ_0 : la courbe θ(t) est une droite de pente ω et d'ordonnée à l'origine θ_0."},
+ {r:"Qu'est-ce qu'une rotation uniforme ?", v:"Une rotation de vitesse angulaire ω constante : chaque point a un mouvement circulaire uniforme."},
+ {r:"Période d'une rotation uniforme ?", v:"T = {{2π|ω}} : durée d'un tour complet (en s)."},
+ {r:"Fréquence d'une rotation uniforme ?", v:"f = {{1|T}} = {{ω|2π}}  (en Hz = tours par seconde)"},
+ {r:"Relation entre ω, T et f ?", v:"ω = {{2π|T}} = 2π·f"},
+ {r:"Convertir 1 tr·min^{−1} en rad·s^{−1} ?", v:"1 tr·min^{−1} = {{2π|60}} = {{π|30}} rad·s^{−1}"},
+ {r:"Nombre de tours effectués pendant Δt ?", v:"n = {{Δθ|2π}} = f·Δt"},
+ {r:"Poulie à deux gorges (même axe) : que dire de ω_1 et ω_2 ?", v:"ω_1 = ω_2 ; donc {{v_2|v_1}} = {{r_2|r_1}}."},
+ {r:"Courroie ou chaîne sans glissement entre deux poulies ?", v:"Même vitesse linéaire : r_1·ω_1 = r_2·ω_2 ; même sens de rotation ; la plus petite poulie tourne le plus vite."},
+ {r:"Engrenage de deux roues dentées ?", v:"N_1·ω_1 = N_2·ω_2 (le rayon est proportionnel au nombre de dents) ; sens de rotation contraires."}
+];
+ESSENTIEL['1bac/sm/rotation'] = [
+ "Rotation autour d'un axe fixe : chaque point décrit un cercle de rayon r = distance à l'axe ; tous les points ont la même ω.",
+ "s = r·θ (θ en rad) et v = r·ω : la vitesse linéaire est proportionnelle à r, le vecteur vitesse est tangent au cercle.",
+ "Rotation uniforme : θ(t) = ω·t + θ_0, droite de pente ω ; T = {{2π|ω}} et f = {{1|T}} = {{ω|2π}}.",
+ "Conversions : 1 tr·min^{−1} = {{π|30}} rad·s^{−1} ; 1 tour = 2π rad ; n = f·Δt.",
+ "Enregistrement : ω_i ≈ {{θ_{i+1} − θ_{i−1}|2τ}} ; des Δθ égaux à intervalles égaux → rotation uniforme.",
+ "Transmission : même axe → même ω ; courroie ou chaîne → r_1·ω_1 = r_2·ω_2 ; engrenage → N_1·ω_1 = N_2·ω_2 (sens contraires)."
+];
+METHODES['1bac/sm/rotation'] = [
+ {id:'conv', titre:"Convertir tr/min, rad/s, T et f", quand:"On donne une vitesse de rotation en tr·min^{−1}, une période ou une fréquence.",
+  etapes:["Repérer l'unité donnée (tr·min^{−1}, Hz, s).", "tr·min^{−1} → rad·s^{−1} : multiplier par {{π|30}}.", "ω = 2π·f et T = {{2π|ω}} = {{1|f}}.", "Vérifier l'ordre de grandeur (1 tour = 2π ≈ 6,28 rad)."],
+  exemple:"45 tr·min^{−1} : ω = 45×{{π|30}} = 4,7 rad·s^{−1} ; T = {{2π|4,7}} = 1,3 s ; f = 0,75 Hz.",
+  piege:"Ne pas confondre T (en s) et f (en Hz), ni oublier de passer des tours par minute aux radians par seconde.", ex:"Application 1 : Ex 1, 2 · Travail 1 : Ex 6 · Entraînement 1 : Ex 6 · Application 2 : Ex 2, 4 · Travail 2 : Ex 1, 5 · Entraînement 2 : Ex 5"},
+ {id:'vit', titre:"Vitesse linéaire et abscisse curviligne", quand:"On cherche la vitesse ou la distance parcourue par un point à la distance r de l'axe.",
+  etapes:["Convertir r en mètres et ω en rad·s^{−1}.", "v = r·ω (tangent au cercle, sens du mouvement).", "s = r·θ avec θ en radians.", "Deux points du même solide : même ω, donc {{v_A|v_B}} = {{r_A|r_B}}."],
+  exemple:"r = 6 cm et ω = 8,0 rad·s^{−1} : v = 0,06×8,0 = 0,48 m·s^{−1}.",
+  piege:"r en m et jamais d'angle en degrés dans s = r·θ.", ex:"Application 1 : Ex 2, 3, 4 · Travail 1 : Ex 4, 5 · Entraînement 1 : Ex 1, 5, 6 · Application 2 : Ex 3, 4, 5 · Travail 2 : Ex 1, 3 · Entraînement 2 : Ex 3"},
+ {id:'horaire', titre:"Équation horaire θ(t)", quand:"On connaît ω et la position à t = 0, ou on lit un graphe ou un enregistrement.",
+  etapes:["Rotation uniforme : θ(t) = ω·t + θ_0.", "θ_0 = abscisse angulaire à l'origine des dates (changer d'origine des dates change θ_0).", "Graphe θ(t) : ω = pente, θ_0 = ordonnée à l'origine.", "Pour une position donnée, résoudre θ(t) = θ_donné et chercher le temps."],
+  exemple:"θ(t) = 12t + 0,5 : ω = 12 rad·s^{−1} et θ_0 = 0,5 rad ; à t = 2 s, θ = 24,5 rad.",
+  piege:"θ_0 dépend de l'origine des dates : attention à la date t = 0 choisie.", ex:"Application 1 : Ex 3, 4 · Travail 1 : Ex 1, 4, 6 · Entraînement 1 : Ex 2 · Application 2 : Ex 7 · Travail 2 : Ex 1, 6 · Entraînement 2 : Ex 6"},
+ {id:'tours', titre:"Période, tours et rencontres", quand:"On cherche une durée, un nombre de tours ou la date d'un passage.",
+  etapes:["T = {{2π|ω}} (durée d'un tour).", "n = {{Δθ|2π}} = f·Δt pour le nombre de tours.", "Passage par l'origine : θ(t) = 2π·n, soit t_n = {{2πn − θ_0|ω}}.", "Deux mobiles : égaliser θ_A(t) = θ_B(t) + 2πk (k entier) pour les rattrapages."],
+  exemple:"ω = 157 rad·s^{−1} (1 500 tr·min^{−1}) : T = {{2π|157}} = 0,040 s ; en 1 s, n = 25 tours.",
+  piege:"Une rencontre n'est pas θ_A = θ_B tout court : ajouter 2πk à une des abscisses.", ex:"Application 1 : Ex 3 · Travail 1 : Ex 4, 6 · Entraînement 1 : Ex 2 · Application 2 : Ex 3, 4, 5 · Travail 2 : Ex 3, 6 · Entraînement 2 : Ex 2, 6"},
+ {id:'transm', titre:"Transmission du mouvement", quand:"Un mouvement de rotation passe d'un solide à un autre (poulies, chaîne, engrenage).",
+  etapes:["Même axe (poulie à deux gorges) : ω_1 = ω_2.", "Courroie ou chaîne sans glissement : v = r_1·ω_1 = r_2·ω_2.", "Engrenage : N_1·ω_1 = N_2·ω_2, sens de rotation contraires.", "Roue qui roule sans glisser : V = R·ω_roue."],
+  exemple:"Plateau R_1 = 10 cm, pignon R_2 = 4 cm, ω_1 = 7,5 rad·s^{−1} : ω_2 = {{R_1|R_2}}·ω_1 = 19 rad·s^{−1}.",
+  piege:"Deux roues dentées en contact tournent en sens contraires ; une roue intermédiaire ne change pas le rapport.", ex:"Travail 1 : Ex 2, 3 · Entraînement 1 : Ex 3 · Application 2 : Ex 6 · Travail 2 : Ex 4, 6 · Entraînement 2 : Ex 1, 4"},
+ {id:'graphe', titre:"Exploiter un graphe ou un enregistrement", quand:"On donne θ(t), v(r), ou les positions successives d'un point à intervalles τ.",
+  etapes:["Identifier la grandeur en ordonnée et les unités des axes.", "Droite par l'origine v(r) : pente = ω ; droite θ(t) : pente = ω.", "Enregistrement : ω_i = {{θ_{i+1} − θ_{i−1}|2τ}} ; v_i ≈ {{M_{i−1}M_{i+1}|2τ}}.", "Écarts égaux à dates égales → rotation uniforme."],
+  exemple:"v = 0,40 m·s^{−1} pour r = 5,0 cm et v = 0,80 m·s^{−1} pour r = 10 cm : pente = {{0,80|0,10}} = 8,0 rad·s^{−1}.",
+  piege:"Prendre deux points éloignés de la droite, et convertir cm en m avant de calculer la pente.", ex:"Application 1 : Ex 4 · Travail 1 : Ex 1 · Entraînement 1 : Ex 5 · Application 2 : Ex 7 · Travail 2 : Ex 2 · Entraînement 2 : Ex 3, 5"}
+];
+AIDES['1bac/sm/rotation'] = {
+ 'application-1': [
+  ["Vrai ou faux justifié", "Même ω pour tous les points d'un solide en rotation, mais pas la même v.", "T s'exprime en s ; 1 tr·min^{−1} = {{π|30}} rad·s^{−1} ; si ω double, T est divisée par 2.", 'conv'],
+  ["Disque vinyle", "ω = 45×{{π|30}} (rad·s^{−1}) ; T = {{2π|ω}} ; f = {{1|T}}.", "v = r·ω avec r en m ; pour le point Q : r = {{v_Q|ω}}.", 'vit'],
+  ["Équation horaire d'une roue", "θ(t) = 12t + 0,5 est affine : ω est constante, la rotation est uniforme.", "n = {{Δθ|2π}} ; s = r·θ(2) avec r = 0,20 m ; v = r·ω.", 'horaire'],
+  ["Graphe θ(t) d'un ventilateur", "Droite θ(t) : rotation uniforme ; ω = pente (deux points éloignés).", "θ(t) = ω·t + θ_0 avec θ_0 = ordonnée à l'origine ; v = r·ω avec r = 0,06 m.", 'graphe']
+ ],
+ 'travail-1': [
+  ["Exploitation d'un enregistrement", "θ_i = {{s_i|r}} avec r en m ; ω_i = {{θ_{i+1} − θ_{i−1}|2τ}}.", "Les écarts θ_{i+1} − θ_i sont égaux : rotation uniforme ; T = {{2π|ω}} ; n_min = 60·f.", 'graphe'],
+  ["Transmission par chaîne : le vélo", "Plateau : ω_1 = 2π·1,2 ; la chaîne a la même v partout : r_1·ω_1 = r_2·ω_2.", "Roue et pignon ont même ω (même axe) ; V = R·ω_roue ; pour 30 km·h^{−1} : ω_roue puis ω_1.", 'transm'],
+  ["Démonstration : engrenages", "Au contact, même vitesse linéaire : r_A·ω_A = r_B·ω_B, avec r = k·N.", "N_C·ω_C = N_A·ω_A : N_B se simplifie, B n'est qu'une roue intermédiaire (elle change seulement le sens).", 'transm'],
+  ["Les aiguilles d'une horloge", "T_m = 1 h et T_h = 12 h : ω = {{2π|T}} (en s).", "θ_m = ω_m·t et θ_h = ω_h·t ; superposition : θ_m − θ_h = 2π → t = {{2π|ω_m − ω_h}}.", 'tours'],
+  ["Rotation de la Terre", "T = 86 164 s ; ω = {{2π|T}} ; équateur : v = R_T·ω.", "Rabat décrit un cercle de rayon r = R_T·cos λ ; au pôle r = 0 donc v = 0.", 'vit'],
+  ["Passages par une position", "ω = 1500×{{π|30}} ; θ(t) = ω·t + {{π|3}}.", "θ(t_n) = 2πn → t_n = {{2πn − π/3|ω}} ; compte les n tels que t_n ≤ 1 s.", 'tours']
+ ],
+ 'entrainement-1': [
+  ["Raisonnement littéral", "ω_A = ω_B = ω (même solide) ; {{v_A|v_B}} = {{R|R/3}} = 3.", "v_A − v_B = {{2R·ω|3}} ; ω = {{3(v_A − v_B)|2R}} ; ℓ_B = {{ℓ_A|3}}.", 'vit'],
+  ["Rattrapage sur une piste circulaire", "θ_A = ω_A·t ; θ_B = ω_B·t + {{π|2}} (en avance d'un quart de tour).", "A rattrape B si θ_A = θ_B + 2πk ; l'intervalle entre deux dépassements : Θ = {{2π|ω_A − ω_B}}. Sens inverse : ω_B < 0.", 'tours'],
+  ["Le treuil avec réducteur", "La corde se déroule à la vitesse du tambour : V = r·ω.", "Partie B : N_1·ω_m = N_2·ω_tambour ; durée t = {{h|V'}} ; le réducteur divise la vitesse mais facilite l'effort.", 'transm'],
+  ["Le disque compact", "ω = {{v|r}} à chaque rayon ; ω n'est pas constante (r varie).", "N = {{r_2 − r_1|p}} ; ℓ = N·π·(r_1 + r_2) (somme des périmètres moyens) ; durée = {{ℓ|v}}.", 'vit'],
+  ["Graphe non usuel v = f(r)", "v = r·ω : droite par l'origine de pente ω.", "ω = pente (r en m) ; f = {{ω|2π}} ; T = {{2π|ω}} ; r = {{v|ω}}.", 'graphe'],
+  ["Méthode expérimentale : tachymètre", "8 impulsions = 1 tour : f = {{960/8|6,0}}.", "τ = {{1|960/6,0}} ; v = r·ω ; avec un seul trou, trop peu d'impulsions pendant une durée courte : mesure peu précise.", 'conv']
+ ],
+ 'application-2': [
+  ["Questions flash (QCM)", "120 tr·min^{−1} = 2 tr·s^{−1} ; ω = 2×2π. Un tour = périmètre 2πr.", "v = r·ω : proportionnelle à ω. Rotation uniforme : θ(t) droite ; f = {{1|T}}.", 'conv'],
+  ["Conversions", "ω = {{2πN|60}} ; T = {{60|N}} ; f = {{N|60}}.", "Sens inverse : N = {{60·ω|2π}}.", 'conv'],
+  ["Le manège", "ω = {{2π|T}} ; v = r·ω pour r_1 = 3,0 m et r_2 = 4,5 m.", "Nombre de tours = {{Δt|T}} ; distance = n × 2π·r_1.", 'tours'],
+  ["Le tambour d'une machine à laver", "ω = 1200×{{π|30}} ; T = {{60|N}} ; rayon r = {{D|2}}.", "v = r·ω (m·s^{−1}) × 3,6 pour km·h^{−1} ; tours = N × durée en min.", 'vit'],
+  ["Le tourniquet", "Même solide : même ω ; v = r·ω donc v_A ≠ v_B.", "Δt = {{s_A|v_A}} ; s_B = v_B·Δt ; tours = {{s_B|2π·r_B}}.", 'vit'],
+  ["Transmission par courroie", "ω_1 = 1800×{{π|30}} ; v courroie = r_1·ω_1 ; même v sur la poulie réceptrice.", "ω_2 = {{v|r_2}} ; r_1·N_1 = r_2·N_2 donc r_2 = {{r_1·N_1|N_2'}}.", 'transm'],
+  ["Exploiter un tableau de mesures", "Calcule {{Δθ|Δt}} sur chaque intervalle : constant → rotation uniforme.", "θ(t) = ω·t + θ_0 ; n = {{ω·Δt|2π}} ; t = {{θ − θ_0|ω}}.", 'horaire']
+ ],
+ 'travail-2': [
+  ["Une éolienne", "{{Δθ|Δt}} constant → rotation uniforme ; θ(t) = 1,6t + 0,4.", "v = r·ω avec r = 40 m ; θ = 2π → t = {{2π − 0,4|1,6}} ; ω_max = {{v_max|r}}.", 'horaire'],
+  ["Rotation non uniforme", "ω_moy = {{Δθ|Δt}} sur chaque intervalle : valeurs différentes → pas uniforme.", "ω instantanée = pente de la tangente ; ω(t) = {{dθ|dt}} = 2t.", 'graphe'],
+  ["Poulie à deux gorges", "Même solide : même ω ; v_A = r_1·ω, v_B = r_2·ω.", "{{v_A|v_B}} = {{r_1|r_2}} ; Δθ = ω·Δt ; n = {{Δθ|2π}}.", 'vit'],
+  ["Transmission à deux étages", "r_1·ω_1 = r_2·ω_2 ; P_2 et P_3 ont le même ω (même axe).", "v_2 = r_3·ω_3 ; ω_4 = {{v_2|r_4}} ; rapport global = {{r_1·r_3|r_2·r_4}}.", 'transm'],
+  ["Le disque dur", "ω = 7200×{{π|30}} ; T = {{60|N}} ; v = r·ω pour chaque piste.", "Δθ = ω·Δt ; attente moyenne = {{T|2}} ; durée d'un secteur = {{T|500}}.", 'conv'],
+  ["Problème : la grande roue", "A : ω = {{2π|T}} ; θ(t) = ω·t ; h = 0,50 + R(1 − cos θ).", "B : engrenage N_s = N_e·{{z_e|z_s}} ; C : cos(θ + π) = −cos θ → h_1 = h_2 si cos θ = 0.", 'tours']
+ ],
+ 'entrainement-2': [
+  ["Raisonnement littéral : réducteur", "r·ω_e = R·ω_s donc ρ = {{r|R}} ; chaque étage multiplie ω par ρ.", "ω_s = ρ^n·ω_1 ; ρ_min = {{2|10}} = {{1|5}} ; cherche le plus petit n avec ρ^n ≤ {{1|100}}.", 'transm'],
+  ["Effet stroboscopique", "Δθ entre deux images = {{N|60}}×360°×{{1|24}} = {{N|4}} (en °).", "Immobile si Δθ = 60k ; sinon écart = Δθ − 60 : positif → sens réel, négatif → sens inverse.", 'tours'],
+  ["Graphe non usuel : l'essuie-glace", "Pente du graphe = ω : +3 rad·s^{−1} à l'aller, −3 au retour ; T = 1,2 s.", "Distance = r × (somme des |Δθ|) ; position à t : ramène t modulo T puis lis le graphe.", 'graphe'],
+  ["La perceuse à deux vitesses", "Engrenage : N_s = N_e·{{z_e|z_s}} ; deux engrènements → même sens.", "v = r·ω avec r = 6 mm ; entraxe commun : z_1 + z_3 = z_2 + z_4.", 'transm'],
+  ["Problème : cycle de la machine à laver", "Nombre de tours = N × durée (min) = aire sous la courbe N(t).", "Courroie : N_m·r_m = N_t·r_t ; v_max = R·ω_max ; compare la phase d'essorage à la limite.", 'conv'],
+  ["Rencontres successives", "θ_1 − θ_2 = 5t − {{π|2}} = 2kπ.", "Durée entre deux rencontres = {{2π|ω_1 + ω_2}} (valeurs absolues des vitesses) ; positions : θ = 2t_k modulo 2π (5 positions).", 'tours']
+ ]
+};
+SIMS['1bac/sm/rotation'] = 'rot';
+
+
+/* ===== 2ème Bac PC – Chimie – Transformations liées aux réactions acido-basiques ===== */
+FLASH['2bac/pc/acidobase'] = [
+ {r:"Produit ionique de l'eau à 25 °C ?", v:"K_e = [H_{3}O^{+}][HO^{−}] = 1,0×10^{−14}  (pK_e = 14). Il ne dépend que de la température."},
+ {r:"Définition du pH et relation inverse ?", v:"pH = −log[H_{3}O^{+}]  et  [H_{3}O^{+}] = 10^{−pH}  (en mol·L^{−1})."},
+ {r:"Calculer [HO^{−}] connaissant le pH (25 °C) ?", v:"[HO^{−}] = {{K_e|[H_{3}O^{+}]}} = 10^{pH−14}."},
+ {r:"Quand une solution est-elle neutre ? (autre température)", v:"[H_{3}O^{+}] = [HO^{−}] soit pH = {{pK_e|2}} ; à 50 °C (pK_e = 13,26) le pH neutre vaut 6,63."},
+ {r:"Définition du taux d'avancement final ?", v:"τ = {{x_f|x_{max}}}. Réaction totale : τ = 1 ; limitée : τ < 1."},
+ {r:"Calculer τ pour un acide AH de concentration C connaissant le pH ?", v:"τ = {{[H_{3}O^{+}]|C}} = {{10^{−pH}|C}}."},
+ {r:"Calculer τ pour une base B de concentration C connaissant le pH ?", v:"τ = {{[HO^{−}]|C}} = {{10^{pH−14}|C}}."},
+ {r:"Effet de la dilution sur τ d'un acide faible ?", v:"τ augmente quand C diminue ; le pH augmente de moins d'une unité pour une dilution 10 fois (d'une unité exactement pour un acide fort)."},
+ {r:"Définition de K_A et de pK_A ?", v:"K_A = {{[A^{−}]_{éq}[H_{3}O^{+}]_{éq}|[AH]_{éq}}} ; pK_A = −log K_A. Ne dépend que de la température."},
+ {r:"Relation entre pH et pK_A ?", v:"pH = pK_A + log{{[A^{−}]|[AH]}}  ;  pH = pK_A ⟺ [A^{−}] = [AH]."},
+ {r:"Comment comparer la force de deux acides ? de deux bases ?", v:"À concentration égale : acide plus fort = τ plus grand, K_A plus grand, pK_A plus petit. Base plus forte = pK_A du couple plus grand."},
+ {r:"Domaines de prédominance du couple AH/A^{−} ?", v:"pH < pK_A : AH prédomine ; pH > pK_A : A^{−} prédomine ; pH = pK_A : [AH] = [A^{−}]."},
+ {r:"Pourcentage de AH dans le diagramme de distribution ?", v:"%AH = {{100|1 + 10^{pH−pK_A}}} ; %A^{−} = 100 − %AH ; les courbes se coupent en pH = pK_A (50 % chacune)."},
+ {r:"À pH = pK_A − 1 et pH = pK_A + 1, quels pourcentages ?", v:"pK_A − 1 : 91 % de AH, 9 % de A^{−} ; pK_A + 1 : 9 % de AH, 91 % de A^{−}."},
+ {r:"Constante d'équilibre de AH_1 + A_2^{−} ⇌ A_1^{−} + A_{2}H ?", v:"K = {{K_{A1}|K_{A2}}} = 10^{pK_A2−pK_A1}  (réaction favorable si pK_{A1} < pK_{A2})."},
+ {r:"À partir de quelle valeur de K la réaction est-elle quasi totale ?", v:"K ≥ 10^{4} environ ; si K < 1 la réaction est peu avancée dans ce sens (le sens inverse est favorisé)."},
+ {r:"Comment prévoir le sens d'évolution spontané ?", v:"Comparer Q_{r,i} et K : Q_{r,i} < K → sens direct ; Q_{r,i} > K → sens inverse ; Q_{r,i} = K → équilibre."},
+ {r:"Zone de virage d'un indicateur coloré HIn/In^{−} ?", v:"pH ∈ [pK_i − 1 ; pK_i + 1] ; en dessous teinte acide (HIn), au-dessus teinte basique (In^{−})."},
+ {r:"Conductivité d'une solution d'acide faible AH (ions H_{3}O^{+} et A^{−}) ?", v:"σ = (λ(H_{3}O^{+}) + λ(A^{−}))[H_{3}O^{+}] ; [H_{3}O^{+}] = {{σ|λ(H_{3}O^{+}) + λ(A^{−})}} (σ en S·m^{−1}, [X] en mol·m^{−3})."},
+ {r:"Pourquoi ne peut-on pas comparer deux acides par leur seul pH ?", v:"Le pH dépend de la concentration : comparer à C égale (τ, pH) ou utiliser le pK_A."}
+];
+
+ESSENTIEL['2bac/pc/acidobase'] = [
+ "K_e = [H_{3}O^{+}][HO^{−}] = 10^{−14} (25 °C) ; pH = −log[H_{3}O^{+}] ; acide si pH < 7, basique si pH > 7.",
+ "τ = {{x_f|x_{max}}} : acide fort τ = 1 ; acide faible τ < 1 et τ augmente par dilution.",
+ "K_A = {{[A^{−}][H_{3}O^{+}]|[AH]}} ; pK_A = −log K_A ; acide plus fort ⟹ pK_A plus petit.",
+ "pH = pK_A + log{{[A^{−}]|[AH]}} : prédomine AH si pH < pK_A, A^{−} si pH > pK_A.",
+ "Réaction acide-base : K = 10^{pK_A2−pK_A1} (règle du gamma) ; quasi totale si K ≥ 10^{4}.",
+ "Indicateur coloré : zone de virage pK_i ± 1 ; mesure par conductimétrie : σ = Σ λ_i[X_i]."
+];
+
+METHODES['2bac/pc/acidobase'] = [
+ {id:'ph', titre:"Passer du pH aux concentrations (K_e)", quand:"Un pH est donné ou demandé : calcul de [H_{3}O^{+}], [HO^{−}], caractère acide ou basique.",
+  etapes:["[H_{3}O^{+}] = 10^{−pH} (en mol·L^{−1}).",
+   "[HO^{−}] = {{K_e|[H_{3}O^{+}]}} avec K_e = 1,0×10^{−14} à 25 °C.",
+   "Caractère : pH < 7 acide, pH = 7 neutre, pH > 7 basique (à 25 °C).",
+   "Si la température change, utiliser K_e correspondant : neutre ⟺ pH = {{pK_e|2}}."],
+  exemple:"pH = 10,6 : [H_{3}O^{+}] = 2,5×10^{−11} mol·L^{−1} ; [HO^{−}] = {{10^{−14}|2,5×10^{−11}}} = 4,0×10^{−4} mol·L^{−1} ; solution basique.",
+  piege:"Dire « pH < 7 donc acide » sans préciser la température ; oublier l'unité mol·L^{−1} dans le logarithme.",
+  ex:"Application 1 : Ex 1, 2 · Travail 1 : Ex 1 · Entraînement 2 : Ex 5"},
+ {id:'tau', titre:"Calculer le taux d'avancement final τ", quand:"On connaît C et le pH (ou la conductivité) d'un acide ou d'une base ; on demande « fort ou faible ? ».",
+  etapes:["Écrire la réaction avec l'eau et le tableau d'avancement : x_{max} = C·V.",
+   "Acide : [H_{3}O^{+}]_{éq} = 10^{−pH} ; base : [HO^{−}]_{éq} = 10^{pH−14} ; ou par la conductivité : [H_{3}O^{+}] = {{σ|λ_1 + λ_2}}.",
+   "x_f = [espèce formée]·V, donc τ = {{x_f|x_{max}}} = {{[H_{3}O^{+}]|C}}.",
+   "Conclure : τ = 1 réaction totale (fort) ; τ < 1 limitée (faible)."],
+  exemple:"C = 1,0×10^{−2} mol·L^{−1}, pH = 3,40 : [H_{3}O^{+}] = 4,0×10^{−4} ; τ = 0,040 = 4,0 % : acide faible.",
+  piege:"Oublier le facteur 1000 entre mol·m^{−3} et mol·L^{−1} dans σ ; prendre le pH d'un acide faible égal à −log C.",
+  ex:"Application 1 : Ex 3 · Application 2 : Ex 2, 3, 4, 5 · Travail 1 : Ex 3 · Entraînement 1 : Ex 1, 5"},
+ {id:'ka', titre:"Déterminer K_A et pK_A", quand:"« Calculer la constante d'acidité du couple » à partir de C, du pH ou de σ.",
+  etapes:["Écrire K_A = {{[A^{−}][H_{3}O^{+}]|[AH]}} (concentrations à l'équilibre).",
+   "[A^{−}] = [H_{3}O^{+}] ; [AH] = C − [H_{3}O^{+}].",
+   "Calculer K_A = {{[H_{3}O^{+}]^{2}|C − [H_{3}O^{+}]}} = {{C·τ^{2}|1 − τ}} puis pK_A = −log K_A.",
+   "Pour une base : K_b = {{[HO^{−}]^{2}|C − [HO^{−}]}} ; K_A = {{K_e|K_b}}."],
+  exemple:"Acide éthanoïque C = 1,0×10^{−2}, pH = 3,40 : K_A = {{(4,0×10^{−4})^{2}|9,6×10^{−3}}} = 1,7×10^{−5} ; pK_A = 4,8.",
+  piege:"Utiliser C au lieu de C − [H_{3}O^{+}] au dénominateur ; mélanger K_b et K_A ; oublier que K_A ne dépend pas de la concentration.",
+  ex:"Application 1 : Ex 3 · Application 2 : Ex 3, 4 · Travail 1 : Ex 2, 3, 7 · Travail 2 : Ex 2, 4 · Entraînement 1 : Ex 1, 5 · Entraînement 2 : Ex 4"},
+ {id:'pred', titre:"Prédominance et diagramme de distribution", quand:"Un graphe de distribution est donné, ou « quelle espèce prédomine à tel pH ? ».",
+  etapes:["Identifier : courbe décroissante = acide AH ; croissante = base A^{−}.",
+   "pK_A = abscisse de l'intersection (50 % chacune).",
+   "pH < pK_A : AH prédomine ; pH > pK_A : A^{−} prédomine.",
+   "Calcul : {{[A^{−}]|[AH]}} = 10^{pH−pK_A} ; %AH = {{100|1 + 10^{pH−pK_A}}} ; [X] = pourcentage × concentration totale."],
+  exemple:"pK_A = 7,5 et pH = 7,2 : {{[ClO^{−}]|[HClO]}} = 10^{−0,3} = 0,50 ; %HClO = 67 %.",
+  piege:"Confondre l'ordre des courbes ; oublier que les pourcentages portent sur la concentration totale du couple.",
+  ex:"Application 1 : Ex 4 · Application 2 : Ex 6 · Travail 1 : Ex 4 · Travail 2 : Ex 3, 6 · Entraînement 1 : Ex 3 · Entraînement 2 : Ex 1, 3"},
+ {id:'kreac', titre:"Sens d'évolution et constante d'une réaction acide-base", quand:"On mélange deux couples : écrire la réaction, la caractériser, calculer l'état final.",
+  etapes:["Placer les pK_A sur un axe : acide le plus fort + base la plus forte (règle du gamma).",
+   "K = 10^{pK_A2−pK_A1} (pK_{A1} < pK_{A2}).",
+   "Calculer Q_{r,i} et le comparer à K pour le sens d'évolution.",
+   "Tableau d'avancement : K = Q_{r,éq} ; avec quantités initiales égales, {{x_f|c − x_f}} = √K ; pH = pK_A + log{{[A^{−}]|[AH]}} avec l'un ou l'autre couple."],
+  exemple:"HF + CH_{3}COO^{−} : K = 10^{4,8−3,2} = 40 ; Q_{r,i} = 1 < K : sens direct ; x_f = 0,073 mol·L^{−1} pour c = 0,10 mol·L^{−1}.",
+  piege:"Inverser K et son inverse (écrire K = 10^{pK_A1−pK_A2}) ; oublier de conclure sur le sens avant de poser le tableau.",
+  ex:"Application 1 : Ex 5, 6 · Travail 1 : Ex 5 · Travail 2 : Ex 5, 7 · Entraînement 1 : Ex 2, 5 · Entraînement 2 : Ex 2, 3, 6"},
+ {id:'ind', titre:"Choisir et interpréter un indicateur coloré", quand:"On donne la zone de virage d'un indicateur et un pH, ou on cherche le pK_i.",
+  etapes:["pK_i ≈ milieu de la zone de virage.",
+   "pH < pK_i − 1 : teinte de la forme acide ; pH > pK_i + 1 : teinte de la forme basique ; entre les deux : teinte sensible.",
+   "Calcul du rapport : {{[In^{−}]|[HIn]}} = 10^{pH−pK_i}.",
+   "On ajoute quelques gouttes seulement pour ne pas modifier le pH de la solution."],
+  exemple:"Hélianthine (3,1 − 4,4) : pK_i ≈ 3,75 ; en pH = 2,9 : rapport 0,14, teinte rouge (acide).",
+  piege:"Utiliser un indicateur dont la zone de virage ne contient pas le pH à repérer ; oublier que la zone est approximative (±1).",
+  ex:"Travail 1 : Ex 6 · Entraînement 1 : Ex 4"}
+];
+
+AIDES['2bac/pc/acidobase'] = {
+ 'application-1': [
+  ["Vrai ou faux", "Pense à K_e à 25 °C, à la définition du pH, à τ = 1 ou τ < 1 et à ce qui change quand on dilue.", "Une solution neutre à 25 °C a pH = 7 ; un acide faible réagit partiellement ; la dilution augmente τ."],
+  ["pH et concentrations", "[H_{3}O^{+}] = 10^{−pH} puis [HO^{−}] = {{K_e|[H_{3}O^{+}]}}.", "Pour [H_{3}O^{+}] donné : pH = −log[H_{3}O^{+}] ; neutre pour pH = 7.", 'ph'],
+  ["L'acide éthanoïque", "Tableau d'avancement : x_{max} = C·V ; [H_{3}O^{+}] = 10^{−pH}.", "τ = {{[H_{3}O^{+}]|C}} ; K_A = {{[H_{3}O^{+}]^{2}|C − [H_{3}O^{+}]}} puis pK_A = −log K_A.", 'ka'],
+  ["Prédominance", "Compare le pH au pK_A de chaque couple.", "pH < pK_A : l'acide prédomine ; pH > pK_A : la base prédomine.", 'pred'],
+  ["Constante d'une réaction", "K = 10^{pK_A2−pK_A1} avec pK_{A1} < pK_{A2}.", "Si K < 1 la réaction est peu avancée dans ce sens ; calcule τ avec {{x_f|c − x_f}} = √K.", 'kreac'],
+  ["Écrire des équations", "Un acide cède H^{+} à l'eau ; une base capte H^{+} de l'eau.", "Pour un mélange : acide le plus fort + base la plus forte.", 'kreac']
+ ],
+ 'application-2': [
+  ["QCM", "Relis les relations pH, τ, K_A, pK_A et la règle du gamma.", "Élimine les propositions qui contredisent τ ≤ 1 ou la prédominance selon le pK_A."],
+  ["Trois acides de même concentration", "À même C, plus le pH est faible, plus τ = {{10^{−pH}|C}} est grand.", "Classe-les par τ puis par pK_A (acide fort = τ = 1).", 'tau'],
+  ["Conductivité de l'acide méthanoïque", "σ = (λ_1 + λ_2)[H_{3}O^{+}] avec [H_{3}O^{+}] en mol·m^{−3}.", "Passe de mol·m^{−3} à mol·L^{−1} (÷ 1000) puis calcule pH, τ et K_A.", 'tau'],
+  ["L'ammoniac", "Pour une base : [HO^{−}] = 10^{pH−14}.", "τ = {{[HO^{−}]|C}} ; K_b = {{[HO^{−}]^{2}|C − [HO^{−}]}} ; K_A = {{K_e|K_b}}.", 'ka'],
+  ["Dilution de l'acide éthanoïque", "Calcule τ pour chaque concentration : τ = {{10^{−pH}|C}}.", "Compare les K_A : constante ; τ augmente quand C diminue ; Q_{r,éq} = K_A.", 'tau'],
+  ["Diagramme de distribution", "La courbe décroissante est l'acide ; l'intersection donne le pK_A.", "%AH = {{100|1 + 10^{pH−pK_A}}} ; multiplie par la concentration totale.", 'pred']
+ ],
+ 'travail-1': [
+  ["K_e et la température", "pK_e = −log K_e ; neutre ⟺ pH = {{pK_e|2}}.", "Compare le pH de la solution au pH neutre à la température considérée.", 'ph'],
+  ["Identifier quatre acides", "À même C, calcule τ ou K_A pour chaque pH.", "Compare le pK_A trouvé aux valeurs tabulées.", 'ka'],
+  ["Ammoniac et conductimétrie", "σ = (λ(HO^{−}) + λ(NH_{4}^{+}))[HO^{−}].", "Calcule pH, τ puis K_b ; K_A = {{K_e|K_b}} et pK_A.", 'tau'],
+  ["Distribution de l'acide éthanoïque", "Identifie les courbes, lis le pK_A à l'intersection.", "%AH = {{100|1 + 10^{pH−pK_A}}}.", 'pred'],
+  ["CH_{3}COOH + NH_{3}", "K = 10^{pK_A2−pK_A1} avec les deux pK_A.", "Réaction quasi totale si K ≥ 10^{4} ; τ avec {{x_f|c − x_f}} = √K.", 'kreac'],
+  ["Indicateurs colorés", "pK_i ≈ milieu de la zone de virage.", "Compare le pH à pK_i ± 1 pour trouver la teinte.", 'ind'],
+  ["Problème : le vinaigre", "Partie A : pH → [H_{3}O^{+}], τ, K_A. Partie B : dilution ×100 → recalcule τ.", "Compare les τ : l'acide faible est plus dissocié après dilution.", 'tau']
+ ],
+ 'travail-2': [
+  ["Chlorure d'hydrogène et dilution", "n = {{V_g|V_m}} puis C = {{n|V}} ; acide fort : pH = −log C.", "Dilution ×100 : pH +2 pour un acide fort ; compare avec l'acide faible (< 1 par dilution ×10).", 'tau'],
+  ["Deux acides, deux concentrations", "Le pH dépend de C : ne compare pas les pH bruts.", "Calcule τ et K_A pour chaque solution ; compare les pK_A.", 'ka'],
+  ["Conservateur : l'acide benzoïque", "pH = pK_A + log{{[A^{−}]|[AH]}} : droite de pente 1.", "pK_A = valeur de pH pour log r = 0 ; %AH = {{100|1 + r}}.", 'pred'],
+  ["La méthylamine", "Base : [HO^{−}] = 10^{pH−14} ; tableau d'avancement.", "K_b = {{[HO^{−}]^{2}|C − [HO^{−}]}} ; K_A = {{K_e|K_b}} ; compare τ avec NH_{3}.", 'ka'],
+  ["Sens d'évolution", "K = 10^{pK_A2−pK_A1} ; Q_{r,i} = 1 pour concentrations égales.", "Q_{r,i} < K : sens direct ; {{x_f|c − x_f}} = √K.", 'kreac'],
+  ["Désinfection d'une piscine", "Courbes : HClO décroissante, ClO^{−} croissante ; pK_A à l'intersection.", "%HClO = {{100|1 + 10^{pH−pK_A}}} ; il reste 50 % pour pH = pK_A.", 'pred'],
+  ["Problème : l'acide chloroéthanoïque", "Partie A : tableau d'avancement, τ puis K_A. Partie B : réaction avec HCOO^{−}.", "K = 10^{0,9} ; calcul de τ ; pH par l'un ou l'autre couple (même valeur).", 'kreac']
+ ],
+ 'entrainement-1': [
+  ["Acide méthanoïque", "Partie A : τ = {{10^{−pH}|C}} ; K_A = {{C·τ^{2}|1 − τ}} ; σ = (λ_1 + λ_2)[H_{3}O^{+}].", "Partie B : dilution F = {{V_f|V_i}} ; résous C·τ^{2} + K_A·τ − K_A = 0 ; Partie C : Q_r = {{K_A|10}}.", 'tau'],
+  ["Acide benzoïque et méthylamine", "Règle du gamma puis K = 10^{pK_A2−pK_A1}.", "Quantités initiales égales : {{x_f|n_0 − x_f}} = √K ; pH = {{pK_{A1} + pK_{A2}|2}} car les rapports sont inverses.", 'kreac'],
+  ["Diagramme de distribution", "Courbes → pK_A ; ultra-majoritaire si pH = pK_A ± 1.", "Concentrations = pourcentages × c ; pour 1 % de AH : {{[A^{−}]|[AH]}} = 99.", 'pred'],
+  ["Indicateur coloré", "pK_i = milieu de la zone ; teinte selon pH et pK_i ± 1.", "Rapport {{[In^{−}]|[HIn]}} = 10^{pH−pK_i} ; très peu d'indicateur pour ne pas perturber le pH.", 'ind'],
+  ["Deux bases en solution", "σ = (λ(HO^{−}) + λ(NH_{4}^{+}))[HO^{−}] puis pH, τ, K_b, K_A.", "Base plus forte : τ plus grand et pK_A plus grand ; mélange NH_{3} + CH_{3}NH_{3}^{+} : K = 10^{−1,5}, pH = moyenne des pK_A.", 'ka']
+ ],
+ 'entrainement-2': [
+  ["L'aspirine", "n = {{m|M}} ; K_A = {{h^{2}|C − h}} donne h² + K_A·h − K_A·C = 0.", "%AH = {{100|1 + 10^{pH−pK_A}}} ; seule la forme neutre AH traverse la paroi.", 'pred'],
+  ["HCOOH + ClO^{−}", "K = 10^{7,5−3,8} ; tableau avec c identique : τ = {{√K|1 + √K}}.", "pH = {{pK_{A1} + pK_{A2}|2}} ; en milieu acide ClO^{−} → HClO.", 'kreac'],
+  ["Identifier un acide par un graphe", "pH = pK_A + log r : pente 1, ordonnée à l'origine pK_A.", "log r = 0 donne pK_A ; r = 10 donne pH = pK_A + 1 ; K = 10^{pK_A2−pK_A1}.", 'pred'],
+  ["Conductimétrie à plusieurs C", "[H_{3}O^{+}] = {{σ|λ_1 + λ_2}} (σ en S·m^{−1}, résultat en mol·m^{−3}).", "τ, K_A pour chaque C : K_A constante (Q_{r,éq} = K_A) ; τ augmente quand C diminue.", 'tau'],
+  ["Vrai ou faux argumenté", "Pense à K_e(T), à τ lors de la dilution, à pH = pK_A + log r et à K < 1.", "Un contre-exemple chiffré suffit pour une affirmation fausse.", 'ph'],
+  ["Benzoate de sodium", "Dissolution totale ; Na^{+} spectateur ; l'ion benzoate est une base faible.", "[HO^{−}] = 10^{pH−14} ; τ ; K_b = {{K_e|K_A}} ; compare avec le méthanoate par τ et pK_A.", 'ka']
+ ]
+};
+
+SIMS['2bac/pc/acidobase'] = 'ab';
+
+/* ===== 2ème Bac SM – Chimie – Transformations liées aux réactions acido-basiques ===== */
+FLASH['2bac/sm/acidobase'] = [
+ {r:"K_e et neutralité à une température quelconque ?", v:"K_e = [H_{3}O^{+}][HO^{−}] dépend de T (pK_e = 14,0 à 25 °C ; 13,26 à 50 °C) ; neutre ⟺ pH = {{pK_e|2}}."},
+ {r:"pH d'une base forte de concentration C à la température T ?", v:"[HO^{−}] = C ⟹ pH = pK_e + log C (ex. C = 10^{−2} à 50 °C : pH = 11,26)."},
+ {r:"Démontrer la relation entre K_A, C et τ ?", v:"[A^{−}] = [H_{3}O^{+}] = Cτ ; [AH] = C(1 − τ) ⟹ K_A = {{Cτ^{2}|1 − τ}} soit Cτ^{2} + K_Aτ − K_A = 0."},
+ {r:"Relation entre τ et pH pour un acide faible seul ?", v:"τ = {{[A^{−}]|C}} = {{1|1 + 10^{pK_A−pH}}} : τ = 50 % pour pH = pK_A."},
+ {r:"Linéarisation pour obtenir K_A à partir de τ ?", v:"{{τ^{2}|1 − τ}} = K_A·{{1|C}} : droite passant par l'origine, de pente K_A."},
+ {r:"Linéarisation avec [H_{3}O^{+}] ?", v:"[H_{3}O^{+}]^{2} = K_A(C − [H_{3}O^{+}]) : [H_{3}O^{+}]^{2} en fonction de C − [H_{3}O^{+}] est une droite de pente K_A."},
+ {r:"Linéarisation conductimétrique ?", v:"[H_{3}O^{+}] = {{σ|Λ}} ⟹ {{C|σ}} = {{1|Λ}} + {{σ|Λ^{2}K_A}} : ordonnée à l'origine {{1|Λ}}, pente {{1|Λ^{2}K_A}}."},
+ {r:"Droite log([A^{−}]/[AH]) = f(pH) ?", v:"log{{[A^{−}]|[AH]}} = pH − pK_A : pente 1, coupe l'axe des pH en pK_A."},
+ {r:"Relation K_A·K_b pour un couple ?", v:"K_b = {{[BH^{+}][HO^{−}]|[B]}} ; K_A·K_b = K_e ; pK_A + pK_b = pK_e."},
+ {r:"τ d'une base B de concentration C ?", v:"τ = {{[HO^{−}]|C}} = {{10^{pH−pK_e}|C}}."},
+ {r:"Mélange équimolaire A_{1}H + A_2^{−} : τ et pH ?", v:"K = {{τ^{2}|(1 − τ)^{2}}} ⟹ τ = {{√K|1 + √K}} ; pH = {{pK_A1 + pK_A2|2}}."},
+ {r:"Mélange de concentrations c_1 ≠ c_2 ?", v:"K = {{x^{2}|(c_1 − x)(c_2 − x)}} ⟹ (K − 1)x^{2} − K(c_1 + c_2)x + Kc_{1}c_{2} = 0 ; garder 0 < x < min(c_1, c_2)."},
+ {r:"Et si les produits sont présents au départ ?", v:"Calculer Q_{r,i} : si Q_{r,i} > K, évolution dans le sens inverse (avancement y dans ce sens)."},
+ {r:"Qu'est-ce que la réaction prépondérante ?", v:"Un acide face à plusieurs bases réagit d'abord avec la base la plus forte (constante K la plus grande)."},
+ {r:"Acide faible en présence d'un acide fort ?", v:"[H_{3}O^{+}] est imposé par l'acide fort ⟹ τ ≈ {{K_A|[H_{3}O^{+}]}} très faible : la dissociation recule."},
+ {r:"Constante de AH + HO^{−} ⇌ A^{−} + H_{2}O ?", v:"K = {{K_A|K_e}} (ex. CH_{3}COOH : 10^{9,2}) : réaction totale."},
+ {r:"Constante de H_{3}O^{+} + HO^{−} ⇌ 2H_{2}O ?", v:"K = {{1|K_e}} = 10^{14} à 25 °C : réaction totale."},
+ {r:"Effet d'une dilution ×10 sur le pH d'un acide faible ?", v:"τ augmente : le pH augmente de moins d'une unité (exactement une unité pour un acide fort)."},
+ {r:"Même pH pour un acide fort et un acide faible : comparer C ?", v:"L'acide faible doit être bien plus concentré : C_{faible} = [H_{3}O^{+}] + {{[H_{3}O^{+}]^{2}|K_A}}."},
+ {r:"Zone de virage et choix d'un indicateur ?", v:"Zone pK_i ± 1 ; l'indicateur montre de quel côté de pK_i se trouve le pH de la solution."}
+];
+
+ESSENTIEL['2bac/sm/acidobase'] = [
+ "K_e dépend de T : neutre ⟺ pH = {{pK_e|2}} ; base forte : pH = pK_e + log C.",
+ "Acide faible seul : K_A = {{Cτ^{2}|1 − τ}} ⟺ Cτ^{2} + K_Aτ − K_A = 0 ; τ = {{1|1 + 10^{pK_A−pH}}}.",
+ "Linéarisations : {{τ^{2}|1 − τ}} = {{K_A|C}} ; [H_{3}O^{+}]^{2} = K_A(C − [H_{3}O^{+}]) ; log{{[A^{−}]|[AH]}} = pH − pK_A.",
+ "K_A·K_b = K_e ; K(AH + HO^{−}) = {{K_A|K_e}} ; K(A_{1}H + A_2^{−}) = 10^{pK_A2−pK_A1}.",
+ "Mélanges : (K − 1)x^{2} − K(c_1 + c_2)x + Kc_{1}c_{2} = 0 ; Q_{r,i} > K ⟹ sens inverse ; réaction prépondérante avec la base la plus forte.",
+ "Conductimétrie : [H_{3}O^{+}] = {{σ|λ(H_{3}O^{+}) + λ(A^{−})}} (mol·m^{−3}) ; indicateur : zone pK_i ± 1."
+];
+
+METHODES['2bac/sm/acidobase'] = [
+ {id:'tau', titre:"Résoudre un acide (ou une base) faible seul", quand:"On donne C et K_A (ou pK_A) et on demande τ et le pH sans mesure, ou l'inverse.",
+  etapes:["Tableau d'avancement : [A^{−}] = [H_{3}O^{+}] = Cτ ; [AH] = C(1 − τ).",
+   "Écrire K_A = {{Cτ^{2}|1 − τ}} puis Cτ^{2} + K_Aτ − K_A = 0.",
+   "Garder la racine positive : τ = {{−K_A + √(K_A^{2} + 4CK_A)|2C}}.",
+   "Base : τ = {{[HO^{−}]|C}} et K_b = {{K_e|K_A}} jouent les mêmes rôles."],
+  exemple:"Éthanoïque C = 5,0×10^{−3}, K_A = 1,6×10^{−5} : τ = 5,5 % ; [H_{3}O^{+}] = 2,7×10^{−4} ; pH = 3,56.",
+  piege:"Utiliser l'approximation τ ≪ 1 sans la vérifier ; garder la racine négative ; oublier K_b = {{K_e|K_A}} pour une base.",
+  ex:"Application 1 : Ex 2, 3 · Application 2 : Ex 2, 4 · Travail 1 : Ex 6, 7 · Entraînement 1 : Ex 1, 4"},
+ {id:'lin', titre:"Exploiter une linéarisation", quand:"Un graphe non usuel est donné : {{τ^{2}|1 − τ}} = f({{1|C}}), [H_{3}O^{+}]^{2} = f(C − [H_{3}O^{+}]), {{C|σ}} = f(σ), log{{[A^{−}]|[AH]}} = f(pH).",
+  etapes:["Partir de K_A = {{[A^{−}][H_{3}O^{+}]|[AH]}} et réécrire la relation sous la forme y = a·x + b avec les grandeurs des axes.",
+   "Identifier littéralement a et b en fonction de K_A (et de Λ en conductimétrie).",
+   "Lire la pente (deux points éloignés de la droite) et l'ordonnée à l'origine, avec les unités et les puissances de 10 des axes.",
+   "En déduire K_A, pK_A, puis exploiter (τ pour une autre C, pH…)."],
+  exemple:"{{τ^{2}|1 − τ}} = f({{1|C}}) : pente {{25,2×10^{−3}|2000}} = 1,26×10^{−5} ⟹ pK_A = 4,9 (acide propanoïque).",
+  piege:"Oublier le facteur ×10^{−3} écrit sur un axe ; prendre un point mesuré au lieu de la droite ; mal identifier la pente avec {{1|Λ^{2}K_A}}.",
+  ex:"Travail 1 : Ex 2, 3 · Travail 2 : Ex 1, 3 · Entraînement 1 : Ex 1, 3 · Entraînement 2 : Ex 3"},
+ {id:'ph', titre:"pK_e, température et solutions fortes", quand:"La température n'est pas 25 °C, ou la solution contient un acide fort ou une base forte.",
+  etapes:["Lire ou calculer pK_e à la température donnée (courbe pK_e = f(θ)).",
+   "Neutre : pH = {{pK_e|2}} ; acide fort : pH = −log C ; base forte : pH = pK_e + log C.",
+   "Acide faible avec un acide fort : [H_{3}O^{+}] ≈ C_{fort} et τ ≈ {{K_A|[H_{3}O^{+}]}}.",
+   "Mélange acide fort + base forte : réaction totale (K = {{1|K_e}}), faire le bilan de l'excès."],
+  exemple:"Soude 1,0×10^{−2} mol·L^{−1} à 50 °C (pK_e = 13,26) : pH = 13,26 − 2 = 11,26.",
+  piege:"Écrire pH = 14 + log C à toute température ; conclure « acide » pour pH < 7 à 37 °C ou 50 °C.",
+  ex:"Travail 1 : Ex 1 · Travail 2 : Ex 2 · Entraînement 1 : Ex 6 · Entraînement 2 : Ex 6"},
+ {id:'mel', titre:"Mélange : sens d'évolution et état final", quand:"On mélange un acide et une base de deux couples différents (éventuellement avec des produits au départ).",
+  etapes:["Écrire l'équation et K = 10^{pK_A2−pK_A1} = {{K_{A1}|K_{A2}}}.",
+   "Calculer Q_{r,i} : Q_{r,i} < K sens direct ; Q_{r,i} > K sens inverse.",
+   "Tableau d'avancement puis K = {{(a + x)(b + x)|(c_1 − x)(c_2 − x)}} : résoudre l'équation du second degré, garder la racine physique.",
+   "pH = pK_A + log{{[A^{−}]|[AH]}} avec l'un ou l'autre couple (même résultat)."],
+  exemple:"c_1 = c_2 : τ = {{√K|1 + √K}} et pH = {{pK_A1 + pK_A2|2}} ; HNO_{2} + NH_{3} : pH = 6,25.",
+  piege:"Oublier les produits présents au départ dans Q_{r,i} ; garder une racine x > min(c_1, c_2) ; inverser K et {{1|K}}.",
+  ex:"Application 1 : Ex 4 · Application 2 : Ex 5, 6 · Travail 1 : Ex 4, 5 · Travail 2 : Ex 5, 6 · Entraînement 1 : Ex 2"},
+ {id:'prep', titre:"Réaction prépondérante", quand:"Plusieurs acides ou plusieurs bases sont en présence.",
+  etapes:["Placer tous les couples sur une échelle de pK_A.",
+   "Calculer la constante de chaque réaction possible : la plus grande est prépondérante (acide le plus fort + base la plus forte).",
+   "Si K est très grand : réaction totale, faire le bilan ; puis vérifier que les autres espèces ne réagissent pas (prédominance au pH obtenu).",
+   "Calculer le pH avec le couple qui contient les deux formes en quantités notables."],
+  exemple:"HNO_{2} face à NH_{3} et CH_{3}COO^{−} : K = 10^{5,9} ≫ 10^{1,5} ⟹ réaction avec NH_{3} ; pH = 9,2.",
+  piege:"Faire réagir toutes les bases en même temps ; oublier de vérifier la prédominance au pH final.",
+  ex:"Application 2 : Ex 5 · Travail 1 : Ex 5 · Travail 2 : Ex 6 · Entraînement 2 : Ex 2"},
+ {id:'pred', titre:"Distribution, prédominance et indicateurs", quand:"Un diagramme de distribution ou une zone de virage est donné.",
+  etapes:["Courbe décroissante : forme acide ; croissante : forme basique ; intersection : pK_A.",
+   "%A^{−} = {{100|1 + 10^{pK_A−pH}}} ; {{[A^{−}]|[AH]}} = 10^{pH−pK_A}.",
+   "Plusieurs couples : repérer chaque intersection, lire les pourcentages à un pH donné.",
+   "Indicateur : zone de virage pK_i ± 1 ; la teinte donne un encadrement du pH."],
+  exemple:"Acide ascorbique (pK_A = 4,1) : 99,7 % de forme acide dans l'estomac (pH 1,6) ; 0,05 % dans le sang (pH 7,4).",
+  piege:"Confondre les courbes de la forme acide et de la forme basique ; lire pK_A ailleurs qu'à 50 %.",
+  ex:"Application 1 : Ex 5, 6 · Travail 1 : Ex 4, 6 · Travail 2 : Ex 4, 7 · Entraînement 2 : Ex 1, 4"}
+];
+
+AIDES['2bac/sm/acidobase'] = {
+ 'application-1': [
+  ["Vrai ou faux justifié", "Pour chaque affirmation, cherche une relation du cours qui la confirme ou un contre-exemple chiffré.", "Pense à pK_e(T), à τ < 1 pour un acide faible et à l'effet de la dilution sur τ."],
+  ["Acide nitreux", "τ = {{[H_{3}O^{+}]|C}} avec [H_{3}O^{+}] = 10^{−pH}.", "Exprime K_A en fonction de C et τ : K_A = {{Cτ^{2}|1 − τ}}, puis pK_A.", 'tau'],
+  ["Éthylamine", "Base : [HO^{−}] = 10^{pH−14} et τ = {{[HO^{−}]|C}}.", "K de la réaction avec l'eau = K_b = {{K_e|K_A}}.", 'tau'],
+  ["Mélange HNO_{2} + CH_{3}COO^{−}", "Calcule K = 10^{pK_A2−pK_A1} et Q_{r,i} avec les produits présents au départ.", "Q_{r,i} < K : sens direct ; tableau d'avancement puis résolution du second degré.", 'mel'],
+  ["Pourcentage de la base", "Démontre %A^{−} = {{100|1 + 10^{pK_A−pH}}} à partir de K_A.", "Pour 80 % : 10^{pK_A−pH} = 0,25 ⟹ pH = pK_A + log 4.", 'pred'],
+  ["Solution de NH_{4}Cl et indicateurs", "NH_{4}^{+} est un acide faible : résous Cτ^{2} + K_Aτ − K_A = 0.", "Compare le pH obtenu aux zones de virage pK_i ± 1.", 'pred']
+ ],
+ 'application-2': [
+  ["QCM justifié", "Écris la relation utilisée pour chaque proposition avant de choisir.", "Méfie-toi des propositions vraies seulement à 25 °C ou seulement pour un acide fort."],
+  ["Conductimétrie de HNO_{2}", "[H_{3}O^{+}] = {{σ|λ(H_{3}O^{+}) + λ(NO_{2}^{−})}} en mol·m^{−3}.", "Convertis en mol·L^{−1} (÷1000) puis pH, τ et K_A.", 'tau'],
+  ["Dilution et quotient", "Après dilution par F, chaque concentration est divisée par F : Q_r = {{K_A|F}}.", "Q_r < K_A : évolution dans le sens direct, τ augmente ; recalcule τ avec l'équation du second degré.", 'tau'],
+  ["Ammoniac", "[HO^{−}] = 10^{pH−14} ; K_b = {{[HO^{−}]^{2}|C − [HO^{−}]}}.", "Vérifie K_A·K_b = K_e ; pour NH_{4}Cl utilise K_A.", 'tau'],
+  ["HNO_{2} + éthylamine", "K = 10^{10,8−3,3} : réaction totale, fais le bilan de l'excès.", "Le pH est fixé par le couple de l'éthylamine (base en excès et son acide conjugué).", 'prep'],
+  ["Masse d'éthanoate pour un pH", "pH = pK_A + log{{[A^{−}]|[AH]}} ⟹ rapport voulu.", "Rapport ⟹ n(A^{−}) puis m = n·M.", 'mel']
+ ],
+ 'travail-1': [
+  ["pK_e et température", "Lis pK_e à 37 °C sur la courbe.", "Neutre ⟺ pH = {{pK_e|2}} : compare 7,40 à cette valeur.", 'ph'],
+  ["Linéarisation (acide propanoïque)", "Démontre {{τ^{2}|1 − τ}} = K_A·{{1|C}}.", "Pente = K_A (attention au ×10^{−3} de l'axe) ; pour C' résous Cτ^{2} + K_Aτ − K_A = 0.", 'lin'],
+  ["σ en fonction de C", "La droite « réaction totale » donne σ si τ = 1 : τ = {{σ_{mes}|σ_{totale}}}.", "Avec τ et C : K_A = {{Cτ^{2}|1 − τ}}.", 'lin'],
+  ["Deux couples et distribution", "Identifie les courbes (a)–(d) et lis les deux pK_A.", "Mélange équimolaire : pH = {{pK_A1 + pK_A2|2}}.", 'pred'],
+  ["Acide éthanoïque + ammoniac", "K = 10^{9,2−4,8} : réaction quasi totale, NH_{3} limitant.", "pH par le couple CH_{3}COOH/CH_{3}COO^{−} ; [NH_{3}] résiduel par le couple NH_{4}^{+}/NH_{3}.", 'prep'],
+  ["Éthylamine (distribution)", "Lis pK_A sur le diagramme.", "Base : [HO^{−}] = 10^{pH−14}, τ = {{[HO^{−}]|C}} ; contrôle avec la lecture du graphe.", 'tau'],
+  ["Vitamine C (type contrôle)", "C à partir de la masse ; K_A à partir du pH.", "Réaction avec HCO_{3}^{−} : K = 10^{6,4−4,1} ; résous pour τ puis pH.", 'mel']
+ ],
+ 'travail-2': [
+  ["Droites log([A^{−}]/[AH])", "Chaque droite coupe l'axe des pH en pK_A.", "K de la réaction entre les deux couples = 10^{pK_A2−pK_A1}.", 'lin'],
+  ["Acide fort + acide faible", "[H_{3}O^{+}] est fixé par HCl.", "τ ≈ {{K_A|[H_{3}O^{+}]}} pour l'acide éthanoïque.", 'ph'],
+  ["τ en fonction de C", "Lis τ sur la courbe aux concentrations demandées.", "Pour τ imposé : C = {{K_A(1 − τ)|τ^{2}}}.", 'lin'],
+  ["Vert de bromocrésol", "Zone de virage pK_i ± 1.", "{{[In^{−}]|[HIn]}} = 10^{pH−pK_i} pour la teinte observée.", 'pred'],
+  ["Mélange c_1 ≠ c_2", "Écris K = {{x^{2}|(c_1 − x)(c_2 − x)}}.", "(K − 1)x^{2} − K(c_1 + c_2)x + Kc_{1}c_{2} = 0 ; garde 0 < x < min(c_1, c_2).", 'mel'],
+  ["Conductivité d'un mélange", "Réaction quasi totale : bilan des ions présents.", "σ = Σ λ_i[X_i] avec les concentrations en mol·m^{−3}.", 'prep'],
+  ["Ammoniaque ménagère", "Remonte de la solution diluée à la solution commerciale par le facteur de dilution.", "Pourcentage massique = {{C_{0}·M|ρ}} ; indicateur : compare pH et zone de virage.", 'pred']
+ ],
+ 'entrainement-1': [
+  ["Acide ascorbique (linéarisation)", "[H_{3}O^{+}]^{2} = K_A(C − [H_{3}O^{+}]) : pente K_A.", "Après dilution ×10 : nouvelle C, résous Cτ^{2} + K_Aτ − K_A = 0.", 'lin'],
+  ["Évolution inverse", "Q_{r,i} > K : avancement y dans le sens inverse.", "K = {{(a − y)(b − y)|(c_1 + y)(c_2 + y)}} : second degré.", 'mel'],
+  ["pH = f(log C)", "Pente −1 : acide fort ; pente −{{1|2}} environ : acide faible.", "τ = {{10^{−pH}|C}} pour chaque point.", 'lin'],
+  ["Conservateur E280", "C à partir du pH et de K_A : C = [H_{3}O^{+}] + {{[H_{3}O^{+}]^{2}|K_A}}.", "m = C·V·M ; τ = {{[H_{3}O^{+}]|C}}.", 'tau'],
+  ["Démonstrations", "Pars toujours de K_A et du tableau d'avancement.", "Mélange équimolaire : K = {{τ^{2}|(1 − τ)^{2}}}.", 'mel'],
+  ["Soude à deux températures", "pH = pK_e + log C.", "H_{3}O^{+} + HO^{−} : K = {{1|K_e}} totale ; bilan de l'excès.", 'ph']
+ ],
+ 'entrainement-2': [
+  ["Acide ascorbique dans l'organisme", "%AH = {{100|1 + 10^{pH−pK_A}}}.", "Ascorbate de sodium : base faible, K_b = {{K_e|K_A}}.", 'pred'],
+  ["Réaction prépondérante", "Compare les constantes avec NH_{3} et avec CH_{3}COO^{−}.", "Bilan de la réaction totale, puis pH par le couple NH_{4}^{+}/NH_{3}.", 'prep'],
+  ["Tableau conductimétrique", "Calcule {{C|σ}} et trace en fonction de σ.", "Ordonnée à l'origine {{1|Λ}}, pente {{1|Λ^{2}K_A}}.", 'lin'],
+  ["Acide lactique du lait", "τ = {{1|1 + 10^{pK_A−pH}}}.", "Avec HCO_{3}^{−} : K = 10^{6,4−3,9} puis second degré.", 'mel'],
+  ["Vrai-faux expert", "Justifie chaque item par un calcul court.", "Pense aux cas limites : dilution, température, acide fort présent."],
+  ["Même pH, deux acides", "Acide fort : C_A = [H_{3}O^{+}] ; faible : C_B = [H_{3}O^{+}] + {{[H_{3}O^{+}]^{2}|K_A}}.", "Après dilution ×10, recalcule chaque pH ; quantité de HO^{−} = quantité totale d'acide.", 'ph']
+ ]
+};
+SIMS['2bac/sm/acidobase'] = 'ab';
+
+/* ===== 2ème Bac SM – Physique – Dipôle RC ===== */
+FLASH['2bac/sm/rc'] = [
+ {r:"Relations de base du condensateur (convention récepteur) ?", v:"i = {{dq|dt}} ; q = C·u_C ; donc i = C·{{du_C|dt}}. u_C et q sont continues."},
+ {r:"Démontrer C_éq pour deux condensateurs en série ?", v:"Même charge q : u = {{q|C_1}} + {{q|C_2}} ⟹ {{1|C_éq}} = {{1|C_1}} + {{1|C_2}} ; et {{u_1|u_2}} = {{C_2|C_1}}."},
+ {r:"Charge : équation en u_C et solution ?", v:"RC·{{du_C|dt}} + u_C = E ; u_C = E(1 − e^{−t/τ}) avec τ = RC."},
+ {r:"Charge : équation en q et solution ?", v:"R·{{dq|dt}} + {{q|C}} = E ; q = CE(1 − e^{−t/τ})."},
+ {r:"Charge : équation en i et solution ?", v:"RC·{{di|dt}} + i = 0 (on dérive l'équation en u_C) ; i = {{E|R}}·e^{−t/τ}."},
+ {r:"Charge : équation en u_R et solution ?", v:"RC·{{du_R|dt}} + u_R = 0 ; u_R(0^{+}) = E ; u_R = E·e^{−t/τ}."},
+ {r:"Décharge : les quatre équations ?", v:"Toutes de la forme RC·{{dy|dt}} + y = 0 : u_C = E·e^{−t/τ} ; q = CE·e^{−t/τ} ; i = −{{E|R}}·e^{−t/τ} ; u_R = −E·e^{−t/τ}."},
+ {r:"Condensateur initialement chargé sous U_0, échelon E ?", v:"u_C = E + (U_0 − E)·e^{−t/τ} ; i(0^{+}) = {{E − U_0|R}} (négatif si U_0 > E)."},
+ {r:"Linéarisation de la charge ?", v:"ln(E − u_C) = ln E − {{t|τ}} : droite de pente −{{1|τ}}, ordonnée à l'origine ln E."},
+ {r:"Linéarisation de la décharge ?", v:"ln u_C = ln E − {{t|τ}} ; de même ln|i| = ln{{E|R}} − {{t|τ}}."},
+ {r:"Droite {{du_C|dt}} = f(u_C) en charge et en décharge ?", v:"Charge : {{du_C|dt}} = {{E − u_C|τ}} (coupe l'axe en u_C = E). Décharge : {{du_C|dt}} = −{{u_C|τ}} (passe par l'origine)."},
+ {r:"Droite u_C = f(i) pendant la charge ?", v:"u_C = E − R·i : pente −R, ordonnée à l'origine E."},
+ {r:"Propriété de la tangente en un point quelconque (charge) ?", v:"La tangente en t_1 coupe l'asymptote u_C = E en t_1 + τ."},
+ {r:"Durée de montée de 10 % à 90 % de E ?", v:"Δt = τ·ln9 ≈ 2,2τ."},
+ {r:"Conducteur ohmique R' en parallèle sur C (charge par R) ?", v:"RC·{{du_C|dt}} + (1 + {{R|R'}})u_C = E ; U_∞ = {{R'E|R + R'}} ; τ' = {{RR'C|R + R'}}."},
+ {r:"Charge par R_1, décharge par R_1 + R_2 ?", v:"τ_1 = R_{1}C ; τ_2 = (R_1 + R_2)C ; {{τ_2|τ_1}} = 1 + {{R_2|R_1}}."},
+ {r:"Transfert de charge C_1 (U_0) → C_2 à travers R ?", v:"U_f = {{C_{1}U_0|C_1 + C_2}} ; τ = R·{{C_{1}C_2|C_1 + C_2}} ; fraction d'énergie perdue {{C_2|C_1 + C_2}}."},
+ {r:"Bilan énergétique d'une charge complète ?", v:"W_g = E·Q_m = CE^{2} ; stockée ½CE^{2} ; dissipée ½CE^{2} : rendement 50 %, quelle que soit R."},
+ {r:"Énergie pendant la décharge ?", v:"E_e = ½CE^{2}·e^{−2t/τ} : divisée par 2 à t = {{τ·ln2|2}}."},
+ {r:"Mesurer C avec un générateur de courant ?", v:"u_C = {{I_0|C}}·t : pente k ⟹ C = {{I_0|k}}."}
+];
+
+ESSENTIEL['2bac/sm/rc'] = [
+ "i = {{dq|dt}} ; q = C·u_C ; u_C et q continues ; i et u_R peuvent sauter.",
+ "Charge : u_C et q vérifient RC·{{dy|dt}} + y = y_∞ ; i et u_R vérifient RC·{{dy|dt}} + y = 0.",
+ "Décharge : les quatre équations sont RC·{{dy|dt}} + y = 0 ; i et u_R négatives.",
+ "Cas général : u_C = E + (U_0 − E)·e^{−t/τ} ; τ = R_éq·C_éq.",
+ "Droites : ln(E − u_C), ln u_C, ln|i| (pente −{{1|τ}}) ; {{du_C|dt}} = f(u_C) ; u_C = E − R·i.",
+ "R' parallèle : U_∞ = {{R'E|R + R'}}, τ' = {{RR'C|R + R'}} ; charge : W_g = CE^{2}, rendement 50 %."
+];
+
+METHODES['2bac/sm/rc'] = [
+ {id:'eqdiff', titre:"Établir une équation différentielle (u_C, q, i ou u_R)", quand:"« Établir l'équation vérifiée par … » en charge, en décharge ou dans un montage à deux branches.",
+  etapes:["Schéma en convention récepteur : orienter i, flécher u_R et u_C.",
+   "Loi des mailles (u_R + u_C = E ou 0) ; loi des nœuds s'il y a une branche en parallèle.",
+   "Choisir la grandeur et exprimer les autres : u_R = R·i, i = {{dq|dt}} = C·{{du_C|dt}}, u_C = {{q|C}}.",
+   "Pour i ou u_R : dériver l'équation en u_C, ou utiliser u_C = E − u_R.",
+   "Mettre sous la forme τ·{{dy|dt}} + y = y_∞ pour lire τ et y_∞."],
+  exemple:"Charge, grandeur u_R : u_C = E − u_R ⟹ u_R = RC·{{du_C|dt}} = −RC·{{du_R|dt}} ⟹ RC·{{du_R|dt}} + u_R = 0.",
+  piege:"Oublier que u_R(0^{+}) = E en charge (et −E en décharge) ; oublier la loi des nœuds avec R' en parallèle.",
+  ex:"Application 1 : Ex 4, 6 · Application 2 : Ex 2 · Travail 1 : Ex 2, 4, 9, 11 · Entraînement 1 : Ex 2, 3, 7"},
+ {id:'init', titre:"Résoudre avec la condition initiale", quand:"La solution est à déterminer, ou le condensateur n'est pas déchargé au départ.",
+  etapes:["Proposer y = A·e^{−t/τ} + B et remplacer dans l'équation.",
+   "Identifier : τ = RC (ou τ') et B = y_∞.",
+   "Condition initiale par continuité de u_C (ou q) : A = y(0^{+}) − y_∞.",
+   "Écrire y(t) = y_∞ + (y(0^{+}) − y_∞)·e^{−t/τ} ; vérifier le signe de i(0^{+})."],
+  exemple:"U_0 = 3 V, E = 12 V, τ = 0,10 s : u_C = 12 − 9·e^{−10t} ; u_C = 9 V à t = 0,10·ln3 ≈ 0,11 s.",
+  piege:"Prendre u_C(0) = 0 alors que le condensateur est déjà chargé ; confondre la date t et t' après un basculement.",
+  ex:"Application 2 : Ex 6 · Travail 1 : Ex 10 · Travail 2 : Ex 1, 2 · Entraînement 2 : Ex 3"},
+ {id:'lin', titre:"Exploiter une courbe linéarisée", quand:"Le graphe donné est une droite : ln(E − u_C), ln u_C, ln|i|, {{du_C|dt}} = f(u_C), {{di|dt}} = f(i), {{dq|dt}} = f(q), u_C = f(i), τ = f(R).",
+  etapes:["Partir de la solution (ou de l'équation) et l'écrire sous la forme Y = a·X + b avec les grandeurs des axes.",
+   "Identifier a et b littéralement (souvent a = −{{1|τ}}).",
+   "Lire la pente avec deux points éloignés de la droite, en unités SI (ms → s, mA → A).",
+   "En déduire τ, E, R ou C, puis vérifier une valeur."],
+  exemple:"ln(E − u_C) : ordonnée 2,08 ⟹ E = 8,0 V ; pente −200 s^{−1} ⟹ τ = 5,0 ms.",
+  piege:"Lire la pente en ms^{−1} sans convertir ; oublier que {{du_C|dt}} = f(u_C) coupe l'axe en E pendant la charge.",
+  ex:"Application 1 : Ex 5 · Application 2 : Ex 3, 4 · Travail 1 : Ex 3, 4, 5, 6, 7 · Travail 2 : Ex 5, 8 · Entraînement 1 : Ex 1, 4 · Entraînement 2 : Ex 2, 5, 7"},
+ {id:'tau', titre:"Déterminer τ sur une courbe", quand:"Une courbe u_C(t), i(t), u_R(t), q(t) ou un oscillogramme est donné.",
+  etapes:["63 % de la valeur finale (charge) ou 37 % de la valeur initiale (décharge, i, u_R).",
+   "Tangente à l'origine (ou en un point t_1 : elle coupe l'asymptote en t_1 + τ).",
+   "Intersection de u_C et u_R en charge : t = τ·ln2.",
+   "Deux mesures en décharge : τ = {{t_2 − t_1|ln(u_1/u_2)}}."],
+  exemple:"Oscillogramme : u_C = u_R à 0,69 ms ⟹ τ = {{0,69|ln2}} = 1,0 ms.",
+  piege:"Prendre 63 % de E quand la courbe part de U_0 ≠ 0 : il faut 63 % de l'écart E − U_0.",
+  ex:"Application 2 : Ex 2 · Travail 1 : Ex 2, 8 · Travail 2 : Ex 1, 3, 7 · Entraînement 1 : Ex 5, 6, 7 · Entraînement 2 : Ex 1, 3, 4, 9"},
+ {id:'montage', titre:"Montages à deux condensateurs ou deux résistances", quand:"Le dipôle contient C_1 et C_2, R_1 et R_2, ou R' en parallèle sur C.",
+  etapes:["Remplacer les associations : C_éq (série : même q ; parallèle : même u), R_éq.",
+   "τ = R_éq·C_éq ; en série, u_1 et u_2 dans le rapport {{C_2|C_1}}.",
+   "Charge par R_1 et décharge par R_1 + R_2 : deux constantes de temps.",
+   "R' en parallèle : U_∞ = {{R'E|R + R'}} et τ' = {{RR'C|R + R'}} ; transfert C_1 → C_2 : conservation de la charge."],
+  exemple:"C_1 = 3 µF, C_2 = 6 µF en série, R = 5 kΩ, E = 9 V : τ = 10 ms ; u_1 = 6 V ; u_2 = 3 V.",
+  piege:"Additionner les capacités en série ; croire que u_C tend vers E avec R' en parallèle.",
+  ex:"Application 1 : Ex 2 · Application 2 : Ex 5, 7 · Travail 1 : Ex 1, 6, 11 · Travail 2 : Ex 3, 7, 10 · Entraînement 1 : Ex 2, 3, 8 · Entraînement 2 : Ex 4, 6"},
+ {id:'energie', titre:"Énergie et bilan énergétique", quand:"Énergie stockée, dissipée, fournie ; rendement ; durée de fonctionnement.",
+  etapes:["E_e = ½·C·u_C^{2} = {{q^{2}|2C}}.",
+   "Charge sous E : W_g = E·q ; charge complète : W_g = CE^{2}, E_e = ½CE^{2}, E_J = ½CE^{2}.",
+   "Décharge : E_e(t) = E_{e0}·e^{−2t/τ} ; énergie dissipée = diminution de E_e.",
+   "Transfert de charge : comparer l'énergie avant et après (conservation de q, pas de l'énergie)."],
+  exemple:"C = 100 µF, E = 12 V : W_g = 14,4 mJ ; stockée 7,2 mJ ; dissipée 7,2 mJ.",
+  piege:"Croire que l'énergie dissipée dépend de R ; écrire E_e = ½·C·u_C (sans le carré).",
+  ex:"Application 1 : Ex 3, 7 · Travail 1 : Ex 5, 8 · Travail 2 : Ex 2, 9 · Entraînement 1 : Ex 1, 3, 5 · Entraînement 2 : Ex 1, 9"}
+];
+
+AIDES['2bac/sm/rc'] = {
+ 'application-1': [
+  ["Vrai ou faux", "Pense à la continuité de u_C, au signe de i en décharge et à τ = R·C_éq.", "Énergie dissipée en charge : CE^{2} − ½CE^{2}."],
+  ["Trois condensateurs", "Remplace d'abord C_1 et C_2 (parallèle) par C_12.", "En série, C_12 et C_3 portent la même charge : q = C_éq·U.", 'montage'],
+  ["Générateur de courant", "q = I_0·t et q = C·u_C.", "Durée maximale : t = {{C·U_max|I_0}}.", 'energie'],
+  ["Équation en q", "u_R = R·{{dq|dt}} et u_C = {{q|C}}.", "Remplace q = A + B·e^{−t/α} et identifie ; q(0) = 0 donne B.", 'init'],
+  ["Exploiter ln(E − u_C)", "E − u_C = E·e^{−t/τ} puis prends le logarithme.", "Ordonnée à l'origine : ln E ; pente : −{{1|τ}} (en s^{−1}).", 'lin'],
+  ["Décharge : u_R", "u_C = −u_R pendant la décharge.", "u_R(0^{+}) = −E car u_C(0^{+}) = E.", 'eqdiff'],
+  ["Bilan énergétique", "W_g = E·Q_m avec Q_m = CE.", "E_e(τ) = ½C(0,63E)^{2}.", 'energie']
+ ],
+ 'application-2': [
+  ["QCM", "Pour chaque proposition, écris la relation utilisée.", "Énergie en décharge : e^{−2t/τ}, pas e^{−t/τ}."],
+  ["Décharge suivie par i", "Dérive l'équation en u_C puis multiplie par C.", "|i(0^{+})| = {{E|R}} ; tangente à l'origine → τ.", 'tau'],
+  ["Droite {{du_C|dt}} = f(u_C)", "Isole {{du_C|dt}} dans l'équation de charge.", "Intersection avec l'axe : u_C = E ; ordonnée à l'origine : {{E|τ}}.", 'lin'],
+  ["Droite u_C = f(i)", "Loi d'additivité : u_C = E − R·i.", "Pour trouver la date : i = I_0·e^{−t/τ}.", 'lin'],
+  ["Deux résistances", "Charge par R_1 ; décharge par R_1 + R_2.", "Juste après le basculement : u_C = E et i = −{{E|R_1 + R_2}}.", 'montage'],
+  ["Condensateur déjà chargé", "Remplace la solution proposée dans RC·{{du_C|dt}} + u_C = E.", "i(0^{+}) = {{E − U_0|R}}.", 'init'],
+  ["Deux condensateurs en série", "C_éq = {{C_{1}C_2|C_1 + C_2}} ; même charge finale.", "u_1 = {{q|C_1}} ; u_1(t) a la même forme que u_C(t).", 'montage']
+ ],
+ 'travail-1': [
+  ["Deux droites, deux associations", "La pente vaut {{I_0|C_éq}} : grande capacité → petite pente.", "C_1 + C_2 et C_1·C_2 sont connus : résous x^{2} − Sx + P = 0.", 'montage'],
+  ["Oscillogramme u_C et u_R", "u_C est continue ; u_R saute à E.", "u_C = u_R ⟹ e^{−t/τ} = ½ ⟹ t = τ·ln2.", 'tau'],
+  ["Exploitation logarithmique", "ln(E − u_C) = ln E − {{t|τ}}.", "90 % : 1 − e^{−t/τ} = 0,9 ⟹ t = τ·ln10.", 'lin'],
+  ["Droite {{di|dt}} = f(i)", "Dérive l'équation de charge et utilise i = C·{{du_C|dt}}.", "Pente −{{1|τ}} ; i_max = {{E|R}}.", 'lin'],
+  ["Décharge : ln u_C", "ln u_C = ln E − {{t|τ}}.", "E_e(τ) = E_{e0}·e^{−2}.", 'lin'],
+  ["τ = f(R)", "La pente de τ = f(R) est C.", "Série : R_1 + R_2 ; parallèle : {{R_{1}R_2|R_1 + R_2}}.", 'montage'],
+  ["Droite u_C = f(i)", "u_C = E − R·i.", "u_C = u_R = {{E|2}} à t = τ·ln2.", 'lin'],
+  ["Énergie en décharge", "E_e = ½C(E·e^{−t/τ})^{2}.", "t_{1/2} = {{τ·ln2|2}} ; C = {{2E_{e0}|E^{2}}}.", 'energie'],
+  ["Décharge : u_R", "u_C = −u_R et u_R = RC·{{du_C|dt}}.", "B = 0 ; A = u_R(0^{+}) = −E.", 'eqdiff'],
+  ["Charge interrompue", "u_C(t_1) = E(1 − e^{−t_1/τ_1}) ; u_C est continue au basculement.", "Après : u_C = u_C(t_1)·e^{−t'/τ_2} ; i saute.", 'init'],
+  ["Tension u_{R_2}", "u_{R_1} = {{R_1|R_2}}·u_{R_2} ; dérive la loi des mailles.", "τ = (R_1 + R_2)C ; u_{R_2}(0^{+}) = {{R_{2}E|R_1 + R_2}}.", 'eqdiff']
+ ],
+ 'travail-2': [
+  ["Condensateur déjà chargé", "Lis U_0 sur l'axe et E sur l'asymptote.", "La tangente à l'origine atteint E à t = τ.", 'init'],
+  ["Décharge partielle", "u_C tend vers E = 4 V ; i(0^{+}) = {{E − U_0|R}}.", "Énergie : ΔE_e = W reçue par le générateur + E_J.", 'energie'],
+  ["Deux condensateurs en série", "Même charge ⟹ {{u_1|u_2}} = {{C_2|C_1}}.", "C_éq = {{τ|R}} puis C_1 et C_2.", 'montage'],
+  ["Capteur de niveau", "Décharge : t_{1/2} = RC·ln2.", "C (pF) = 100 + 20h (cm).", 'tau'],
+  ["Droite {{dq|dt}} = f(q)", "R·{{dq|dt}} + {{q|C}} = 0.", "Pente −{{1|τ}} ; Q_0 = valeur de q où commence la droite.", 'lin'],
+  ["Minuterie", "u_C = E·e^{−t/τ} = {{E|4}}.", "Δt = RC·ln4 ; calcule R puis teste les associations.", 'tau'],
+  ["Charge rapide, décharge lente", "Lis τ_1 à 63 % et τ_2 à 37 % après le basculement.", "R_1 = {{τ_1|C}} ; R_1 + R_2 = {{τ_2|C}}.", 'montage'],
+  ["Décharge : ln|i|", "ln|i| = ln{{E|R}} − {{t|τ}}.", "|i(0^{+})| = e^{ordonnée} ; R = {{E|i(0^{+})}}.", 'lin'],
+  ["Charge partielle", "W_g = E·q(t) ; E_e = ½·q·u_C.", "ρ = {{E_e|W_g}} = {{1 − e^{−t/τ}|2}}.", 'energie'],
+  ["Résistances en parallèle", "R_éq = {{R_{1}R_2|R_1 + R_2}}.", "À t = 0^{+}, chaque résistance est sous la tension E.", 'montage']
+ ],
+ 'entrainement-1': [
+  ["Le flash", "Durée de charge : {{CU|I_0}}.", "Énergie divisée par 20 : e^{−2t/τ} = {{1|20}} ; P = {{énergie|durée}}.", 'energie'],
+  ["Résistance de fuite", "Loi des nœuds : i = C·{{du_C|dt}} + {{u_C|R'}}.", "U_∞ = {{R'E|R + R'}} ; τ' = {{RR'C|R + R'}} ; K ouvert : τ'' = R'C.", 'montage'],
+  ["Transfert de charge", "q_1 + q_2 = C_{1}U_0 se conserve.", "τ = R·{{C_{1}C_2|C_1 + C_2}} ; compare ½C_{1}U_0^{2} et ½(C_1 + C_2)U_f^{2}.", 'montage'],
+  ["Deux droites {{du_C|dt}} = f(u_C)", "Les deux droites coupent l'axe en E.", "Ordonnée à l'origine : {{E|τ}}.", 'lin'],
+  ["Deux mesures", "Fais le rapport u_C(t_1)/u_C(t_2).", "τ = {{t_2 − t_1|ln(u_1/u_2)}} puis E = u_1·e^{t_1/τ}.", 'tau'],
+  ["Démonstrations", "{{du_C|dt}} = {{E − u_C|τ}} en tout point.", "10 % → 90 % : t_b − t_a = τ·ln9.", 'tau'],
+  ["u_C et u_{R_2}", "τ = (R_1 + R_2)C ; u_{R_2}(0^{+}) = {{R_{2}E|R_1 + R_2}}.", "u_C = u_{R_2} : pose x = e^{−t/τ}.", 'eqdiff'],
+  ["q = f(u) et énergies", "La pente de q = f(u) est la capacité.", "Série : u_2 = 2u_1 si C_1 = 2C_2.", 'montage']
+ ],
+ 'entrainement-2': [
+  ["Supercondensateur", "u_C = 5·e^{−t/τ} ; lis τ à 37 %.", "Δt = τ·ln{{5|2}} ; fraction utilisée 1 − ({{2|5}})^{2}.", 'energie'],
+  ["Droite {{dq|dt}} = f(q)", "{{dq|dt}} = −{{q|RC}} + {{E|R}}.", "Q_m : intersection avec l'axe ; i(0^{+}) : ordonnée à l'origine.", 'lin'],
+  ["Échelon vers E < U_0", "u_C = E + (U_0 − E)·e^{−t/τ}.", "Tangente en t_1 → asymptote en t_1 + τ ; i(0^{+}) < 0.", 'init'],
+  ["Retrouver C_1 et C_2", "U_f = {{C_{1}U_0|C_1 + C_2}}.", "{{C_{1}C_2|C_1 + C_2}} = {{τ|R}}.", 'montage'],
+  ["Droite {{di|dt}} = f(i)", "i < 0 donc {{di|dt}} = −{{i|τ}} > 0.", "Pente −{{1|τ}} ; R = {{E|i(0^{+})}} en valeur absolue.", 'lin'],
+  ["Temporisation", "u_C = {{2E|3}} ⟹ T = RC·ln3.", "Seul le produit RC compte : associe les résistances ou les condensateurs.", 'montage'],
+  ["Graphe ln({{du_C|dt}})", "{{du_C|dt}} = {{E|τ}}·e^{−t/τ}.", "Pente −{{1|τ}} ; ordonnée ln{{E|τ}}.", 'lin'],
+  ["Vrai-faux expert", "Utilise la tangente en un point, u_R + u_C = 0, τ = RC.", "Transfert entre condensateurs identiques : U_f = {{U_0|2}}."],
+  ["Synthèse", "A : C = {{I_0|k}} ; B : asymptote et 63 %.", "C : R_éq = {{τ'|C}} ; les énergies dissipées sont dans le rapport inverse des résistances.", 'energie']
+ ]
+};
+SIMS['2bac/sm/rc'] = 'rc';
+
+/* ===== 2ème Bac PC – Physique – Dipôle RL ===== */
+FLASH['2bac/pc/rl'] = [
+ {r:"Tension aux bornes d'une bobine (convention récepteur) ?", v:"u_L = r·i + L·{{di|dt}} ; L en henrys (H), r en ohms."},
+ {r:"Grandeur continue dans une bobine ?", v:"L'intensité i : elle ne peut pas subir de discontinuité. La tension u_L, elle, peut sauter."},
+ {r:"Bobine parcourue par un courant constant I_0 ?", v:"{{di|dt}} = 0 ⟹ u_L = r·I_0 : elle se comporte comme un conducteur ohmique de résistance r."},
+ {r:"Mesure de L avec un courant triangulaire ?", v:"r négligeable : u_L = L·{{di|dt}} en créneaux ⟹ L = {{u_L|di/dt}}, avec {{di|dt}} = {{Δi|Δt}} sur une demi-période."},
+ {r:"Établissement : équation différentielle en i ?", v:"{{L|R + r}}·{{di|dt}} + i = {{E|R + r}}, soit τ·{{di|dt}} + i = I_0."},
+ {r:"Établissement : solution i(t) ?", v:"i = I_0(1 − e^{−t/τ}) avec I_0 = {{E|R + r}} et τ = {{L|R + r}} ; i(0) = 0."},
+ {r:"Établissement : équation et solution en u_R ?", v:"τ·{{du_R|dt}} + u_R = {{RE|R + r}} ; u_R = R·I_0(1 − e^{−t/τ})."},
+ {r:"Établissement : équation et solution en u_L ?", v:"τ·{{du_L|dt}} + u_L = {{rE|R + r}} ; u_L = r·I_0 + R·I_0·e^{−t/τ}."},
+ {r:"Valeurs de u_L à t = 0 et en régime permanent (établissement) ?", v:"u_L(0) = E (car i(0) = 0) ; u_L(∞) = r·I_0 (nulle si bobine idéale)."},
+ {r:"Bobine idéale, établissement : u_L(t) ?", v:"u_L = E·e^{−t/τ} avec τ = {{L|R}} ; elle vérifie τ·{{du_L|dt}} + u_L = 0."},
+ {r:"Rupture : équation et solution en i ?", v:"τ·{{di|dt}} + i = 0 ; i = I_0·e^{−t/τ} (i continue : i(0) = I_0)."},
+ {r:"Rupture : u_R et u_L ?", v:"u_R = R·I_0·e^{−t/τ} ; u_L = −u_R = −R·I_0·e^{−t/τ} : toutes vérifient τ·{{dy|dt}} + y = 0."},
+ {r:"Que vaut u_L juste avant et juste après la rupture ?", v:"Avant : r·I_0 > 0 ; après : −R·I_0 < 0. La bobine joue le rôle de générateur."},
+ {r:"Constante de temps du dipôle RL ?", v:"τ = {{L|R + r}} (en s). Établissement : i(τ) = 0,63·I_0 ; rupture : i(τ) = 0,37·I_0."},
+ {r:"Méthode de la tangente ?", v:"La tangente à l'origine coupe l'asymptote (ou l'axe des temps à la rupture) à t = τ."},
+ {r:"Déterminer r à partir du régime permanent ?", v:"I_0 = {{E|R + r}} ⟹ r = {{E|I_0}} − R ; ou r = {{u_L(∞)|I_0}}."},
+ {r:"Pente de la tangente à l'origine de i(t) à l'établissement ?", v:"À t = 0 : {{di|dt}} = {{E|L}} = {{I_0|τ}}."},
+ {r:"Influence de L et de R ?", v:"L ↑ : τ ↑, I_0 inchangé. R ↑ : τ ↓ et I_0 ↓."},
+ {r:"Énergie emmagasinée dans une bobine ?", v:"E_m = ½·L·i^{2} ; régime permanent : ½·L·I_0^{2}. Dissipée par effet Joule à la rupture."},
+ {r:"Rôle d'une diode de roue libre ?", v:"Elle laisse le courant circuler à l'ouverture de K : pas de variation brutale de i, donc pas de surtension ni d'étincelle."}
+];
+
+ESSENTIEL['2bac/pc/rl'] = [
+ "Bobine : u_L = r·i + L·{{di|dt}} ; i continue ; régime permanent : u_L = r·I_0.",
+ "Établissement : τ·{{dy|dt}} + y = y_∞ pour y = i, u_R, u_L ; i = I_0(1 − e^{−t/τ}), I_0 = {{E|R + r}}.",
+ "u_L passe de E (t = 0) à r·I_0 ; u_R passe de 0 à R·I_0.",
+ "Rupture : τ·{{dy|dt}} + y = 0 ; i = I_0·e^{−t/τ}, u_R = R·I_0·e^{−t/τ}, u_L = −R·I_0·e^{−t/τ}.",
+ "τ = {{L|R + r}} : 63 % (37 % à la rupture) ou tangente à l'origine ; L = τ(R + r).",
+ "E_m = ½·L·i^{2} ; mesure de L au GBF : L = {{u_L|di/dt}}."
+];
+
+METHODES['2bac/pc/rl'] = [
+ {id:'bobine', titre:"Utiliser la relation u_L = r·i + L·di/dt", quand:"Calculer une tension aux bornes d'une bobine, mesurer L avec un courant triangulaire, raisonner sur la continuité.",
+  etapes:["Orienter i et flécher u_L en convention récepteur.",
+   "Repérer si i est constante ({{di|dt}} = 0) ou variable, et si r est négligeable.",
+   "Courant triangulaire : calculer {{di|dt}} = {{Δi|Δt}} sur une demi-période (i = {{u_R|R}}).",
+   "Lire u_L (créneau) et calculer L = {{u_L|di/dt}}."],
+  exemple:"i passe de 0 à 40 mA en 5 ms : {{di|dt}} = 8 A/s ; u_L = 0,4 V ⟹ L = 0,05 H.",
+  piege:"Oublier de convertir les mA et les ms ; oublier le terme r·i quand la bobine n'est pas idéale.",
+  ex:"Application 1 : Ex 2, 3 · Travail 1 : Ex 7 · Entraînement 2 : Ex 1"},
+ {id:'eqdiff', titre:"Établir l'équation différentielle (i, u_R ou u_L)", quand:"« Établir l'équation vérifiée par … » pendant l'établissement ou la rupture.",
+  etapes:["Schéma : flécher u_R et u_L en convention récepteur.",
+   "Loi d'additivité : u_R + u_L = E (établissement) ou 0 (rupture).",
+   "Remplacer u_R = R·i et u_L = r·i + L·{{di|dt}}.",
+   "Pour u_R : i = {{u_R|R}} ; pour u_L : i = {{E − u_L|R}} (établissement) ou i = −{{u_L|R}} (rupture).",
+   "Mettre sous la forme τ·{{dy|dt}} + y = constante, avec τ = {{L|R + r}}."],
+  exemple:"Établissement, grandeur u_L : τ·{{du_L|dt}} + u_L = {{rE|R + r}}.",
+  piege:"Oublier r dans τ ; écrire u_R + u_L = E pendant la rupture (c'est 0).",
+  ex:"Application 1 : Ex 5 · Application 2 : Ex 3, 4 · Travail 1 : Ex 1 à 6 · Travail 2 : Ex 1 à 5 · Entraînement 1 : Ex 1, 3, 4"},
+ {id:'solution', titre:"Trouver la solution avec la condition initiale", quand:"Vérifier ou déterminer une solution de la forme A + B·e^{−t/τ}.",
+  etapes:["Calculer la dérivée de la solution proposée.",
+   "Remplacer dans l'équation et identifier τ et la constante A (valeur finale).",
+   "Utiliser la continuité de i : i(0) = 0 (établissement) ou I_0 (rupture) pour trouver B.",
+   "Écrire l'expression numérique (τ en s, i en A)."],
+  exemple:"i = A + B·e^{−t/τ}, A = {{E|R + r}}, i(0) = 0 ⟹ B = −A ⟹ i = I_0(1 − e^{−t/τ}).",
+  piege:"Utiliser la continuité de u_L (elle est discontinue) ; laisser τ en ms dans l'exposant.",
+  ex:"Application 1 : Ex 5 · Travail 1 : Ex 1, 3 · Travail 2 : Ex 4 · Entraînement 2 : Ex 5, 7"},
+ {id:'courbe', titre:"Exploiter une courbe : I_0, τ, r et L", quand:"Une courbe i(t), u_R(t), u_L(t) ou un oscillogramme est donné.",
+  etapes:["Identifier la phase : établissement (croissante pour i, u_R) ou rupture.",
+   "Lire l'asymptote ou la valeur initiale : I_0 (ou R·I_0, r·I_0, E).",
+   "τ : 63 % (37 % pour une décroissance) de l'écart, ou tangente à l'origine.",
+   "r = {{E|I_0}} − R, puis L = τ(R + r)."],
+  exemple:"u_R → 5 V avec R = 50 Ω ⟹ I_0 = 0,1 A ; E = 6 V ⟹ r = 10 Ω ; τ = 3 ms ⟹ L = 0,18 H.",
+  piege:"Lire 63 % de E au lieu de 63 % de la valeur finale ; oublier la sensibilité de l'oscilloscope.",
+  ex:"Application 1 : Ex 6 · Application 2 : Ex 3, 5, 6 · Travail 1 : Ex 1 à 6, 8 · Travail 2 : Ex 1, 2, 3, 5 · Entraînement 1 : Ex 1, 2, 3, 4, 5 · Entraînement 2 : Ex 2, 3"},
+ {id:'rupture', titre:"Étudier la rupture du courant", quand:"K basculé en position 2 ou ouverture avec diode de roue libre.",
+  etapes:["Valeur initiale par continuité : i(0) = I_0 (valeur juste avant).",
+   "Maille : u_R + u_L = 0 ⟹ τ·{{dy|dt}} + y = 0 pour i, u_R et u_L.",
+   "Solutions : i = I_0·e^{−t/τ} ; u_R = R·I_0·e^{−t/τ} ; u_L = −R·I_0·e^{−t/τ}.",
+   "Comparer u_L avant (r·I_0) et après (−R·I_0) ; durée : t = τ·ln{{I_0|i}}."],
+  exemple:"I_0 = 0,15 A, R = 30 Ω : u_L(0^{+}) = −4,5 V ; à t = 2τ, i = 0,135·I_0 ≈ 20 mA.",
+  piege:"Donner à u_L le même signe qu'avant la rupture ; oublier que la diode est bloquée en régime normal.",
+  ex:"Application 2 : Ex 4, 5, 7 · Travail 1 : Ex 4, 5, 6 · Travail 2 : Ex 4, 5, 6 · Entraînement 2 : Ex 2, 3, 5"},
+ {id:'energie', titre:"Calculer l'énergie magnétique", quand:"Énergie emmagasinée, dissipée, ou étincelle de rupture.",
+  etapes:["E_m = ½·L·i^{2} avec i en A et L en H.",
+   "Régime permanent : E_m = ½·L·I_0^{2} ; à t = τ (établissement) : 0,63^{2} ≈ 40 % du maximum.",
+   "Rupture : toute l'énergie est dissipée par effet Joule ; la part de R vaut {{R|R + r}}.",
+   "Rupture brutale : |u_L| ≈ L·{{Δi|Δt}} très grand ⟹ étincelle."],
+  exemple:"L = 0,8 H, I_0 = 0,25 A : E_m = 25 mJ ; à t = τ : environ 10 mJ.",
+  piege:"Écrire ½·L·i au lieu de ½·L·i^{2} ; croire que E_m(τ) = 63 % de E_max.",
+  ex:"Application 1 : Ex 7 · Application 2 : Ex 7 · Travail 1 : Ex 1, 4 · Travail 2 : Ex 6, 7 · Entraînement 1 : Ex 1, 2, 5 · Entraînement 2 : Ex 2, 5"}
+];
+
+AIDES['2bac/pc/rl'] = {
+ 'application-1': [
+  ["Vrai ou faux", "Pense à u_L = r·I_0 en régime permanent et à la continuité de i.", "τ = {{L|R + r}} augmente avec L.", 'bobine'],
+  ["Tension aux bornes d'une bobine", "u_L = r·i + L·{{di|dt}}.", "Un {{di|dt}} négatif peut rendre u_L négative.", 'bobine'],
+  ["Mesure d'une inductance", "{{di|dt}} = {{Δi|Δt}} sur chaque demi-période (convertis en A et s).", "L = {{u_L|di/dt}}.", 'bobine'],
+  ["Constante de temps", "[L] = {{[U][T]|[I]}} et [R] = {{[U]|[I]}}.", "τ = {{L|R + r}} ; régime permanent vers 5τ.", 'courbe'],
+  ["Équation de l'établissement", "u_R + u_L = E avec u_R = R·i.", "Identifie A et τ, puis i(0) = 0 donne B.", 'solution'],
+  ["Courbe d'établissement", "Asymptote : I_0 ; R + r = {{E|I_0}}.", "63 % de I_0 ou tangente à l'origine pour τ.", 'courbe'],
+  ["Énergie emmagasinée", "E_m = ½·L·i^{2}.", "À t = τ : i = 0,63·I_0.", 'energie']
+ ],
+ 'application-2': [
+  ["QCM", "Écris la relation utilisée pour chaque proposition.", "Énergie ∝ i^{2}."],
+  ["Valeurs initiales et finales", "i(0) = 0 par continuité ⟹ u_L(0) = E.", "En régime permanent : I_0 = {{E|R + r}}, u_L = r·I_0.", 'eqdiff'],
+  ["Courbe de u_R", "i = {{u_R|R}} dans l'équation de la maille.", "u_R(∞) = R·I_0 ⟹ I_0, puis r = {{E|I_0}} − R.", 'courbe'],
+  ["Rupture du courant", "u_R + u_L = 0.", "u_L = −u_R = −R·I_0·e^{−t/τ}.", 'rupture'],
+  ["Courbe de rupture", "37 % de I_0 pour τ.", "R + r = {{L|τ}}.", 'courbe'],
+  ["Influence de l'inductance", "I_0 ne dépend pas de L.", "L = τ(R + r) pour chaque courbe.", 'courbe'],
+  ["Étincelle de rupture", "|{{di|dt}}| = {{Δi|Δt}}.", "Diode de roue libre en parallèle.", 'energie']
+ ],
+ 'travail-1': [
+  ["Établissement : équation en i", "u_R + u_L = E.", "R + r = {{E|I_0}} ; L = τ(R + r) ; t_{1/2} = τ·ln2.", 'eqdiff'],
+  ["Établissement : équation en u_R", "Remplace i par {{u_R|R}}.", "U = R·I_0 : lis l'asymptote en divisions × sensibilité.", 'courbe'],
+  ["Établissement : équation en u_L", "i = {{E − u_L|R}} puis dérive.", "u_L(∞) = {{rE|R + r}} donne r.", 'eqdiff'],
+  ["Rupture : équation en i", "Avant l'ouverture la diode est bloquée.", "Énergie dissipée = ½·L·I_0^{2}.", 'rupture'],
+  ["Rupture : équation en u_R", "u_R + u_L = 0 avec i = {{u_R|R}}.", "La tangente à l'origine coupe l'axe des temps en τ.", 'rupture'],
+  ["Rupture : équation en u_L", "i = −{{u_L|R}} pendant la rupture.", "u_L(0^{+}) = −R·I_0 ⟹ I_0 ; puis r = {{E|I_0}} − R.", 'rupture'],
+  ["Mesure de L à l'oscilloscope", "u_L = {{L|R}}·{{du_R|dt}}.", "Lis la pente de u_R en V/s.", 'bobine'],
+  ["Influence de la résistance", "I_0 = {{E|R}} et τ = {{L|R}}.", "Calcule I_0 pour chaque R et compare aux asymptotes.", 'courbe']
+ ],
+ 'travail-2': [
+  ["u_R et u_L sur le même graphe", "u_L(0) = E et u_R(0) = 0.", "Égalité u_R = u_L ⟹ e^{−t/τ} = 0,4.", 'courbe'],
+  ["Tableau de mesures", "Trace soigneusement puis lis 63 % de I_0.", "À t = 0 : {{di|dt}} = {{E|L}}.", 'courbe'],
+  ["Bobine idéale : équation en u_L", "r = 0 : u_L = L·{{di|dt}} et i = {{E − u_L|R}}.", "Compare les signes de u_L à l'établissement et à la rupture.", 'eqdiff'],
+  ["Exploiter une expression", "i = I_0·e^{−t/τ} : identifie I_0 et {{1|τ}}.", "R + r = {{L|τ}} ; E = (R + r)·I_0.", 'solution'],
+  ["u_R et u_L à la rupture", "u_R = −u_L.", "u_R(0) = R·I_0 ⟹ I_0, puis E = (R + r)·I_0.", 'rupture'],
+  ["Relais électromagnétique", "I_0 = {{E|r}} et τ = {{L|r}}.", "Isole e^{−t/τ} puis prends le logarithme.", 'rupture'],
+  ["Courbe de l'énergie", "E_max = ½·L·I_0^{2} ⟹ I_0.", "{{dE_m|dt}} = L·i·{{di|dt}} est nulle à t = 0.", 'energie'],
+  ["Associer courbes et expressions", "Calcule I_0, R·I_0 et r·I_0.", "Compare valeurs initiales et finales de chaque courbe.", 'eqdiff']
+ ],
+ 'entrainement-1': [
+  ["Synthèse : établissement puis rupture", "Partie A : asymptote de u_R ⟹ I_0, puis r et L.", "Partie B : t = τ·ln10 ; part de R : {{R|R + r}}.", 'courbe'],
+  ["Deux expériences", "Expérience 1 : régime permanent ⟹ r = {{E|I}}.", "Expérience 2 : lis E et u_R(∞) en divisions × 2 V.", 'courbe'],
+  ["Courbe {{di|dt}} = f(i)", "Écris {{di|dt}} en fonction de i à partir de l'équation.", "Ordonnée à l'origine {{E|L}} ; zéro en I_0 ; pente −{{1|τ}}.", 'eqdiff'],
+  ["Bobine idéale ou réelle", "u_L(0) = E dans les deux cas.", "u_L(∞) = 0 pour la bobine idéale, r·I_0 sinon.", 'courbe'],
+  ["Détecteur de métaux", "I_0 ne dépend pas de L.", "t = τ·ln2 pour atteindre {{I_0|2}}.", 'energie'],
+  ["QCM de synthèse", "Justifie par une relation.", "1 − e^{−2} ≈ 0,86."]
+ ],
+ 'entrainement-2': [
+  ["Mesurer L puis prévoir", "Partie A : u_L = {{L|R_1}}·{{du_R|dt}}.", "Partie B : I_0 = {{E|R + r}}, τ = {{L|R + r}}.", 'bobine'],
+  ["Rupture avec diode : énergie", "u_R(0) = R·I_0.", "E_m = E_0·e^{−2t/τ} ; part de R : {{R|R + r}}.", 'energie'],
+  ["Rupture : {{di|dt}} = f(i)", "{{di|dt}} = −{{i|τ}} : pente −{{1|τ}}.", "Le point de départ correspond à i = I_0.", 'rupture'],
+  ["Choisir une résistance", "τ ≤ 2 ms ⟹ R + r ≥ 50 Ω.", "I_0 ≥ 80 mA ⟹ R + r ≤ 75 Ω.", 'courbe'],
+  ["Rupture avant la fin", "Remarque que t_1 = τ.", "Pour t ≥ t_1 : i = i(t_1)·e^{−(t − t_1)/τ}.", 'rupture'],
+  ["Vrai ou faux", "À t = 0 : {{di|dt}} = {{E|L}} ; E_m(τ) = 0,63^{2}·E_max.", "τ = {{L|R + r}}."],
+  ["Expression de u_L", "u_L = r·I_0 + R·I_0·e^{−t/τ}.", "u_L(0) = E ; isole e^{−125t} pour la dernière question.", 'solution']
+ ]
+};
+SIMS['2bac/pc/rl'] = 'rl';
+
+/* ===== 2ème Bac SM – Physique – Dipôle RL ===== */
+FLASH['2bac/sm/rl'] = [
+ {r:"Tension aux bornes d'une bobine (convention récepteur) ?", v:"u_L = r·i + L·{{di|dt}} ; i est continue, u_L peut sauter."},
+ {r:"Établissement : équation et solution en i ?", v:"τ·{{di|dt}} + i = I_0 ; i = I_0(1 − e^{−t/τ}), I_0 = {{E|R + r}}, τ = {{L|R + r}}."},
+ {r:"Établissement : u_L(t) ?", v:"u_L = r·I_0 + R·I_0·e^{−t/τ} : de E à r·I_0."},
+ {r:"Rupture (K en position 2) : i, u_R, u_L ?", v:"i = I_0·e^{−t/τ} ; u_R = R·I_0·e^{−t/τ} ; u_L = −u_R."},
+ {r:"Droite {{di|dt}} = f(i) à l'établissement ?", v:"{{di|dt}} = {{E|L}} − {{i|τ}} : pente −{{1|τ}}, ordonnée {{E|L}}, zéro en I_0."},
+ {r:"Linéariser l'établissement en i ?", v:"ln(I_0 − i) = ln I_0 − {{t|τ}} ; ou ln(1 − {{i|I_0}}) = −{{t|τ}}."},
+ {r:"Linéariser l'établissement en u_L ?", v:"ln(u_L − r·I_0) = ln(R·I_0) − {{t|τ}}."},
+ {r:"Linéariser la rupture ?", v:"ln i = ln I_0 − {{t|τ}} ; de même ln u_R."},
+ {r:"Tangente à i(t) en une date t_1 quelconque ?", v:"Elle coupe l'asymptote I_0 à t_1 + τ, car {{di|dt}} = {{I_0 − i|τ}}."},
+ {r:"Date où u_R = u_L (établissement) ?", v:"i = {{E|2R}} ⟹ t = τ·ln{{2R|R − r}} ; la tension commune vaut {{E|2}}."},
+ {r:"u_L = f(i) à l'établissement ?", v:"u_L = E − R·i : droite de pente −R, de (0 ; E) à (I_0 ; r·I_0)."},
+ {r:"Énergie magnétique pendant la rupture ?", v:"E_m = E_m0·e^{−2t/τ} : moitié à {{τ ln2|2}} ; tangente à l'origine en {{τ|2}}."},
+ {r:"Énergie magnétique à l'établissement ?", v:"E_m = E_m∞(1 − e^{−t/τ})^{2} : 40 % à t = τ ; 25 % à τ·ln2 ; tangente horizontale en 0."},
+ {r:"Bilan de puissance (établissement) ?", v:"E·i = (R + r)·i^{2} + {{d|dt}}(½·L·i^{2})."},
+ {r:"Puissance magnétique maximale ?", v:"P_m = E·i − R_T·i^{2} maximale pour i = {{I_0|2}} : {{E^{2}|4R_T}}, à t = τ·ln2."},
+ {r:"Diode en parallèle avec la bobine seule ?", v:"Rupture dans la maille bobine-diode : τ' = {{L|r}} ; u_R = 0 ; u_L = 0 (diode idéale)."},
+ {r:"Surtension à l'ouverture ?", v:"Bobine fermée sur R' : u_L(0⁺) = −R'·I_0, très grande si R' est grande ⟹ étincelle."},
+ {r:"Courant triangulaire et bobine (L, r) ?", v:"u_L = r·i + L·{{di|dt}} : créneaux inclinés ; le saut Δu_L = L·Δ({{di|dt}}) donne L."},
+ {r:"Passage d'un régime permanent à un autre ?", v:"i = I_2 + (I_1 − I_2)·e^{−t/τ} : même τ, i(0) = I_1 par continuité."},
+ {r:"E_m = f(i^{2}) ?", v:"Droite passant par l'origine de pente {{L|2}}."}
+];
+
+ESSENTIEL['2bac/sm/rl'] = [
+ "u_L = r·i + L·{{di|dt}} ; i continue ; τ = {{L|R + r}} ; I_0 = {{E|R + r}}.",
+ "Établissement : τ·{{dy|dt}} + y = y_∞ ; u_L = r·I_0 + R·I_0·e^{−t/τ} ; rupture : τ·{{dy|dt}} + y = 0, u_L = −R·i.",
+ "Linéarisations : ln(I_0 − i), ln(u_L − r·I_0), ln i, ln u_R : droites de pente −{{1|τ}}.",
+ "{{di|dt}} = {{I_0 − i|τ}} : droite {{di|dt}} = f(i) et tangente en t_1 qui atteint I_0 à t_1 + τ.",
+ "E_m = ½·L·i^{2} ; rupture : E_m0·e^{−2t/τ} ; bilan : E·i = R_T·i^{2} + {{dE_m|dt}}.",
+ "Diode sur la bobine seule : τ' = {{L|r}} ; sans protection : u_L(0⁺) = −R'·I_0 (surtension)."
+];
+
+METHODES['2bac/sm/rl'] = [
+ {id:'bobine', titre:"Exploiter u_L = r·i + L·di/dt", quand:"Courant triangulaire ou en dents de scie, saut de tension, continuité de i.",
+  etapes:["Flécher u_L en convention récepteur.",
+   "Calculer {{di|dt}} sur chaque portion (i = {{u_R|R}} si on visualise u_R).",
+   "Bobine idéale : u_L = L·{{di|dt}} ; sinon le terme r·i incline les paliers.",
+   "Au changement de pente, seul L·{{di|dt}} saute : Δu_L = L·Δ({{di|dt}})."],
+  exemple:"{{di|dt}} = ±20 A/s, saut de 4 V ⟹ L = {{4|40}} = 0,1 H.",
+  piege:"Oublier r·i ; confondre amplitude de u_R et variation totale (2U_Rm).",
+  ex:"Application 1 : Ex 3 · Travail 1 : Ex 7 · Entraînement 1 : Pb 2"},
+ {id:'eqdiff', titre:"Établir l'équation différentielle et la résoudre", quand:"Établissement, rupture, passage d'un régime à un autre, grandeur i, u_R ou u_L.",
+  etapes:["Loi d'additivité : u_R + u_L = E (ou 0, ou équation de la maille parcourue).",
+   "Exprimer i en fonction de la grandeur demandée.",
+   "Écrire τ·{{dy|dt}} + y = y_∞ et identifier τ et y_∞.",
+   "Solution y = y_∞ + (y(0) − y_∞)·e^{−t/τ} ; y(0) se déduit de la continuité de i."],
+  exemple:"Établissement en u_L : u_L(0) = E, u_L(∞) = r·I_0 ⟹ u_L = r·I_0 + R·I_0·e^{−t/τ}.",
+  piege:"Utiliser la continuité de u_L ; oublier r dans τ ; mauvaise maille à la rupture.",
+  ex:"Travail 1 : Ex 1 à 6 · Travail 2 : Ex 1, 3, 4 · Entraînement 2 : Pb 1, 6"},
+ {id:'lineaire', titre:"Exploiter une linéarisation", quand:"Graphe de ln(…) en fonction de t, ou di/dt = f(i), u_L = f(i), E_m = f(i²).",
+  etapes:["Partir de la solution et isoler l'exponentielle.",
+   "Prendre le logarithme : ln y = ln y_0 − {{t|τ}}.",
+   "Ordonnée à l'origine ⟹ y_0 ; pente ⟹ −{{1|τ}}.",
+   "Pour {{di|dt}} = f(i) : ordonnée {{E|L}}, zéro I_0, pente −{{1|τ}}."],
+  exemple:"ln(u_L − 2) : ordonnée 2,08 ⟹ R·I_0 = 8 V ; pente −250 s⁻¹ ⟹ τ = 4 ms.",
+  piege:"Pente calculée avec t en ms ; ln d'une grandeur non adimensionnée sans préciser l'unité.",
+  ex:"Application 1 : Ex 5 · Application 2 : Ex 3, 4, 5 · Travail 1 : Ex 3, 5, 8, 9 · Entraînement 1 : Pb 4"},
+ {id:'courbe', titre:"Exploiter une courbe ou un oscillogramme", quand:"i(t), u_R(t), u_L(t), deux voies, tangente en un point.",
+  etapes:["Identifier la phase et chaque voie (valeurs à t = 0 et finale).",
+   "Lire I_0 (ou R·I_0, r·I_0) ⟹ r.",
+   "τ : 63 % / 37 %, tangente à l'origine, ou tangente en t_1 qui atteint I_0 à t_1 + τ.",
+   "L = τ(R + r) ; vérifier avec la pente {{E|L}} à l'origine."],
+  exemple:"Tangente en t_1 = 4 ms atteignant I_0 à 10 ms ⟹ τ = 6 ms.",
+  piege:"Lire τ sur u_L sans tenir compte de r·I_0 (63 % de la variation, pas de la valeur).",
+  ex:"Application 1 : Ex 6 · Travail 1 : Ex 1, 2, 6 · Travail 2 : Ex 1, 5 · Entraînement 2 : Pb 4"},
+ {id:'rupture', titre:"Étudier une rupture (diode, résistance de décharge)", quand:"Ouverture de K, position 2, diode en parallèle, surtension.",
+  etapes:["Repérer la maille parcourue par le courant de la bobine après l'ouverture.",
+   "Écrire la loi des mailles : τ = {{L|résistance de la maille}}.",
+   "i(0⁺) = I_0 ; u_L(0⁺) = −(résistance extérieure)·I_0.",
+   "Diode sur la bobine seule : τ' = {{L|r}}, u_L = 0."],
+  exemple:"Bobine fermée sur R' = 2 kΩ, I_0 = 0,6 A ⟹ u_L(0⁺) = −1200 V.",
+  piege:"Garder E dans l'équation ; oublier que le courant change de sens dans la branche extérieure.",
+  ex:"Application 2 : Ex 2, 6 · Travail 1 : Ex 4 · Entraînement 1 : Pb 1, 3, 5 · Entraînement 2 : Pb 5"},
+ {id:'energie', titre:"Énergie et bilan de puissance", quand:"E_m(t), énergie dissipée, puissances P_g, P_J, P_m.",
+  etapes:["E_m = ½·L·i^{2} ; à la rupture, E_m0 se partage entre les résistances au prorata.",
+   "Rupture : E_m = E_m0·e^{−2t/τ} ; établissement : E_m∞(1 − e^{−t/τ})^{2}.",
+   "Bilan : multiplier la loi des mailles par i.",
+   "P_m = E·i − R_T·i^{2} maximale pour i = {{I_0|2}}."],
+  exemple:"E_m0 = 12 mJ, R = 20 Ω, r = 10 Ω ⟹ E_R = {{20|30}}×12 = 8 mJ.",
+  piege:"Écrire E_m ∝ e^{−t/τ} (c'est e^{−2t/τ}) ; 63 % d'énergie à τ (c'est 40 %).",
+  ex:"Application 1 : Ex 7 · Application 2 : Ex 7 · Travail 2 : Ex 7 · Entraînement 1 : Pb 1 · Entraînement 2 : Pb 3, 7"}
+];
+
+AIDES['2bac/sm/rl'] = {
+ 'application-1': [
+  ["Vrai ou faux justifié", "Écris la relation qui justifie chaque affirmation.", "i continue, u_L discontinue.", 'bobine'],
+  ["Expression de i(t)", "Identifie I_0 et {{1|τ}} dans l'expression.", "E = R_T·I_0 ; à t = 0 : {{di|dt}} = {{E|L}}.", 'eqdiff'],
+  ["Courant en dents de scie", "u_L = L·{{di|dt}} sur chaque portion.", "Attention au signe de la pente.", 'bobine'],
+  ["Équation en u_R", "i = {{u_R|R}} dans la loi des mailles.", "Identifie α et A.", 'eqdiff'],
+  ["Linéarisation ln(I_0 − i)", "Ordonnée : ln I_0 ; pente : −{{1|τ}}.", "Puis r et L.", 'lineaire'],
+  ["Tangente en un point", "{{di|dt}} = {{I_0 − i|τ}}.", "La tangente atteint I_0 à t_1 + τ.", 'courbe'],
+  ["Bilan de puissance", "Multiplie la loi des mailles par i.", "P_m maximale pour i = {{I_0|2}}.", 'energie']
+ ],
+ 'application-2': [
+  ["QCM", "Justifie chaque choix par une relation.", "E_m ∝ i^{2}.", 'eqdiff'],
+  ["Rupture : trois grandeurs", "u_R + u_L = 0 ; i = I_0·e^{−t/τ}.", "Énergie dissipée dans R : prorata {{R|R + r}}.", 'rupture'],
+  ["Linéarisation de la rupture", "ln i = ln I_0 − {{t|τ}}.", "E = (R + r)·I_0.", 'lineaire'],
+  ["Rupture di/dt = f(i)", "{{di|dt}} = −{{i|τ}} : droite par l'origine.", "u_L(0⁺) = −R·I_0.", 'lineaire'],
+  ["Droite u_L = f(i)", "u_L = E − R·i.", "Extrémité : (I_0 ; r·I_0).", 'lineaire'],
+  ["Position de la diode", "Cherche la maille parcourue à l'ouverture.", "Diode sur la bobine seule : τ' = {{L|r}}.", 'rupture'],
+  ["Énergie et u_R", "i = {{u_R|R}} donc E_m = {{L·u_R^{2}|2R^{2}}}.", "Lis u_R sur la courbe à la date demandée.", 'energie']
+ ],
+ 'travail-1': [
+  ["Établissement en i", "Remplace la solution dans l'équation.", "u_R = u_L ⟺ i = {{E|2R}}.", 'eqdiff'],
+  ["Oscilloscope, u_R", "Y_1 donne E, Y_2 donne u_R.", "u_L = E − u_R.", 'courbe'],
+  ["Équation en u_L", "i = {{E − u_L|R}}.", "ln(u_L − r·I_0) : ordonnée ln(R·I_0).", 'lineaire'],
+  ["Rupture avec diode", "Maille R + bobine + diode.", "À t = 0⁺ : u_L = r·I_0 + L·{{di|dt}} = −R·I_0.", 'rupture'],
+  ["Rupture en u_R", "ln u_R = ln u_R(0) − {{t|τ}}.", "I_0 = {{u_R(0)|R}}.", 'lineaire'],
+  ["u_L sur un cycle", "Établissement : de E à r·I_0 ; rupture : saut à −R·I_0.", "Condition : {{T|2}} ≥ 5τ.", 'courbe'],
+  ["Courant triangulaire", "Saut Δu_L = L·Δ({{di|dt}}).", "Pente du palier : r·{{di|dt}}.", 'bobine'],
+  ["Deux droites di/dt = f(i)", "Ordonnée commune {{E|L}}.", "Zéro : I_0 ; R_T = {{E|I_0}}.", 'lineaire'],
+  ["Tableau et linéarisation", "y = ln(1 − {{i|I_0}}) = −{{t|τ}}.", "E_m(τ) ≈ 40 % de E_m∞.", 'lineaire']
+ ],
+ 'travail-2': [
+  ["u_R et u_L ensemble", "À t = 0 : u_R = 0 et u_L = E.", "Au croisement : u = {{E|2}}.", 'courbe'],
+  ["u_L = f(i)", "u_L = E − R·i.", "{{di|dt}} = {{I_0 − i|τ}}.", 'lineaire'],
+  ["Bobine idéale, ln u_L", "u_L = E·e^{−t/τ}.", "u_R = 2u_L ⟺ u_L = {{E|3}}.", 'lineaire'],
+  ["Expression à la rupture", "u_L = −R·i à la rupture.", "R + r = {{E|I_0}}.", 'rupture'],
+  ["Rupture anticipée", "i(t_1) = I_0(1 − e^{−2}).", "u_L saute de E − R·i_1 à −R·i_1.", 'rupture'],
+  ["Relais temporisé", "Résous I_0(1 − e^{−Δt/τ}) = i_s.", "Il faut I_0 > i_s.", 'eqdiff'],
+  ["E_m pendant la rupture", "E_m = E_m0·e^{−2t/τ}.", "La tangente coupe l'axe à {{τ|2}}.", 'energie'],
+  ["Comparer deux bobines", "Calcule I_0, τ, r et L pour chacune.", "E_m dépend de L et de I_0^{2}.", 'courbe'],
+  ["Vrai ou faux", "τ = {{L|R + r}}, I_0 = {{E|R + r}}.", "E_m(τ) = 0,63^{2}·E_m∞.", 'eqdiff']
+ ],
+ 'entrainement-1': [
+  ["Bobine et bilan", "Tangente : pente {{RE|L}} pour u_R.", "Diode sur la bobine : τ' = {{L|r}}.", 'energie'],
+  ["Inductance au GBF", "{{du_R|dt}} = {{4U_Rm|T}}.", "L = {{R·T·U_L|4U_Rm}}.", 'bobine'],
+  ["Surtension", "Maille bobine + R'.", "u_L(0⁺) = −R'·I_0.", 'rupture'],
+  ["Deux graphes non usuels", "E_m = {{L|2}}·i^{2}.", "ln({{di|dt}}) = ln{{E|L}} − {{t|τ}}.", 'lineaire'],
+  ["Deux lampes", "Branche de la bobine : τ = {{L|R_ℓ + r}}.", "À l'ouverture, une seule maille de quatre dipôles.", 'rupture'],
+  ["QCM justifié", "Justifie chaque choix par une relation.", "E_m ∝ e^{−2t/τ} à la rupture.", 'eqdiff']
+ ],
+ 'entrainement-2': [
+  ["Changement de régime", "i = I_2 + (I_1 − I_2)·e^{−t/τ}.", "τ : 63 % de la variation totale.", 'eqdiff'],
+  ["Condensateur et bobine", "Chaque branche est soumise à E.", "{{di|dt}} = 0 pour trouver t_m.", 'eqdiff'],
+  ["Puissances", "P_g = P_J + P_m.", "P_m maximale pour i = {{I_0|2}}.", 'energie'],
+  ["Tangente en t_1", "{{di|dt}} = {{I_0 − i|τ}}.", "Tangente : I_0 atteint à t_1 + τ.", 'courbe'],
+  ["Deux ruptures", "τ_a = {{L|R + r}} ; τ_b = {{L|r}}.", "Pente la plus forte : τ le plus petit.", 'rupture'],
+  ["Équations données", "Forme τ·{{di|dt}} + i = I_0.", "E_m divisée par 100 : t = τ'·ln10.", 'eqdiff'],
+  ["E_m à l'établissement", "E_m = E_m∞(1 − e^{−t/τ})^{2}.", "Tangente horizontale car i(0) = 0.", 'energie']
+ ]
+};
+SIMS['2bac/sm/rl'] = 'rl';

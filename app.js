@@ -1,0 +1,1344 @@
+/* PhysiKa – navigation et affichage */
+(function(){
+  const app = document.getElementById('app');
+  const crumbs = document.getElementById('crumbs');
+  const backBtn = document.getElementById('backBtn');
+
+  /* ----- Thème ----- */
+  const store = {
+    get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+    set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  };
+  const savedTheme = store.get('theme');
+  if(savedTheme) document.documentElement.dataset.theme = savedTheme;
+  document.getElementById('themeBtn').onclick = () => {
+    const cur = document.documentElement.dataset.theme ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next; store.set('theme', next);
+  };
+  document.getElementById('brandHome').onclick = () => go('#/');
+  backBtn.onclick = () => history.length > 1 ? history.back() : go('#/');
+
+  function go(h){ location.hash = h; }
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const arrow = '<svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>';
+
+  /* ----- Aides données ----- */
+  const level = id => LEVELS.find(l => l.id === id);
+  function coursesOf(lv, fil){
+    const out = {};
+    for(const subj of ['physique','chimie']){
+      let n = 0;
+      out[subj] = lv.program[subj].map(d => ({domain:d.domain,
+        items:d.items.filter(c => !c.sm || fil.sm).map(c => ({...c, num:++n, subject:subj}))
+      })).filter(d => d.items.length);
+    }
+    return out;
+  }
+  function findCourse(lv, fil, cid){
+    const all = coursesOf(lv, fil);
+    for(const s of ['physique','chimie']) for(const d of all[s]) for(const c of d.items) if(c.id === cid) return c;
+    return null;
+  }
+  const FULL = ['cours','resume','application','travail','entrainement'];
+  const isFilled = (lid, fid, cid) => { const o = CONTENT[`${lid}/${fid}/${cid}`]; return !!o && FULL.every(k => Array.isArray(o[k]) && o[k].length); };
+  const contentOf = (lid, fid, cid) => { const k = `${lid}/${fid}/${cid}`, o = {...(CONTENT[k] || {})}; if(typeof QCM !== 'undefined' && QCM[k]) o.qcm = QCM[k]; return o; };
+  function countOf(content, sec){
+    const v = content[sec.id];
+    if(sec.kind === 'qcm') return v && v.length ? v.length : 0;
+    if(!v) return 0;
+    return Array.isArray(v) ? v.length : 1;
+  }
+
+  function setCrumbs(list){
+    crumbs.innerHTML = list.map((c,i) => i < list.length-1
+      ? `<a href="${c[1]}">${esc(c[0])}</a><span class="sep">›</span>` : `<span>${esc(c[0])}</span>`).join('');
+    crumbs.hidden = list.length <= 1;
+  }
+  function emptyState(msg){
+    return `<div class="empty fade">${ART.livre}<b>Bientôt disponible</b>${esc(msg || 'Ce contenu sera ajouté prochainement par Prof. Kamal.')}</div>`;
+  }
+  const pdfOf = v => !v ? null : (typeof v === 'string' && /\.pdf$/i.test(v)) ? v : v.pdf || null;
+  function renderBody(v){
+    if(!v) return emptyState();
+    const pdf = pdfOf(v);
+    if(pdf) return `<div class="pdfview" data-pdf="${esc(pdf)}">
+      <div class="pdf-tools"><button class="btn alt" data-zoom="-1" aria-label="Réduire">−</button>
+      <span class="pdf-info">Chargement…</span><button class="btn alt" data-zoom="1" aria-label="Agrandir">+</button></div>
+      <div class="pdf-pages"></div>
+      <div class="pdf-actions">
+        <button class="btn alt" data-act="open"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg> Ouvrir dans une autre application</button>
+        <button class="btn green" data-act="save"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg> Télécharger le PDF</button>
+      </div>
+      <button class="fs-btn" aria-label="Plein écran" title="Plein écran"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="i-on" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="i-off" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button></div>`;
+    if(typeof v === 'string') return v;
+    return v.html || emptyState();
+  }
+
+  /* ----- Lecteur PDF intégré (lecture, ouverture ailleurs, téléchargement) ----- */
+  let pdfLib = null;
+  function loadPdfLib(){
+    if(pdfLib) return pdfLib;
+    pdfLib = new Promise((ok, ko) => {
+      const s = document.createElement('script'); s.src = 'lib/pdf.min.js';
+      s.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'lib/pdf.worker.min.js'; ok(window.pdfjsLib); };
+      s.onerror = ko; document.head.appendChild(s);
+    });
+    return pdfLib;
+  }
+  async function mountPdf(){
+    const box = app.querySelector('.pdfview'); if(!box) return;
+    const pages = box.querySelector('.pdf-pages'), info = box.querySelector('.pdf-info');
+    const ZOOMS = [1, 1.2, 1.4, 1.6, 1.8, 2];   // 100 % → 200 %, par pas de 20
+    let zi = 0, zoom = 1, doc;
+    const file = box.dataset.pdf;
+    const niceName = () => {
+      const h = document.querySelector('.doc h1'), sub = document.querySelector('.doc-sub');
+      const t = ((h ? h.textContent : 'Document') + ' - ' + (sub ? sub.textContent.split('·')[0] : ''))
+        .normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/°/g,'').replace(/[^A-Za-z0-9 .\-]+/g,' ').replace(/\s+/g,' ').trim();
+      return 'PhysiKa - ' + t + '.pdf';
+    };
+    box.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
+      const name = niceName(), N = window.PhysiKaNative;
+      try{
+        if(b.dataset.act === 'open'){
+          if(N && N.openPdf) N.openPdf(file, name);
+          else window.open(file, '_blank');
+        } else {
+          if(N && N.savePdf) N.savePdf(file, name);
+          else { const l = document.createElement('a'); l.href = file; l.download = name; document.body.appendChild(l); l.click(); l.remove(); }
+        }
+      }catch(e){}
+    });
+    try{
+      const lib = await loadPdfLib();
+      doc = await lib.getDocument({url: box.dataset.pdf}).promise;
+    }catch(e){ info.textContent = 'Document introuvable'; return; }
+    async function draw(){
+      const token = {}; box._t = token; pages.innerHTML = '';
+      info.textContent = `${doc.numPages} page${doc.numPages>1?'s':''} · ${Math.round(zoom*100)} %`;
+      const width = pages.clientWidth * zoom, dpr = Math.min(window.devicePixelRatio || 1, 3);
+      for(let i = 1; i <= doc.numPages; i++){
+        if(box._t !== token) return;
+        const page = await doc.getPage(i);
+        const vp = page.getViewport({scale: width / page.getViewport({scale:1}).width});
+        const c = document.createElement('canvas');
+        c.width = Math.floor(vp.width * dpr); c.height = Math.floor(vp.height * dpr);
+        c.style.width = vp.width + 'px'; c.style.height = vp.height + 'px';
+        pages.appendChild(c);
+        await page.render({canvasContext: c.getContext('2d'), viewport: vp, transform: dpr !== 1 ? [dpr,0,0,dpr,0,0] : null}).promise;
+      }
+    }
+    box.querySelectorAll('[data-zoom]').forEach(b => b.onclick = () => {
+      zi = Math.min(ZOOMS.length - 1, Math.max(0, zi + (+b.dataset.zoom))); zoom = ZOOMS[zi]; draw();
+    });
+    /* Plein écran : le document occupe tout l'écran */
+    const setFs = on => {
+      box.classList.toggle('fs', on); document.body.classList.toggle('reading', on);
+      try{ window.PhysiKaNative && PhysiKaNative.fullscreen(on); }catch(e){}
+      try{
+        if(on && !window.PhysiKaNative && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{});
+        if(!on && document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+      }catch(e){}
+      requestAnimationFrame(draw);
+    };
+    box.querySelector('.fs-btn').onclick = () => {
+      if(box.classList.contains('fs')) history.back();
+      else { history.pushState({fs:1}, ''); setFs(true); }
+    };
+    box._exitFs = () => { if(box.classList.contains('fs')) setFs(false); };
+    draw();
+  }
+  window.addEventListener('popstate', () => { const b = app.querySelector('.pdfview'); if(b && b._exitFs) b._exitFs(); });
+  document.addEventListener('fullscreenchange', () => {
+    const b = app.querySelector('.pdfview.fs');
+    if(b && !document.fullscreenElement && !window.PhysiKaNative) history.back();
+  });
+
+
+  /* ----- QCM en mode jeu ----- */
+  const shuffle = arr => { const a = arr.slice(); for(let i = a.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+  function mention(s, n){
+    const r = s / n;
+    return r === 1 ? ['Parfait !','🏆'] : r >= .8 ? ['Excellent','🌟'] : r >= .6 ? ['Bien','👍'] : r >= .5 ? ['Passable','🙂'] : ['À revoir','📚'];
+  }
+  function startQcm(root, bank, key){
+    let qs, ans, k;
+    const best = () => +(store.get(key) || 0);
+    function intro(){
+      const b = best();
+      root.innerHTML = `<div class="qz qz-intro fade">
+        <div class="qz-badge">🎯</div><h2>Teste tes connaissances</h2>
+        <p>${bank.length} questions · 3 propositions chacune.<br>Choisis une réponse puis glisse ou touche <b>Suivant</b>.<br>Ton score et la correction s'affichent à la fin.</p>
+        ${b ? `<div class="qz-best">Meilleur score : <b>${b}/${bank.length}</b></div>` : ''}
+        <button class="btn qz-go">Commencer</button></div>`;
+      root.querySelector('.qz-go').onclick = play;
+    }
+    function play(){
+      qs = shuffle(bank).map(q => { const idx = q.c.map((_, i) => i), order = q.vf ? idx : shuffle(idx); return {...q, c: order.map(i => q.c[i]), r: order.indexOf(q.r)}; });
+      ans = new Array(qs.length).fill(-1); k = 0; show(1);
+    }
+    function show(dir){
+      const q = qs[k], last = k === qs.length - 1;
+      root.innerHTML = `<div class="qz">
+        <div class="qz-top"><span>Question <b>${k+1}</b>/${qs.length}</span><span class="qz-type">${q.vf ? 'Vrai ou faux' : 'Coche la bonne réponse'}</span></div>
+        <div class="qz-bar"><i style="width:${(k)/qs.length*100}%"></i></div>
+        <div class="qz-card ${dir>0?'in-r':'in-l'}">
+          <div class="qz-q">${q.q}</div>
+          <div class="qz-c">${q.c.map((t,i) => `<button class="qz-opt ${ans[k]===i?'on':''}" data-i="${i}"><span class="l">${'ABC'[i]}</span><span>${t}</span></button>`).join('')}</div>
+        </div>
+        <div class="qz-nav"><button class="btn alt qz-prev" ${k?'':'disabled'}>‹ Précédent</button>
+          <button class="btn qz-next" ${ans[k]<0?'disabled':''}>${last ? 'Terminer ✓' : 'Suivant ›'}</button></div>
+        <div class="qz-hint">Astuce : glisse vers la gauche pour passer à la question suivante</div></div>`;
+      root.querySelectorAll('.qz-opt').forEach(b => b.onclick = () => {
+        ans[k] = +b.dataset.i;
+        root.querySelectorAll('.qz-opt').forEach(o => o.classList.toggle('on', o === b));
+        root.querySelector('.qz-next').disabled = false;
+        if(navigator.vibrate) try{ navigator.vibrate(15); }catch(e){}
+      });
+      root.querySelector('.qz-prev').onclick = prev;
+      root.querySelector('.qz-next').onclick = next;
+      const card = root.querySelector('.qz-card'); let x0 = null, y0 = 0;
+      card.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
+      card.addEventListener('touchend', e => {
+        if(x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+        if(Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx)) return;
+        dx < 0 ? next() : prev();
+      });
+    }
+    function next(){ if(ans[k] < 0) return; if(k < qs.length-1){ k++; show(1); } else score(); window.scrollTo(0, root.offsetTop - 80); }
+    function prev(){ if(k > 0){ k--; show(-1); } }
+    function score(){
+      const s = ans.reduce((a,v,i) => a + (v === qs[i].r ? 1 : 0), 0), n = qs.length, [m, ico] = mention(s, n);
+      if(s > best()) store.set(key, s);
+      const pct = Math.round(s / n * 100);
+      root.innerHTML = `<div class="qz qz-score fade">
+        <div class="qz-ring" style="--p:${pct}"><div><b>${s}</b><span>/${n}</span></div></div>
+        <h2>${ico} ${m}</h2>
+        <p>${s} bonne${s>1?'s':''} réponse${s>1?'s':''} · ${n-s} erreur${n-s>1?'s':''}</p>
+        <div class="qz-nav"><button class="btn green qz-rev">Voir la correction</button><button class="btn alt qz-again">Rejouer</button></div></div>`;
+      root.querySelector('.qz-rev').onclick = review;
+      root.querySelector('.qz-again').onclick = play;
+    }
+    function review(){
+      const s = ans.reduce((a,v,i) => a + (v === qs[i].r ? 1 : 0), 0);
+      root.innerHTML = `<div class="qz-rev-head"><h2>Fiche de correction</h2><span class="qz-pill">${s}/${qs.length}</span></div>` +
+        qs.map((q,i) => { const ok = ans[i] === q.r; return `<div class="qz-item ${ok?'ok':'ko'} fade">
+          <div class="qz-item-h"><span class="qz-mark">${ok?'✓':'✗'}</span>Question ${i+1}</div>
+          <div class="qz-q">${q.q}</div>
+          ${q.c.map((t,j) => `<div class="qz-line ${j===q.r?'good':''} ${j===ans[i]&&!ok?'bad':''}"><span class="l">${'ABC'[j]}</span>${t}${j===q.r?' <b>✓</b>':''}${j===ans[i]&&!ok?' <b>✗ ta réponse</b>':''}</div>`).join('')}
+          ${q.e ? `<div class="qz-exp">💡 ${q.e}</div>` : ''}</div>`; }).join('') +
+        `<div class="qz-nav" style="margin-top:16px"><button class="btn qz-again">Rejouer</button></div>`;
+      root.querySelector('.qz-again').onclick = play;
+      window.scrollTo(0, 0);
+    }
+    intro();
+  }
+
+  /* ===== Outils pour comprendre et réviser (rien n'est enregistré ni envoyé) ===== */
+  const getX = (o, k) => { try{ return o && o[k]; }catch(e){ return undefined; } };
+  const FL = k => typeof FLASH !== 'undefined' ? getX(FLASH, k) : undefined;
+  const MT = k => typeof METHODES !== 'undefined' ? getX(METHODES, k) : undefined;
+  const AD = k => typeof AIDES !== 'undefined' ? getX(AIDES, k) : undefined;
+  const ES = k => typeof ESSENTIEL !== 'undefined' ? getX(ESSENTIEL, k) : undefined;
+  const SM = k => typeof SIMS !== 'undefined' ? getX(SIMS, k) : undefined;
+  /* mini-notation -> HTML : {{a|b}} fraction empilée, x^{n} exposant, u_C indice */
+  function fmt(s){
+    let h = esc(s);
+    const part = '((?:[^{}|]|\\{[^{}]*\\})+)';
+    const fr = new RegExp('\\{\\{' + part + '\\|' + part + '\\}\\}', 'g');
+    for(let i = 0; i < 3; i++) h = h.replace(fr, (m, a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`);
+    h = h.replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>').replace(/_\{([^}]*)\}/g, '<sub>$1</sub>')
+         .replace(/([A-Za-zτλαβΔσρθεμωνφΛ])_([A-Za-z0-9éèÉ]+)/g, '$1<sub>$2</sub>');
+    return h;
+  }
+  const TOOLS = [
+    {id:'revision', title:'Révision express', sub:"10 minutes : l'essentiel, 5 cartes, 5 questions", color:'#0ea5e9', has:k => FL(k) && ES(k),
+     ico:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>'},
+    {id:'flash', title:'Flashcards', sub:'Retourne la carte, vérifie ta mémoire', color:'#d946ef', has:k => FL(k),
+     ico:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>'},
+    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
+     ico:'<svg viewBox="0 0 24 24"><path d="M3 20h18M4 18c3-12 6-12 8-6s5 6 8-6"/></svg>'},
+    {id:'methodes', title:'Fiches méthode', sub:'Comment résoudre chaque type de question', color:'#f97316', has:k => MT(k),
+     ico:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>'}
+  ];
+  const toolsOf = k => TOOLS.filter(t => t.has(k));
+  let examTimer = null;
+  function stopExam(){ if(examTimer){ clearInterval(examTimer.id); examTimer = null; } const b = document.getElementById('examBar'); if(b) b.remove(); document.body.classList.remove('exam-on'); }
+
+  function pageTool(lid, fid, cid, tid){
+    const lv = level(lid), fil = lv && lv.filieres.find(f => f.id === fid), c = fil && findCourse(lv, fil, cid);
+    const k = `${lid}/${fid}/${cid}`, t = TOOLS.find(x => x.id === tid);
+    if(!c || !t || !t.has(k)) return go('#/');
+    const base = `#/l/${lid}/${fid}/c/${cid}`;
+    setCrumbs([['Accueil','#/'],[fil.tag,`#/l/${lid}/${fid}`],[`Leçon ${c.num}`,base],[t.title,'']]);
+    app.innerHTML = courseHead(lv, fil, c) + `<h2 class="sec"><span class="dot" style="background:${t.color}"></span>${esc(t.title)}</h2><div id="tool"></div>`;
+    const root = app.querySelector('#tool');
+    if(tid === 'flash') flashDeck(root, FL(k));
+    else if(tid === 'revision') revision(root, k, base);
+    else if(tid === 'methodes') methodes(root, MT(k));
+    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, rl:simRL}[SM(k)] || simRC)(root);
+  }
+
+  /* ----- Flashcards ----- */
+  function flashDeck(root, cards, done){
+    let queue, known, flipped;
+    function start(){ queue = shuffle(cards.map((_, i) => i)); known = 0; show(); }
+    function show(){
+      if(!queue.length){
+        root.innerHTML = `<div class="qz qz-score fade"><div class="qz-badge">🎉</div><h2>Bravo !</h2><p>Tu as revu les ${cards.length} cartes.</p>
+          <div class="qz-nav">${done ? '<button class="btn fc-next">Continuer ›</button>' : ''}<button class="btn alt fc-again">Recommencer</button></div></div>`;
+        root.querySelector('.fc-again').onclick = start;
+        if(done) root.querySelector('.fc-next').onclick = done;
+        return;
+      }
+      const cd = cards[queue[0]]; flipped = false;
+      root.innerHTML = `<div class="fc-wrap">
+        <div class="qz-top"><span>Cartes maîtrisées : <b>${known}</b>/${cards.length}</span><span class="qz-type">Touche la carte</span></div>
+        <div class="qz-bar"><i style="width:${known/cards.length*100}%"></i></div>
+        <div class="fc" tabindex="0"><div class="fc-in">
+          <div class="fc-face fc-front"><span class="fc-tag">Question</span><div>${fmt(cd.r)}</div><span class="fc-tip">Touche pour voir la réponse</span></div>
+          <div class="fc-face fc-back"><span class="fc-tag">Réponse</span><div>${fmt(cd.v)}</div></div></div></div>
+        <div class="qz-nav fc-btns" hidden><button class="btn alt fc-ko">↻ À revoir</button><button class="btn green fc-ok">✓ Je savais</button></div></div>`;
+      const fc = root.querySelector('.fc');
+      fc.onclick = () => { flipped = !flipped; fc.classList.toggle('on', flipped); root.querySelector('.fc-btns').hidden = false; };
+      root.querySelector('.fc-ok').onclick = () => { queue.shift(); known++; show(); };
+      root.querySelector('.fc-ko').onclick = () => { queue.push(queue.shift()); show(); };
+    }
+    start();
+  }
+
+  /* ----- Révision express : essentiel -> 5 cartes -> 5 questions ----- */
+  function revision(root, k, base){
+    const steps = ["L'essentiel", '5 cartes', '5 questions'];
+    const head = i => `<div class="rx-steps">${steps.map((s, j) => `<span class="${j < i ? 'ok' : j === i ? 'on' : ''}">${j < i ? '✓' : j+1}. ${s}</span>`).join('')}</div>`;
+    function step1(){
+      root.innerHTML = head(0) + `<div class="rx-card fade"><p class="rx-lead">Lis calmement ces 6 points (2 minutes).</p>
+        <ol class="rx-list">${ES(k).map(x => `<li>${fmt(x)}</li>`).join('')}</ol>
+        <div class="qz-nav"><button class="btn alt" data-go="${base}/s/resume">Ouvrir le résumé</button><button class="btn rx-go">J'ai lu ›</button></div></div>`;
+      root.querySelector('.rx-go').onclick = step2;
+    }
+    function step2(){
+      const box = document.createElement('div');
+      root.innerHTML = head(1); root.appendChild(box);
+      flashDeck(box, shuffle(FL(k)).slice(0, 5), step3);
+      window.scrollTo(0, 0);
+    }
+    function step3(){
+      const bank = (typeof QCM !== 'undefined' && QCM[k]) || [];
+      if(!bank.length) return end(0, 0);
+      const qs = shuffle(bank).slice(0, 5).map(q => { const idx = q.c.map((_, i) => i), order = q.vf ? idx : shuffle(idx); return {...q, c: order.map(i => q.c[i]), r: order.indexOf(q.r)}; });
+      let i = 0, s = 0;
+      function q1(){
+        const q = qs[i];
+        root.innerHTML = head(2) + `<div class="qz"><div class="qz-top"><span>Question <b>${i+1}</b>/${qs.length}</span></div>
+          <div class="qz-card in-r"><div class="qz-q">${q.q}</div>
+          <div class="qz-c">${q.c.map((t, j) => `<button class="qz-opt" data-i="${j}"><span class="l">${'ABC'[j]}</span><span>${t}</span></button>`).join('')}</div>
+          <div class="rx-fb"></div></div></div>`;
+        root.querySelectorAll('.qz-opt').forEach(b => b.onclick = () => {
+          const a = +b.dataset.i, ok = a === q.r; if(ok) s++;
+          root.querySelectorAll('.qz-opt').forEach((o, j) => { o.disabled = true; o.classList.toggle('good', j === q.r); o.classList.toggle('bad', j === a && !ok); });
+          root.querySelector('.rx-fb').innerHTML = `<div class="qz-exp">${ok ? '✓ Juste. ' : '✗ La bonne réponse est ' + 'ABC'[q.r] + '. '}${q.e || ''}</div>
+            <div class="qz-nav"><button class="btn rx-n">${i < qs.length-1 ? 'Suivante ›' : 'Terminer ✓'}</button></div>`;
+          root.querySelector('.rx-n').onclick = () => { i++; i < qs.length ? q1() : end(s, qs.length); };
+        });
+      }
+      q1();
+    }
+    function end(s, n){
+      root.innerHTML = head(3) + `<div class="qz qz-score fade"><div class="qz-badge">${!n || s/n >= .8 ? '🌟' : s/n >= .6 ? '👍' : '📚'}</div>
+        <h2>Révision terminée</h2><p>${n ? `${s}/${n} bonnes réponses. ` : ''}${n && s < n ? 'Relis la fiche méthode des questions ratées, puis recommence demain.' : 'Très bien ! Passe à une série pour t\'entraîner.'}</p>
+        <div class="qz-nav"><button class="btn alt rx-again">Refaire</button><button class="btn" data-go="${base}/x/methodes">Fiches méthode</button></div></div>`;
+      root.querySelector('.rx-again').onclick = step1;
+      window.scrollTo(0, 0);
+    }
+    step1();
+  }
+
+  /* ----- Fiches méthode ----- */
+  function methodes(root, list, open){
+    root.innerHTML = `<p class="rx-lead">Pour chaque type de question : quand l'utiliser, les étapes, un exemple et le piège à éviter.</p>` +
+      list.map(m => `<details class="mt fade" id="m-${m.id}" ${open === m.id ? 'open' : ''}><summary><span>${fmt(m.titre)}</span></summary>
+        <div class="mt-b"><div class="mt-q"><b>Quand ?</b> ${fmt(m.quand)}</div>
+        <ol>${m.etapes.map(e => `<li>${fmt(e)}</li>`).join('')}</ol>
+        <div class="mt-ex"><b>Exemple :</b> ${fmt(m.exemple)}</div>
+        <div class="mt-p"><b>⚠ Piège :</b> ${fmt(m.piege)}</div>
+        ${m.ex ? `<div class="mt-s"><b>S'entraîner :</b> ${esc(m.ex)}</div>` : ''}</div></details>`).join('');
+    if(open){ const d = root.querySelector('#m-' + open); if(d) setTimeout(() => d.scrollIntoView({block:'start'}), 50); }
+  }
+
+  /* ----- Simulation du dipôle RC ----- */
+  function simRC(root){
+    const RS = [], CS = [1,2.2,4.7,10,22,47,100,220,470,1000].map(v => v*1e-6);
+    for(const d of [100,1000,10000]) for(const m of [1,1.5,2.2,3.3,4.7,6.8]) RS.push(m*d);
+    RS.push(100000);
+    const near = (L, v) => L.findIndex(x => Math.abs(x - v) < v*1e-6);
+    const st = {mode:'charge', r:near(RS, 1000), c:near(CS, 10e-6), E:6, T:0, t:0, tan:true, ref:null};
+    const R = () => RS[st.r], C = () => CS[st.c], tau = () => R()*C();
+    const nice = x => { const p = Math.pow(10, Math.floor(Math.log10(x))), m = x/p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; };
+    const si = (v, u) => { const a = Math.abs(v); if(a === 0) return '0 ' + u;
+      const P = [[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n']]; let [f, p] = P.find(x => a >= x[0]*0.9995) || P[P.length-1];
+      const n = v/f, s = Math.abs(n) >= 100 ? n.toFixed(0) : Math.abs(n) >= 10 ? n.toFixed(1) : n.toFixed(2);
+      return s.replace('.', ',') + ' ' + p + u; };
+    st.T = nice(6*tau());
+    const uc = (t, E = st.E, ta = tau()) => st.mode === 'charge' ? E*(1 - Math.exp(-t/ta)) : E*Math.exp(-t/ta);
+    const ii = (t, E = st.E, r = R(), ta = tau()) => (st.mode === 'charge' ? 1 : -1) * E/r*Math.exp(-t/ta);
+    const DEF = [
+      {q:'Règle R et C pour obtenir τ = 10 ms.', ok:() => Math.abs(tau() - 0.010) < 0.0005},
+      {q:'Mode charge : place le curseur à la date où u_C = 0,63·E.', ok:() => st.mode === 'charge' && Math.abs(st.t - tau()) <= 0.03*tau()},
+      {q:"Obtiens une énergie finale E_e = 5,0 mJ (mode charge).", ok:() => st.mode === 'charge' && Math.abs(0.5*C()*st.E*st.E - 5e-3) < 2.5e-4},
+      {q:'Mode décharge : place le curseur là où il reste 37 % de E.', ok:() => st.mode === 'decharge' && Math.abs(st.t - tau()) <= 0.03*tau()}
+    ];
+    root.innerHTML = `<div class="sim fade">
+      <div class="seg sim-mode"><button data-m="charge" class="on">Charge</button><button data-m="decharge">Décharge</button></div>
+      <div class="sim-ctl">
+        <label>R = <b id="vR"></b><input type="range" id="sR" min="0" max="${RS.length-1}" step="1" value="${st.r}"></label>
+        <label>C = <b id="vC"></b><input type="range" id="sC" min="0" max="${CS.length-1}" step="1" value="${st.c}"></label>
+        <label>E = <b id="vE"></b><input type="range" id="sE" min="1" max="12" step="0.5" value="${st.E}"></label>
+      </div>
+      <div class="sim-out"><div>τ = RC<br><b id="oT"></b></div><div>I<sub>0</sub> = E/R<br><b id="oI"></b></div><div>E<sub>e</sub> finale<br><b id="oE"></b></div></div>
+      <div class="sim-g"><div class="sim-gt">u<sub>C</sub>(t) <span class="lg-r">— référence</span></div><svg id="gU" viewBox="0 0 600 250"></svg></div>
+      <div class="sim-g"><div class="sim-gt">i(t)</div><svg id="gI" viewBox="0 0 600 190"></svg></div>
+      <label class="sim-cur">Curseur : t = <b id="vt"></b><input type="range" id="st" min="0" max="1000" step="1" value="0"></label>
+      <div class="sim-read" id="rd"></div>
+      <div class="sim-btns"><button class="btn alt" id="bFit">Ajuster l'échelle</button><button class="btn alt" id="bRef">Garder comme référence</button><button class="btn alt" id="bTan">Tangente : oui</button></div>
+      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
+      <p class="sim-note">Observe : R ou C plus grand → charge plus lente (τ augmente) ; E plus grand → même τ mais tension finale et énergie plus grandes.</p></div>`;
+    const $ = id => root.querySelector('#' + id);
+    function plot(svg, H, ymin, ymax, fn, refFn, ylab, marks){
+      const W = 600, L = 46, B = H - 26, Tp = 10, Rr = 590, sx = t => L + t/st.T*(Rr - L), sy = y => B - (y - ymin)/(ymax - ymin)*(B - Tp);
+      let g = '';
+      for(let i = 0; i <= 10; i++){ const x = L + i*(Rr-L)/10; g += `<line x1="${x}" y1="${Tp}" x2="${x}" y2="${B}" class="gl${i%5?'':' gm'}"/>`; }
+      for(let i = 0; i <= 8; i++){ const y = Tp + i*(B-Tp)/8; g += `<line x1="${L}" y1="${y}" x2="${Rr}" y2="${y}" class="gl${i%4?'':' gm'}"/>`; }
+      if(ymin < 0) g += `<line x1="${L}" y1="${sy(0)}" x2="${Rr}" y2="${sy(0)}" class="ax"/>`;
+      g += `<line x1="${L}" y1="${B}" x2="${Rr}" y2="${B}" class="ax"/><line x1="${L}" y1="${Tp}" x2="${L}" y2="${B}" class="ax"/>`;
+      for(let i = 0; i <= 10; i += 2) g += `<text x="${L + i*(Rr-L)/10}" y="${H-8}" class="tk" text-anchor="${i === 10 ? 'end' : i ? 'middle' : 'start'}">${si(st.T*i/10, 's').replace(' ', ' ')}</text>`;
+      g += `<text x="${L-6}" y="${sy(ymax)+4}" class="tk" text-anchor="end">${si(ymax, ylab)}</text><text x="${L-6}" y="${sy(ymin)+4}" class="tk" text-anchor="end">${si(ymin, ylab)}</text>`;
+      const path = f => { let d = ''; for(let k = 0; k <= 300; k++){ const t = st.T*k/300, y = Math.max(ymin, Math.min(ymax, f(t))); d += (k ? 'L' : 'M') + sx(t).toFixed(1) + ' ' + sy(y).toFixed(1); } return d; };
+      if(refFn) g += `<path d="${path(refFn)}" class="cv-ref"/>`;
+      g += marks(sx, sy, L, Rr, Tp, B);
+      g += `<path d="${path(fn)}" class="cv"/>`;
+      const xc = sx(st.t); g += `<line x1="${xc}" y1="${Tp}" x2="${xc}" y2="${B}" class="cur"/><circle cx="${xc}" cy="${sy(Math.max(ymin, Math.min(ymax, fn(st.t))))}" r="5" class="dot"/>`;
+      svg.innerHTML = g;
+    }
+    function draw(){
+      const E = st.E, ta = tau(), I0 = E/R();
+      $('vR').textContent = si(R(), 'Ω'); $('vC').textContent = si(C(), 'F'); $('vE').textContent = String(E).replace('.', ',') + ' V';
+      $('oT').textContent = si(ta, 's'); $('oI').textContent = si(I0, 'A'); $('oE').textContent = si(0.5*C()*E*E, 'J');
+      $('vt').textContent = si(st.t, 's');
+      const ref = st.ref, refU = ref && ref.mode === st.mode ? (t => uc(t, ref.E, ref.tau)) : null, refI = ref && ref.mode === st.mode ? (t => ii(t, ref.E, ref.R, ref.tau)) : null;
+      root.querySelector('.lg-r').style.visibility = refU ? 'visible' : 'hidden';
+      plot($('gU'), 250, 0, 12, t => uc(t), refU, 'V', (sx, sy, L, Rr, Tp, B) => {
+        let m = ''; const lvl = st.mode === 'charge' ? 0.63*E : 0.37*E;
+        if(ta <= st.T){
+          m += `<line x1="${L}" y1="${sy(lvl)}" x2="${sx(ta)}" y2="${sy(lvl)}" class="mk"/><line x1="${sx(ta)}" y1="${sy(lvl)}" x2="${sx(ta)}" y2="${B}" class="mk"/>`;
+          m += `<text x="${sx(ta)+4}" y="${B-6}" class="mkt">τ</text><text x="${L+4}" y="${sy(lvl)-4}" class="mkt">${st.mode === 'charge' ? '63 %' : '37 %'}</text>`;
+        }
+        m += `<line x1="${L}" y1="${sy(E)}" x2="${Rr}" y2="${sy(E)}" class="mk2"/><text x="${Rr-4}" y="${sy(E)-4}" class="mkt" text-anchor="end">E</text>`;
+        if(st.tan){ const y0 = st.mode === 'charge' ? 0 : E, y1 = st.mode === 'charge' ? E : 0, tt = Math.min(ta, st.T), yy = y0 + (y1 - y0)*tt/ta;
+          m += `<line x1="${sx(0)}" y1="${sy(y0)}" x2="${sx(tt)}" y2="${sy(yy)}" class="tan"/>`; }
+        return m;
+      });
+      const imax = Math.max(I0, ref ? ref.E/ref.R : 0) * 1.1;
+      plot($('gI'), 190, st.mode === 'charge' ? 0 : -imax, st.mode === 'charge' ? imax : 0, t => ii(t), refI, 'A', () => '');
+      const u = uc(st.t), i = ii(st.t);
+      $('rd').innerHTML = `<span>u<sub>C</sub> = <b>${si(u, 'V')}</b></span><span>u<sub>R</sub> = <b>${si(R()*i, 'V')}</b></span><span>i = <b>${si(i, 'A')}</b></span><span>E<sub>e</sub> = <b>${si(0.5*C()*u*u, 'J')}</b></span><span>t/τ = <b>${(st.t/ta).toFixed(2).replace('.', ',')}</b></span>`;
+      DEF.forEach((d, k) => root.querySelector('#d' + k).classList.toggle('ok', d.ok()));
+    }
+    const setT = () => { st.t = +$('st').value/1000*st.T; };
+    $('sR').oninput = e => { st.r = +e.target.value; draw(); };
+    $('sC').oninput = e => { st.c = +e.target.value; draw(); };
+    $('sE').oninput = e => { st.E = +e.target.value; draw(); };
+    $('st').oninput = () => { setT(); draw(); };
+    $('bFit').onclick = () => { st.T = nice(6*tau()); setT(); draw(); };
+    $('bRef').onclick = () => { st.ref = {mode:st.mode, E:st.E, R:R(), tau:tau()}; draw(); };
+    $('bTan').onclick = e => { st.tan = !st.tan; e.target.textContent = 'Tangente : ' + (st.tan ? 'oui' : 'non'); draw(); };
+    root.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { st.mode = b.dataset.m; root.querySelectorAll('[data-m]').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+    draw();
+  }
+
+  /* ----- Simulation : dipôle RL (établissement et rupture du courant) ----- */
+  function simRL(root){
+    const RS = [10,15,22,33,47,68,100,150,220,330,470,680,1000], LS = [0.01,0.02,0.05,0.1,0.2,0.3,0.5,0.8,1];
+    const near = (A, v) => A.findIndex(x => Math.abs(x - v) < v*1e-6);
+    const st = {mode:'etab', r:near(RS, 47), l:near(LS, 0.5), rb:10, E:6, T:0, t:0, tan:true, ref:null};
+    const R = () => RS[st.r], Lh = () => LS[st.l], RT = () => R() + st.rb, tau = () => Lh()/RT(), I0 = () => st.E/RT();
+    const nice = x => { const p = Math.pow(10, Math.floor(Math.log10(x))), m = x/p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; };
+    const si = (v, u) => { const a = Math.abs(v); if(a === 0) return '0 ' + u;
+      const P = [[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n']]; let [f, p] = P.find(x => a >= x[0]*0.9995) || P[P.length-1];
+      const n = v/f, s = Math.abs(n) >= 100 ? n.toFixed(0) : Math.abs(n) >= 10 ? n.toFixed(1) : n.toFixed(2);
+      return s.replace('.', ',') + ' ' + p + u; };
+    st.T = nice(6*tau());
+    const ii = (t, I = I0(), ta = tau()) => st.mode === 'etab' ? I*(1 - Math.exp(-t/ta)) : I*Math.exp(-t/ta);
+    const ul = (t, I = I0(), ta = tau(), r = R(), rb = st.rb) => st.mode === 'etab' ? rb*I + r*I*Math.exp(-t/ta) : -r*I*Math.exp(-t/ta);
+    const DEF = [
+      {q:'Règle R, L et r pour obtenir τ = 5 ms.', ok:() => Math.abs(tau() - 0.005) < 0.00025},
+      {q:'Établissement : place le curseur à la date où i = 0,63·I_0.', ok:() => st.mode === 'etab' && Math.abs(st.t - tau()) <= 0.03*tau()},
+      {q:'Obtiens une énergie E_m = 10 mJ en régime permanent.', ok:() => Math.abs(0.5*Lh()*I0()*I0() - 0.010) < 0.0005},
+      {q:'Rupture : place le curseur là où il reste 37 % de I_0.', ok:() => st.mode === 'rupt' && Math.abs(st.t - tau()) <= 0.03*tau()}
+    ];
+    root.innerHTML = `<div class="sim fade">
+      <div class="seg sim-mode"><button data-m="etab" class="on">Établissement</button><button data-m="rupt">Rupture</button></div>
+      <div class="sim-ctl">
+        <label>R = <b id="vR"></b><input type="range" id="sR" min="0" max="${RS.length-1}" step="1" value="${st.r}"></label>
+        <label>L = <b id="vL"></b><input type="range" id="sL" min="0" max="${LS.length-1}" step="1" value="${st.l}"></label>
+        <label>r = <b id="vr"></b><input type="range" id="sr" min="0" max="50" step="1" value="${st.rb}"></label>
+        <label>E = <b id="vE"></b><input type="range" id="sE" min="1" max="12" step="0.5" value="${st.E}"></label>
+      </div>
+      <div class="sim-out"><div>τ = L/(R + r)<br><b id="oT"></b></div><div>I<sub>0</sub> = E/(R + r)<br><b id="oI"></b></div><div>E<sub>m</sub> = ½LI<sub>0</sub>²<br><b id="oE"></b></div></div>
+      <div class="sim-g"><div class="sim-gt">i(t) <span class="lg-r">— référence</span></div><svg id="gU" viewBox="0 0 600 250"></svg></div>
+      <div class="sim-g"><div class="sim-gt">u<sub>L</sub>(t)</div><svg id="gI" viewBox="0 0 600 190"></svg></div>
+      <label class="sim-cur">Curseur : t = <b id="vt"></b><input type="range" id="st" min="0" max="1000" step="1" value="0"></label>
+      <div class="sim-read" id="rd"></div>
+      <div class="sim-btns"><button class="btn alt" id="bFit">Ajuster l'échelle</button><button class="btn alt" id="bRef">Garder comme référence</button><button class="btn alt" id="bTan">Tangente : oui</button></div>
+      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
+      <p class="sim-note">Observe : L plus grande → établissement plus lent, même I<sub>0</sub> ; R plus grande → τ et I<sub>0</sub> plus petits. À la rupture, u<sub>L</sub> change brusquement de signe alors que i reste continue.</p></div>`;
+    const $ = id => root.querySelector('#' + id);
+    function plot(svg, H, ymin, ymax, fn, refFn, ylab, marks){
+      const W = 600, L = 46, B = H - 26, Tp = 10, Rr = 590, sx = t => L + t/st.T*(Rr - L), sy = y => B - (y - ymin)/(ymax - ymin)*(B - Tp);
+      let g = '';
+      for(let i = 0; i <= 10; i++){ const x = L + i*(Rr-L)/10; g += `<line x1="${x}" y1="${Tp}" x2="${x}" y2="${B}" class="gl${i%5?'':' gm'}"/>`; }
+      for(let i = 0; i <= 8; i++){ const y = Tp + i*(B-Tp)/8; g += `<line x1="${L}" y1="${y}" x2="${Rr}" y2="${y}" class="gl${i%4?'':' gm'}"/>`; }
+      if(ymin < 0) g += `<line x1="${L}" y1="${sy(0)}" x2="${Rr}" y2="${sy(0)}" class="ax"/>`;
+      g += `<line x1="${L}" y1="${B}" x2="${Rr}" y2="${B}" class="ax"/><line x1="${L}" y1="${Tp}" x2="${L}" y2="${B}" class="ax"/>`;
+      for(let i = 0; i <= 10; i += 2) g += `<text x="${L + i*(Rr-L)/10}" y="${H-8}" class="tk" text-anchor="${i === 10 ? 'end' : i ? 'middle' : 'start'}">${si(st.T*i/10, 's').replace(' ', ' ')}</text>`;
+      g += `<text x="${L-6}" y="${sy(ymax)+4}" class="tk" text-anchor="end">${si(ymax, ylab)}</text><text x="${L-6}" y="${sy(ymin)+4}" class="tk" text-anchor="end">${si(ymin, ylab)}</text>`;
+      const path = f => { let d = ''; for(let k = 0; k <= 300; k++){ const t = st.T*k/300, y = Math.max(ymin, Math.min(ymax, f(t))); d += (k ? 'L' : 'M') + sx(t).toFixed(1) + ' ' + sy(y).toFixed(1); } return d; };
+      if(refFn) g += `<path d="${path(refFn)}" class="cv-ref"/>`;
+      g += marks(sx, sy, L, Rr, Tp, B);
+      g += `<path d="${path(fn)}" class="cv"/>`;
+      const xc = sx(st.t); g += `<line x1="${xc}" y1="${Tp}" x2="${xc}" y2="${B}" class="cur"/><circle cx="${xc}" cy="${sy(Math.max(ymin, Math.min(ymax, fn(st.t))))}" r="5" class="dot"/>`;
+      svg.innerHTML = g;
+    }
+    function draw(){
+      const E = st.E, ta = tau(), I = I0();
+      $('vR').textContent = si(R(), 'Ω'); $('vL').textContent = si(Lh(), 'H'); $('vr').textContent = st.rb + ' Ω'; $('vE').textContent = String(E).replace('.', ',') + ' V';
+      $('oT').textContent = si(ta, 's'); $('oI').textContent = si(I, 'A'); $('oE').textContent = si(0.5*Lh()*I*I, 'J');
+      $('vt').textContent = si(st.t, 's');
+      const ref = st.ref && st.ref.mode === st.mode ? st.ref : null;
+      root.querySelector('.lg-r').style.visibility = ref ? 'visible' : 'hidden';
+      const imax = Math.max(I, ref ? ref.I : 0)*1.15;
+      plot($('gU'), 250, 0, imax, t => ii(t), ref ? (t => ii(t, ref.I, ref.tau)) : null, 'A', (sx, sy, L, Rr, Tp, B) => {
+        let m = ''; const lvl = st.mode === 'etab' ? 0.63*I : 0.37*I;
+        if(ta <= st.T){
+          m += `<line x1="${L}" y1="${sy(lvl)}" x2="${sx(ta)}" y2="${sy(lvl)}" class="mk"/><line x1="${sx(ta)}" y1="${sy(lvl)}" x2="${sx(ta)}" y2="${B}" class="mk"/>`;
+          m += `<text x="${sx(ta)+4}" y="${B-6}" class="mkt">τ</text><text x="${L+4}" y="${sy(lvl)-4}" class="mkt">${st.mode === 'etab' ? '63 %' : '37 %'}</text>`;
+        }
+        m += `<line x1="${L}" y1="${sy(I)}" x2="${Rr}" y2="${sy(I)}" class="mk2"/><text x="${Rr-4}" y="${sy(I)-4}" class="mkt" text-anchor="end">I₀</text>`;
+        if(st.tan){ const y0 = st.mode === 'etab' ? 0 : I, y1 = st.mode === 'etab' ? I : 0, tt = Math.min(ta, st.T), yy = y0 + (y1 - y0)*tt/ta;
+          m += `<line x1="${sx(0)}" y1="${sy(y0)}" x2="${sx(tt)}" y2="${sy(yy)}" class="tan"/>`; }
+        return m;
+      });
+      const umin = st.mode === 'etab' ? 0 : -R()*I*1.1, umax = st.mode === 'etab' ? E*1.1 : 0;
+      plot($('gI'), 190, umin, umax, t => ul(t), null, 'V', (sx, sy, L, Rr) => st.mode === 'etab' ? `<line x1="${L}" y1="${sy(st.rb*I)}" x2="${Rr}" y2="${sy(st.rb*I)}" class="mk2"/><text x="${Rr-4}" y="${sy(st.rb*I)-4}" class="mkt" text-anchor="end">r·I₀</text>` : '');
+      const i = ii(st.t), u = ul(st.t);
+      $('rd').innerHTML = `<span>i = <b>${si(i, 'A')}</b></span><span>u<sub>R</sub> = <b>${si(R()*i, 'V')}</b></span><span>u<sub>L</sub> = <b>${si(u, 'V')}</b></span><span>E<sub>m</sub> = <b>${si(0.5*Lh()*i*i, 'J')}</b></span><span>t/τ = <b>${(st.t/ta).toFixed(2).replace('.', ',')}</b></span>`;
+      DEF.forEach((d, k) => root.querySelector('#d' + k).classList.toggle('ok', d.ok()));
+    }
+    const setT = () => { st.t = +$('st').value/1000*st.T; };
+    $('sR').oninput = e => { st.r = +e.target.value; draw(); };
+    $('sL').oninput = e => { st.l = +e.target.value; draw(); };
+    $('sr').oninput = e => { st.rb = +e.target.value; draw(); };
+    $('sE').oninput = e => { st.E = +e.target.value; draw(); };
+    $('st').oninput = () => { setT(); draw(); };
+    $('bFit').onclick = () => { st.T = nice(6*tau()); setT(); draw(); };
+    $('bRef').onclick = () => { st.ref = {mode:st.mode, I:I0(), tau:tau()}; draw(); };
+    $('bTan').onclick = e => { st.tan = !st.tan; e.target.textContent = 'Tangente : ' + (st.tan ? 'oui' : 'non'); draw(); };
+    root.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { st.mode = b.dataset.m; root.querySelectorAll('[data-m]').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+    draw();
+  }
+
+  /* ----- Simulation : cellule conductimétrique (conductance, conductivité, loi de Kohlrausch) ----- */
+  function simCond(root){
+    const LAM = {'H₃O⁺':35.0, 'HO⁻':19.9, 'Na⁺':5.01, 'K⁺':7.35, 'Ca²⁺':11.9, 'Mg²⁺':10.6, 'Cl⁻':7.63, 'NO₃⁻':7.14, 'SO₄²⁻':16.0};
+    const SOL = [
+      {n:'Chlorure de sodium NaCl', ions:[['Na⁺',1],['Cl⁻',1]]},
+      {n:'Chlorure de potassium KCl', ions:[['K⁺',1],['Cl⁻',1]]},
+      {n:'Acide chlorhydrique (H₃O⁺ + Cl⁻)', ions:[['H₃O⁺',1],['Cl⁻',1]]},
+      {n:'Hydroxyde de sodium (Na⁺ + HO⁻)', ions:[['Na⁺',1],['HO⁻',1]]},
+      {n:'Nitrate de potassium KNO₃', ions:[['K⁺',1],['NO₃⁻',1]]},
+      {n:'Chlorure de calcium CaCl₂', ions:[['Ca²⁺',1],['Cl⁻',2]]},
+      {n:'Chlorure de magnésium MgCl₂', ions:[['Mg²⁺',1],['Cl⁻',2]]},
+      {n:'Sulfate de sodium Na₂SO₄', ions:[['Na⁺',2],['SO₄²⁻',1]]}
+    ];
+    const CS = [0.5,1,1.5,2,2.5,3,4,5,6,8,10];           // mmol·L⁻¹ (= mol·m⁻³)
+    const SS = [0.5,1,1.5,2,2.5,3,4];                    // cm²
+    const LS = [0.5,0.8,1,1.2,1.5,2,2.5,3];              // cm
+    const st = {s:0, c:3, S:1, L:2, U:1.0};
+    const num = (v, d) => v.toFixed(d).replace('.', ',');
+    const sig3 = v => { const a = Math.abs(v); return a >= 100 ? num(v, 0) : a >= 10 ? num(v, 1) : a >= 1 ? num(v, 2) : num(v, 3); };
+    const sciS = v => { if(!v) return '0'; const e = Math.floor(Math.log10(Math.abs(v))), m = v/Math.pow(10, e);
+      return e >= -1 && e <= 1 ? sig3(v) : `${num(m, 2)}×10<sup>${String(e).replace('-', '−')}</sup>`; };
+    const DEF = [
+      {q:'Règle la cellule pour obtenir k = {{S|L}} = 1,0 cm.', ok:() => Math.abs(SS[st.S]/LS[st.L] - 1) < 0.01},
+      {q:'Avec une solution de KCl, obtiens G = 1,0 mS (à 2 % près).', ok:() => st.s === 1 && Math.abs(calc().G*1e3 - 1.0) <= 0.02},
+      {q:'À C = 2,0 mmol·L^{−1}, choisis la solution la plus conductrice.', ok:() => CS[st.c] === 2 && st.s === 2},
+      {q:'Obtiens σ = 0,100 S·m^{−1} (à 2 % près) avec une solution de ton choix.', ok:() => Math.abs(calc().sigma - 0.100) <= 0.002}
+    ];
+    function calc(s = st.s, cmm = CS[st.c]){
+      const parts = SOL[s].ions.map(([ion, nu]) => ({ion, nu, conc: nu*cmm, lam: LAM[ion], contrib: LAM[ion]*1e-3*nu*cmm}));
+      const sigma = parts.reduce((a, p) => a + p.contrib, 0);           // S·m⁻¹
+      const k = SS[st.S]*1e-4/(LS[st.L]*1e-2);                          // m
+      const G = sigma*k;                                                // S
+      return {parts, sigma, k, G, I: G*st.U};
+    }
+    root.innerHTML = `<div class="sim fade">
+      <div class="sim-ctl">
+        <label>Solution<select id="sS">${SOL.map((x, i) => `<option value="${i}">${x.n}</option>`).join('')}</select></label>
+        <label>C = <b id="vC"></b><input type="range" id="sC" min="0" max="${CS.length-1}" step="1" value="${st.c}"></label>
+        <label>S = <b id="vS"></b><input type="range" id="sSs" min="0" max="${SS.length-1}" step="1" value="${st.S}"></label>
+        <label>L = <b id="vL"></b><input type="range" id="sL" min="0" max="${LS.length-1}" step="1" value="${st.L}"></label>
+      </div>
+      <div class="cell-wrap"><svg id="cell" viewBox="0 0 300 170"></svg></div>
+      <div class="sim-out"><div>k = S/L<br><b id="oK"></b></div><div>σ<br><b id="oS"></b></div><div>G = σ·k<br><b id="oG"></b></div></div>
+      <div class="sim-g"><div class="sim-gt">σ = Σ λ<sub>i</sub>·[X<sub>i</sub>] : contribution de chaque ion</div><div id="bars" class="bars"></div></div>
+      <div class="sim-g"><div class="sim-gt">Courbe d'étalonnage G = f(C) (même cellule, 25 °C)</div><svg id="gG" viewBox="0 0 600 230"></svg></div>
+      <div class="sim-read" id="rd"></div>
+      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
+      <p class="sim-note">Observe : σ ne dépend que de la solution (nature et concentration des ions, température) ; G dépend aussi de la cellule (G = σ·{{S|L}}). Attention aux unités : [X] en mol·m<sup>−3</sup> et λ en S·m<sup>2</sup>·mol<sup>−1</sup>.</p></div>`.replace('{{S|L}}', '<span class="fr"><span>S</span><span>L</span></span>');
+    const $ = id => root.querySelector('#' + id);
+    function drawCell(r){
+      const S = SS[st.S], L = LS[st.L], hI = 14 + S*19, gap = 24 + L*34, cx = 150, x1 = cx - gap/2, x2 = cx + gap/2, surf = 64, bot = surf + hI, top = bot - 96;
+      const nI = Math.min(40, Math.round(r.sigma*90) + 3);
+      let dots = '';
+      for(let i = 0; i < nI; i++){ const x = 40 + ((i*73) % 220), y = 72 + ((i*37) % 78); dots += `<circle cx="${x}" cy="${y}" r="2.6" class="${i % 2 ? 'an' : 'ca'}"/>`; }
+      $('cell').innerHTML = `<path d="M30 52 V150 a8 8 0 0 0 8 8 H262 a8 8 0 0 0 8 -8 V52" class="bk"/><rect x="31" y="${surf}" width="238" height="93" rx="6" class="liq"/>${dots}
+        <rect x="${x1-5}" y="${top}" width="5" height="${surf-top}" class="pl"/><rect x="${x2}" y="${top}" width="5" height="${surf-top}" class="pl"/>
+        <rect x="${x1-5}" y="${surf}" width="5" height="${hI}" class="pli"/><rect x="${x2}" y="${surf}" width="5" height="${hI}" class="pli"/>
+        <path d="M${x1-2.5} ${top} V20 H${cx-16} M${x2+2.5} ${top} V20 H${cx+16}" class="wr"/>
+        <circle cx="${cx}" cy="20" r="14" class="gbf"/><path d="M${cx-8} 20 q4 -8 8 0 t8 0" class="wr"/>
+        <text x="${cx+20}" y="9" class="tk">GBF : U = 1,00 V</text>
+        <path d="M${x1} ${bot+6} H${x2}" class="dim"/><text x="${cx}" y="${Math.min(bot+18, 154)}" class="tk" text-anchor="middle">L = ${num(L, 1)} cm</text>
+        <text x="${x1-10}" y="${surf + hI/2}" class="tk" text-anchor="end">S = ${num(S, 1)} cm²</text>`;
+    }
+    function draw(){
+      const r = calc(), sol = SOL[st.s];
+      $('vC').innerHTML = `${num(CS[st.c], 1)} mmol·L<sup>−1</sup> = ${num(CS[st.c], 1)} mol·m<sup>−3</sup>`;
+      $('vS').innerHTML = `${num(SS[st.S], 1)} cm²`; $('vL').innerHTML = `${num(LS[st.L], 1)} cm`;
+      $('oK').innerHTML = `${sciS(r.k)} m`; $('oS').innerHTML = `${sciS(r.sigma)} S·m<sup>−1</sup>`; $('oG').innerHTML = `${sig3(r.G*1e3)} mS`;
+      const max = Math.max(...r.parts.map(p => p.contrib));
+      $('bars').innerHTML = r.parts.map(p => `<div class="bar"><span class="bl">${p.ion}</span><span class="bt"><i style="width:${p.contrib/r.sigma*100}%"></i></span>
+        <span class="bv">λ = ${num(p.lam, 2)} mS·m<sup>2</sup>·mol<sup>−1</sup> ; [${p.ion}] = ${num(p.conc, 1)} mol·m<sup>−3</sup> → λ·[${p.ion}] = ${sciS(p.contrib)} S·m<sup>−1</sup> (${Math.round(p.contrib/r.sigma*100)} %)</span></div>`).join('');
+      drawCell(r);
+      // étalonnage
+      const H = 230, L0 = 52, B = H - 28, T = 12, R0 = 590, Cmax = 10, gTop = calc(st.s, Cmax).G*1e3, stp = (v => { const p = Math.pow(10, Math.floor(Math.log10(v))), m = v/p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10)*p; })(gTop/5), Gmax = stp*5;
+      const sx = c => L0 + c/Cmax*(R0 - L0), sy = g => B - g/Gmax*(B - T);
+      let g = '';
+      for(let i = 0; i <= 10; i++){ const x = sx(i); g += `<line x1="${x}" y1="${T}" x2="${x}" y2="${B}" class="gl${i%5?'':' gm'}"/><text x="${x}" y="${H-12}" class="tk" text-anchor="middle">${i}</text>`; }
+      for(let j = 0; j <= 5; j++){ const v = Gmax*j/5, y = sy(v); g += `<line x1="${L0}" y1="${y}" x2="${R0}" y2="${y}" class="gl gm"/><text x="${L0-6}" y="${y+4}" class="tk" text-anchor="end">${String(+v.toFixed(Math.max(0, -Math.floor(Math.log10(stp)) + (stp/Math.pow(10, Math.floor(Math.log10(stp))) === 2.5 ? 1 : 0)))).replace('.', ',')}</text>`; }
+      g += `<line x1="${L0}" y1="${B}" x2="${R0}" y2="${B}" class="ax"/><line x1="${L0}" y1="${T}" x2="${L0}" y2="${B}" class="ax"/>`;
+      g += `<text x="${R0}" y="${B-6}" class="tk" text-anchor="end">C (mmol·L⁻¹)</text><text x="${L0+6}" y="${T+10}" class="tk">G (mS)</text>`;
+      g += `<line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(Cmax)}" y2="${sy(calc(st.s, Cmax).G*1e3)}" class="cv"/>`;
+      const xp = sx(CS[st.c]), yp = sy(r.G*1e3);
+      g += `<line x1="${xp}" y1="${yp}" x2="${xp}" y2="${B}" class="mk"/><line x1="${L0}" y1="${yp}" x2="${xp}" y2="${yp}" class="mk"/><circle cx="${xp}" cy="${yp}" r="5" class="dot"/>`;
+      $('gG').innerHTML = g;
+      $('rd').innerHTML = `<span>I = G·U = <b>${sig3(r.I*1e3)} mA</b></span><span>R = 1/G = <b>${sig3(1/r.G)} Ω</b></span><span>pente a = {{G|C}} = <b>${sciS(r.G/CS[st.c])} S·m<sup>3</sup>·mol<sup>−1</sup></b></span>`.replace('{{G|C}}', '<span class="fr"><span>G</span><span>C</span></span>');
+      DEF.forEach((d, i) => root.querySelector('#d' + i).classList.toggle('ok', d.ok()));
+    }
+    $('sS').onchange = e => { st.s = +e.target.value; draw(); };
+    $('sC').oninput = e => { st.c = +e.target.value; draw(); };
+    $('sSs').oninput = e => { st.S = +e.target.value; draw(); };
+    $('sL').oninput = e => { st.L = +e.target.value; draw(); };
+    draw();
+  }
+
+  /* ----- Simulation : acide ou base faible en solution, pH, taux d'avancement et diagramme de distribution ----- */
+  function simAB(root){
+    const KW = 1e-14;
+    const CP = [
+      {n:'HF / F⁻', pka:3.2, z:0, a:'HF', b:'F⁻'},
+      {n:'HCOOH / HCOO⁻', pka:3.8, z:0, a:'HCOOH', b:'HCOO⁻'},
+      {n:'C₆H₅COOH / C₆H₅COO⁻', pka:4.2, z:0, a:'C₆H₅COOH', b:'C₆H₅COO⁻'},
+      {n:'CH₃COOH / CH₃COO⁻', pka:4.8, z:0, a:'CH₃COOH', b:'CH₃COO⁻'},
+      {n:'HClO / ClO⁻', pka:7.5, z:0, a:'HClO', b:'ClO⁻'},
+      {n:'NH₄⁺ / NH₃', pka:9.2, z:1, a:'NH₄⁺', b:'NH₃'},
+      {n:'CH₃NH₃⁺ / CH₃NH₂', pka:10.7, z:1, a:'CH₃NH₃⁺', b:'CH₃NH₂'}
+    ];
+    const CS = [1e-3, 2e-3, 5e-3, 1e-2, 2e-2, 5e-2, 1e-1];
+    const st = {k:3, mode:'acide', c:3};
+    const num = (v, d) => v.toFixed(d).replace('.', ',');
+    const sci = v => { if(!v) return '0'; const e = Math.floor(Math.log10(Math.abs(v))), m = v/Math.pow(10, e); return `${num(m, 2)}×10<sup>${String(e).replace('-', '−')}</sup>`; };
+    function calc(k = st.k, mode = st.mode, C = CS[st.c]){
+      const p = CP[k], Ka = Math.pow(10, -p.pka), z = p.z;
+      const qs = mode === 'acide' ? -C*z : C*(1 - z);
+      const F = h => h - KW/h + z*C*h/(Ka + h) + (z - 1)*C*Ka/(Ka + h) + qs;
+      let lo = -14, hi = 0;                                   // dichotomie sur log10(h)
+      for(let i = 0; i < 80; i++){ const m = (lo + hi)/2; if(F(Math.pow(10, m)) > 0) hi = m; else lo = m; }
+      const h = Math.pow(10, (lo + hi)/2), AH = C*h/(Ka + h), A = C*Ka/(Ka + h);
+      const tau = mode === 'acide' ? A/C : AH/C;
+      return {p, Ka, C, h, oh:KW/h, pH:-Math.log10(h), AH, A, tau};
+    }
+    const DEF = [
+      {q:'Avec CH₃COOH en solution acide de concentration 1,0×10^{−2} mol·L^{−1}, obtiens τ ≈ 4 % (à 0,5 % près).', ok:() => st.mode === 'acide' && st.k === 3 && Math.abs(calc().tau*100 - 4) <= 0.5},
+      {q:'À C = 1,0×10^{−2} mol·L^{−1}, quel acide donne le pH le plus bas parmi les couples de la liste ?', ok:() => st.mode === 'acide' && CS[st.c] === 1e-2 && st.k === 0},
+      {q:'Obtiens une solution basique de pH supérieur à 11,5.', ok:() => st.mode === 'base' && calc().pH > 11.5},
+      {q:'Obtiens un acide dont le taux d\'avancement dépasse 30 % : que dois-tu changer ?', ok:() => st.mode === 'acide' && calc().tau > 0.3}
+    ];
+    root.innerHTML = `<div class="sim fade">
+      <div class="sim-ctl">
+        <label>Couple<select id="aK">${CP.map((x, i) => `<option value="${i}">${x.n} (pK<sub>A</sub> = ${num(x.pka, 1)})</option>`).join('')}</select></label>
+        <label>Solution de<select id="aM"><option value="acide">l'acide du couple (AH)</option><option value="base">la base du couple (A⁻ ou B)</option></select></label>
+        <label>C = <b id="aC"></b><input type="range" id="aS" min="0" max="${CS.length-1}" step="1" value="${st.c}"></label>
+      </div>
+      <div class="sim-out"><div>pH<br><b id="oP"></b></div><div>τ<br><b id="oT"></b></div><div>pK<sub>A</sub><br><b id="oA"></b></div></div>
+      <div class="sim-g"><div class="sim-gt">Espèces à l'équilibre (mol·L<sup>−1</sup>)</div><div id="aB" class="bars"></div></div>
+      <div class="sim-g"><div class="sim-gt">Diagramme de distribution : pourcentage de AH (bleu) et de A⁻ ou B (orange) en fonction du pH</div><svg id="aG" viewBox="0 0 600 230"></svg></div>
+      <div class="sim-read" id="aR"></div>
+      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
+      <p class="sim-note">Observe : un acide faible n'est que partiellement dissocié (τ &lt; 1) ; τ augmente quand la solution est diluée. Pour un couple donné, K<sub>A</sub> ne change pas avec C ; les courbes se croisent en pH = pK<sub>A</sub>.</p></div>`;
+    const $ = id => root.querySelector('#' + id);
+    function draw(){
+      const r = calc(), p = r.p;
+      $('aC').innerHTML = `${sci(CS[st.c])} mol·L<sup>−1</sup>`;
+      $('oP').innerHTML = num(r.pH, 2); $('oT').innerHTML = `${num(r.tau*100, r.tau < 0.1 ? 1 : 0)} %`; $('oA').innerHTML = num(p.pka, 1);
+      const items = [['H₃O⁺', r.h], ['HO⁻', r.oh], [p.a, r.AH], [p.b, r.A]];
+      const mx = Math.max(...items.map(x => x[1]));
+      $('aB').innerHTML = items.map(([n, v]) => `<div class="bar"><span class="bl">${n}</span><span class="bt"><i style="width:${Math.max(1, v/mx*100)}%"></i></span><span class="bv">${sci(v)} mol·L<sup>−1</sup></span></div>`).join('');
+      const H = 230, L0 = 44, B = H - 28, T = 14, R0 = 590, sx = v => L0 + v/14*(R0 - L0), sy = v => B - v/100*(B - T);
+      let g = '';
+      for(let i = 0; i <= 14; i++){ const x = sx(i); g += `<line x1="${x}" y1="${T}" x2="${x}" y2="${B}" class="gl${i % 2 ? '' : ' gm'}"/><text x="${x}" y="${H-12}" class="tk" text-anchor="middle">${i}</text>`; }
+      for(let j = 0; j <= 5; j++){ const y = sy(j*20); g += `<line x1="${L0}" y1="${y}" x2="${R0}" y2="${y}" class="gl gm"/><text x="${L0-6}" y="${y+4}" class="tk" text-anchor="end">${j*20}</text>`; }
+      g += `<line x1="${L0}" y1="${B}" x2="${R0}" y2="${B}" class="ax"/><line x1="${L0}" y1="${T}" x2="${L0}" y2="${B}" class="ax"/><text x="${R0}" y="${B-6}" class="tk" text-anchor="end">pH</text><text x="${L0+6}" y="${T+10}" class="tk">%</text>`;
+      let pa = '', pb = '';
+      for(let i = 0; i <= 140; i++){ const ph = i/10, f = 100/(1 + Math.pow(10, ph - p.pka)); pa += `${i ? 'L' : 'M'}${sx(ph).toFixed(1)} ${sy(f).toFixed(1)}`; pb += `${i ? 'L' : 'M'}${sx(ph).toFixed(1)} ${sy(100 - f).toFixed(1)}`; }
+      g += `<line x1="${sx(p.pka)}" y1="${T}" x2="${sx(p.pka)}" y2="${B}" stroke="#94a3b8" stroke-dasharray="4 4"/><text x="${sx(p.pka)+4}" y="${T+10}" class="tk">pK<tspan font-size="8" dy="2">A</tspan><tspan dy="-2"> = ${num(p.pka, 1)}</tspan></text>`;
+      g += `<path d="${pa}" fill="none" stroke="#2563eb" stroke-width="2.6"/><path d="${pb}" fill="none" stroke="#f97316" stroke-width="2.6"/>`;
+      const xp = sx(Math.min(14, Math.max(0, r.pH)));
+      g += `<line x1="${xp}" y1="${T}" x2="${xp}" y2="${B}" class="mk"/><circle cx="${xp}" cy="${sy(100/(1 + Math.pow(10, r.pH - p.pka)))}" r="5" class="dot"/><text x="${Math.min(xp+6, 520)}" y="${B-10}" class="tk">pH = ${num(r.pH, 2)}</text>`;
+      $('aG').innerHTML = g;
+      const dom = r.pH < p.pka ? `${p.a} prédomine (pH &lt; pK<sub>A</sub>)` : r.pH > p.pka ? `${p.b} prédomine (pH &gt; pK<sub>A</sub>)` : 'égalité des concentrations';
+      $('aR').innerHTML = `<span>[H₃O⁺] = <b>${sci(r.h)}</b> mol·L<sup>−1</sup></span><span>[HO⁻] = K<sub>e</sub>/[H₃O⁺] = <b>${sci(r.oh)}</b></span><span>${dom}</span><span>K<sub>A</sub> = <b>${sci(r.Ka)}</b></span>`;
+      DEF.forEach((d, i) => root.querySelector('#d' + i).classList.toggle('ok', d.ok()));
+    }
+    $('aK').onchange = e => { st.k = +e.target.value; draw(); };
+    $('aM').onchange = e => { st.mode = e.target.value; draw(); };
+    $('aS').oninput = e => { st.c = +e.target.value; draw(); };
+    $('aK').value = st.k;
+    draw();
+  }
+
+  /* ----- Simulation : énergie potentielle de pesanteur et énergie mécanique (chute, plan incliné, pendule) ----- */
+  function simEpp(root){
+    const g = 10;
+    const MS = [0.2,0.5,1,2,3,5], HS = [1,2,3,4,5,8,10,15,20], AS = [15,20,30,45,60], LS = [0.5,1,1.5,2];
+    const VS = [0,1,2,3,4,5,6,8,10], FS = [0,0.5,1,2,3,4,5,6,8,10], TH = [10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90];
+    const st = {mode:'chute', m:2, h:4, a:2, l:1, th:6, v:0, up:false, f:0, ref:0, i:0, play:false};
+    const REFS = ['le point le plus bas', 'le point de départ', 'la mi-hauteur du départ'];
+    const num = (v, d) => (Math.abs(v) < 0.5*Math.pow(10, -d) ? 0 : v).toFixed(d).replace('.', ',');
+    const sig3 = v => { const a = Math.abs(v); return a >= 100 ? num(v, 0) : a >= 10 ? num(v, 1) : a >= 1 ? num(v, 2) : num(v, 3); };
+    const rad = d => d*Math.PI/180;
+    let tr = null, note = '', raf = 0, last = 0;
+    function geo(){
+      const m = MS[st.m];
+      if(st.mode === 'chute'){ const h = HS[st.h]; return {m, s0:0, z:s => h - s, dz:() => -1, end:s => s >= h, sEnd:h, zs:h}; }
+      if(st.mode === 'plan'){ const h = HS[st.h], a = rad(AS[st.a]), L = h/Math.sin(a); return {m, s0:0, z:s => (L - s)*Math.sin(a), dz:() => -Math.sin(a), end:s => s >= L, sEnd:L, zs:h, L, a}; }
+      const l = LS[st.l], t0 = rad(TH[st.th]);
+      return {m, s0:-l*t0, z:s => l*(1 - Math.cos(s/l)), dz:s => Math.sin(s/l), end:() => false, zs:l*(1 - Math.cos(t0)), l};
+    }
+    function v0(G){
+      let v = VS[st.v]; note = '';
+      if(st.mode === 'pendule'){ const vm = Math.sqrt(2*g*(G.l - G.zs)); if(v > vm){ v = vm; note = `v<sub>0</sub> limitée à ${num(vm, 2)} m·s<sup>−1</sup> pour que la bille ne dépasse pas l'horizontale du point d'attache.`; } }
+      return st.mode === 'chute' && st.up ? -v : v;
+    }
+    function run(){
+      const G = geo(), m = G.m, f = FS[st.f], dt = 0.0005, every = 40, Tmax = st.mode === 'pendule' ? (FS[st.f] ? 20 : 3*2*Math.PI*Math.sqrt(LS[st.l]/g)) : 12;
+      let s = G.s0, v = v0(G), Q = 0, d = 0, t = 0, k = 0, rest = false;
+      const E0 = 0.5*m*v*v + m*g*G.zs, out = [];
+      const rec = () => { const z = G.z(s), Ec = Math.max(0, E0 - Q - m*g*z); out.push({t, s, z, Ec, v:Math.sqrt(2*Ec/m), Q, d}); };
+      rec();
+      if(Math.abs(v) < 1e-9 && g*Math.abs(G.dz(s)) <= f/m){ note = note || 'Le solide reste immobile : la force de frottement compense la composante du poids.'; return {out, E0, G, f, rest:true}; }
+      while(t < Tmax){
+        const acc = v => -g*G.dz(s) - (Math.abs(v) > 1e-9 ? Math.sign(v)*f/m : 0);
+        const a1 = acc(v); let vn = v + a1*dt;
+        if(f > 0 && v !== 0 && Math.sign(vn) !== Math.sign(v)){ vn = 0; }
+        const ds = (v + vn)/2*dt; s += ds; Q += f*Math.abs(ds); d += Math.abs(ds); v = vn; t += dt; k++;
+        if(G.end(s)){ s = G.sEnd; rec(); break; }
+        if(Math.abs(v) < 1e-9 && g*Math.abs(G.dz(s)) <= f/m){ rec(); rest = true; break; }
+        if(k % every === 0) rec();
+      }
+      return {out, E0, G, f, rest};
+    }
+    const zref = G => st.ref === 0 ? 0 : st.ref === 1 ? G.zs : G.zs/2;
+    const DEF = [
+      {q:'Chute sans vitesse initiale ni frottement : fais arriver la bille au sol à v = 10 m·s^{−1}.', ok:() => st.mode === 'chute' && !FS[st.f] && !VS[st.v] && Math.abs(tr.out[tr.out.length-1].v - 10) <= 0.2},
+      {q:'Lance la bille vers le haut, sans frottement, pour qu\'elle monte de 5,0 m au-dessus du point de lancer.', ok:() => st.mode === 'chute' && st.up && !FS[st.f] && Math.abs(Math.max(...tr.out.map(p => p.z)) - HS[st.h] - 5) <= 0.1},
+      {q:'Plan incliné : dissipe exactement la moitié de l\'énergie mécanique initiale avant d\'arriver en bas.', ok:() => { const p = tr.out[tr.out.length-1]; return st.mode === 'plan' && p.z < 1e-6 && Math.abs(p.Q/tr.E0 - 0.5) <= 0.01; }},
+      {q:'Pendule sans frottement : obtiens v = 2,0 m·s^{−1} au point le plus bas.', ok:() => st.mode === 'pendule' && !FS[st.f] && Math.abs(Math.sqrt(2*tr.E0/MS[st.m]) - 2) <= 0.04},
+      {q:'Place l\'état de référence au point de départ : observe une E_pp négative, alors que v et ΔE_pp ne changent pas.', ok:() => st.ref === 1 && tr.out[st.i].z < tr.G.zs - 1e-6}
+    ];
+    root.innerHTML = `<div class="sim fade">
+      <div class="seg sim-mode"><button data-m="chute" class="on">Chute verticale</button><button data-m="plan">Plan incliné</button><button data-m="pendule">Pendule</button></div>
+      <div class="sim-ctl">
+        <label>m = <b id="vM"></b><input type="range" id="sM" min="0" max="${MS.length-1}" step="1" value="${st.m}"></label>
+        <label class="o-h">h = <b id="vH"></b><input type="range" id="sH" min="0" max="${HS.length-1}" step="1" value="${st.h}"></label>
+        <label class="o-a">α = <b id="vA"></b><input type="range" id="sA" min="0" max="${AS.length-1}" step="1" value="${st.a}"></label>
+        <label class="o-l">ℓ = <b id="vL"></b><input type="range" id="sL" min="0" max="${LS.length-1}" step="1" value="${st.l}"></label>
+        <label class="o-t"><span>θ<sub>0</sub> = <b id="vT"></b></span><input type="range" id="sT" min="0" max="${TH.length-1}" step="1" value="${st.th}"></label>
+        <label><span>v<sub>0</sub> = <b id="vV"></b></span><input type="range" id="sV" min="0" max="${VS.length-1}" step="1" value="${st.v}"></label>
+        <label class="o-u">Sens du lancer<select id="sU"><option value="0">vers le bas</option><option value="1">vers le haut</option></select></label>
+        <label>f = <b id="vF"></b><input type="range" id="sF" min="0" max="${FS.length-1}" step="1" value="${st.f}"></label>
+        <label><span>État de référence (E<sub>pp</sub> = 0)</span><select id="sR">${REFS.map((r, i) => `<option value="${i}">${r}</option>`).join('')}</select></label>
+      </div>
+      <div class="cell-wrap"><svg id="scn" viewBox="0 0 300 200"></svg></div>
+      <div class="sim-btns"><button class="btn" id="bP">▶ Lancer</button><button class="btn alt" id="b0">↺ Recommencer</button></div>
+      <label class="sim-cur">Curseur : t = <b id="vt"></b><input type="range" id="st" min="0" max="1000" step="1" value="0"></label>
+      <div class="sim-out"><div>E<sub>c</sub><br><b id="oC"></b></div><div>E<sub>pp</sub><br><b id="oP"></b></div><div>E<sub>m</sub><br><b id="oM"></b></div></div>
+      <div class="sim-g"><div class="sim-gt">Énergies (J) <span class="lg"><i class="l-c"></i>E<sub>c</sub> <i class="l-p"></i>E<sub>pp</sub> <i class="l-m"></i>E<sub>m</sub> <i class="l-q"></i>Q (chaleur)</span></div><svg id="gB" viewBox="0 0 600 210"></svg></div>
+      <div class="sim-g"><div class="sim-gt">Énergies en fonction de la distance parcourue d</div><svg id="gE" viewBox="0 0 600 240"></svg></div>
+      <div class="sim-read" id="rd"></div>
+      <p class="sim-note" id="nt"></p>
+      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
+      <p class="sim-note">Observe : sans frottement E<sub>m</sub> reste constante (la vitesse ne dépend ni de m ni du chemin, seulement de la dénivellation) ; avec frottement E<sub>m</sub> diminue de f·d : cette énergie est transférée sous forme de chaleur Q = |ΔE<sub>m</sub>|. Changer la référence décale E<sub>pp</sub> et E<sub>m</sub> sans changer leurs variations.</p></div>`;
+    const $ = id => root.querySelector('#' + id);
+    const nice = x => { const p = Math.pow(10, Math.floor(Math.log10(x))), r = x/p; return (r <= 1 ? 1 : r <= 2 ? 2 : r <= 2.5 ? 2.5 : r <= 5 ? 5 : 10)*p; };
+    const tk = v => String(+v.toFixed(3)).replace('.', ',');
+    const SUB = s => s.replace(/E_pp/g, 'E<tspan dy="3" font-size="8">pp</tspan><tspan dy="-3"></tspan>');
+    function scene(p){
+      const G = tr.G, zr = zref(G);
+      let h = '', yOf, X, Y;
+      if(st.mode === 'chute'){
+        const zmax = Math.max(...tr.out.map(q => q.z)), sc = 160/Math.max(zmax, 1);
+        yOf = z => 180 - z*sc; X = 170; Y = yOf(p.z);
+        h += `<rect x="40" y="${yOf(G.zs)}" width="${X - 52}" height="${180 - yOf(G.zs)}" class="bld"/>`;
+        h += `<line x1="${X}" y1="${yOf(G.zs)}" x2="${X}" y2="180" class="tr"/>`;
+        h += `<circle cx="${X}" cy="${Y}" r="7" class="ball"/>`;
+      } else if(st.mode === 'plan'){
+        const w = G.L*Math.cos(G.a), sc = Math.min(230/w, 150/G.zs), x0 = 40, xb = x0 + w*sc;
+        yOf = z => 180 - z*sc;
+        h += `<path d="M${x0} ${yOf(G.zs)} L${xb} 180 L${x0} 180 Z" class="bld"/>`;
+        const xs = x0 + p.s*Math.cos(G.a)*sc, ys = yOf(p.z), ang = AS[st.a];
+        X = xs; Y = ys;
+        h += `<g transform="translate(${xs} ${ys}) rotate(${ang})"><rect x="-9" y="-16" width="18" height="16" rx="2" class="blk"/></g>`;
+        h += `<text x="${x0 + 26}" y="176" class="tk">α</text>`;
+      } else {
+        const sc = 140/G.l, px = 150, py = 25, phi = p.s/G.l;
+        yOf = z => py + 140 - z*sc;
+        const t0 = rad(TH[st.th]);
+        h += `<path d="M${px - 140*Math.sin(Math.min(1.5708, t0 + 0.25))} ${py + 140*Math.cos(Math.min(1.5708, t0 + 0.25))} A140 140 0 0 0 ${px + 140*Math.sin(Math.min(1.5708, t0 + 0.25))} ${py + 140*Math.cos(Math.min(1.5708, t0 + 0.25))}" class="tr"/>`;
+        h += `<line x1="${px}" y1="${py + 140}" x2="${px}" y2="${py}" class="mk2"/>`;
+        X = px + 140*Math.sin(phi); Y = py + 140*Math.cos(phi);
+        h += `<line x1="${px - 30}" y1="${py}" x2="${px + 30}" y2="${py}" class="wr"/><line x1="${px}" y1="${py}" x2="${X}" y2="${Y}" class="wr"/><circle cx="${X}" cy="${Y}" r="8" class="ball"/>`;
+      }
+      if(st.mode !== 'pendule') h += `<line x1="20" y1="180" x2="290" y2="180" class="ax"/>`;
+      const yr = yOf(zr);
+      h += `<line x1="14" y1="${yr}" x2="292" y2="${yr}" class="refl"/><text x="292" y="${yr - 4}" class="tk" text-anchor="end">${SUB('E_pp = 0')}</text>`;
+      const yz = yOf(p.z);
+      h += `<line x1="24" y1="${yr}" x2="24" y2="${yz}" class="dim"/><text x="28" y="${(yr + yz)/2 + 4}" class="tk">${Math.abs(yz - yr) > 12 ? 'z = ' + num(p.z - zr, 2) + ' m' : ''}</text>`;
+      if(p.v > 0.05 && !(st.i === tr.out.length - 1)){
+        const q = tr.out[Math.min(tr.out.length - 1, st.i + 1)], dx = (st.mode === 'pendule' ? Math.sin(q.s/G.l) - Math.sin(p.s/G.l) : st.mode === 'plan' ? (q.s - p.s)*Math.cos(G.a) : 0), dyy = (q.z - p.z), n = Math.hypot(dx, dyy) || 1, L = 10 + p.v*3;
+        h += `<line x1="${X}" y1="${Y}" x2="${X + dx/n*L}" y2="${Y - dyy/n*L}" class="vec" marker-end="url(#ah)"/>`;
+      }
+      $('scn').innerHTML = `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="vech"/></marker></defs>` + h;
+    }
+    function bars(p){
+      const G = tr.G, m = G.m, zr = zref(G), all = tr.out.map(q => m*g*(q.z - zr));
+      const Ep = m*g*(p.z - zr), Em = p.Ec + Ep, vals = [p.Ec, Ep, Em, p.Q];
+      const hi = Math.max(...tr.out.map(q => Math.max(q.Ec, q.Ec + m*g*(q.z - zr), q.Q)), ...all, 1e-9), lo = Math.min(0, ...all, ...tr.out.map(q => q.Ec + m*g*(q.z - zr)));
+      const T = 24, B = 176, y = v => T + (hi - v)/(hi - lo)*(B - T), cls = ['c', 'p', 'm', 'q'], lab = ['E<tspan dy="3" font-size="12">c</tspan>', 'E<tspan dy="3" font-size="12">pp</tspan>', 'E<tspan dy="3" font-size="12">m</tspan>', 'Q'];
+      let h = `<line x1="40" y1="${y(0)}" x2="590" y2="${y(0)}" class="ax"/>`;
+      vals.forEach((v, i) => { const x = 70 + i*130, y0 = y(0), y1 = y(v);
+        h += `<rect x="${x}" y="${Math.min(y0, y1)}" width="90" height="${Math.max(0.5, Math.abs(y1 - y0))}" rx="4" class="b-${cls[i]}"/>`;
+        h += `<text x="${x + 45}" y="${v >= 0 ? Math.min(y0, y1) - 3 : Math.max(y0, y1) + 18}" class="tk" text-anchor="middle">${sig3(v)} J</text>`;
+        h += `<text x="${x + 45}" y="204" class="tk bl" text-anchor="middle">${lab[i]}</text>`; });
+      $('gB').innerHTML = h;
+    }
+    function graph(){
+      const G = tr.G, m = G.m, zr = zref(G), P = tr.out, dmax = Math.max(P[P.length-1].d, 0.01);
+      const ep = P.map(q => m*g*(q.z - zr)), em = P.map((q, k) => q.Ec + ep[k]);
+      let hi = Math.max(...em, ...ep, ...P.map(q => q.Ec), 1e-9), lo = Math.min(0, ...ep, ...em);
+      const stp = nice((hi - lo)/5); hi = Math.ceil(hi/stp - 1e-9)*stp; lo = Math.floor(lo/stp + 1e-9)*stp;
+      const dstp = nice(dmax/5), dm = Math.ceil(dmax/dstp - 1e-9)*dstp;
+      const H = 240, L0 = 52, B = H - 26, T = 12, R0 = 590, sx = d => L0 + d/dm*(R0 - L0), sy = e => B - (e - lo)/(hi - lo)*(B - T);
+      let h = '';
+      for(let v = 0; v <= dm + 1e-9; v += dstp){ const x = sx(v); h += `<line x1="${x}" y1="${T}" x2="${x}" y2="${B}" class="gl gm"/><text x="${x}" y="${H-10}" class="tk" text-anchor="middle">${tk(v)}</text>`; }
+      for(let v = lo; v <= hi + 1e-9; v += stp){ const y = sy(v); h += `<line x1="${L0}" y1="${y}" x2="${R0}" y2="${y}" class="gl gm"/><text x="${L0-6}" y="${y+4}" class="tk" text-anchor="end">${tk(v)}</text>`; }
+      h += `<line x1="${L0}" y1="${sy(0)}" x2="${R0}" y2="${sy(0)}" class="ax"/><line x1="${L0}" y1="${T}" x2="${L0}" y2="${B}" class="ax"/>`;
+      h += `<text x="${R0}" y="${sy(0) - 6}" class="tk" text-anchor="end">d (m)</text><text x="${L0+6}" y="${T+10}" class="tk">E (J)</text>`;
+      const path = arr => arr.map((e, k) => (k ? 'L' : 'M') + sx(P[k].d).toFixed(1) + ' ' + sy(e).toFixed(1)).join('');
+      h += `<path d="${path(P.map(q => q.Ec))}" class="c-c"/><path d="${path(ep)}" class="c-p"/><path d="${path(em)}" class="c-m"/>`;
+      const p = P[st.i], xc = sx(p.d);
+      h += `<line x1="${xc}" y1="${T}" x2="${xc}" y2="${B}" class="cur"/><circle cx="${xc}" cy="${sy(em[st.i])}" r="4.5" class="dot"/>`;
+      $('gE').innerHTML = h;
+    }
+    function draw(){
+      const G = tr.G, m = G.m, p = tr.out[st.i], zr = zref(G), Ep = m*g*(p.z - zr);
+      $('vM').textContent = num(MS[st.m], MS[st.m] < 1 ? 1 : 0) + ' kg'; $('vH').textContent = HS[st.h] + ' m'; $('vA').textContent = AS[st.a] + '°';
+      $('vL').textContent = num(LS[st.l], 1) + ' m'; $('vT').textContent = TH[st.th] + '°'; $('vV').innerHTML = VS[st.v] + ' m·s<sup>−1</sup>'; $('vF').textContent = num(FS[st.f], 1) + ' N';
+      $('vt').textContent = num(p.t, 2) + ' s';
+      $('oC').textContent = sig3(p.Ec) + ' J'; $('oP').textContent = sig3(Ep) + ' J'; $('oM').textContent = sig3(p.Ec + Ep) + ' J';
+      scene(p); bars(p); graph();
+      $('rd').innerHTML = `<span>v = <b>${num(p.v, 2)} m·s<sup>−1</sup></b></span><span>d = <b>${num(p.d, 2)} m</b></span><span>W(P) = m·g·(z<sub>0</sub> − z) = <b>${sig3(m*g*(G.zs - p.z))} J</b></span><span>W(f) = −f·d = <b>${sig3(-p.Q)} J</b></span>`;
+      $('nt').innerHTML = note;
+      DEF.forEach((d, i) => root.querySelector('#d' + i).classList.toggle('ok', !!d.ok()));
+    }
+    const show = () => { root.querySelectorAll('.o-h').forEach(e => e.style.display = st.mode === 'pendule' ? 'none' : ''); root.querySelector('.o-a').style.display = st.mode === 'plan' ? '' : 'none';
+      root.querySelectorAll('.o-l,.o-t').forEach(e => e.style.display = st.mode === 'pendule' ? '' : 'none'); root.querySelector('.o-u').style.display = st.mode === 'chute' ? '' : 'none'; };
+    const stop = () => { st.play = false; cancelAnimationFrame(raf); $('bP').textContent = '▶ Lancer'; };
+    const reset = () => { stop(); tr = run(); st.i = 0; $('st').value = 0; draw(); };
+    function tick(ts){
+      if(!st.play || !root.isConnected) return;
+      const dt = last ? (ts - last)/1000 : 0; last = ts;
+      st.clk += dt; const t = st.clk; let k = st.i; while(k < tr.out.length - 1 && tr.out[k + 1].t <= t) k++;
+      st.i = k; $('st').value = Math.round(k/(tr.out.length - 1 || 1)*1000); draw();
+      if(k >= tr.out.length - 1) return stop();
+      raf = requestAnimationFrame(tick);
+    }
+    $('bP').onclick = () => { if(st.play) return stop(); if(st.i >= tr.out.length - 1) st.i = 0; st.clk = tr.out[st.i].t; st.play = true; last = 0; $('bP').textContent = '⏸ Pause'; raf = requestAnimationFrame(tick); };
+    $('b0').onclick = reset;
+    $('st').oninput = e => { stop(); st.i = Math.round(+e.target.value/1000*(tr.out.length - 1)); draw(); };
+    const bind = (id, key) => $(id).oninput = e => { st[key] = +e.target.value; reset(); };
+    bind('sM', 'm'); bind('sH', 'h'); bind('sA', 'a'); bind('sL', 'l'); bind('sT', 'th'); bind('sV', 'v'); bind('sF', 'f');
+    $('sU').onchange = e => { st.up = e.target.value === '1'; reset(); };
+    $('sR').onchange = e => { st.ref = +e.target.value; draw(); };
+    root.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { st.mode = b.dataset.m; root.querySelectorAll('[data-m]').forEach(x => x.classList.toggle('on', x === b)); show(); reset(); });
+    show(); reset();
+  }
+
+  /* ----- Simulation : rotation autour d'un axe fixe (θ, ω, v = r·ω, T, f) ----- */
+  function simRot(root){
+    const WS = [10,20,30,45,60,90,120,200], RA = [2,3,4,5,6,8,10], RB = [1,2,2.5,3,4,5,6,8], TH0 = [0,30,45,60,90,120,180], SP = [1,0.25,0.1];
+    const st = {w:4, sg:1, a:5, b:3, t0:0, sp:1, t:0, play:false};
+    const num = (v, d) => (Math.abs(v) < 0.5*Math.pow(10, -d) ? 0 : v).toFixed(d).replace('.', ',');
+    const sig3 = v => { const a = Math.abs(v); return a >= 100 ? num(v, 0) : a >= 10 ? num(v, 1) : a >= 1 ? num(v, 2) : num(v, 3); };
+    const W = () => st.sg*WS[st.w]*Math.PI/30, T = () => 2*Math.PI/Math.abs(W()), TM = () => 3*T();
+    const th = (t, t0 = TH0[st.t0]*Math.PI/180) => W()*t + t0;
+    const vA = () => Math.abs(W())*RA[st.a]/100, vB = () => Math.abs(W())*RB[st.b]/100;
+    let raf = 0, last = 0;
+    const DEF = [
+      {q:'Règle la vitesse de rotation pour obtenir une période T = 1,0 s.', ok:() => Math.abs(T() - 1) < 0.005},
+      {q:'Obtiens une vitesse linéaire v_A = 0,50 m·s^{−1} (à 3 % près) pour le point A.', ok:() => Math.abs(vA() - 0.5) <= 0.015},
+      {q:'Règle r_A et r_B pour que le point B aille deux fois moins vite que A.', ok:() => Math.abs(RA[st.a]/RB[st.b] - 2) < 0.01},
+      {q:'Place le curseur à la date où le disque a fait exactement 1 tour (à 3 % près).', ok:() => Math.abs(st.t - T()) <= 0.03*T()},
+      {q:'Choisis le sens négatif et laisse tourner au moins un demi-tour : observe θ décroître.', ok:() => st.sg < 0 && st.t >= 0.485*T()}
+    ];
+    root.innerHTML = `<div class="sim fade">
+      <div class="sim-ctl">
+        <label><span>Vitesse de rotation = <b id="vW"></b></span><input type="range" id="sW" min="0" max="${WS.length-1}" step="1" value="${st.w}"></label>
+        <label>Sens de rotation<select id="sG"><option value="1">sens positif (trigonométrique)</option><option value="-1">sens négatif</option></select></label>
+        <label><span>r<sub>A</sub> = <b id="vA"></b></span><input type="range" id="sA" min="0" max="${RA.length-1}" step="1" value="${st.a}"></label>
+        <label><span>r<sub>B</sub> = <b id="vB"></b></span><input type="range" id="sB" min="0" max="${RB.length-1}" step="1" value="${st.b}"></label>
+        <label><span>θ<sub>0</sub> (point A à t = 0) = <b id="vT0"></b></span><input type="range" id="sT0" min="0" max="${TH0.length-1}" step="1" value="${st.t0}"></label>
+        <label>Vitesse de l'animation<select id="sP"><option value="0">temps réel</option><option value="1" selected>ralenti × 0,25</option><option value="2">ralenti × 0,1</option></select></label>
+      </div>
+      <div class="cell-wrap"><svg id="dsk" viewBox="0 -16 300 232"></svg></div>
+      <div class="sim-btns"><button class="btn" id="bP">▶ Lancer</button><button class="btn alt" id="b0">↺ Recommencer</button></div>
+      <label class="sim-cur">Curseur : t = <b id="vt"></b><input type="range" id="st" min="0" max="1000" step="1" value="0"></label>
+      <div class="sim-out"><div>ω<br><b id="oW"></b></div><div>T = {{2π|ω}}<br><b id="oT"></b></div><div>f = {{1|T}}<br><b id="oF"></b></div></div>
+      <div class="sim-g"><div class="sim-gt">θ<sub>A</sub>(t) : droite de pente ω</div><svg id="gT" viewBox="0 0 600 230"></svg></div>
+      <div class="sim-g"><div class="sim-gt">v = f(r) : droite de pente ω</div><svg id="gV" viewBox="0 0 600 210"></svg></div>
+      <div class="sim-read" id="rd"></div>
+      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
+      <p class="sim-note">Observe : tous les points tournent du même angle θ avec la même vitesse angulaire ω, mais la vitesse linéaire v = r·ω augmente avec la distance r à l'axe. La flèche de vitesse est tangente au cercle ; sa longueur est proportionnelle à v (échelle adaptée à ω).</p></div>`
+      .replace('{{2π|ω}}', '<span class="fr"><span>2π</span><span>ω</span></span>').replace('{{1|T}}', '<span class="fr"><span>1</span><span>T</span></span>');
+    const $ = id => root.querySelector('#' + id);
+    const nice = x => { const p = Math.pow(10, Math.floor(Math.log10(x))), m = x/p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10)*p; };
+    const tk = v => String(+v.toFixed(3)).replace('.', ',');
+    const pt = (a, r) => [150 + r*Math.cos(a), 100 - r*Math.sin(a)];
+    function disc(){
+      const w = W(), a = th(st.t), k = 8.4, sg = Math.sign(w), ra = RA[st.a]*k, rb = RB[st.b]*k;
+      let h = `<circle cx="150" cy="100" r="84" class="bld"/>`;
+      for(let i = 0; i < 6; i++){ const [x, y] = pt(a - TH0[st.t0]*Math.PI/180 + i*Math.PI/3 + 0.3, 82); const [x2, y2] = pt(a - TH0[st.t0]*Math.PI/180 + i*Math.PI/3 + 0.3, 50); h += `<line x1="${x2}" y1="${y2}" x2="${x}" y2="${y}" class="spk"/>`; }
+      h += `<line x1="150" y1="100" x2="238" y2="100" class="refl"/><text x="241" y="104" class="tk">M₀</text>`;
+      const [ax, ay] = pt(a, ra), [bx, by] = pt(a, rb);
+      const arcA = Math.abs(a) % (2*Math.PI), big = arcA > Math.PI ? 1 : 0, [ex, ey] = pt(a, 24);
+      if(arcA > 0.02 && Math.abs(a) > 0.02){ const [sx, sy] = pt(0, 24); const ccw = a > 0 ? 0 : 1; h += `<path d="M${sx} ${sy} A24 24 0 ${Math.abs(a) >= 2*Math.PI - 0.001 ? 1 : big} ${ccw} ${ex.toFixed(1)} ${ey.toFixed(1)}" class="arcw"/>`; }
+      h += `<line x1="150" y1="100" x2="${ax}" y2="${ay}" class="rad"/>`;
+      h += `<text x="${pt(a/2, 38)[0]}" y="${pt(a/2, 38)[1] + 4}" class="mkt">θ</text>`;
+      const mx = 60/(Math.abs(w)*0.10), tg = [-Math.sin(a)*sg, -Math.cos(a)*sg];   // tangente à l'écran (y vers le bas)
+      const vec = (x, y, v, cls) => { const L = 52*v/(Math.abs(w)*0.10); return `<line x1="${x}" y1="${y}" x2="${x + tg[0]*L}" y2="${y + tg[1]*L}" class="${cls}" marker-end="url(#ahr)"/>`; };
+      h += vec(ax, ay, vA(), 'vec') + vec(bx, by, vB(), 'vec vb');
+      h += `<circle cx="150" cy="100" r="3" class="ctr"/><circle cx="${bx}" cy="${by}" r="5" class="pb"/><circle cx="${ax}" cy="${ay}" r="6" class="ball"/>`;
+      h += `<text x="${ax + (ax >= 150 ? 8 : -8)}" y="${ay - 8}" class="bl" text-anchor="${ax >= 150 ? 'start' : 'end'}">A</text><text x="${bx + (bx >= 150 ? 7 : -7)}" y="${by + 14}" class="bl" text-anchor="${bx >= 150 ? 'start' : 'end'}">B</text>`;
+      h += `<text x="6" y="-4" class="tk">sens positif : ↺</text>`;
+      $('dsk').innerHTML = `<defs><marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="vech"/></marker></defs>` + h;
+    }
+    function gTheta(){
+      const w = W(), tm = TM(), t0 = TH0[st.t0]*Math.PI/180, a0 = t0, a1 = w*tm + t0, lo0 = Math.min(0, a0, a1), hi0 = Math.max(0, a0, a1);
+      const P2 = 2*Math.PI, k0 = Math.floor(lo0/P2 + 1e-9), k1 = Math.ceil(hi0/P2 - 1e-9), lo = Math.min(k0, 0)*P2, hi = Math.max(k1, 1)*P2;
+      const H = 230, L0 = 52, B = H - 28, Tp = 12, R0 = 590, sx = t => L0 + t/tm*(R0 - L0), sy = a => B - (a - lo)/(hi - lo)*(B - Tp);
+      let g = '';
+      for(let i = 0; i <= 3; i++){ const x = sx(tm*i/3); g += `<line x1="${x}" y1="${Tp}" x2="${x}" y2="${B}" class="gl gm"/><text x="${x}" y="${H-12}" class="tk" text-anchor="${i === 3 ? 'end' : i ? 'middle' : 'start'}">${num(tm*i/3, 2)}</text>`; }
+      for(let k = Math.min(k0, 0); k <= Math.max(k1, 1); k++){ const y = sy(k*P2); g += `<line x1="${L0}" y1="${y}" x2="${R0}" y2="${y}" class="gl gm"/><text x="${L0-6}" y="${y+4}" class="tk" text-anchor="end">${k === 0 ? '0' : (k < 0 ? '−' : '') + (2*Math.abs(k) === 2 ? '2' : 2*Math.abs(k)) + 'π'}</text>`; }
+      g += `<line x1="${L0}" y1="${sy(0)}" x2="${R0}" y2="${sy(0)}" class="ax"/><line x1="${L0}" y1="${Tp}" x2="${L0}" y2="${B}" class="ax"/>`;
+      g += `<text x="${R0}" y="${Math.min(B - 4, sy(0) + 14)}" class="tk" text-anchor="end">t (s)</text><text x="${L0+6}" y="${Tp+10}" class="tk">θ (rad)</text>`;
+      g += `<line x1="${sx(T())}" y1="${Tp}" x2="${sx(T())}" y2="${B}" class="mk"/><text x="${sx(T())+4}" y="${Tp+22}" class="mkt">T</text>`;
+      g += `<line x1="${sx(0)}" y1="${sy(a0)}" x2="${sx(tm)}" y2="${sy(a1)}" class="cv"/>`;
+      const xc = sx(st.t), yc = sy(th(st.t));
+      g += `<line x1="${xc}" y1="${Tp}" x2="${xc}" y2="${B}" class="cur"/><circle cx="${xc}" cy="${yc}" r="5" class="dot"/>`;
+      $('gT').innerHTML = g;
+    }
+    function gV(){
+      const w = Math.abs(W()), vmax = nice(w*0.10*1.0001), H = 210, L0 = 52, B = H - 28, Tp = 12, R0 = 590, sx = r => L0 + r/10*(R0 - L0), sy = v => B - v/vmax*(B - Tp);
+      let g = '';
+      for(let i = 0; i <= 10; i++){ const x = sx(i); g += `<line x1="${x}" y1="${Tp}" x2="${x}" y2="${B}" class="gl${i%5?'':' gm'}"/><text x="${x}" y="${H-12}" class="tk" text-anchor="middle">${i}</text>`; }
+      for(let j = 0; j <= 5; j++){ const v = vmax*j/5, y = sy(v); g += `<line x1="${L0}" y1="${y}" x2="${R0}" y2="${y}" class="gl gm"/><text x="${L0-6}" y="${y+4}" class="tk" text-anchor="end">${tk(v)}</text>`; }
+      g += `<line x1="${L0}" y1="${B}" x2="${R0}" y2="${B}" class="ax"/><line x1="${L0}" y1="${Tp}" x2="${L0}" y2="${B}" class="ax"/>`;
+      g += `<text x="${R0}" y="${B-6}" class="tk" text-anchor="end">r (cm)</text><text x="${L0+6}" y="${Tp+10}" class="tk">v (m·s⁻¹)</text>`;
+      g += `<line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(10)}" y2="${sy(w*0.10)}" class="cv"/>`;
+      for(const [r, v, n] of [[RB[st.b], vB(), 'B'], [RA[st.a], vA(), 'A']]) g += `<line x1="${sx(r)}" y1="${sy(v)}" x2="${sx(r)}" y2="${B}" class="mk"/><line x1="${L0}" y1="${sy(v)}" x2="${sx(r)}" y2="${sy(v)}" class="mk"/><circle cx="${sx(r)}" cy="${sy(v)}" r="5" class="dot"/><text x="${sx(r) + (r >= 9 ? -9 : 7)}" y="${sy(v)-6}" class="mkt" text-anchor="${r >= 9 ? 'end' : 'start'}">${n}</text>`;
+      $('gV').innerHTML = g;
+    }
+    function draw(){
+      const w = W(), a = th(st.t);
+      $('vW').innerHTML = `${WS[st.w]} tr·min<sup>−1</sup>`; $('vA').textContent = RA[st.a] + ' cm'; $('vB').textContent = num(RB[st.b], RB[st.b] % 1 ? 1 : 0) + ' cm'; $('vT0').textContent = TH0[st.t0] + '°';
+      $('vt').textContent = num(st.t, 2) + ' s';
+      $('oW').innerHTML = `${sig3(w)} rad·s<sup>−1</sup>`; $('oT').textContent = num(T(), T() < 1 ? 3 : 2) + ' s'; $('oF').textContent = sig3(1/T()) + ' Hz';
+      disc(); gTheta(); gV();
+      $('rd').innerHTML = `<span>θ<sub>A</sub> = <b>${num(a, 2)} rad</b></span><span>tours : <b>${num(Math.abs(w*st.t)/(2*Math.PI), 2)}</b></span><span>v<sub>A</sub> = r<sub>A</sub>·ω = <b>${num(vA(), 3)} m·s<sup>−1</sup></b></span><span>v<sub>B</sub> = r<sub>B</sub>·ω = <b>${num(vB(), 3)} m·s<sup>−1</sup></b></span><span>s<sub>A</sub> = r<sub>A</sub>·θ = <b>${num(RA[st.a]/100*a, 3)} m</b></span>`;
+      DEF.forEach((d, i) => root.querySelector('#d' + i).classList.toggle('ok', !!d.ok()));
+    }
+    const stop = () => { st.play = false; cancelAnimationFrame(raf); $('bP').textContent = '▶ Lancer'; };
+    const setT = () => { st.t = +$('st').value/1000*TM(); };
+    const sync = () => { $('st').value = Math.round(st.t/TM()*1000); };
+    function tick(ts){
+      if(!st.play || !root.isConnected) return;
+      const dt = last ? (ts - last)/1000 : 0; last = ts; st.t += dt*SP[st.sp];
+      if(st.t >= TM()){ st.t = TM(); stop(); } else raf = requestAnimationFrame(tick);
+      sync(); draw();
+    }
+    $('bP').onclick = () => { if(st.play) return stop(); if(st.t >= TM()) st.t = 0; st.play = true; last = 0; $('bP').textContent = '⏸ Pause'; raf = requestAnimationFrame(tick); };
+    $('b0').onclick = () => { stop(); st.t = 0; sync(); draw(); };
+    $('st').oninput = () => { stop(); setT(); draw(); };
+    const rel = key => e => { st[key] = +e.target.value; const r = st.t/TM(); st.t = Math.min(st.t, TM()); draw(); };
+    $('sW').oninput = e => { const r = st.t/TM(); st.w = +e.target.value; st.t = r*TM(); sync(); draw(); };
+    $('sA').oninput = e => { st.a = +e.target.value; draw(); };
+    $('sB').oninput = e => { st.b = +e.target.value; draw(); };
+    $('sT0').oninput = e => { st.t0 = +e.target.value; draw(); };
+    $('sG').onchange = e => { st.sg = +e.target.value; draw(); };
+    $('sP').onchange = e => { st.sp = +e.target.value; };
+    draw();
+  }
+
+  /* ----- Coup de pouce + mode examen sous l'énoncé d'une série ----- */
+  function seriesHelp(lid, fid, cid, sid, idx){
+    const k = `${lid}/${fid}/${cid}`, list = (AD(k) || {})[`${sid}-${idx}`], base = `#/l/${lid}/${fid}/c/${cid}`;
+    const sug = (typeof EXAM_MIN !== 'undefined' && EXAM_MIN[sid]) || 60;
+    let h = `<div class="exam-box fade"><b>⏱ Mode examen</b><span>Travaille sans aide, avec un chronomètre, puis compare avec la correction.</span>
+      <div class="exam-d">${[30,60,90,120].map(m => `<button class="btn ${m === sug ? '' : 'alt'}" data-exam="${m}">${m} min</button>`).join('')}</div></div>`;
+    if(list && list.length) h += `<div class="help fade"><h3>💡 Coup de pouce</h3><p class="rx-lead">Bloqué ? Ouvre d'abord l'indice 1, puis l'indice 2, et seulement ensuite la correction.</p>
+      ${list.map((e, i) => `<div class="hx" data-i="${i}"><div class="hx-h"><span class="hx-n">Ex ${i+1}</span><span>${fmt(e[0])}</span></div>
+        <div class="hx-b"><button class="btn alt hx-1">Indice 1</button></div></div>`).join('')}</div>`;
+    return h;
+  }
+  function mountHelp(lid, fid, cid, sid, idx){
+    const k = `${lid}/${fid}/${cid}`, list = (AD(k) || {})[`${sid}-${idx}`] || [], base = `#/l/${lid}/${fid}/c/${cid}`, it = (contentOf(lid, fid, cid)[sid] || [])[idx-1];
+    app.querySelectorAll('.hx').forEach(box => {
+      const e = list[+box.dataset.i], b = box.querySelector('.hx-b');
+      b.querySelector('.hx-1').onclick = () => {
+        b.innerHTML = `<div class="hx-t"><b>Indice 1 :</b> ${fmt(e[1])}</div><button class="btn alt hx-2">Indice 2</button>`;
+        b.querySelector('.hx-2').onclick = () => {
+          b.innerHTML = `<div class="hx-t"><b>Indice 1 :</b> ${fmt(e[1])}</div><div class="hx-t"><b>Indice 2 :</b> ${fmt(e[2])}</div>
+            <div class="hx-l">${e[3] && MT(k) ? `<button class="btn alt" data-go="${base}/x/methodes/${e[3]}">Fiche méthode</button>` : ''}
+            ${it && it.correction ? `<button class="btn green" data-go="${base}/s/${sid}/${idx}/correction">Voir la correction</button>` : ''}</div>`;
+        };
+      };
+    });
+    app.querySelectorAll('[data-exam]').forEach(btn => btn.onclick = () => startExam(+btn.dataset.exam, it && it.correction ? `${base}/s/${sid}/${idx}/correction` : ''));
+  }
+  function startExam(min, corr){
+    stopExam();
+    const end = Date.now() + min*60000; let paused = 0, pauseAt = 0;
+    const bar = document.createElement('div'); bar.id = 'examBar';
+    bar.innerHTML = `<span class="ex-t"></span><button class="ex-p">Pause</button><button class="ex-s">Arrêter</button>`;
+    document.body.appendChild(bar); document.body.classList.add('exam-on');
+    const help = app.querySelector('.help'); if(help) help.hidden = true;
+    const tick = () => {
+      const left = Math.max(0, end + paused - (pauseAt || Date.now()));
+      const m = Math.floor(left/60000), s = Math.floor(left/1000) % 60;
+      bar.querySelector('.ex-t').textContent = `⏱ ${m}:${String(s).padStart(2, '0')}`;
+      bar.classList.toggle('low', left < 5*60000);
+      if(left <= 0){ stopExam(); try{ navigator.vibrate && navigator.vibrate([300, 150, 300]); }catch(e){}
+        finish('Temps écoulé !'); }
+    };
+    function finish(msg){
+      const d = document.createElement('div'); d.className = 'ex-modal';
+      d.innerHTML = `<div class="ex-card"><div class="qz-badge">⏰</div><h2>${msg}</h2><p>Pose ton stylo, puis corrige-toi honnêtement avec la correction.</p>
+        <div class="qz-nav">${corr ? `<button class="btn green ex-c">Voir la correction</button>` : ''}<button class="btn alt ex-x">Fermer</button></div></div>`;
+      document.body.appendChild(d);
+      const close = () => d.remove();
+      d.querySelector('.ex-x').onclick = close;
+      if(corr) d.querySelector('.ex-c').onclick = () => { close(); const f = app.querySelector('.pdfview.fs'); if(f && f._exitFs) f._exitFs(); go(corr); };
+    }
+    bar.querySelector('.ex-p').onclick = e => {
+      if(pauseAt){ paused += Date.now() - pauseAt; pauseAt = 0; e.target.textContent = 'Pause'; }
+      else { pauseAt = Date.now(); e.target.textContent = 'Reprendre'; }
+      tick();
+    };
+    bar.querySelector('.ex-s').onclick = () => { stopExam(); finish('Examen terminé'); };
+    examTimer = {id: setInterval(tick, 1000)}; tick();
+  }
+
+  /* ----- Accueil : question du jour + recherche ----- */
+  function lessonIndex(){
+    const out = [];
+    for(const lv of LEVELS) if(lv.ready && lv.program) for(const f of lv.filieres){
+      const all = coursesOf(lv, f);
+      for(const s of ['physique','chimie']) for(const d of all[s]) for(const c of d.items)
+        out.push({key:`${lv.id}/${f.id}/${c.id}`, lid:lv.id, fid:f.id, c, lv, f, where:`${lv.title} ${f.tag} · Leçon ${c.num}`});
+    }
+    return out;
+  }
+  function questionDuJour(){
+    if(typeof QCM === 'undefined') return '';
+    const keys = Object.keys(QCM).filter(k => QCM[k] && QCM[k].length).sort();
+    if(!keys.length) return '';
+    const now = new Date(), day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
+    const key = keys[day % keys.length], bank = QCM[key], q = bank[(day*7 + 3) % bank.length];
+    const L = lessonIndex().find(x => x.key === key);
+    return `<section class="qdj fade" data-key="${esc(key)}" data-n="${bank.indexOf(q)}">
+      <div class="qdj-h"><span>❓ Question du jour</span>${L ? `<a href="#/l/${L.lid}/${L.fid}/c/${L.c.id}">${esc(L.c.title)} · ${esc(L.lv.title)} ${L.f.tag}</a>` : ''}</div>
+      <div class="qz-q">${q.q}</div>
+      <div class="qz-c">${q.c.map((t, j) => `<button class="qz-opt" data-i="${j}"><span class="l">${'ABC'[j]}</span><span>${t}</span></button>`).join('')}</div>
+      <div class="qdj-fb"></div></section>`;
+  }
+  function mountHome(){
+    const s = app.querySelector('.qdj');
+    if(s){
+      const q = QCM[s.dataset.key][+s.dataset.n];
+      s.querySelectorAll('.qz-opt').forEach(b => b.onclick = () => {
+        const a = +b.dataset.i, ok = a === q.r;
+        s.querySelectorAll('.qz-opt').forEach((o, j) => { o.disabled = true; o.classList.toggle('good', j === q.r); o.classList.toggle('bad', j === a && !ok); });
+        s.querySelector('.qdj-fb').innerHTML = `<div class="qz-exp">${ok ? '✓ Bravo ! ' : '✗ Pas tout à fait. '}${q.e || ''}</div><div class="qdj-s">Une nouvelle question demain.</div>`;
+      });
+    }
+    const inp = app.querySelector('#search'), res = app.querySelector('#searchRes');
+    if(!inp) return;
+    const norm = t => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    let idx = null;
+    inp.oninput = () => {
+      const q = norm(inp.value.trim());
+      if(q.length < 2){ res.innerHTML = ''; return; }
+      if(!idx){
+        idx = [];
+        for(const L of lessonIndex()){
+          const base = `#/l/${L.lid}/${L.fid}/c/${L.c.id}`;
+          idx.push({t:L.c.title, w:L.where, go:base, txt:norm(L.c.title + ' ' + L.where), filled:isFilled(L.lid, L.fid, L.c.id)});
+          for(const m of MT(L.key) || []) idx.push({t:'Fiche méthode : ' + m.titre.replace(/\{\{([^|]*)\|([^}]*)\}\}/g, '$1/$2'), w:L.where + ' · ' + L.c.title, go:`${base}/x/methodes/${m.id}`, txt:norm(m.titre + ' ' + m.quand + ' ' + L.c.title)});
+          for(const t of toolsOf(L.key)) if(t.id !== 'methodes') idx.push({t:t.title + ' – ' + L.c.title, w:L.where, go:`${base}/x/${t.id}`, txt:norm(t.title + ' ' + L.c.title + ' ' + L.where)});
+        }
+      }
+      const words = q.split(/\s+/), hits = idx.filter(x => words.every(w => x.txt.includes(w))).slice(0, 25);
+      res.innerHTML = hits.length ? hits.map(x => `<button class="sr" data-go="${x.go}"><b>${esc(x.t)}</b><span>${esc(x.w)}${x.filled ? ' · <i>complète</i>' : ''}</span></button>`).join('')
+        : '<div class="sr-none">Aucun résultat.</div>';
+    };
+  }
+
+  /* ----- Pages ----- */
+  function pageHome(){
+    setCrumbs([['Accueil','#/']]);
+    app.innerHTML = `
+      <section class="hero fade">
+        <h1>Bienvenue sur PhysiKa</h1>
+        <p>Cours, résumés, séries corrigées et contrôles de physique-chimie.</p>
+        <div class="chips"><span class="chip">Cours</span><span class="chip">Résumés</span><span class="chip">Séries + corrections</span><span class="chip">Contrôles</span></div>
+        <div class="hero-art">${ART.atome}</div>
+      </section>
+      <div class="search fade"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="search" type="search" placeholder="Rechercher une leçon, une méthode…" autocomplete="off"></div>
+      <div id="searchRes" class="search-res"></div>
+      ${questionDuJour()}
+      <h2 class="sec"><span class="dot"></span>Choisis ton niveau</h2>
+      <div class="grid fade">
+        ${LEVELS.map(l => `
+          <button class="card level-card ${l.cls} ${l.ready?'':'disabled'}" data-go="${l.ready?'#/l/'+l.id:''}">
+            ${l.ready?'':'<span class="badge">Bientôt</span>'}
+            <div class="t">${esc(l.title)}</div><div class="s">${esc(l.sub)}</div>
+            <div class="lv-art">${ART[l.art]}</div>
+          </button>`).join('')}
+      </div>`;
+    mountHome();
+  }
+
+  function pageLevel(lid){
+    const lv = level(lid); if(!lv || !lv.ready) return go('#/');
+    setCrumbs([['Accueil','#/'],[lv.title,'']]);
+    app.innerHTML = `
+      <h2 class="sec"><span class="dot"></span>${esc(lv.title)} – Choisis ta filière</h2>
+      <div class="grid fade">
+        ${lv.filieres.map(f => {
+          const all = coursesOf(lv,f);
+          const nP = all.physique.reduce((a,d)=>a+d.items.length,0), nC = all.chimie.reduce((a,d)=>a+d.items.length,0);
+          return `<button class="card fil-card ${f.id}" data-go="#/l/${lid}/${f.id}">
+            <div class="tag">${f.tag}</div><div class="t">${esc(f.title)}</div>
+            <div class="s">${nP} leçons de physique · ${nC} leçons de chimie</div></button>`;
+        }).join('')}
+      </div>`;
+  }
+
+  function pageFiliere(lid, fid){
+    const lv = level(lid), fil = lv && lv.filieres.find(f => f.id === fid);
+    if(!fil) return go('#/');
+    const sv = store.get('subj');
+    const subj = sv === 'chimie' ? 'chimie' : sv === 'controles' ? 'controles' : 'physique';
+    const all = coursesOf(lv, fil);
+    setCrumbs([['Accueil','#/'],[lv.title,`#/l/${lid}`],[fil.tag,'']]);
+    app.innerHTML = `
+      <h2 class="sec"><span class="dot"></span>${esc(fil.title)}</h2>
+      <div class="seg">
+        <button data-subj="physique" class="${subj==='physique'?'on':''}">Physique</button>
+        <button data-subj="chimie" class="chi ${subj==='chimie'?'on':''}">Chimie</button>
+        <button data-subj="controles" class="ctl ${subj==='controles'?'on':''}">Contrôles</button>
+      </div>
+      <div class="fade">
+        ${subj==='controles' ? SEMESTRES.map(sm => `<div class="domain">${esc(sm.title)}</div>
+          <div class="grid">${sm.controls.map(n => { const k = ctlKey(lid, fid, sm.id, n), c = (CONTROLES[k]||[]).length;
+            return `<button class="card course-card ctl" data-go="#/l/${lid}/${fid}/k/s${sm.id}c${n}">
+              <span class="num">${n}</span>
+              <div style="flex:1"><div class="t">Contrôle n°${n}</div><div class="s">${c ? c+' modèle'+(c>1?'s':'') : 'Bientôt'}</div></div>${arrow}
+            </button>`; }).join('')}</div>`).join('') : all[subj].map(d => `<div class="domain">${esc(d.domain)}</div>
+          <div class="grid">${d.items.map(c => `
+            <button class="card course-card ${subj==='chimie'?'chi':''} ${isFilled(lid, fid, c.id)?'done':''}" data-go="#/l/${lid}/${fid}/c/${c.id}">
+              <span class="num">${c.num}</span>
+              <div style="flex:1"><div class="t">${esc(c.title)}</div></div>${arrow}
+            </button>`).join('')}</div>`).join('')}
+      </div>`;
+    app.querySelectorAll('[data-subj]').forEach(b => b.onclick = () => { store.set('subj', b.dataset.subj); pageFiliere(lid, fid); });
+  }
+
+  function ctlKey(lid, fid, s, n){ return `${lid}/${fid}/s${s}c${n}`; }
+  function parseCtl(kid){ const m = /^s(\d)c(\d)$/.exec(kid || ''); return m && {s:+m[1], n:+m[2]}; }
+
+  function pageControle(lid, fid, kid){
+    const lv = level(lid), fil = lv && lv.filieres.find(f => f.id === fid), k = parseCtl(kid);
+    if(!fil || !k) return go('#/');
+    const list = CONTROLES[ctlKey(lid, fid, k.s, k.n)] || [], base = `#/l/${lid}/${fid}/k/${kid}`;
+    store.set('subj', 'controles');
+    setCrumbs([['Accueil','#/'],[lv.title,`#/l/${lid}`],[fil.tag,`#/l/${lid}/${fid}`],[`Semestre ${k.s} · Contrôle ${k.n}`,'']]);
+    app.innerHTML = `<div class="course-head fade"><div class="ico ctl-ico" style="background:#0b1d3a">${SEC_ICON.controles}</div>
+      <div><div class="meta">Contrôles · Semestre ${k.s} · ${esc(lv.title)} ${fil.tag}</div><h1>Contrôle n°${k.n}</h1></div></div>` +
+      (list.length ? list.map((it,i) => `
+        <div class="item fade"><div class="row">
+          <div class="name">Modèle n°${i+1}${it.titre?` – ${esc(it.titre)}`:''}</div>
+          <button class="btn" data-go="${base}/${i+1}/enonce">Énoncé</button>
+          <button class="btn green" data-go="${base}/${i+1}/correction" ${it.correction?'':'disabled'}>Correction</button>
+        </div></div>`).join('') : emptyState());
+  }
+
+  function pageControleItem(lid, fid, kid, idx, part){
+    const lv = level(lid), fil = lv && lv.filieres.find(f => f.id === fid), k = parseCtl(kid);
+    const it = fil && k && (CONTROLES[ctlKey(lid, fid, k.s, k.n)] || [])[idx-1];
+    if(!it) return go('#/');
+    const base = `#/l/${lid}/${fid}/k/${kid}`, name = `Contrôle n°${k.n} – Modèle n°${idx}`;
+    setCrumbs([['Accueil','#/'],[fil.tag,`#/l/${lid}/${fid}`],[`S${k.s} · Contrôle ${k.n}`,base],[part==='correction'?'Correction':'Énoncé','']]);
+    app.innerHTML = `<article class="doc fade">
+      <h1>${part==='correction'?'Correction – ':''}${esc(name)}</h1>
+      <div class="doc-sub">Semestre ${k.s} · ${esc(lv.title)} ${fil.tag} · Prof. Kamal Boukentar</div>
+      ${renderBody(it[part])}
+      <div class="row" style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap">
+        ${part==='enonce' && it.correction ? `<button class="btn green" data-go="${base}/${idx}/correction">Voir la correction</button>` : ''}
+        ${part==='correction' ? `<button class="btn alt" data-go="${base}/${idx}/enonce">Revoir l'énoncé</button>` : ''}
+      </div></article>`;
+  }
+
+  function courseHead(lv, fil, c){
+    return `<div class="course-head fade"><div class="ico">${ART[c.art] || ART.atome}</div>
+      <div><div class="meta">${c.subject==='chimie'?'Chimie':'Physique'} · Leçon ${c.num} · ${esc(lv.title)} ${fil.tag}</div>
+      <h1>${esc(c.title)}</h1></div></div>`;
+  }
+
+  function pageCourse(lid, fid, cid){
+    const lv = level(lid), fil = lv && lv.filieres.find(f => f.id === fid), c = fil && findCourse(lv, fil, cid);
+    if(!c) return go('#/');
+    const content = contentOf(lid, fid, cid), tools = toolsOf(`${lid}/${fid}/${cid}`);
+    setCrumbs([['Accueil','#/'],[lv.title,`#/l/${lid}`],[fil.tag,`#/l/${lid}/${fid}`],[`Leçon ${c.num}`,'']]);
+    app.innerHTML = courseHead(lv, fil, c) + `
+      <div class="grid fade">
+        ${SECTIONS.map(s => { const n = countOf(content, s);
+          const badge = s.kind==='qcm' ? (n ? `${n} questions` : 'Bientôt') : s.kind==='series' ? (n ? `${n} disponible${n>1?'s':''}` : 'Bientôt') : (n > 1 ? `${n} versions` : n ? 'Disponible' : 'Bientôt');
+          return `<button class="card sec-card" data-go="#/l/${lid}/${fid}/c/${cid}/s/${s.id}">
+            <span class="badge">${badge}</span>
+            <div class="ico" style="background:${s.color}">${SEC_ICON[s.id]}</div>
+            <div><div class="t">${esc(s.title)}</div><div class="s">${esc(s.sub)}</div></div></button>`; }).join('')}
+      </div>` + (tools.length ? `<h2 class="sec"><span class="dot" style="background:#0ea5e9"></span>Comprendre et réviser</h2>
+      <div class="grid fade">${tools.map(t => `<button class="card sec-card tool-card" data-go="#/l/${lid}/${fid}/c/${cid}/x/${t.id}">
+            <span class="badge new">Nouveau</span>
+            <div class="ico" style="background:${t.color}">${t.ico}</div>
+            <div><div class="t">${esc(t.title)}</div><div class="s">${esc(t.subOf ? t.subOf(`${lid}/${fid}/${cid}`) : t.sub)}</div></div></button>`).join('')}</div>` : '');
+  }
+
+  function pageSection(lid, fid, cid, sid){
+    const lv = level(lid), fil = lv && lv.filieres.find(f => f.id === fid), c = fil && findCourse(lv, fil, cid);
+    const sec = SECTIONS.find(s => s.id === sid);
+    if(!c || !sec) return go('#/');
+    const content = contentOf(lid, fid, cid), base = `#/l/${lid}/${fid}/c/${cid}`;
+    setCrumbs([['Accueil','#/'],[lv.title,`#/l/${lid}`],[fil.tag,`#/l/${lid}/${fid}`],[`Leçon ${c.num}`,base],[sec.title,'']]);
+    if(sec.kind === 'qcm'){
+      const qs = content.qcm;
+      app.innerHTML = courseHead(lv, fil, c) + (qs && qs.length ? '<div id="qcm"></div>' : emptyState());
+      if(qs && qs.length) startQcm(app.querySelector('#qcm'), qs, `best:${lid}/${fid}/${cid}`);
+      return;
+    }
+    if(sec.kind === 'doc' && !Array.isArray(content[sid])){
+      const v = content[sid];
+      app.innerHTML = v ? `<article class="doc fade"><h1>${esc(sec.title)} – ${esc(c.title)}</h1>
+        <div class="doc-sub">${esc(lv.title)} ${fil.tag} · Prof. Kamal Boukentar</div>${renderBody(v)}</article>`
+        : courseHead(lv, fil, c) + emptyState();
+      return;
+    }
+    const list = content[sid] || [];
+    app.innerHTML = courseHead(lv, fil, c) +
+      `<h2 class="sec"><span class="dot" style="background:${sec.color}"></span>${esc(sec.title)}</h2>` +
+      (list.length ? list.map((it,i) => `
+        <div class="item fade"><div class="row">
+          <div class="name">${esc(sec.label)} ${sec.kind==='doc'?'':'n°'}${i+1}${it.titre?` – ${esc(it.titre)}`:''}</div>
+          <button class="btn" data-go="${base}/s/${sid}/${i+1}/enonce">${sec.kind==='doc'?'Lire':'Énoncé'}</button>
+          ${sec.kind==='doc'?'':`<button class="btn green" data-go="${base}/s/${sid}/${i+1}/correction" ${it.correction?'':'disabled'}>Correction</button>`}
+        </div></div>`).join('') : emptyState());
+  }
+
+  function pageItem(lid, fid, cid, sid, idx, part){
+    const lv = level(lid), fil = lv && lv.filieres.find(f => f.id === fid), c = fil && findCourse(lv, fil, cid);
+    const sec = SECTIONS.find(s => s.id === sid);
+    const it = c && sec && (contentOf(lid, fid, cid)[sid] || [])[idx-1];
+    if(!it) return go('#/');
+    const base = `#/l/${lid}/${fid}/c/${cid}`;
+    const name = sec.kind === 'doc' ? `${sec.label} ${idx}` : `${sec.label} n°${idx}`;
+    setCrumbs([['Accueil','#/'],[fil.tag,`#/l/${lid}/${fid}`],[`Leçon ${c.num}`,base],[sec.title,`${base}/s/${sid}`],
+      [part==='correction'?'Correction':(sec.kind==='doc'?name:'Énoncé'),'']]);
+    app.innerHTML = `<article class="doc fade">
+      <h1>${part==='correction'?'Correction – ':''}${esc(name)}</h1>
+      <div class="doc-sub">${esc(c.title)} · ${esc(lv.title)} ${fil.tag} · Prof. Kamal Boukentar</div>
+      ${renderBody(it[part])}
+      <div class="row" style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap">
+        ${part==='enonce' && it.correction ? `<button class="btn green" data-go="${base}/s/${sid}/${idx}/correction">Voir la correction</button>` : ''}
+        ${part==='correction' ? `<button class="btn alt" data-go="${base}/s/${sid}/${idx}/enonce">Revoir l'énoncé</button>` : ''}
+      </div>${part==='enonce' && sec.kind==='series' ? seriesHelp(lid, fid, cid, sid, idx) : ''}</article>`;
+    if(part==='enonce' && sec.kind==='series') mountHelp(lid, fid, cid, sid, idx);
+  }
+
+  /* ----- Routeur ----- */
+  function route(){ render(); mountPdf(); }
+  function render(){
+    const p = (location.hash.replace(/^#\/?/,'') || '').split('/').filter(Boolean);
+    backBtn.hidden = p.length === 0;
+    window.scrollTo(0,0);
+    stopExam();
+    if(p[0] !== 'l') return pageHome();
+    if(p[3] === 'k'){
+      if(p[6]) return pageControleItem(p[1], p[2], p[4], +p[5], p[6] === 'correction' ? 'correction' : 'enonce');
+      return pageControle(p[1], p[2], p[4]);
+    }
+    const [, lid, fid, , cid, , sid, idx, part] = p;
+    if(p[5] === 'x'){
+      if(sid === 'methodes' && idx){ pageTool(lid, fid, cid, 'methodes'); return methodes(app.querySelector('#tool'), MT(`${lid}/${fid}/${cid}`), idx); }
+      return pageTool(lid, fid, cid, sid);
+    }
+    if(part) return pageItem(lid, fid, cid, sid, +idx, part === 'correction' ? 'correction' : 'enonce');
+    if(sid)  return pageSection(lid, fid, cid, sid);
+    if(cid)  return pageCourse(lid, fid, cid);
+    if(fid)  return pageFiliere(lid, fid);
+    return pageLevel(lid);
+  }
+  app.addEventListener('click', e => {
+    const b = e.target.closest('[data-go]');
+    if(b && b.dataset.go && !b.disabled) go(b.dataset.go);
+  });
+  window.addEventListener('hashchange', route);
+  route();
+
+  /* ----- Hors ligne (PWA) ----- */
+  if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  }
+})();
