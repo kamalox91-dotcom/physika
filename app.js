@@ -1348,6 +1348,15 @@
       else if(m.state === 'done'){ show('Contenu à jour ✓'); setTimeout(() => bar && (bar.style.display = 'none'), 2500); }
       else if(bar) bar.style.display = 'none';
     });
+    /* Nouvelle version de l'APK disponible (rare : seulement si le code natif change) */
+    try{
+      const N = window.PhysiKaNative;
+      if(N && N.version && navigator.onLine) fetch('version.json', {cache:'no-store'}).then(r => r.json()).then(v => {
+        const a = String(N.version()).split('.').map(Number), b = String(v.apk || '0').split('.').map(Number);
+        const newer = b[0] > a[0] || (b[0] === a[0] && (b[1]||0) > (a[1]||0));
+        if(newer){ const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;background:#0b1d3a;color:#fff;font:600 14px Inter,sans-serif;padding:12px 14px;border-radius:12px;z-index:99999;box-shadow:0 4px 14px rgba(0,0,0,.35)'; d.innerHTML = `Une nouvelle version de l\u2019application est disponible. <a style="color:#7dd3fc" href="${v.apkUrl}" target="_blank">Télécharger</a> <span id="pkx" style="float:right;cursor:pointer">✕</span>`; document.body.appendChild(d); d.querySelector('#pkx').onclick = () => d.remove(); }
+      }).catch(()=>{});
+    }catch(e){}
     navigator.serviceWorker.ready.then(reg => { if(navigator.onLine && reg.active) reg.active.postMessage({type:'sync'}); }).catch(()=>{});
     window.addEventListener('online', () => navigator.serviceWorker.ready.then(reg => reg.active && reg.active.postMessage({type:'sync'})).catch(()=>{}));
   }
