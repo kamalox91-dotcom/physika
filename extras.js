@@ -278,7 +278,11 @@ AIDES['1bac/sm/conductimetrie'] = {
   ["Réaction de précipitation", "Ag⁺ + Cl⁻ → AgCl(s) ; Na⁺ et NO₃⁻ sont spectateurs.", "Tableau d'avancement → ions restants à l'état final → σ_f < σ_i (des ions quittent la solution).", 'avanc'],
   ["Acide chlorhydrique", "Écris le rapport {{σ(HCl)|σ(NaCl)}} : C se simplifie.", "C = {{σ|λ(H₃O⁺) + λ(Cl⁻)}} ; dilution 4 fois → σ divisée par 4.", 'inverse'],
   ["Additivité des conductivités", "Écris chaque σ = (λ_cation + λ_anion)·C.", "λ(K⁺) et λ(Cl⁻) s'éliminent dans la combinaison demandée.", 'kohl'],
-  ["Identifier des flacons", "Calcule σ attendue pour chaque soluté à la même concentration.", "Compare avec les mesures : la plus grande σ correspond à l'acide chlorhydrique.", 'kohl']
+  ["Identifier des flacons", "Calcule σ attendue pour chaque soluté à la même concentration.", "Compare avec les mesures : la plus grande σ correspond à l'acide chlorhydrique.", 'kohl'],
+  ["L'eau de mer", "[Na⁺] = [Cl⁻] = C = 500 mol·m^{−3} ; σ = (λ(Na⁺) + λ(Cl⁻))·C puis G = σ·k.", "Dilution ×100 → σ' et G' divisées par 100 : se placer dans le domaine de la droite d'étalonnage.", 'kohl'],
+  ["Même conductivité", "σ_1 = (λ(Na⁺) + λ(Cl⁻))·C_1 ; impose σ_2 = σ_1.", "C_2 = {{σ_1|λ(K⁺) + λ(Cl⁻)}} ; même cellule et même σ → même G.", 'inverse'],
+  ["Sulfate d'aluminium", "Al₂(SO₄)₃ → 2 Al³⁺ + 3 SO₄²⁻ : [Al³⁺] = 2C ; [SO₄²⁻] = 3C.", "σ = 2λ(Al³⁺)·C + 3λ(SO₄²⁻)·C ; pourcentage = {{contribution|σ}} × 100.", 'kohl'],
+  ["Un engrais", "KNO₃ → K⁺ + NO₃⁻ ; C = {{σ|λ(K⁺) + λ(NO₃⁻)}}.", "m = C·V·M ; pureté = {{m|0,45 g}} ; σ attendue si pur : C = {{m_0|M·V}}.", 'inverse']
  ],
  'travail-2': [
   ["Suivi d'une transformation", "Tableau : n(H₃O⁺) = n_0 − 2x ; n(Mg²⁺) = x ; Cl⁻ spectateur.", "σ(x) = σ_0 − {{2λ(H₃O⁺) − λ(Mg²⁺)|V}}·x ; une mesure de σ donne x, puis V(H₂) = x·V_m.", 'avanc'],
@@ -287,7 +291,11 @@ AIDES['1bac/sm/conductimetrie'] = {
   ["Pureté d'un produit", "σ = (λ(NH₄⁺) + λ(Cl⁻))·C → C.", "m = C·V·M puis pureté = {{m|m_échantillon}}. Des impuretés ioniques fausseraient σ.", 'inverse'],
   ["Trouver un λ", "σ = (λ(Ba²⁺) + 2λ(Cl⁻))·C.", "λ(Ba²⁺) = {{σ|C}} − 2λ(Cl⁻) ; puis Kohlrausch pour Ba(NO₃)₂.", 'kohl'],
   ["Esprit critique", "Cu²⁺ est remplacé par Zn²⁺ : leurs λ sont voisines.", "La variation relative de σ est très faible : le suivi conductimétrique n'est pas pertinent.", 'avanc'],
-  ["Domaine de validité", "Calcule {{G|C}} pour chaque solution.", "G est proportionnelle à C seulement aux faibles concentrations : il faut diluer la solution B.", 'etal']
+  ["Domaine de validité", "Calcule {{G|C}} pour chaque solution.", "G est proportionnelle à C seulement aux faibles concentrations : il faut diluer la solution B.", 'etal'],
+  ["Mélange sans réaction", "V = V_1 + V_2 ; [Na⁺] = [Cl⁻] = {{C_{1}·V_{1}|V}} ; [K⁺] = [NO₃⁻] = {{C_{2}·V_{2}|V}}.", "σ = Σ λ_i·[X_i] ; c'est bien σ_NaCl + σ_KNO₃ avec les concentrations diluées.", 'melange'],
+  ["Acide fort et base forte", "H₃O⁺ + HO⁻ → 2 H₂O : mélange stœchiométrique.", "Reste Na⁺ et Cl⁻ ; σ_f/σ_i petit car H₃O⁺ et HO⁻ (λ les plus grandes) ont disparu.", 'avanc'],
+  ["Chlorure de calcium", "CaCl₂ → Ca²⁺ + 2 Cl⁻ ; σ = a·m avec a = {{(λ(Ca²⁺) + 2λ(Cl⁻))|M·V}}.", "Proportionnalité : a = {{σ|m}} ; m = {{σ|a}} pour σ donnée.", 'etal'],
+  ["Facteur de dilution", "F = {{C_0|C_1}} = {{σ_0|σ_1}} (σ proportionnelle à C).", "V_0 = {{V_1|F}} ; verrerie : pipette jaugée + fiole jaugée.", 'inverse']
  ],
  'entrainement-1': [
   ["Produit commercial", "Deux dilutions successives : le facteur total est le produit des deux facteurs (par exemple 100 × 10).", "C_S = {{σ|λ(Na⁺) + λ(HO⁻)}} ; C_0 = 1000·C_S ; compare avec {{p·d·ρ_eau|M}}.", 'inverse'],
@@ -296,7 +304,11 @@ AIDES['1bac/sm/conductimetrie'] = {
   ["Cellule inconnue", "k = {{G_0|σ_0}}, puis S = k·L.", "σ = {{G|k}} puis C = {{σ|λ(Ca²⁺) + 2λ(Cl⁻)}} ; σ dépend de la température.", 'k'],
   ["Retrouver une composition", "[Cl⁻] = C quel que soit le mélange.", "σ = λ(Cl⁻)·C + α·λ(H₃O⁺)·C + (1 − α)·λ(Na⁺)·C → α.", 'melange'],
   ["Engrais azoté", "(NH₄)₂SO₄ → 2 NH₄⁺ + SO₄²⁻.", "σ = (2λ(NH₄⁺) + λ(SO₄²⁻))·C → m → pourcentage ; azote : 2 atomes N par formule.", 'inverse'],
-  ["Conductivité imposée", "C_A = {{σ_A|λ(Na⁺) + λ(Cl⁻)}}.", "m = C_A·V·M ; dilution : C_mère·V_prélevé = C_A·V. Volumes égaux → σ_mél = {{σ_A + σ_B|2}}.", 'melange']
+  ["Conductivité imposée", "C_A = {{σ_A|λ(Na⁺) + λ(Cl⁻)}}.", "m = C_A·V·M ; dilution : C_mère·V_prélevé = C_A·V. Volumes égaux → σ_mél = {{σ_A + σ_B|2}}.", 'melange'],
+  ["Chlorure d'argent", "Ag⁺ + Cl⁻ → AgCl(s) ; Na⁺ et NO₃⁻ spectateurs.", "σ_f − σ_i = −(λ(Ag⁺) + λ(Cl⁻))·{{x_max|V}} ; m = x_max·M(AgCl).", 'avanc'],
+  ["Eau minérale", "C = {{C_m|M}} ; électroneutralité : 2[Ca²⁺] + 2[Mg²⁺] + [Na⁺] = [HCO₃⁻].", "σ = Σ λ_i·[X_i] ; l'ion Ca²⁺ domine (charge et concentration).", 'kohl'],
+  ["Géométrie de la cellule", "G = σ·{{S|L}} ; σ ne dépend pas de la cellule.", "L×2 → G÷2 ; S÷2 → G÷2 ; C÷2 → G÷2.", 'k'],
+  ["Étalonnage et incertitude", "a ≈ {{Σσ|ΣC}} ; compare à λ(Na⁺) + λ(Cl⁻).", "C_x = {{σ_x|a}} ; ΔC = {{Δσ|a}} ; la droite s'infléchit aux fortes concentrations.", 'etal']
  ],
  'entrainement-2': [
   ["Hydrolyse suivie", "RCl + 2 H₂O → ROH + H₃O⁺ + Cl⁻ : des ions apparaissent.", "σ = {{λ(H₃O⁺) + λ(Cl⁻)|V}}·x ; donc {{x|x_max}} = {{σ|σ_f}}.", 'avanc'],
@@ -305,7 +317,11 @@ AIDES['1bac/sm/conductimetrie'] = {
   ["Deux cellules", "Pente a = k·(λ(Na⁺) + λ(Cl⁻)).", "k = {{a|λ(Na⁺) + λ(Cl⁻)}} puis L = {{S|k}}. G_B = G_A·{{k_B|k_A}}.", 'etal'],
   ["Problème inverse", "σ_0 avec C ; tableau d'avancement de Mg + 2 H₃O⁺.", "σ_f = σ_0 − β·x_max → x_max → m = x_max·M(Mg) ; vérifie le réactif limitant.", 'avanc'],
   ["Vrai ou faux expert", "σ dépend de la nature des ions, pas seulement de la concentration du soluté.", "G dépend de la cellule ; mélange : σ n'est pas la somme ; H₃O⁺ remplacé par Na⁺ : σ diminue."],
-  ["Dilutions successives", "Kohlrausch : σ proportionnelle à {{C_0|F}}, donc σ·F constant.", "Les plus concentrées s'écartent (loi valable pour les solutions diluées). C_0 = {{σ·F|λ(Mg²⁺) + λ(SO₄²⁻)}}.", 'kohl']
+  ["Dilutions successives", "Kohlrausch : σ proportionnelle à {{C_0|F}}, donc σ·F constant.", "Les plus concentrées s'écartent (loi valable pour les solutions diluées). C_0 = {{σ·F|λ(Mg²⁺) + λ(SO₄²⁻)}}.", 'kohl'],
+  ["Magnésium et acide", "Tableau : n(H₃O⁺) = n_0 − 2x ; n(Mg²⁺) = x ; Cl⁻ spectateur.", "σ(x) = σ_0 + {{x|V}}(λ(Mg²⁺) − 2λ(H₃O⁺)) < σ_0 ; V(H₂) = x_max·V_m.", 'avanc'],
+  ["Mélange et dilution", "Chaque [X] = {{C_{0}·V_{i}|V_A + V_B}} ; vérifie l'électroneutralité.", "σ = {{σ_A·V_A + σ_B·V_B|V_A + V_B}} ; σV = σ'V' pour une dilution.", 'melange'],
+  ["Classer des solutions", "σ = C·Σ ν_i·λ_i pour chaque soluté (Al³⁺ → 3 Cl⁻ !).", "Rapports σ/σ_NaCl indépendants de C tant que les solutions sont diluées.", 'kohl'],
+  ["Conductivité molaire ionique", "k = {{G_1|σ_1}} avec un étalon (KCl) ; σ_2 = {{G_2|k}}.", "λ(I⁻) = {{σ_2|C}} − λ(K⁺) ; C_3 = C_2·{{G_3|G_2}}.", 'k']
  ]
 };
 SIMS['1bac/sm/conductimetrie'] = 'cond';
@@ -318,7 +334,7 @@ FLASH['1bac/sm/epp'] = [
  {r:"Qu'est-ce que l'état de référence ?", v:"La position choisie où E_pp = 0. Avec z = 0 à la référence : E_pp = m·g·z."},
  {r:"E_pp d'un corps situé sous l'état de référence ?", v:"Elle est négative (z < 0)."},
  {r:"Lien entre ΔE_pp et le travail du poids ?", v:"ΔE_pp = −W(P) : la variation ne dépend pas de l'état de référence."},
- {r:"Énergie cinétique d'un solide en translation ?", v:"E_c = {{1|2}}·m·v^{2} (en J, v en m·s^{−1})"},
+ {r:"Énergie cinétique d'un solide en translation ? en rotation autour d'un axe fixe ?", v:"Translation : E_c = {{1|2}}·m·v^{2}. Rotation : E_c = {{1|2}}·J_{Δ}·ω^{2} (formule donnée). Fil non glissant : v = ω·r."},
  {r:"Définition de l'énergie mécanique ?", v:"E_m = E_c + E_pp"},
  {r:"Quand l'énergie mécanique se conserve-t-elle ?", v:"Quand seul le poids travaille (chute libre, glissement sans frottement, pendule sans frottement)."},
  {r:"Vitesse après une chute de hauteur h, départ au repos, sans frottement ?", v:"v = √(2·g·h) : elle ne dépend pas de la masse."},
@@ -331,8 +347,7 @@ FLASH['1bac/sm/epp'] = [
  {r:"Où passe l'énergie mécanique perdue à cause des frottements ?", v:"Elle est transférée au support et à l'air sous forme d'énergie thermique : la chaleur Q. L'énergie totale se conserve."},
  {r:"Expression de la chaleur Q produite entre A et B ?", v:"Q = |ΔE_m| = E_m(A) − E_m(B) = −W(f) ; si f est constante : Q = f·AB (Q > 0, en J)."},
  {r:"Pente de la droite E_pp = f(z) (référence z = 0) ?", v:"La pente vaut m·g : on en déduit m = {{pente|g}}."},
- {r:"Courbe v^{2} = f(z) pour un lancer vertical sans frottement ?", v:"Droite v^{2} = v_0^{2} − 2·g·z : pente −2g et ordonnée à l'origine v_0^{2}."},
- {r:"Si la hauteur de chute est multipliée par 4, la vitesse d'arrivée… ?", v:"…est multipliée par 2 seulement (v proportionnelle à √h)."}
+ {r:"Courbe v^{2} = f(z) pour un lancer vertical sans frottement ?", v:"Droite v^{2} = v_0^{2} − 2·g·z : pente −2g et ordonnée à l'origine v_0^{2}."}
 ];
 ESSENTIEL['1bac/sm/epp'] = [
  "W(P) = m·g·(z_A − z_B) (axe Oz vers le haut) : moteur en descente, résistant en montée.",
@@ -370,7 +385,11 @@ METHODES['1bac/sm/epp'] = [
  {id:'bilan', titre:"Pourcentages, rendements et conversions", quand:"Une partie seulement de l'énergie est transformée (rebond, barrage, muscles).",
   etapes:["Calculer l'énergie de départ (souvent E_pp = m·g·h ou E_c).", "Énergie utile = rendement × énergie de départ.", "Énergie perdue = départ − utile ; pourcentage = {{perdue|départ}} × 100.", "Convertir si besoin : 1 kcal = 4184 J ; 1 MWh = 3,6×10^{9} J ; P = {{E|Δt}}."],
   exemple:"1000 kg d'eau tombent de 50 m : E_pp = 5,0×10^{5} J ; rendement 80 % → 4,0×10^{5} J d'énergie électrique.",
-  piege:"Un rendement s'applique à l'énergie, pas à la hauteur ou à la vitesse directement (v varie comme √E).", ex:"Travail 2 : Ex 2, 3, 6 · Entraînement 1 : Ex 7"}
+  piege:"Un rendement s'applique à l'énergie, pas à la hauteur ou à la vitesse directement (v varie comme √E).", ex:"Travail 2 : Ex 2, 3, 6 · Entraînement 1 : Ex 7"},
+ {id:'rot', titre:"Bilan énergétique avec une poulie, un tambour ou un volant", quand:"Un fil s'enroule sans glisser sur un solide en rotation autour d'un axe fixe (poulie, tambour, treuil, roue).",
+  etapes:["Relation de vitesses : v = ω·r pour chaque fil ; si deux rayons, v_1 = ω·R et v_2 = ω·r.", "Choisir le système (solides + poulie) : les tensions (fil inextensible, non glissant) s'annulent dans le bilan.", "Écrire le bilan : travaux des poids (± m·g·h), des frottements (−f·d), d'un couple moteur (M·θ avec θ = {{d|r}}) = ΔE_c.", "ΔE_c = Σ ½·m_i·v_i² + ½·J_{Δ}·ω² = ½·(Σ m_i·k_i² + J_{Δ})·ω² : résoudre en ω puis en v."],
+  exemple:"Atwood (m_1 > m_2) : (m_1 − m_2)·g·h = ½·(m_1 + m_2 + {{J_{Δ}|r^{2}}})·v² ; la poulie se comporte comme une masse J_{Δ}/r² en plus.",
+  piege:"Oublier E_c de rotation ½·J_{Δ}·ω², ou utiliser v = ω·R pour un solide suspendu au petit rayon r.", ex:"Travail 1 : Ex 10, 11 · Travail 2 : Ex 9, 10 · Entraînement 1 : Ex 10 · Entraînement 2 : Ex 9, 10, 11"}
 ];
 AIDES['1bac/sm/epp'] = {
  'application-1': [
@@ -402,7 +421,9 @@ AIDES['1bac/sm/epp'] = {
   ["Chute avec résistance de l'air", "E_pp diminue, E_c augmente ; E_m est la courbe du haut, qui décroît.", "ΔE_m = −f·d → f ; E_c(sol) = E_m(sol) → v ; compare à √(2gh).", 'graphe'],
   ["Montée sur plan rugueux", "Sans frottement : ½·m·v_0² = m·g·d·sin α.", "Avec f : ½·m·v_0² = (m·g·sin α + f)·d ; aller-retour : Q = 2f·d ; puis ½·m·v² = ½·m·v_0² − Q.", 'frott'],
   ["Vrai ou faux expert", "E_m dépend de la référence (E_pp peut être négative) ; les frottements ne font que dissiper.", "v = √(2gh) ne dépend pas de m, mais E_c = ½·m·v² en dépend ; la tension est perpendiculaire au déplacement."],
-  ["Parcours sur trois pistes", "Piste par piste : E_m(sortie) = E_m(entrée) − Q, avec Q = f·L sur une partie rugueuse et Q = 0 sur la rampe lisse.", "E_m(A) = m·g·AB·sin α ; sur BC, E_pp est constante ; sur CD : h = {{E_c(C)|m·g}} ; au retour, x = {{E_c(C)|f'}}.", 'frott']
+  ["Parcours sur trois pistes", "Piste par piste : E_m(sortie) = E_m(entrée) − Q, avec Q = f·L sur une partie rugueuse et Q = 0 sur la rampe lisse.", "E_m(A) = m·g·AB·sin α ; sur BC, E_pp est constante ; sur CD : h = {{E_c(C)|m·g}} ; au retour, x = {{E_c(C)|f'}}.", 'frott'],
+  ["Poulie massive et plan incliné", "Fil non glissant : v = ω·r ; E_c(poulie) = ½·J_{Δ}·ω² = ½·{{J_{Δ}|r^{2}}}·v².", "TEC : (M − m·sin α)·g·d = ½(m + M + {{J_{Δ}|r^{2}}})·v². La poulie ajoute une masse équivalente J_{Δ}/r².", 'rot'],
+  ["Cylindre et tambour solidaires", "Même ω : v_1 = ω·R et v_2 = ω·r ; d_2 = h·{{r|R}}.", "W = m_1·g·h − m_2·g·d_2·sin α = ½(m_1·R² + m_2·r² + J_{Δ})·ω². Mouvement possible si m_1·R > m_2·r·sin α.", 'rot']
  ],
  'travail-2': [
   ["Chronophotographie", "τ = 40 ms = 0,040 s et x en mètres ; v_i = {{x_{i+1} − x_{i−1}|2τ}}.", "Référence en P_0, axe vers le haut : z = −x, donc E_pp = −m·g·x. E_m reste ≈ 0 → prévois v_6 par ½·m·v_6² = m·g·x_6.", 'conserv'],
@@ -412,7 +433,9 @@ AIDES['1bac/sm/epp'] = {
   ["Se balancer à une liane", "h = ℓ·(1 − cos 60°).", "Sans frottement : même angle de l'autre côté ; ΔE_m = −Q = −900 J : m·g·h' = m·g·h − 900, puis cos θ' = 1 − {{h'|ℓ}}.", 'pendule'],
   ["Énergie d'un barrage", "m = ρ·V puis E_pp = m·g·h.", "E_él = 0,85·E_pp ; en MWh : diviser par 3,6×10^{9} ; P = {{E_él|Δt}} avec Δt en secondes.", 'bilan'],
   ["Bilan d'une descente", "z = {{E_pp|m·g}} pour chaque point.", "E_m = E_c + E_pp : là où E_m diminue, il y a frottement ; Q = E_m(B) − E_m(C) et f = {{Q|BC}} ; v = √({{2E_c|m}}).", 'frott'],
-  ["Montagnes russes avec freinage", "Sans frottement : v = √(2g(z_A − z)) ; avec la mesure en C : Q_AC = E_m(A) − E_m(C).", "Sur DE horizontal, toute E_c(D) devient chaleur : Q_DE = F·DE ; bilan E_m(A) = E_m(E) + Q_tot.", 'frott']
+  ["Montagnes russes avec freinage", "Sans frottement : v = √(2g(z_A − z)) ; avec la mesure en C : Q_AC = E_m(A) − E_m(C).", "Sur DE horizontal, toute E_c(D) devient chaleur : Q_DE = F·DE ; bilan E_m(A) = E_m(E) + Q_tot.", 'frott'],
+  ["Mesurer le moment d'inertie d'une poulie", "TEC : (m_1 − m_2)·g·h = ½(m_1 + m_2 + {{J_{Δ}|r^{2}}})·v² → v² = k·h.", "k = pente de la droite (par l'origine) ; J_{Δ} = r²·({{2(m_1 − m_2)·g|k}} − m_1 − m_2).", 'rot'],
+  ["Wagonnet tiré par un treuil", "Travaux : W(P) = −m·g·d·sin α ; W(f) = −f·d ; W(M) = M·θ avec θ = {{d|r}}.", "M·θ = m·g·d·sin α + f·d + ½·m·v² + ½·J_{Δ}·ω² ; rendement = {{m·g·d·sin α|M·θ}}.", 'rot']
  ],
  'entrainement-1': [
   ["Montée sur plan rugueux", "Entre le bas et l'arrêt : ΔE_m = −f·d, avec E_c finale nulle.", "d = {{m·v_0^{2}|2(m·g·sin α + f)}} ; il redescend si m·g·sin α > f ; aller-retour : Q = 2f·d et ½·m·v² = ½·m·v_0² − Q.", 'frott'],
@@ -422,7 +445,9 @@ AIDES['1bac/sm/epp'] = {
   ["Exploiter v² = f(d)", "Théorème : ½·m·v² = (m·g·sin α − f)·d.", "Pente k = 2(g·sin α − {{f|m}}) → f = m·(g·sin α − {{k|2}}) ; fraction perdue = {{f|m·g·sin α}}.", 'graphe'],
   ["Va-et-vient sur une piste", "E_c(C) = m·g·h − f·BC.", "À l'arrêt E_m = 0 : Q = m·g·h = f·d_tot → d_tot = {{m·g·h|f}} ; compare d_tot à BC pour trouver le point d'arrêt.", 'frott'],
   ["Coût énergétique de la remontée", "E_pp = m·g·z : au fond z = −120 m (référence : la surface).", "W(P) = +m·g·120 à la descente, −m·g·120 à la montée ; à vitesse constante W(spéléo) = −W(P) ; E_chim = {{W|0,25}} puis ÷ 4184.", 'bilan'],
-  ["Le parcours d'un skieur", "Une partie à la fois : Q_AB = f·AB, puis E_c(B) = E_m(A) − Q_AB ; sur BC, Q_BC = E_c(B) − E_c(C).", "Arc lisse : z_M = R(1 − cos θ) et v_M² = v_C² − 2gR(1 − cos θ) ; saut : seul le poids travaille, v_E² = v_D² + 2g(z_D − z_E).", 'frott']
+  ["Le parcours d'un skieur", "Une partie à la fois : Q_AB = f·AB, puis E_c(B) = E_m(A) − Q_AB ; sur BC, Q_BC = E_c(B) − E_c(C).", "Arc lisse : z_M = R(1 − cos θ) et v_M² = v_C² − 2gR(1 − cos θ) ; saut : seul le poids travaille, v_E² = v_D² + 2g(z_D − z_E).", 'frott'],
+  ["Piste à trois zones", "Dénivellation A→C : AB·sin α + R_{1}(1 − cos α) ; E_m se conserve sauf sur CD (Q = f·CD).", "Sur l'arc : z = R_{2}(1 − cos φ) → v² = v_D² − 2g·R_{2}(1 − cos φ). Après E : z' = {{v_E^{2}|2g}} ; au retour on enlève Q à chaque traversée de CD.", 'conserv'],
+  ["La roue de Maxwell", "v = ω·r ; mgh = ½·m·v²·(1 + {{J_{Δ}|m·r^{2}}}).", "Rotation : fraction {{J_{Δ}/(m·r²)|1 + J_{Δ}/(m·r²)}} de l'énergie ; h_n = h_0·0,90^{n} (suite géométrique) ; n > {{ln 0,25|ln 0,90}}.", 'rot']
  ],
  'entrainement-2': [
   ["Chute depuis une tour", "Sans air : v = √(2gh).", "Q = E_m(départ) − E_m(arrivée) = F·h → F ; perte = {{Q|E_m(départ)}}.", 'frott'],
@@ -432,7 +457,10 @@ AIDES['1bac/sm/epp'] = {
   ["Luge puis arrêt", "Référence : le tronçon horizontal ; E_m(départ) = m·g·12.", "À l'arrêt E_m = 0 : Q = m·g·12 = f·(60 + BC) → BC.", 'frott'],
   ["Skateur dans un demi-cylindre", "Perte sur une traversée = m·g·(R − 2,4).", "En O : E_c = m·g·R − {{perte|2}} ; chaque traversée enlève la même hauteur : h_n = R − n·Δh.", 'frott'],
   ["Le marteau-pilon", "Avant le choc : v = √(2gh).", "Entre le départ et l'arrêt : Q = m·g·(h + d) = F·d → F = {{m·g·(h + d)|d}}.", 'frott'],
-  ["Le jouet et sa rampe", "Sur AB : Q_AB = f·AB ; sur BC : E_c(C) = E_c(B) − m·g·BC·sin α − f·BC ; dans l'air E_m se conserve.", "Atteindre C : E_c(C) ≥ 0. Second lancer : d = {{E_c(B)|m·g·sin α + f}} ; retour : E_c(B) = (m·g·sin α − f)·d.", 'frott']
+  ["Le jouet et sa rampe", "Sur AB : Q_AB = f·AB ; sur BC : E_c(C) = E_c(B) − m·g·BC·sin α − f·BC ; dans l'air E_m se conserve.", "Atteindre C : E_c(C) ≥ 0. Second lancer : d = {{E_c(B)|m·g·sin α + f}} ; retour : E_c(B) = (m·g·sin α − f)·d.", 'frott'],
+  ["Seau et tambour d'un puits", "W(M_f) = −M_f·θ avec θ = {{h|r}} (moment constant).", "m·g·h − M_f·θ = ½(m·r² + J_{Δ})·ω². Vitesse constante à la remontée : M = m'·g·r + M_f ; P = M·ω.", 'rot'],
+  ["Tige pesante portant une bille", "ΔE_pp = −(m/2 + M)·g·ℓ·sin θ (G de la tige au milieu).", "½·J·ω² = (m/2 + M)·g·ℓ·sin θ ; J = J_tige + M·ℓ² ; v_bille = ω·ℓ.", 'rot'],
+  ["Volant d'inertie d'autobus", "E_c = ½·J_{Δ}·ω² avec ω = {{2π·N|60}} : E_c ∝ ω².", "½·J_{Δ}·ω_2² = ½·J_{Δ}·ω_1² + E_reçue ; h = {{0,70·ΔE_c|m·g}} ; P = {{E|Δt}}.", 'rot']
  ]
 };
 SIMS['1bac/sm/epp'] = 'epp';
@@ -441,7 +469,6 @@ SIMS['1bac/sm/epp'] = 'epp';
 FLASH['1bac/sm/rotation'] = [
  {r:"Quand un solide est-il en rotation autour d'un axe fixe ?", v:"Quand les points de l'axe restent immobiles et que tout autre point décrit un cercle centré sur l'axe, dans un plan perpendiculaire à l'axe."},
  {r:"Quand un solide est-il en translation ?", v:"Quand tout segment [AB] lié au solide reste parallèle à lui-même : tous les points ont alors le même vecteur vitesse."},
- {r:"Qu'est-ce qu'un solide indéformable ?", v:"Un solide dont la distance entre deux points quelconques reste constante."},
  {r:"Abscisse angulaire θ d'un point M ?", v:"θ = (OM_0, OM), angle orienté en radians, à partir de l'origine M_0 choisie sur le cercle."},
  {r:"Relation entre l'abscisse curviligne s et θ ?", v:"s = r·θ  (s et r en m, θ en rad : jamais en degrés)"},
  {r:"Combien de radians dans un tour ? dans un demi-tour ?", v:"1 tour = 2π rad ; π rad = 180°."},
@@ -500,7 +527,11 @@ AIDES['1bac/sm/rotation'] = {
   ["Vrai ou faux justifié", "Même ω pour tous les points d'un solide en rotation, mais pas la même v.", "T s'exprime en s ; 1 tr·min^{−1} = {{π|30}} rad·s^{−1} ; si ω double, T est divisée par 2.", 'conv'],
   ["Disque vinyle", "ω = 45×{{π|30}} (rad·s^{−1}) ; T = {{2π|ω}} ; f = {{1|T}}.", "v = r·ω avec r en m ; pour le point Q : r = {{v_Q|ω}}.", 'vit'],
   ["Équation horaire d'une roue", "θ(t) = 12t + 0,5 est affine : ω est constante, la rotation est uniforme.", "n = {{Δθ|2π}} ; s = r·θ(2) avec r = 0,20 m ; v = r·ω.", 'horaire'],
-  ["Graphe θ(t) d'un ventilateur", "Droite θ(t) : rotation uniforme ; ω = pente (deux points éloignés).", "θ(t) = ω·t + θ_0 avec θ_0 = ordonnée à l'origine ; v = r·ω avec r = 0,06 m.", 'graphe']
+  ["Graphe θ(t) d'un ventilateur", "Droite θ(t) : rotation uniforme ; ω = pente (deux points éloignés).", "θ(t) = ω·t + θ_0 avec θ_0 = ordonnée à l'origine ; v = r·ω avec r = 0,06 m.", 'graphe'],
+  ["Conversions", "tr·min^{−1} → rad·s^{−1} : × {{π|30}} ; degrés → radians : × {{π|180}}.", "Sens inverse : rad·s^{−1} → tr·min^{−1} : × {{30|π}}.", 'conv'],
+  ["La roue de vélo", "Sans glissement : la vitesse du vélo est la vitesse linéaire de la jante, v = R·ω avec R = {{D|2}}.", "f = {{ω|2π}} ; distance = v·Δt ; n = f·Δt.", 'vit'],
+  ["Un moteur et une courroie", "Courroie sans glissement : même vitesse linéaire sur les deux poulies, r_1·ω_1 = r_2·ω_2.", "ω_2 = {{r_1|r_2}}·ω_1 ; courroie simple : même sens de rotation.", 'transm'],
+  ["Compléter un tableau", "T = {{1|f}} ; ω = {{2π|T}} = 2π·f ; v = r·ω.", "Cas 3 : T = {{2π|ω}} et f = {{ω|2π}}.", 'conv']
  ],
  'travail-1': [
   ["Exploitation d'un enregistrement", "θ_i = {{s_i|r}} avec r en m ; ω_i = {{θ_{i+1} − θ_{i−1}|2τ}}.", "Les écarts θ_{i+1} − θ_i sont égaux : rotation uniforme ; T = {{2π|ω}} ; n_min = 60·f.", 'graphe'],
@@ -508,15 +539,26 @@ AIDES['1bac/sm/rotation'] = {
   ["Démonstration : engrenages", "Au contact, même vitesse linéaire : r_A·ω_A = r_B·ω_B, avec r = k·N.", "N_C·ω_C = N_A·ω_A : N_B se simplifie, B n'est qu'une roue intermédiaire (elle change seulement le sens).", 'transm'],
   ["Les aiguilles d'une horloge", "T_m = 1 h et T_h = 12 h : ω = {{2π|T}} (en s).", "θ_m = ω_m·t et θ_h = ω_h·t ; superposition : θ_m − θ_h = 2π → t = {{2π|ω_m − ω_h}}.", 'tours'],
   ["Rotation de la Terre", "T = 86 164 s ; ω = {{2π|T}} ; équateur : v = R_T·ω.", "Rabat décrit un cercle de rayon r = R_T·cos λ ; au pôle r = 0 donc v = 0.", 'vit'],
-  ["Passages par une position", "ω = 1500×{{π|30}} ; θ(t) = ω·t + {{π|3}}.", "θ(t_n) = 2πn → t_n = {{2πn − π/3|ω}} ; compte les n tels que t_n ≤ 1 s.", 'tours']
+  ["Passages par une position", "ω = 1500×{{π|30}} ; θ(t) = ω·t + {{π|3}}.", "θ(t_n) = 2πn → t_n = {{2πn − π/3|ω}} ; compte les n tels que t_n ≤ 1 s.", 'tours'],
+  ["Le tourne-disque", "ω = N×{{π|30}} ; T = {{60|N}}.", "Tours = f·Δt ; v = r·ω : plus r est petit, plus v est petite.", 'conv'],
+  ["La meule", "v = {{D|2}}·ω avec ω = N×{{π|30}}.", "N_max = {{60·v_max|π·D}} ; à v_max fixée, plus D est petit, plus N_max est grand.", 'vit'],
+  ["Train d'engrenages", "À chaque engrènement : N·ω se conserve ; deux roues coaxiales ont le même ω.", "Le sens s'inverse à chaque engrènement ; rapport global = {{N_B·N_D|N_A·N_C}}.", 'transm'],
+  ["Une tige en rotation", "Même ω pour tous les points ; v = r·ω avec r = distance à l'axe, pas à A.", "Un point à la vitesse v est à r = {{v|ω}} de l'axe, des deux côtés possibles si la tige le permet.", 'vit'],
+  ["Le compteur de vitesse", "Le compteur mesure ω ; il calcule v avec D_0 alors que la vitesse réelle utilise D.", "ω est la même : v_réelle/v_affichée = {{D|D_0}} ; même rapport pour les distances.", 'vit'],
+  ["Exploiter des mesures", "Calcule {{v|r}} pour chaque point : constant ?", "Droite par l'origine : pente = ω ; T = {{2π|ω}} ; N = ω×{{30|π}}.", 'graphe']
  ],
  'entrainement-1': [
-  ["Raisonnement littéral", "ω_A = ω_B = ω (même solide) ; {{v_A|v_B}} = {{R|R/3}} = 3.", "v_A − v_B = {{2R·ω|3}} ; ω = {{3(v_A − v_B)|2R}} ; ℓ_B = {{ℓ_A|3}}.", 'vit'],
+  ["Raisonnement littéral", "ω_A = ω_B = ω (même solide) ; {{v_A|v_B}} = {{R|R/3}} = 3.", "v_A − v_B = {{2R·ω|3}} ; ω = {{3(v_A − v_B)|2R}} ; ℓ_{B} = {{ℓ_{A}|3}}.", 'vit'],
   ["Rattrapage sur une piste circulaire", "θ_A = ω_A·t ; θ_B = ω_B·t + {{π|2}} (en avance d'un quart de tour).", "A rattrape B si θ_A = θ_B + 2πk ; l'intervalle entre deux dépassements : Θ = {{2π|ω_A − ω_B}}. Sens inverse : ω_B < 0.", 'tours'],
   ["Le treuil avec réducteur", "La corde se déroule à la vitesse du tambour : V = r·ω.", "Partie B : N_1·ω_m = N_2·ω_tambour ; durée t = {{h|V'}} ; le réducteur divise la vitesse mais facilite l'effort.", 'transm'],
   ["Le disque compact", "ω = {{v|r}} à chaque rayon ; ω n'est pas constante (r varie).", "N = {{r_2 − r_1|p}} ; ℓ = N·π·(r_1 + r_2) (somme des périmètres moyens) ; durée = {{ℓ|v}}.", 'vit'],
   ["Graphe non usuel v = f(r)", "v = r·ω : droite par l'origine de pente ω.", "ω = pente (r en m) ; f = {{ω|2π}} ; T = {{2π|ω}} ; r = {{v|ω}}.", 'graphe'],
-  ["Méthode expérimentale : tachymètre", "8 impulsions = 1 tour : f = {{960/8|6,0}}.", "τ = {{1|960/6,0}} ; v = r·ω ; avec un seul trou, trop peu d'impulsions pendant une durée courte : mesure peu précise.", 'conv']
+  ["Méthode expérimentale : tachymètre", "8 impulsions = 1 tour : f = {{960/8|6,0}}.", "τ = {{1|960/6,0}} ; v = r·ω ; avec un seul trou, trop peu d'impulsions pendant une durée courte : mesure peu précise.", 'conv'],
+  ["Le moteur pas à pas", "200 pas = 1 tour ; fréquence des impulsions → tours par seconde = {{f_imp|200}}.", "Réducteur : ω_sortie = {{ω_moteur|5}} ; fil : v = r·ω_s ; θ = {{s|r}} puis n_moteur = 5×n_poulie.", 'transm'],
+  ["Le palan différentiel", "v_1 = R_1·ω et v_2 = R_2·ω ; la poulie mobile suit la moyenne des deux brins (sens contraires).", "v = {{ω(R_1 − R_2)|2}} ; Δt = {{h|v}} ; n = {{ω·Δt|2π}}.", 'vit'],
+  ["Le rouleau compresseur", "Sans glissement : v = R·ω avec R = {{D|2}}.", "T = {{2π|ω}} ; n = {{d|2πR}} ; θ(t) = ω·t (θ_0 = 0).", 'vit'],
+  ["Le capteur de vitesse", "Impulsions par seconde = nombre de dents × tours par seconde.", "Angle entre deux dents = {{360°|48}} ; v = r·ω avec ω = 2πf ; résolution : une impulsion sur Δt.", 'conv'],
+  ["Le tapis roulant", "Sans glissement : v_tapis = r·ω du tambour.", "Durée d'un tour de boucle = {{L|v}} ; deuxième tambour : même v, rayon différent.", 'transm']
  ],
  'application-2': [
   ["Questions flash (QCM)", "120 tr·min^{−1} = 2 tr·s^{−1} ; ω = 2×2π. Un tour = périmètre 2πr.", "v = r·ω : proportionnelle à ω. Rotation uniforme : θ(t) droite ; f = {{1|T}}.", 'conv'],
@@ -533,15 +575,22 @@ AIDES['1bac/sm/rotation'] = {
   ["Poulie à deux gorges", "Même solide : même ω ; v_A = r_1·ω, v_B = r_2·ω.", "{{v_A|v_B}} = {{r_1|r_2}} ; Δθ = ω·Δt ; n = {{Δθ|2π}}.", 'vit'],
   ["Transmission à deux étages", "r_1·ω_1 = r_2·ω_2 ; P_2 et P_3 ont le même ω (même axe).", "v_2 = r_3·ω_3 ; ω_4 = {{v_2|r_4}} ; rapport global = {{r_1·r_3|r_2·r_4}}.", 'transm'],
   ["Le disque dur", "ω = 7200×{{π|30}} ; T = {{60|N}} ; v = r·ω pour chaque piste.", "Δθ = ω·Δt ; attente moyenne = {{T|2}} ; durée d'un secteur = {{T|500}}.", 'conv'],
-  ["Problème : la grande roue", "A : ω = {{2π|T}} ; θ(t) = ω·t ; h = 0,50 + R(1 − cos θ).", "B : engrenage N_s = N_e·{{z_e|z_s}} ; C : cos(θ + π) = −cos θ → h_1 = h_2 si cos θ = 0.", 'tours']
+  ["Problème : la grande roue", "A : ω = {{2π|T}} ; θ(t) = ω·t ; h = 0,50 + R(1 − cos θ).", "B : engrenage N_s = N_e·{{z_e|z_s}} ; C : cos(θ + π) = −cos θ → h_1 = h_2 si cos θ = 0.", 'tours'],
+  ["Le rotor d'un hélicoptère", "ω = N×{{π|30}} ; v = L·ω (extrémité) ; milieu : r = {{L|2}}.", "ω_max = {{v_max|L}} ; N_max = ω_max×{{30|π}} ; tours = N×durée (min).", 'vit'],
+  ["Démarrage, régime et freinage", "Rotation uniforme : ω constante ; Δθ = ω·Δt.", "Angle = aire sous la courbe ω(t) : triangles + rectangle ; n = {{Δθ|2π}} ; ω_moy = {{Δθ|durée}}.", 'graphe'],
+  ["La bande magnétique", "La bande a la vitesse linéaire du bord de la bobine : v = r·ω.", "ω = {{v|r}} : v constante, r augmente donc ω diminue ; L = v·Δt.", 'vit'],
+  ["L'anémomètre à coupelles", "Calcule {{N|v_v}} pour chaque colonne : constant → proportionnalité.", "v_c = r·ω avec ω = N×{{π|30}} ; rapport {{v_c|v_v}} ; inversion : v_v = {{N|k}}.", 'graphe']
  ],
  'entrainement-2': [
-  ["Raisonnement littéral : réducteur", "r·ω_e = R·ω_s donc ρ = {{r|R}} ; chaque étage multiplie ω par ρ.", "ω_s = ρ^n·ω_1 ; ρ_min = {{2|10}} = {{1|5}} ; cherche le plus petit n avec ρ^n ≤ {{1|100}}.", 'transm'],
+  ["Raisonnement littéral : réducteur", "r·ω_e = R·ω_s donc ρ = {{r|R}} ; chaque étage multiplie ω par ρ.", "ω_s = ρ^{n}·ω_1 ; ρ_min = {{2|10}} = {{1|5}} ; cherche le plus petit n avec ρ^{n} ≤ {{1|100}}.", 'transm'],
   ["Effet stroboscopique", "Δθ entre deux images = {{N|60}}×360°×{{1|24}} = {{N|4}} (en °).", "Immobile si Δθ = 60k ; sinon écart = Δθ − 60 : positif → sens réel, négatif → sens inverse.", 'tours'],
   ["Graphe non usuel : l'essuie-glace", "Pente du graphe = ω : +3 rad·s^{−1} à l'aller, −3 au retour ; T = 1,2 s.", "Distance = r × (somme des |Δθ|) ; position à t : ramène t modulo T puis lis le graphe.", 'graphe'],
   ["La perceuse à deux vitesses", "Engrenage : N_s = N_e·{{z_e|z_s}} ; deux engrènements → même sens.", "v = r·ω avec r = 6 mm ; entraxe commun : z_1 + z_3 = z_2 + z_4.", 'transm'],
   ["Problème : cycle de la machine à laver", "Nombre de tours = N × durée (min) = aire sous la courbe N(t).", "Courroie : N_m·r_m = N_t·r_t ; v_max = R·ω_max ; compare la phase d'essorage à la limite.", 'conv'],
-  ["Rencontres successives", "θ_1 − θ_2 = 5t − {{π|2}} = 2kπ.", "Durée entre deux rencontres = {{2π|ω_1 + ω_2}} (valeurs absolues des vitesses) ; positions : θ = 2t_k modulo 2π (5 positions).", 'tours']
+  ["Rencontres successives", "θ_1 − θ_2 = 5t − {{π|2}} = 2kπ.", "Durée entre deux rencontres = {{2π|ω_1 + ω_2}} (valeurs absolues des vitesses) ; positions : θ = 2t_k modulo 2π (5 positions).", 'tours'],
+  ["Le phare", "ω = {{2π|T}} ; v = d·ω avec d en m.", "Durée d'éclairement = {{largeur angulaire|ω}} ; d = {{v|ω}}.", 'vit'],
+  ["Une voiture dans un virage", "Voiture = solide en rotation autour du centre du virage : Ω = {{v|R}}.", "v_ext = Ω·(R + {{e|2}}) ; v_int = Ω·(R − {{e|2}}) ; ω_roue = {{v|r}}.", 'vit'],
+  ["L'antenne radar", "T = {{60|N}} ; ω = {{2π|T}} ; v = d·ω.", "Durée = {{largeur|ω}} ; impulsions = fréquence × durée ; ω double → durée divisée par 2.", 'conv']
  ]
 };
 SIMS['1bac/sm/rotation'] = 'rot';
@@ -1264,3 +1313,145 @@ AIDES['2bac/sm/rl'] = {
  ]
 };
 SIMS['2bac/sm/rl'] = 'rl';
+
+FLASH['1bac/se/suivi'] = [
+ {r:"Qu'est-ce que l'avancement x d'une réaction ?", v:"Une grandeur en mol qui mesure le degré d'évolution : x = 0 à l'état initial ; il compte les « tours » de l'équation."},
+ {r:"Que donnent les coefficients stœchiométriques ?", v:"Les proportions dans lesquelles les réactifs sont consommés et les produits formés."},
+ {r:"Quand dit-on qu'un réactif est limitant ?", v:"Quand il est entièrement consommé en premier : il impose la valeur maximale x_max."},
+ {r:"Comment trouver x_max ?", v:"Pour chaque réactif, résous n₀ − coefficient·x = 0 ; x_max est la plus petite valeur."},
+ {r:"Que vaut n(X) pour un réactif X de coefficient a à l'avancement x ?", v:"n(X) = n₀(X) − a·x."},
+ {r:"Que vaut n(Y) pour un produit Y de coefficient b ?", v:"n(Y) = n₀(Y) + b·x, soit b·x si Y est absent au départ."},
+ {r:"Définition d'un mélange stœchiométrique ?", v:"Les réactifs sont dans les proportions de l'équation : n₀(A)/a = n₀(B)/b ; ils disparaissent ensemble."},
+ {r:"Que contient la première ligne du tableau d'avancement ?", v:"L'équation de la réaction équilibrée, avec les coefficients."},
+ {r:"Que représentent les trois états du tableau ?", v:"État initial (x = 0), état intermédiaire (x) et état final (x = x_max)."},
+ {r:"Quelle quantité de matière donne m grammes d'une espèce ?", v:"n = {{m|M}} avec M en g·mol⁻¹."},
+ {r:"Quelle quantité de matière donne un volume V de solution de concentration C ?", v:"n = C·V (C en mol·L⁻¹, V en L)."},
+ {r:"Quelle quantité de gaz occupe un volume V ?", v:"n = {{V|V_m}} avec V_m le volume molaire (par exemple 24 L·mol⁻¹)."},
+ {r:"Loi des gaz parfaits ?", v:"P·V = n·R·T avec P en Pa, V en m³, T en K, R = 8,31 J·mol⁻¹·K⁻¹."},
+ {r:"Comment passer des °C aux K ?", v:"T(K) = θ(°C) + 273."},
+ {r:"Qu'est-ce qu'un ion spectateur ?", v:"Un ion présent mais qui ne participe pas à la réaction : il n'apparaît pas dans l'équation et sa quantité ne change pas."},
+ {r:"Comment calculer la concentration finale d'un ion ?", v:"[X] = {{n_f(X)|V_total}} avec V_total le volume du mélange (somme des volumes mélangés)."},
+ {r:"Que dit l'électroneutralité d'une solution ?", v:"Charges positives = charges négatives : Σ z·[ion] des cations = Σ |z|·[ion] des anions."},
+ {r:"Que se conserve toujours au cours d'une transformation ?", v:"La masse totale, les éléments chimiques et la charge électrique."},
+ {r:"La quantité de matière totale se conserve-t-elle ?", v:"Pas forcément : N₂ + 3 H₂ → 2 NH₃ passe de 4 mol à 2 mol."},
+ {r:"Comment lire x_max sur un graphique n = f(x) ?", v:"C'est l'abscisse du point où la première courbe de réactif s'annule."}
+];
+ESSENTIEL['1bac/se/suivi'] = [
+ "Tableau d'avancement : n(réactif) = n₀ − a·x ; n(produit) = n₀ + b·x.",
+ "x_max : le plus petit des n₀/coefficient ; le réactif correspondant est limitant.",
+ "Mélange stœchiométrique : n₀(A)/a = n₀(B)/b, les deux réactifs sont limitants à la fois.",
+ "Conversions : n = {{m|M}} ; n = C·V ; n = {{V|V_m}} ; P·V = n·R·T.",
+ "Concentration finale : [X] = {{n_f|V_total}} ; ion spectateur : sa quantité ne change pas.",
+ "La masse se conserve ; la quantité totale de matière (en mol) peut changer."
+];
+METHODES['1bac/se/suivi'] = [
+ {id:'tab', titre:"Dresser un tableau d'avancement", quand:"On donne l'équation et les quantités initiales des réactifs.",
+  etapes:["Équilibrer l'équation et l'écrire dans la première ligne.", "Convertir les données en mol : n = {{m|M}}, n = C·V, n = {{V|V_m}}.", "Écrire l'état initial (x = 0), puis l'état intermédiaire : n₀ − a·x pour les réactifs, n₀ + b·x pour les produits.", "Écrire l'état final avec x = x_max."],
+  exemple:"Zn + 2 H₃O⁺ → Zn²⁺ + H₂ avec 6,0 mmol de Zn et 10 mmol de H₃O⁺ : n(Zn) = 6,0 − x ; n(H₃O⁺) = 10 − 2x ; n(Zn²⁺) = n(H₂) = x.",
+  piege:"Oublier le coefficient 2 devant H₃O⁺ dans « 10 − 2x ».", ex:"Application 1 : Ex 3 · Travail 1 : Ex 2 · Entraînement 2 : Ex 2"},
+ {id:'xmax', titre:"Trouver x_max et le réactif limitant", quand:"Deux réactifs (ou plus) en quantités données.",
+  etapes:["Pour chaque réactif, écrire n₀ − coefficient·x = 0.", "Calculer les valeurs de x ou de {{n₀|coefficient}}.", "x_max est la plus petite valeur ; le réactif correspondant est limitant.", "Si deux valeurs sont égales : mélange stœchiométrique."],
+  exemple:"Zn (6,0 mmol, coeff. 1) et H₃O⁺ (10 mmol, coeff. 2) : 6,0 et 10/2 = 5,0 ⟹ x_max = 5,0 mmol, H₃O⁺ est limitant.",
+  piege:"Comparer directement les n₀ sans diviser par les coefficients.", ex:"Application 1 : Ex 4, 5 · Application 2 : Ex 2, 3 · Travail 2 : Ex 3"},
+ {id:'bilan', titre:"Faire le bilan de matière final", quand:"On demande une masse, un volume de gaz ou la composition finale.",
+  etapes:["Calculer x_max.", "Remplacer x par x_max dans chaque ligne du tableau (réactif en excès : n₀ − a·x_max).", "Convertir : m = n·M ; V = n·V_m ; C = {{n|V}}.", "Vérifier la conservation de la masse si possible."],
+  exemple:"x_max = 0,10 mol avec Fe + S → FeS : m(FeS) = 0,10 × 88 = 8,8 g ; il reste 0,025 mol de S soit 0,80 g.",
+  piege:"Appliquer le coefficient du produit : n(CO₂) = 3·x_max pour un coefficient 3.", ex:"Application 1 : Ex 5, 8, 10 · Travail 1 : Ex 4, 10 · Entraînement 1 : Ex 4"},
+ {id:'graph', titre:"Exploiter un graphique n = f(x)", quand:"Courbes des quantités de matière en fonction de l'avancement.",
+  etapes:["Réactifs : courbes décroissantes ; produits : courbes croissantes (à partir de 0 si absents).", "Le coefficient est la valeur absolue de la pente : a = |Δn| / Δx.", "x_max : abscisse où la première courbe de réactif atteint 0.", "Lire les valeurs finales en x = x_max."],
+  exemple:"Une droite passe de 12 mol à 0 pour x = 4 mol : coefficient = 12/4 = 3.",
+  piege:"Confondre l'ordonnée à l'origine (n₀) et la pente (coefficient).", ex:"Application 1 : Ex 6 · Travail 1 : Ex 3 · Entraînement 2 : Ex 1"},
+ {id:'ions', titre:"Concentrations finales et électroneutralité", quand:"Mélange de deux solutions ioniques avec réaction.",
+  etapes:["Calculer n₀ de chaque ion avec n = C·V (attention : CaCl₂ donne 2 Cl⁻ par Ca²⁺).", "Faire le tableau avec les ions qui réagissent ; les ions spectateurs gardent leur quantité.", "Diviser par le volume total : [X] = {{n_f|V_1 + V_2}}.", "Vérifier : Σ des charges positives = Σ des charges négatives."],
+  exemple:"V_total = 60 mL ; [Na⁺] = 0,083 ; [SO₄²⁻] = 0,033 ; [HO⁻] = 0,017 mol·L⁻¹ : 0,083 = 2 × 0,033 + 0,017.",
+  piege:"Diviser par un seul des volumes au lieu du volume total.", ex:"Travail 1 : Ex 6, 11 · Travail 2 : Ex 6, 10 · Entraînement 2 : Ex 2, 6"},
+ {id:'gaz', titre:"Gaz : volume molaire et P·V = n·R·T", quand:"Un réactif ou un produit est un gaz.",
+  etapes:["Conversion simple : n = {{V|V_m}} (V_m donné, par exemple 24 L·mol⁻¹).", "Autre condition : P·V = n·R·T avec P en Pa, V en m³, T en K.", "Deux gaz dans les mêmes conditions : les volumes sont proportionnels aux quantités.", "Pour la pression finale : {{P_f|P_i}} = {{n_f|n_i}} à V et T constants."],
+  exemple:"0,16 mol dans 5,0 L à 300 K : P = {{0,16 × 8,31 × 300|5,0×10^{−3}}} = 8,0×10⁴ Pa.",
+  piege:"Oublier de convertir L en m³ (1 L = 10^{−3} m³) ou °C en K.", ex:"Application 1 : Ex 5, 8 · Application 2 : Ex 6 · Travail 2 : Ex 5"}
+];
+AIDES['1bac/se/suivi'] = {
+ 'application-1': [
+  ["Vrai ou faux", "Ion spectateur : absent de l'équation. Réactif limitant : compare n₀/coefficient.", "x s'exprime en mol ; le limitant est entièrement consommé.", 'xmax'],
+  ["Équilibrer", "Compte les atomes de chaque élément de chaque côté, en commençant par les éléments les moins fréquents.", "Pour les ions, équilibre aussi la charge totale.", 'tab'],
+  ["Zn et H₃O⁺", "n(Zn) = 6,0 − x ; n(H₃O⁺) = 10 − 2x.", "Calcule 6,0 et 10/2 ; V(H₂) = n·V_m.", 'tab'],
+  ["Mélange stœchiométrique ?", "Calcule n₀(A)/1 et n₀(B)/2 pour chaque mélange.", "Égales : stœchiométrique ; sinon la plus petite désigne le limitant.", 'xmax'],
+  ["Combustion du carbone", "n = {{m|M}} pour C ; n = {{V|V_m}} pour O₂ ; coefficients tous égaux à 1.", "Masse restante : (n₀ − x_max)·M.", 'bilan'],
+  ["Exploiter le graphique", "Pente des droites = coefficients ; une courbe croissante est le produit.", "x_max : la première courbe qui touche l'axe.", 'graph'],
+  ["Précipité", "n = C·V pour chaque ion ; Cu²⁺ + 2 HO⁻ → Cu(OH)₂.", "Égalité de n₀(Cu²⁺) et n₀(HO⁻)/2 : mélange stœchiométrique. m = n·M.", 'bilan'],
+  ["Propane et gaz", "Mêmes conditions : n = {{V|V_m}}.", "n(CO₂) = 3x_max ; n(H₂O) = 4x_max ; O₂ restant = n₀ − 5x_max.", 'gaz'],
+  ["Concentrations finales", "Cl⁻ est spectateur : sa quantité ne change pas.", "[X] = {{n_f|V}} avec V = 100 mL = 0,100 L.", 'ions'],
+  ["Fer et soufre", "Calcule n(Fe) et n(S) ; coefficients 1 et 1.", "Compare masse avant et après : elles sont égales.", 'bilan']
+ ],
+ 'application-2': [
+  ["QCM", "Quantité de produit : b·x ; x_max : la plus petite valeur.", "Volume total du mélange pour les concentrations.", 'xmax'],
+  ["Tableau pour Al", "n(Al) = 10 − 2x ; n(H₃O⁺) = 24 − 6x ; n(Al³⁺) = 2x ; n(H₂) = 3x.", "Compare {{10|2}} et {{24|6}}.", 'tab'],
+  ["Fer et Cu²⁺", "n(Fe) = {{m|M}} ; n(Cu²⁺) = C·V.", "Coefficients égaux à 1 : compare directement. [Fe²⁺] = {{n|V}}.", 'ions'],
+  ["Remonter à la quantité initiale", "n(H₂) = {{V|V_m}} = x_max.", "Mg limitant : n₀(Mg) = x_max ; m = n·M.", 'bilan'],
+  ["Quel volume d'acide ?", "Stœchiométrie : {{n₀(H₃O⁺)|2}} = n₀(Zn).", "V = {{n|C}}.", 'xmax'],
+  ["Synthèse de l'ammoniac", "Compare {{0,10|1}} et {{0,24|3}}.", "P = {{nRT|V}} avec V en m³.", 'gaz'],
+  ["Aluminium et cuivre(II)", "Tableau : n(Al) = 20 − 2x ; n(Cu²⁺) = 45 − 3x.", "Concentrations : divise par 100 mL.", 'ions'],
+  ["Détartrage", "n(CaCO₃) = {{m|M}} ; n(H₃O⁺) = C·V.", "Compare n(CaCO₃) et {{n(H₃O⁺)|2}}.", 'bilan'],
+  ["Exploiter des mesures", "Calcule {{V|m}} pour chaque colonne : constant ?", "V = n·V_m = {{m|M}}·V_m ; la pente est {{V_m|M}}.", 'gaz'],
+  ["Vrai ou faux justifié", "x_max = plus petite valeur.", "Coefficients égaux : n(Zn²⁺) = n(Cu) ; la masse se conserve.", 'xmax']
+ ],
+ 'travail-1': [
+  ["Vrai ou faux", "Les coefficients fixent les proportions ; compare n₀/coefficient.", "La masse se conserve, pas forcément n_total.", 'xmax'],
+  ["Zn et Ag⁺", "n(Zn) = {{m|M}} ; n(Ag⁺) = C·V ; Zn + 2 Ag⁺.", "Compare 20 et {{30|2}}. [NO₃⁻] ne change pas.", 'tab'],
+  ["Coefficients inconnus", "n(A) = n₀(A) − a·x ; utilise l'état final.", "x_max : la courbe qui touche 0 en premier.", 'graph'],
+  ["Combustion de l'éthanol", "V(O₂) = 20 % de V(air).", "Air minimal = {{V(O₂) nécessaire|0,20}}.", 'gaz'],
+  ["Acide ajouté progressivement", "Le palier correspond à la consommation totale de CaCO₃.", "Pente = {{C·V_m|2}} ; compare avec la valeur du palier.", 'graph'],
+  ["Cu(OH)₂ et électroneutralité", "Volume total : 60 mL.", "Cu²⁺ limitant ; vérifie [Na⁺] = 2[SO₄²⁻] + [HO⁻].", 'ions'],
+  ["Dépôt de cuivre", "n(Cu) = {{m|M}} ; zinc en excès : Cu²⁺ limitant.", "n₀(Cu²⁺) = x_max ; C = {{n|V}}.", 'bilan'],
+  ["Précipitation de Fe(OH)₃", "Avant le palier : HO⁻ limitant ; après : Fe³⁺ limitant.", "Au point stœchiométrique : n(HO⁻) = 3·x_max.", 'graph'],
+  ["Retrouver l'équation", "Variation = n_final − n_initial.", "Coefficients : plus petits entiers dans le rapport des variations.", 'tab'],
+  ["Flash du photographe", "2 Mg + O₂ : compare {{50|2}} et 20.", "Masse avant : Mg + O₂ ; après : MgO + Mg restant.", 'tab'],
+  ["Sulfate de baryum", "Ba²⁺ + SO₄²⁻ : coefficients 1 et 1.", "Cl⁻ vient de BaCl₂ : 2 Cl⁻ par Ba²⁺.", 'ions'],
+  ["Antiacide", "n(CaCO₃) = {{m|M}} ; n(H₃O⁺) = C·V.", "Reste de CaCO₃ : (n₀ − x_max)·M.", 'bilan']
+ ],
+ 'travail-2': [
+  ["Questions flash", "n = {{m|M}}, n = C·V, n = {{V|V_m}}.", "x_max : plus petite valeur de n₀/coefficient.", 'xmax'],
+  ["Gaz de briquet", "2 C₄H₁₀ + 13 O₂ : compare {{0,10|2}} et {{1,0|13}}.", "Air = {{V(O₂)|0,20}}.", 'bilan'],
+  ["Condition littérale", "Les deux réactifs s'annulent pour la même valeur de x.", "n₀(O₂) = {{3|4}}·n₀(Al) pour 4 Al + 3 O₂.", 'xmax'],
+  ["Mg en quantité croissante", "Partie croissante : Mg limitant ; palier : acide limitant.", "k = {{V_m|M}} ; n₀(H₃O⁺) = 2x_max.", 'graph'],
+  ["Récipient fermé", "n_total = somme des gaz ; P = {{nRT|V}}.", "À V et T constants : {{P_f|P_i}} = {{n_f|n_i}}.", 'gaz'],
+  ["Chlorure d'argent", "CaCl₂ donne 2 Cl⁻ par Ca²⁺.", "Vérifie 2[Ca²⁺] = [Cl⁻] + [NO₃⁻].", 'ions'],
+  ["Diagramme en barres", "L'ion Cu²⁺ à 0 : réactif limitant ; x_max = n(produit).", "n₀(Zn) = n_f(Zn) + x_max.", 'graph'],
+  ["Formule de l'hydrocarbure", "n(CO₂) = x·n ; n(H₂O) = {{y|2}}·n.", "Vérifie avec M = 12x + y.", 'bilan'],
+  ["Une seule espèce", "Tableau : n(H₂O₂) = n₀ − 2x ; x_max = {{n₀|2}}.", "V(O₂) = x_max·V_m.", 'tab'],
+  ["Acide et base", "H₃O⁺ + HO⁻ : coefficients 1 et 1.", "Neutralité : [Na⁺] = [Cl⁻] + [HO⁻].", 'ions'],
+  ["Trois expériences", "Compare n₀(Zn) et {{n₀(H₃O⁺)|2}} dans chaque cas.", "Stœchiométrique si les deux valeurs sont égales.", 'xmax'],
+  ["Mg et sulfate de cuivre", "n₀(Mg) = {{m|M}} ; n₀(Cu²⁺) = C·V.", "Concentration minimale : n₀(Mg) = C·V.", 'bilan']
+ ],
+ 'entrainement-1': [
+  ["Variation de masse d'une lame", "Zn consommé : x·M(Zn) ; Cu déposé : x·M(Cu).", "x = {{Δm|M(Cu) − M(Zn)}}.", 'bilan'],
+  ["Détartrage", "n(CaCO₃) = {{m|M}} ; n(H₃O⁺) = C·V.", "V_min : n(H₃O⁺) = 2·n(CaCO₃).", 'bilan'],
+  ["n_f(C) = f(n₀(A))", "Pente 1 : A limitant ; palier : B limitant.", "Palier = {{n₀(B)|2}}.", 'graph'],
+  ["La thermite", "2 Al + Fe₂O₃ : compare {{0,20|2}} et 0,15.", "Vérifie : 29,4 g avant et après.", 'bilan'],
+  ["Coussin gonflable", "2 NaN₃ → 2 Na + 3 N₂ : n(N₂) = {{3|2}}·n(NaN₃).", "Pour 60 L : n(N₂) = {{60|24}}.", 'tab'],
+  ["Combustion fermée", "n_total avant et après ; coefficients 1 + 2 = 1 + 2.", "P = {{nRT|V}} avec V en m³.", 'gaz'],
+  ["FeCl₃ et soude", "FeCl₃ donne 3 Cl⁻ par Fe³⁺.", "HO⁻ en excès : n_f = n₀ − 3x_max.", 'ions'],
+  ["Composition d'un laiton", "Seul le zinc réagit : n(Zn) = n(H₂).", "% Zn = {{m(Zn)|m(alliage)}} × 100.", 'bilan'],
+  ["Synthèse de HCl", "Mêmes conditions : les volumes sont proportionnels aux quantités.", "1 + 1 = 2 mol de gaz de chaque côté.", 'gaz'],
+  ["Tableau littéral", "n(A) = 0,10 − x ; n(B) = 0,24 − 3x.", "Égalité : résous 0,10 − x = 0,24 − 3x.", 'tab'],
+  ["Fermentation", "Un seul réactif : x_max = n₀(glucose).", "n(éthanol) = 2x_max.", 'tab'],
+  ["Al et HCl", "2 Al + 6 H₃O⁺ : compare {{30|2}} et {{60|6}}.", "Échelle : 1 cm pour 10 mmol.", 'tab'],
+  ["Vrai ou faux justifié", "Calcule x_max dans chaque situation.", "Double n₀(B) : A peut devenir limitant.", 'xmax']
+ ],
+ 'entrainement-2': [
+  ["Quatre courbes", "Pente = coefficient ; décroissante = réactif.", "Intersection : n(A) = n(B).", 'graph'],
+  ["Iodure de plomb(II)", "Pb²⁺ + 2 I⁻ : compare 1,0 et {{3,0|2}}.", "K⁺ et NO₃⁻ sont spectateurs.", 'ions'],
+  ["Réduction de CuO", "CuO + H₂ : compare 0,100 et 0,050.", "Δm du solide = −x_max·M(O).", 'bilan'],
+  ["Décomposition thermique", "m(CO₂) = m₀ − m_f.", "n(CO₂) = x ; CaCO₃ restant = n₀ − x.", 'bilan'],
+  ["Quel est ce métal ?", "n(H₂) = {{V|V_m}} = n(M).", "M = {{m|n}} puis compare aux valeurs données.", 'bilan'],
+  ["Concentration inconnue", "Cu²⁺ en excès : HO⁻ limitant.", "n₀(Cu²⁺) = n_f + x_max ; C = {{n₀|V₁}}.", 'ions'],
+  ["Masse stœchiométrique", "{{n₀(Zn)|1}} = {{n₀(H₃O⁺)|2}}.", "m_s = {{C·V·M|2}} ; compare m et m_s.", 'xmax'],
+  ["Deux transformations", "Cu → CuO : coefficients égaux.", "Ensuite CuO + 2 H₃O⁺ : compare 20 et {{50|2}}.", 'bilan'],
+  ["Eau de chaux", "n(HO⁻) = 2·n(Ca²⁺).", "Trois réactifs : x_max = plus petite des trois valeurs.", 'tab'],
+  ["Contraction de volume", "2 CO + O₂ → 2 CO₂ : 3 mol → 2 mol de gaz.", "V = n·V_m.", 'gaz'],
+  ["Fil de cuivre et Ag⁺", "Δm = x(2M(Ag) − M(Cu)).", "[Cu²⁺] = {{x|V}}.", 'bilan'],
+  ["Construire le graphique", "n(N₂) = 4 − x ; n(H₂) = 9 − 3x ; n(NH₃) = 2x.", "Égalité N₂ = NH₃ : 4 − x = 2x.", 'graph'],
+  ["Combustion de l'octane", "n = {{m|M}} ; n(CO₂) = 8·n(C₈H₁₈).", "O₂ : {{25|2}} fois n(C₈H₁₈) ; air = {{V(O₂)|0,20}}.", 'gaz']
+ ]
+};
+SIMS['1bac/se/suivi'] = 'suivi';

@@ -258,7 +258,7 @@
      ico:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>'},
     {id:'flash', title:'Flashcards', sub:'Retourne la carte, vérifie ta mémoire', color:'#d946ef', has:k => FL(k),
      ico:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>'},
-    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
+    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M3 20h18M4 18c3-12 6-12 8-6s5 6 8-6"/></svg>'},
     {id:'methodes', title:'Fiches méthode', sub:'Comment résoudre chaque type de question', color:'#f97316', has:k => MT(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>'}
@@ -278,7 +278,7 @@
     if(tid === 'flash') flashDeck(root, FL(k));
     else if(tid === 'revision') revision(root, k, base);
     else if(tid === 'methodes') methodes(root, MT(k));
-    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, rl:simRL}[SM(k)] || simRC)(root);
+    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, rl:simRL, suivi:simSuivi}[SM(k)] || simRC)(root);
   }
 
   /* ----- Flashcards ----- */
@@ -640,6 +640,83 @@
     $('sC').oninput = e => { st.c = +e.target.value; draw(); };
     $('sSs').oninput = e => { st.S = +e.target.value; draw(); };
     $('sL').oninput = e => { st.L = +e.target.value; draw(); };
+    draw();
+  }
+
+  /* ----- Simulation : suivi d'une transformation chimique (tableau d'avancement, réactif limitant) ----- */
+  function simSuivi(root){
+    const RX = [
+      {n:'Zn + 2 H₃O⁺ → Zn²⁺ + H₂ (+ 2 H₂O)', re:[['Zn',1],['H₃O⁺',2]], pr:[['Zn²⁺',1],['H₂',1]], v0:[6,10]},
+      {n:'Cu²⁺ + 2 HO⁻ → Cu(OH)₂', re:[['Cu²⁺',1],['HO⁻',2]], pr:[['Cu(OH)₂',1]], v0:[5,8]},
+      {n:'2 Al + 3 Cu²⁺ → 2 Al³⁺ + 3 Cu', re:[['Al',2],['Cu²⁺',3]], pr:[['Al³⁺',2],['Cu',3]], v0:[8,9]},
+      {n:'N₂ + 3 H₂ → 2 NH₃', re:[['N₂',1],['H₂',3]], pr:[['NH₃',2]], v0:[4,9]},
+      {n:'C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O', re:[['C₃H₈',1],['O₂',5]], pr:[['CO₂',3],['H₂O',4]], v0:[2,8]},
+      {n:'4 Fe + 3 O₂ → 2 Fe₂O₃', re:[['Fe',4],['O₂',3]], pr:[['Fe₂O₃',2]], v0:[8,5]}
+    ];
+    const COL = ['#2563eb','#e5484d','#0d9488','#f59e0b'];
+    const st = {r:0, a:RX[0].v0[0], b:RX[0].v0[1], f:100};
+    const num = (v, d = 1) => (Math.abs(v) < 1e-9 ? 0 : v).toFixed(d).replace('.', ',');
+    function calc(){
+      const R = RX[st.r], n0 = [st.a, st.b];
+      const xs = R.re.map(([, nu], i) => n0[i]/nu), xmax = Math.min(...xs);
+      const lim = R.re.filter((_, i) => Math.abs(xs[i] - xmax) < 1e-9).map(r => r[0]);
+      const x = xmax*st.f/100;
+      const sp = R.re.map(([nm, nu], i) => ({nm, nu, n0:n0[i], sg:-1, n:n0[i] - nu*x, nf:n0[i] - nu*xmax}))
+        .concat(R.pr.map(([nm, nu]) => ({nm, nu, n0:0, sg:1, n:nu*x, nf:nu*xmax})));
+      return {R, n0, xs, xmax, lim, x, sp};
+    }
+    const DEF = [
+      {q:'Obtiens un mélange stœchiométrique (les deux réactifs disparaissent en même temps).', ok:() => { const c = calc(); return c.n0[0] > 0 && Math.abs(c.xs[0] - c.xs[1]) < 1e-9; }},
+      {q:'Choisis les quantités pour que le deuxième réactif soit le réactif limitant.', ok:() => { const c = calc(); return c.xs[1] < c.xs[0] - 1e-9; }},
+      {q:'Obtiens x_max = 5,0 mmol.', ok:() => Math.abs(calc().xmax - 5) < 1e-9},
+      {q:'Obtiens au moins 10 mmol du premier produit à l\'état final.', ok:() => { const c = calc(); return c.R.pr[0][1]*c.xmax >= 10 - 1e-9; }}
+    ];
+    root.innerHTML = `<div class="sim fade">
+      <div class="sim-ctl">
+        <label>Réaction<select id="rS">${RX.map((x, i) => `<option value="${i}">${x.n}</option>`).join('')}</select></label>
+        <label><span id="lA"></span> : n₀ = <b id="vA"></b><input type="range" id="sA" min="0" max="20" step="0.5" value="${st.a}"></label>
+        <label><span id="lB"></span> : n₀ = <b id="vB"></b><input type="range" id="sB" min="0" max="20" step="0.5" value="${st.b}"></label>
+        <label>Avancement x = <b id="vX"></b> (de 0 à x_max)<input type="range" id="sX" min="0" max="100" step="1" value="${st.f}"></label>
+      </div>
+      <div class="sim-out"><div>x_max<br><b id="oM"></b></div><div>Réactif limitant<br><b id="oL"></b></div><div>x courant<br><b id="oX"></b></div></div>
+      <div class="sim-g"><div class="sim-gt">Quantités de matière à l'avancement x</div><div id="bars" class="bars"></div></div>
+      <div class="sim-g"><div class="sim-gt">n = f(x) pour chaque espèce</div><svg id="gN" viewBox="0 0 600 230"></svg></div>
+      <div class="sim-read" id="rd"></div>
+      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
+      <p class="sim-note">Pour trouver x_max, calcule pour chaque réactif la valeur n₀ / coefficient : la plus petite donne x_max et désigne le réactif limitant. Si les deux valeurs sont égales, le mélange est stœchiométrique. Les quantités sont en mmol.</p>
+    </div>`;
+    const $ = id => root.querySelector('#' + id);
+    function draw(){
+      const c = calc(), R = c.R;
+      $('lA').textContent = R.re[0][0]; $('lB').textContent = R.re[1][0];
+      $('vA').textContent = num(st.a) + ' mmol'; $('vB').textContent = num(st.b) + ' mmol';
+      $('vX').textContent = num(c.x, 2) + ' mmol';
+      $('oM').textContent = num(c.xmax, 2) + ' mmol';
+      $('oL').textContent = c.lim.length > 1 ? 'aucun (stœchiométrique)' : c.lim[0];
+      $('oX').textContent = num(c.x, 2) + ' mmol';
+      const mx = Math.max(1, ...c.sp.map(s => Math.max(s.n0, s.nf, s.n)));
+      $('bars').innerHTML = c.sp.map(s => `<div class="bar"><span class="bl">${s.nm}</span><span class="bt"><i style="width:${Math.max(0, s.n)/mx*100}%"></i></span><span class="bv">n = ${num(s.n, 2)} mmol (état initial : ${num(s.n0, 1)} mmol ; état final : ${num(s.nf, 2)} mmol)</span></div>`).join('');
+      const H = 230, L0 = 52, B = H - 28, T = 14, R0 = 560;
+      const xm = Math.max(c.xmax, 0.5), sx = v => L0 + v/xm*(R0 - L0), sy = v => B - v/mx*(B - T);
+      let g = '';
+      for(let i = 0; i <= 5; i++){ const xv = xm*i/5, yv = mx*i/5;
+        g += `<line x1="${sx(xv)}" y1="${T}" x2="${sx(xv)}" y2="${B}" class="gl gm"/><text x="${sx(xv)}" y="${H - 12}" class="tk" text-anchor="middle">${num(xv, 1)}</text>`;
+        g += `<line x1="${L0}" y1="${sy(yv)}" x2="${R0}" y2="${sy(yv)}" class="gl gm"/><text x="${L0 - 6}" y="${sy(yv) + 4}" class="tk" text-anchor="end">${num(yv, 1)}</text>`; }
+      g += `<line x1="${L0}" y1="${B}" x2="${R0}" y2="${B}" class="ax"/><line x1="${L0}" y1="${T}" x2="${L0}" y2="${B}" class="ax"/><text x="${R0}" y="${B - 6}" class="tk" text-anchor="end">x (mmol)</text><text x="${L0 + 6}" y="${T + 10}" class="tk">n (mmol)</text>`;
+      c.sp.forEach((s, i) => {
+        g += `<line x1="${sx(0)}" y1="${sy(s.n0)}" x2="${sx(xm)}" y2="${sy(s.n0 + s.sg*s.nu*xm)}" stroke="${COL[i % 4]}" stroke-width="2.6" stroke-linecap="round"/>`;
+        g += `<text x="${R0 + 4}" y="${sy(s.n0 + s.sg*s.nu*xm) + 4}" class="tk" fill="${COL[i % 4]}">${s.nm}</text>`; });
+      const xp = sx(c.x);
+      g += `<line x1="${xp}" y1="${T}" x2="${xp}" y2="${B}" class="mk"/>`;
+      c.sp.forEach((s, i) => { g += `<circle cx="${xp}" cy="${sy(s.n)}" r="4.5" fill="${COL[i % 4]}"/>`; });
+      $('gN').innerHTML = g;
+      $('rd').innerHTML = R.re.map((r, i) => `<span>${r[0]} : n₀/${r[1]} = <b>${num(c.xs[i], 2)} mmol</b></span>`).join('');
+      DEF.forEach((d, i) => root.querySelector('#d' + i).classList.toggle('ok', d.ok()));
+    }
+    $('rS').onchange = e => { st.r = +e.target.value; st.a = RX[st.r].v0[0]; st.b = RX[st.r].v0[1]; $('sA').value = st.a; $('sB').value = st.b; draw(); };
+    $('sA').oninput = e => { st.a = +e.target.value; draw(); };
+    $('sB').oninput = e => { st.b = +e.target.value; draw(); };
+    $('sX').oninput = e => { st.f = +e.target.value; draw(); };
     draw();
   }
 

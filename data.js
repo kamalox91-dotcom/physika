@@ -208,6 +208,13 @@ Période : <span class="f">T = 2π / ω</span> (s) &nbsp;·&nbsp; Fréquence : <
 
 const CONTENT = {
   '1bac/se/rotation': { resume:'docs/1bac/rotation-resume.pdf' },
+  '1bac/se/suivi': {
+    cours:[ {enonce:'docs/1bac/se/suivi/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/1bac/se/suivi/cours-2.pdf', titre:'version cahier'} ],
+    resume:[ {enonce:'docs/1bac/se/suivi/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/1bac/se/suivi/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/1bac/se/suivi/application-1.pdf', correction:'docs/1bac/se/suivi/application-1-correction.pdf'}, {enonce:'docs/1bac/se/suivi/application-2.pdf', correction:'docs/1bac/se/suivi/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/1bac/se/suivi/travail-1.pdf', correction:'docs/1bac/se/suivi/travail-1-correction.pdf'}, {enonce:'docs/1bac/se/suivi/travail-2.pdf', correction:'docs/1bac/se/suivi/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/1bac/se/suivi/entrainement-1.pdf', correction:'docs/1bac/se/suivi/entrainement-1-correction.pdf'}, {enonce:'docs/1bac/se/suivi/entrainement-2.pdf', correction:'docs/1bac/se/suivi/entrainement-2-correction.pdf'} ]
+  },
   '1bac/sm/conductimetrie': {
     cours:[ {enonce:'docs/1bac/sm/conductimetrie/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/1bac/sm/conductimetrie/cours-2.pdf', titre:'version cahier'} ],
     resume:[ {enonce:'docs/1bac/sm/conductimetrie/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/1bac/sm/conductimetrie/resume-2.pdf', titre:'imprimé'} ],
