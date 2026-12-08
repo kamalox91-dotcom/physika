@@ -258,7 +258,7 @@
      ico:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>'},
     {id:'flash', title:'Flashcards', sub:'Retourne la carte, vérifie ta mémoire', color:'#d946ef', has:k => FL(k),
      ico:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>'},
-    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
+    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M3 20h18M4 18c3-12 6-12 8-6s5 6 8-6"/></svg>'},
     {id:'methodes', title:'Fiches méthode', sub:'Comment résoudre chaque type de question', color:'#f97316', has:k => MT(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>'}
@@ -278,7 +278,7 @@
     if(tid === 'flash') flashDeck(root, FL(k));
     else if(tid === 'revision') revision(root, k, base);
     else if(tid === 'methodes') methodes(root, MT(k));
-    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, rl:simRL, suivi:simSuivi}[SM(k)] || simRC)(root);
+    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, rl:simRL, suivi:simSuivi, ec:simEc, dosage:simDosage}[SM(k)] || simRC)(root);
   }
 
   /* ----- Flashcards ----- */
@@ -644,6 +644,157 @@
   }
 
   /* ----- Simulation : suivi d'une transformation chimique (tableau d'avancement, réactif limitant) ----- */
+  function simEc(root){
+    const st = {m:20, F:120, f:20, a:20, d:8, v0:0};
+    const g = 10, num = (v, d = 1) => (Math.abs(v) < 1e-9 ? 0 : v).toFixed(d).replace('.', ',');
+    function calc(){
+      const al = st.a*Math.PI/180, Wp = -st.m*g*Math.sin(al)*st.d, WF = st.F*st.d, Wf = -st.f*st.d;
+      const Ec0 = 0.5*st.m*st.v0*st.v0, tot = Wp + WF + Wf, Ec = Ec0 + tot;
+      const k = st.F - st.f - st.m*g*Math.sin(al);
+      const xs = k < 0 ? Ec0/(-k) : Infinity;
+      return {Wp, WF, Wf, tot, Ec0, Ec, k, xs, v:Ec > 0 ? Math.sqrt(2*Ec/st.m) : 0, stop:Ec <= 0};
+    }
+    const DEF = [
+      {q:'Obtiens une vitesse finale d\'au moins 10 m/s (sans vitesse initiale).', ok:() => st.v0 === 0 && calc().v >= 10},
+      {q:'Choisis F et f pour que la vitesse reste constante (ΔEc = 0 avec v₀ > 0).', ok:() => st.v0 > 0 && Math.abs(calc().tot) < 1},
+      {q:'Fais en sorte que le solide s\'arrête avant d\'avoir parcouru d.', ok:() => st.v0 > 0 && calc().stop},
+      {q:'Obtiens un travail total de 1000 J ± 20.', ok:() => Math.abs(calc().tot - 1000) <= 20}
+    ];
+    root.innerHTML = `<div class="sim fade">
+      <div class="sim-ctl">
+        <label>Masse m = <b id="vm"></b><input type="range" id="sm" min="1" max="50" step="1" value="${st.m}"></label>
+        <label>Force F (parallèle au plan) = <b id="vF"></b><input type="range" id="sF" min="0" max="300" step="5" value="${st.F}"></label>
+        <label>Frottement f = <b id="vf"></b><input type="range" id="sf" min="0" max="100" step="1" value="${st.f}"></label>
+        <label>Inclinaison α = <b id="va"></b><input type="range" id="sa" min="0" max="40" step="1" value="${st.a}"></label>
+        <label>Distance parcourue d = <b id="vd"></b><input type="range" id="sd" min="0" max="20" step="0.5" value="${st.d}"></label>
+        <label>Vitesse initiale v₀ = <b id="v0"></b><input type="range" id="s0" min="0" max="12" step="0.5" value="${st.v0}"></label>
+      </div>
+      <div class="sim-out"><div>ΣW<br><b id="oT"></b></div><div>Ec finale<br><b id="oE"></b></div><div>Vitesse finale<br><b id="oV"></b></div></div>
+      <div class="sim-g"><div class="sim-gt">Travail de chaque force sur d</div><div id="bars" class="bars"></div></div>
+      <div class="sim-g"><div class="sim-gt">Ec en fonction de la distance parcourue x</div><svg id="gE" viewBox="0 0 600 230"></svg></div>
+      <div class="sim-read" id="rd"></div>
+      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
+      <p class="sim-note">Théorème de l'énergie cinétique : ΔEc = ΣW. Le poids travaille négativement en montée (W = −m·g·d·sin α), la réaction normale ne travaille pas, le frottement travaille toujours négativement. La pente de la courbe Ec(x) est la somme des forces motrices et résistantes le long du plan.</p>
+    </div>`;
+    const $ = id => root.querySelector('#' + id);
+    function draw(){
+      const c = calc();
+      $('vm').textContent = st.m + ' kg'; $('vF').textContent = st.F + ' N'; $('vf').textContent = st.f + ' N';
+      $('va').textContent = st.a + '°'; $('vd').textContent = num(st.d) + ' m'; $('v0').textContent = num(st.v0) + ' m/s';
+      $('oT').textContent = num(c.tot, 0) + ' J'; $('oE').textContent = num(Math.max(c.Ec, 0), 0) + ' J';
+      $('oV').textContent = c.stop ? 'arrêt avant d' : num(c.v, 1) + ' m/s';
+      const items = [['W(F)', c.WF, '#2563eb'], ['W(poids)', c.Wp, '#e5484d'], ['W(f)', c.Wf, '#f59e0b'], ['W(R)', 0, '#64748b'], ['ΣW', c.tot, '#0d9488']];
+      const mx = Math.max(1, ...items.map(i => Math.abs(i[1])));
+      $('bars').innerHTML = items.map(i => `<div class="bar"><span class="bl">${i[0]}</span><span class="bt"><i style="width:${Math.abs(i[1])/mx*100}%;background:${i[2]}"></i></span><span class="bv">${num(i[1], 0)} J</span></div>`).join('');
+      const H = 230, L0 = 52, B = H - 28, T = 14, R0 = 570;
+      const xm = Math.max(st.d, 1), pts = [];
+      for(let i = 0; i <= 40; i++){ const x = xm*i/40; pts.push([x, Math.max(0, c.Ec0 + c.k*x)]); }
+      const ym = Math.max(10, ...pts.map(p => p[1]));
+      const sx = v => L0 + v/xm*(R0 - L0), sy = v => B - v/ym*(B - T);
+      let gg = '';
+      for(let i = 0; i <= 5; i++){ const xv = xm*i/5, yv = ym*i/5;
+        gg += `<line x1="${sx(xv)}" y1="${T}" x2="${sx(xv)}" y2="${B}" class="gl gm"/><text x="${sx(xv)}" y="${H - 12}" class="tk" text-anchor="middle">${num(xv, 1)}</text>`;
+        gg += `<line x1="${L0}" y1="${sy(yv)}" x2="${R0}" y2="${sy(yv)}" class="gl gm"/><text x="${L0 - 6}" y="${sy(yv) + 4}" class="tk" text-anchor="end">${num(yv, 0)}</text>`; }
+      gg += `<line x1="${L0}" y1="${B}" x2="${R0}" y2="${B}" class="ax"/><line x1="${L0}" y1="${T}" x2="${L0}" y2="${B}" class="ax"/><text x="${R0}" y="${B - 6}" class="tk" text-anchor="end">x (m)</text><text x="${L0 + 6}" y="${T + 10}" class="tk">Ec (J)</text>`;
+      gg += `<polyline fill="none" stroke="#2563eb" stroke-width="2.8" points="${pts.map(p => sx(p[0]) + ',' + sy(p[1])).join(' ')}"/>`;
+      const xe = c.stop ? Math.min(c.xs, xm) : xm;
+      gg += `<circle cx="${sx(xe)}" cy="${sy(Math.max(0, c.Ec0 + c.k*xe))}" r="5" fill="#e5484d"/>`;
+      $('gE').innerHTML = gg;
+      $('rd').innerHTML = `<span>Pente de Ec(x) : <b>${num(c.k, 1)} N</b> (F − f − m·g·sin α)</span>` + (c.k < 0 && st.v0 > 0 ? `<span>Arrêt au bout de <b>${num(c.xs, 2)} m</b></span>` : '');
+      DEF.forEach((d, i) => root.querySelector('#d' + i).classList.toggle('ok', d.ok()));
+    }
+    [['sm','m'],['sF','F'],['sf','f'],['sa','a'],['sd','d'],['s0','v0']].forEach(([id, k]) => { $(id).oninput = e => { st[k] = +e.target.value; draw(); }; });
+    draw();
+  }
+  /* ----- Simulation : dosage acido-basique pH-métrique (courbe pH = f(V), dérivée, indicateurs) ----- */
+  function simDosage(root){
+    const KW = 1e-14;
+    const AC = [{n:'HF / F⁻', pka:3.2, a:'HF', b:'F⁻'}, {n:'HCOOH / HCOO⁻', pka:3.8, a:'HCOOH', b:'HCOO⁻'}, {n:'C₆H₅COOH / C₆H₅COO⁻', pka:4.2, a:'C₆H₅COOH', b:'C₆H₅COO⁻'}, {n:'CH₃COOH / CH₃COO⁻', pka:4.8, a:'CH₃COOH', b:'CH₃COO⁻'}, {n:'C₂H₅COOH / C₂H₅COO⁻', pka:4.9, a:'C₂H₅COOH', b:'C₂H₅COO⁻'}];
+    const BA = [{n:'NH₄⁺ / NH₃', pka:9.2, a:'NH₄⁺', b:'NH₃'}, {n:'(CH₃)₃NH⁺ / (CH₃)₃N', pka:9.9, a:'(CH₃)₃NH⁺', b:'(CH₃)₃N'}, {n:'CH₃NH₃⁺ / CH₃NH₂', pka:10.7, a:'CH₃NH₃⁺', b:'CH₃NH₂'}];
+    const IND = [{n:'hélianthine', lo:3.1, hi:4.4}, {n:'rouge de méthyle', lo:4.2, hi:6.2}, {n:'B.B.T', lo:6.0, hi:7.6}, {n:'rouge de crésol', lo:7.2, hi:8.8}, {n:'phénolphtaléine', lo:8.2, hi:10}];
+    const CA = [0.01, 0.02, 0.05, 0.1], VAS = [10, 20, 25], CBS = [0.05, 0.1];
+    const st = {t:'AHBF', k:3, c:2, va:1, cb:1, v:0.5, ind:-1};
+    const num = (v, d) => v.toFixed(d).replace('.', ',');
+    const sci = v => { if(!v) return '0'; const e = Math.floor(Math.log10(Math.abs(v))), m = v/Math.pow(10, e); return `${num(m, 2)}×10<sup>${String(e).replace('-', '−')}</sup>`; };
+    const list = () => st.t === 'BHAF' ? BA : AC;
+    function pHof(V){            // V en mL ; équilibre : bilan de charge résolu par dichotomie sur log10(h)
+      const Va = VAS[st.va]/1000, Ca = CA[st.c], Cb = CBS[st.cb], v = V/1000, Vt = Va + v;
+      const Ct = Ca*Va/Vt, Tt = Cb*v/Vt, Ka = Math.pow(10, -list()[st.k].pka);
+      const G = h => st.t === 'AHBF' ? Tt + h - KW/h - Ct*Ka/(Ka + h) : st.t === 'BHAF' ? h + Ct*h/(Ka + h) - KW/h - Tt : Tt + h - KW/h - Ct;
+      let lo = -15, hi = 1;
+      for(let i = 0; i < 70; i++){ const m = (lo + hi)/2; if(G(Math.pow(10, m)) > 0) hi = m; else lo = m; }
+      return -(lo + hi)/2;
+    }
+    const VE = () => CA[st.c]*VAS[st.va]/CBS[st.cb];
+    const DEF = [
+      {q:'Dose un acide faible (pK_A = 4,8) : obtiens un pH_E supérieur à 8 à l\'équivalence.', ok:() => st.t === 'AHBF' && pHof(VE()) > 8},
+      {q:'Place le curseur à la demi-équivalence d\'un acide faible : le pH doit être égal au pK_A (à 0,1 près).', ok:() => st.t === 'AHBF' && Math.abs(st.v - 0.5) < 0.012 && Math.abs(pHof(st.v*VE()) - list()[st.k].pka) < 0.1},
+      {q:'Dose une base faible par l\'acide chlorhydrique et choisis l\'indicateur adéquat (zone de virage contenant le pH_E).', ok:() => st.t === 'BHAF' && st.ind >= 0 && IND[st.ind].lo <= pHof(VE()) && pHof(VE()) <= IND[st.ind].hi},
+      {q:'Dosage acide fort / base forte : retrouve pH_E = 7 puis choisis le B.B.T.', ok:() => st.t === 'AFBF' && st.ind === 2}
+    ];
+    root.innerHTML = `<div class="sim fade">
+      <div class="sim-ctl">
+        <label>Dosage<select id="dT"><option value="AHBF">acide faible par la soude (HO⁻)</option><option value="BHAF">base faible par HCl (H₃O⁺)</option><option value="AFBF">acide fort par la soude (HO⁻)</option></select></label>
+        <label id="dKl">Couple<select id="dK"></select></label>
+        <label>C du dosé = <b id="dCo"></b><input type="range" id="dC" min="0" max="${CA.length-1}" step="1" value="${st.c}"></label>
+        <label>Volume dosé<select id="dVa">${VAS.map((x, i) => `<option value="${i}">${x} mL</option>`).join('')}</select></label>
+        <label>C du titrant<select id="dCb">${CBS.map((x, i) => `<option value="${i}">${num(x, 3)} mol·L⁻¹</option>`).join('')}</select></label>
+        <label>V versé = <b id="dVo"></b><input type="range" id="dV" min="0" max="2" step="0.01" value="${st.v}"></label>
+        <label>Indicateur<select id="dI"><option value="-1">— aucun —</option>${IND.map((x, i) => `<option value="${i}">${x.n} (${num(x.lo, 1)} – ${num(x.hi, 1)})</option>`).join('')}</select></label>
+      </div>
+      <div class="sim-out"><div>pH<br><b id="oP"></b></div><div>V<sub>E</sub><br><b id="oV"></b></div><div>pH<sub>E</sub><br><b id="oE"></b></div></div>
+      <div class="sim-g"><div class="sim-gt">Courbe pH = f(V) (bleu), dérivée dpH/dV (orange pointillé, échelle arbitraire) et zone de virage de l'indicateur</div><svg id="dG" viewBox="0 0 600 260"></svg></div>
+      <div class="sim-read" id="dR"></div>
+      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
+      <p class="sim-note">Observe : l'équivalence se situe au maximum de la dérivée ; pour un acide faible pH<sub>E</sub> &gt; 7, pour une base faible pH<sub>E</sub> &lt; 7, pour fort/fort pH<sub>E</sub> = 7. À la demi-équivalence, pH = pK<sub>A</sub>.</p></div>`;
+    const $ = id => root.querySelector('#' + id);
+    function fillK(){ $('dK').innerHTML = list().map((x, i) => `<option value="${i}">${x.n} (pK<sub>A</sub> = ${num(x.pka, 1)})</option>`).join(''); st.k = Math.min(st.k, list().length - 1); $('dK').value = st.k; $('dKl').style.display = st.t === 'AFBF' ? 'none' : ''; }
+    function draw(){
+      const ve = VE(), vmax = 2*ve;   // st.v ∈ [0, 2] : multiple de V_E
+      const Vv = st.v*ve;
+      const ph = pHof(Vv), pE = pHof(ve);
+      $('dCo').innerHTML = `${sci(CA[st.c])} mol·L<sup>−1</sup>`; $('dVo').innerHTML = `${num(Vv, 1)} mL`;
+      $('oP').innerHTML = num(ph, 2); $('oV').innerHTML = `${num(ve, 1)} mL`; $('oE').innerHTML = num(pE, 2);
+      const H = 260, L0 = 44, B = H - 30, T = 14, R0 = 590, sx = v => L0 + v/vmax*(R0 - L0), sy = p => B - p/14*(B - T);
+      let g = '';
+      const nx = vmax <= 30 ? 5 : 10;
+      for(let v = 0; v <= vmax + 1e-9; v += nx){ const x = sx(v); g += `<line x1="${x}" y1="${T}" x2="${x}" y2="${B}" class="gl gm"/><text x="${x}" y="${H-14}" class="tk" text-anchor="middle">${v}</text>`; }
+      for(let p = 0; p <= 14; p += 2){ const y = sy(p); g += `<line x1="${L0}" y1="${y}" x2="${R0}" y2="${y}" class="gl${p % 4 ? '' : ' gm'}"/><text x="${L0-6}" y="${y+4}" class="tk" text-anchor="end">${p}</text>`; }
+      g += `<line x1="${L0}" y1="${B}" x2="${R0}" y2="${B}" class="ax"/><line x1="${L0}" y1="${T}" x2="${L0}" y2="${B}" class="ax"/><text x="${R0}" y="${B-6}" class="tk" text-anchor="end">V (mL)</text><text x="${L0+6}" y="${T+10}" class="tk">pH</text>`;
+      if(st.ind >= 0){ const I = IND[st.ind]; g += `<rect x="${L0}" y="${sy(I.hi)}" width="${R0-L0}" height="${sy(I.lo)-sy(I.hi)}" fill="#f59e0b" opacity=".22"/>`; }
+      let pc = '', dc = '', dm = 0; const N = 300, ds = [];
+      for(let i = 0; i <= N; i++){ const v = vmax*i/N, p = pHof(v); pc += `${i ? 'L' : 'M'}${sx(v).toFixed(1)} ${sy(p).toFixed(1)}`; if(i && i < N){ const d = Math.abs(pHof(v + vmax/N/4) - pHof(v - vmax/N/4)); ds.push([v, d]); dm = Math.max(dm, d); } }
+      ds.forEach(([v, d], i) => { dc += `${i ? 'L' : 'M'}${sx(v).toFixed(1)} ${(B - d/dm*(B - T)*0.9).toFixed(1)}`; });
+      g += `<path d="${dc}" fill="none" stroke="#f97316" stroke-width="1.6" stroke-dasharray="4 3"/><path d="${pc}" fill="none" stroke="#2563eb" stroke-width="2.6"/>`;
+      g += `<line x1="${sx(ve)}" y1="${T}" x2="${sx(ve)}" y2="${B}" stroke="#e11d48" stroke-dasharray="4 4"/><text x="${sx(ve)+4}" y="${B-6}" class="tk" fill="#e11d48">V<tspan font-size="8" dy="2">E</tspan></text>`;
+      if(st.t !== 'AFBF'){ const pk = list()[st.k].pka; g += `<line x1="${L0}" y1="${sy(pk)}" x2="${sx(ve/2)}" y2="${sy(pk)}" stroke="#16a34a" stroke-dasharray="3 3"/><line x1="${sx(ve/2)}" y1="${sy(pk)}" x2="${sx(ve/2)}" y2="${B}" stroke="#16a34a" stroke-dasharray="3 3"/><text x="${sx(ve/2)+4}" y="${B-6}" class="tk" fill="#16a34a">V<tspan font-size="8" dy="2">E</tspan><tspan dy="-2">/2</tspan></text>`; }
+      const xp = sx(Vv);
+      g += `<line x1="${xp}" y1="${T}" x2="${xp}" y2="${B}" class="mk"/><circle cx="${xp}" cy="${sy(ph)}" r="5" class="dot"/>`;
+      $('dG').innerHTML = g;
+      /* composition (mmol) */
+      const n0 = CA[st.c]*VAS[st.va], nt = CBS[st.cb]*Vv, cp = list()[st.k];
+      const lab = st.t === 'AHBF' ? [cp.a, cp.b, 'HO⁻'] : st.t === 'BHAF' ? [cp.b, cp.a, 'H₃O⁺'] : ['H₃O⁺', '(ions spectateurs)', 'HO⁻'];
+      const xf = Math.min(n0, nt), rest = Math.max(n0 - nt, 0), exc = Math.max(nt - n0, 0);
+      let comp;
+      if(st.t === 'AFBF') comp = `<span>n(H₃O⁺) = <b>${num(rest, 3)}</b> mmol</span><span>n(HO⁻ en excès) = <b>${num(exc, 3)}</b> mmol</span>`;
+      else comp = `<span>n(${lab[0]}) = <b>${num(rest, 3)}</b> mmol</span><span>n(${lab[1]}) = <b>${num(xf, 3)}</b> mmol</span><span>n(${lab[2]}) en excès = <b>${num(exc, 3)}</b> mmol</span>`;
+      const K = st.t === 'AHBF' ? `K = 10<sup>${num(14 - cp.pka, 1)}</sup>` : st.t === 'BHAF' ? `K = 10<sup>${num(cp.pka, 1)}</sup>` : 'K = 10<sup>14</sup>';
+      let ic = '';
+      if(st.ind >= 0){ const I = IND[st.ind], okI = I.lo <= pE && pE <= I.hi; ic = `<span>${I.n} : ${okI ? '✔ la zone contient pH<sub>E</sub> → adéquat' : '✘ la zone ne contient pas pH<sub>E</sub>'}</span>`; }
+      $('dR').innerHTML = `${comp}<span>${K} (totale)</span>${ic}<span>${Vv < ve - 1e-6 ? 'avant l\'équivalence' : Vv > ve + 1e-6 ? 'après l\'équivalence' : 'à l\'équivalence'}</span>`;
+      DEF.forEach((d, i) => root.querySelector('#d' + i).classList.toggle('ok', d.ok()));
+    }
+    $('dT').onchange = e => { st.t = e.target.value; fillK(); draw(); };
+    $('dK').onchange = e => { st.k = +e.target.value; draw(); };
+    $('dC').oninput = e => { st.c = +e.target.value; draw(); };
+    $('dVa').onchange = e => { st.va = +e.target.value; draw(); };
+    $('dCb').onchange = e => { st.cb = +e.target.value; draw(); };
+    $('dV').oninput = e => { st.v = +e.target.value; draw(); };
+    $('dI').onchange = e => { st.ind = +e.target.value; draw(); };
+    $('dVa').value = st.va; $('dCb').value = st.cb;
+    fillK(); draw();
+  }
+
   function simSuivi(root){
     const RX = [
       {n:'Zn + 2 H₃O⁺ → Zn²⁺ + H₂ (+ 2 H₂O)', re:[['Zn',1],['H₃O⁺',2]], pr:[['Zn²⁺',1],['H₂',1]], v0:[6,10]},

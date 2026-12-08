@@ -22,6 +22,28 @@ const QCM = {
  {q:"Vrai ou faux : les points situés sur l'axe de rotation ont une vitesse nulle.", vf:true, c:["Vrai","Faux","Seulement en rotation uniforme"], r:0, e:"Pour r = 0, v = r·ω = 0 : l'axe est immobile."},
  {q:"Un engrenage de deux roues dentées, N₁ = 20 dents et N₂ = 60 dents, avec ω₁ = 30 rad·s⁻¹ : ω₂ vaut :", c:["90 rad·s⁻¹, même sens","10 rad·s⁻¹, sens contraire","10 rad·s⁻¹, même sens"], r:1, e:"N₁·ω₁ = N₂·ω₂ ⟹ ω₂ = 20 × 30 / 60 = 10 rad·s⁻¹ ; les roues tournent en sens contraires."}
 ],
+'1bac/se/ec': [
+ {q:"Une voiture de 1 000 kg roule à 20 m·s⁻¹. Son énergie cinétique vaut :", c:["2,0×10⁴ J", "2,0×10⁵ J", "4,0×10⁵ J"], r:1, e:"Ec = ½·1 000·20² = 2,0×10⁵ J."},
+ {q:"Si la vitesse d'un solide est multipliée par 3, son énergie cinétique est multipliée par :", c:["3", "6", "9"], r:2, e:"Ec est proportionnelle à v² : 3² = 9."},
+ {q:"Le travail du poids d'un solide qui descend d'une hauteur h est :", c:["+ m·g·h", "− m·g·h", "0"], r:0, e:"Le poids est moteur à la descente : W = m·g·h."},
+ {q:"Vrai ou faux : le travail de la réaction normale d'un plan sur un solide qui glisse est nul.", c:["Vrai", "Faux", "Seulement si le plan est horizontal"], r:0, e:"R_N est perpendiculaire au déplacement : cos 90° = 0.", vf:true},
+ {q:"Une force constante F = 50 N fait un angle de 60° avec le déplacement d = 10 m. Son travail vaut :", c:["500 J", "250 J", "433 J"], r:1, e:"W = F·d·cos 60° = 50×10×0,5 = 250 J."},
+ {q:"Le théorème de l'énergie cinétique s'écrit :", c:["ΔEc = ΣW(forces)", "Ec = ΣF", "ΔEc = ΣF·t"], r:0, e:"La variation d'énergie cinétique est égale à la somme des travaux des forces."},
+ {q:"Un solide initialement au repos est tiré par une force motrice dont le travail est de 200 J ; les frottements travaillent −50 J. Son énergie cinétique finale est :", c:["250 J", "150 J", "200 J"], r:1, e:"Ec = 200 − 50 = 150 J."},
+ {q:"Vrai ou faux : si la somme des travaux des forces est nulle, la vitesse du solide est constante.", c:["Vrai", "Faux", "Seulement en translation rectiligne"], r:0, e:"ΔEc = 0 donc Ec constante donc v constante (en norme).", vf:true},
+ {q:"Une voiture de masse m, de vitesse v, freine sur une distance d avec une force constante f. La distance d est proportionnelle à :", c:["v", "v²", "1/v²"], r:1, e:"d = m·v²/(2f)."},
+ {q:"Le travail d'une force de frottement qui s'oppose au mouvement est :", c:["positif", "négatif", "nul"], r:1, e:"cos 180° = −1."},
+ {q:"Une bille est lâchée sans vitesse d'une hauteur h sur une piste lisse. Sa vitesse en bas vaut :", c:["√(g·h)", "√(2g·h)", "2g·h"], r:1, e:"½mv² = m·g·h donc v = √(2gh)."},
+ {q:"Un solide de 2 kg monte de 3 m. Le travail du poids vaut :", c:["+60 J", "−60 J", "0"], r:1, e:"W = −m·g·h = −2×10×3 = −60 J."},
+ {q:"Un volant de moment d'inertie 0,40 kg·m² tourne à 10 rad·s⁻¹. Son énergie cinétique vaut :", c:["20 J", "4 J", "2 J"], r:0, e:"Ec = ½·J·ω² = ½·0,40·100 = 20 J."},
+ {q:"Un couple de moment constant M = 6 N·m fait tourner un solide de 5 rad. Son travail est :", c:["30 J", "1,2 J", "15 J"], r:0, e:"W = M·Δθ = 6×5 = 30 J."},
+ {q:"Une force F = 100 N parallèle au déplacement le fait avancer à 2 m·s⁻¹. La puissance développée est :", c:["50 W", "200 W", "100 W"], r:1, e:"P = F·v = 100×2 = 200 W."},
+ {q:"Un solide est lancé sur un plan horizontal rugueux avec la vitesse v₀ jusqu'à l'arrêt. La variation d'énergie cinétique vaut :", c:["+½mv₀²", "−½mv₀²", "0"], r:1, e:"Ec finale = 0 donc ΔEc = −½mv₀²."},
+ {q:"Vrai ou faux : le travail du poids dépend du chemin suivi entre A et B.", c:["Vrai", "Faux", "Seulement sur une pente"], r:1, e:"W(P) = m·g·(z_A − z_B) ne dépend que des altitudes.", vf:true},
+ {q:"La courbe Ec = f(x) d'un solide tiré par une force résultante constante est :", c:["une parabole", "une droite passant par l'origine (départ du repos)", "une droite horizontale"], r:1, e:"Ec = F_rés·x, proportionnelle à x."},
+ {q:"Sur un plan incliné de α, la force motrice minimale pour monter à vitesse constante un solide de masse m (sans frottement) vaut :", c:["m·g", "m·g·sin α", "m·g·cos α"], r:1, e:"ΔEc = 0 donc F·d = m·g·d·sin α."},
+ {q:"Une poulie ou un tambour de rayon r tourne de Δθ : la longueur de fil déroulé est :", c:["r·Δθ", "Δθ/r", "r²·Δθ"], r:0, e:"Arc : s = r·Δθ (Δθ en rad)."}
+],
 '1bac/se/suivi': [
  {q:"Pour la réaction Zn + 2 H₃O⁺ → Zn²⁺ + H₂ + 2 H₂O, avec n₀(Zn) = 6,0 mmol et n₀(H₃O⁺) = 10 mmol, x_max vaut :", c:["6,0 mmol","5,0 mmol","10 mmol"], r:1, e:"Zn : 6,0 ; H₃O⁺ : 10/2 = 5,0. La plus petite valeur est x_max = 5,0 mmol (H₃O⁺ limitant)."},
  {q:"Le réactif limitant est celui qui :", c:["a la plus petite quantité initiale","donne la plus petite valeur de n₀/coefficient","a la plus grande masse molaire"], r:1, e:"C'est le premier réactif entièrement consommé : celui qui donne le plus petit x."},
@@ -219,5 +241,27 @@ const QCM = {
  {q:"Si on double la résistance R, la durée de la charge est :", c:["divisée par 2", "doublée", "inchangée"], r:1, e:"τ = RC est proportionnelle à R."},
  {q:"L'énergie emmagasinée par un condensateur de capacité C sous la tension u est :", c:["½ C u", "C u²", "½ C u²"], r:2, e:"E_e = ½ C u_C² = q²/(2C)."},
  {q:"Si la tension aux bornes d'un condensateur double, son énergie est :", c:["inchangée", "multipliée par 4", "multipliée par 2"], r:1, e:"E_e est proportionnelle à u_C² : (2)² = 4."}
+],
+'2bac/pc/dosage': [
+ {q:"Au cours d'un dosage acide-base, l'équivalence est atteinte lorsque :", c:["le pH du mélange vaut 7","les réactifs ont été mélangés dans les proportions stœchiométriques","le volume de titrant versé est égal au volume de la solution dosée"], r:1, e:"À l'équivalence, le réactif titré et le réactif titrant sont entièrement consommés : n(titré)_initial = n(titrant)_versé, selon les coefficients de l'équation de dosage."},
+ {q:"On dose 20,0 mL d'une solution d'acide éthanoïque par une solution de soude à 0,100 mol·L⁻¹ ; V_BE = 15,0 mL. La concentration de l'acide est :", c:["0,133 mol·L⁻¹","1,5×10⁻³ mol·L⁻¹","7,5×10⁻² mol·L⁻¹"], r:2, e:"C_A = C_B·V_BE / V_A = 0,100×15,0 / 20,0 = 7,5×10⁻² mol·L⁻¹."},
+ {q:"Vrai ou faux : à l'équivalence du dosage de l'acide éthanoïque par la soude, le pH est égal à 7.", c:["Vrai","Faux","Seulement si la solution est diluée"], r:1, vf:true, e:"Le mélange contient la base faible CH₃COO⁻ : pH_E > 7 (environ 8,7 pour C = 0,05 mol·L⁻¹)."},
+ {q:"La constante d'équilibre de la réaction d'un acide faible AH avec les ions HO⁻ s'écrit :", c:["K = K_A","K = K_A·K_e","K = K_A / K_e"], r:2, e:"K = [A⁻]/([AH][HO⁻]) = K_A/K_e = 10^{14 − pK_A}."},
+ {q:"Pour l'acide éthanoïque (pK_A = 4,8), la constante K de la réaction de dosage par HO⁻ vaut environ :", c:["1,6×10⁻⁵","1,6×10⁹","6,3×10⁴"], r:1, e:"K = 10^{14−4,8} = 10^{9,2} ≈ 1,6×10⁹ ≥ 10⁴ : la réaction est totale."},
+ {q:"À la demi-équivalence du dosage d'un acide faible AH par une base forte :", c:["[AH] = [A⁻] et pH = pK_A","[AH] = 0","pH = 7"], r:0, e:"La moitié de AH a été transformée : [A⁻] = [AH], donc pH = pK_A + log 1 = pK_A."},
+ {q:"Lors du dosage d'une base faible par l'acide chlorhydrique, le pH à l'équivalence est :", c:["supérieur à 7","égal à 7","inférieur à 7"], r:2, e:"À l'équivalence le mélange contient l'acide faible conjugué de la base dosée : il libère H₃O⁺, donc pH_E < 7."},
+ {q:"Vrai ou faux : lors du dosage d'un acide fort par une base forte, plusieurs indicateurs colorés peuvent convenir.", c:["Vrai","Faux","Seulement le B.B.T"], r:0, vf:true, e:"Le saut de pH est très large (de 3 à 11 environ) : le B.B.T et la phénolphtaléine conviennent, car leurs zones de virage sont dans le saut."},
+ {q:"Un indicateur coloré est adéquat pour un dosage si sa zone de virage :", c:["contient le pK_A de l'acide dosé","contient le pH_E","est entièrement en dessous de 7"], r:1, e:"Le changement de couleur doit se produire au voisinage de l'équivalence : sa zone de virage doit contenir pH_E."},
+ {q:"Dosage de l'ammoniac par HCl, pH_E ≈ 5,3. L'indicateur adéquat parmi ceux proposés est :", c:["la phénolphtaléine (8,2 – 10)","le bleu de thymol (8,0 – 9,6)","le rouge de méthyle (4,2 – 6,2)"], r:2, e:"Seule la zone de virage du rouge de méthyle contient 5,3."},
+ {q:"La méthode des tangentes parallèles permet de déterminer :", c:["le point d'équivalence E","le pK_A de l'acide","la concentration du titrant"], r:0, e:"On trace deux tangentes parallèles de part et d'autre du saut, puis la parallèle équidistante : elle coupe la courbe en E."},
+ {q:"Sur la courbe dpH/dV = f(V), l'équivalence correspond :", c:["au minimum","au maximum","au point d'abscisse 0"], r:1, e:"Le pH varie le plus vite à l'équivalence : dpH/dV est maximale."},
+ {q:"Pour diluer 10 fois une solution et obtenir 100,0 mL, on prélève :", c:["10,0 mL avec une éprouvette graduée de 100 mL","10,0 mL avec une pipette jaugée","90,0 mL avec une burette"], r:1, e:"F = V_fille/V_mère = 10 : on prélève 10,0 mL avec une pipette jaugée et on complète à 100,0 mL dans une fiole jaugée."},
+ {q:"Vrai ou faux : l'eau distillée ajoutée dans le bécher avant le dosage modifie le volume équivalent.", c:["Vrai","Faux","Seulement si on en ajoute plus de 50 mL"], r:1, vf:true, e:"La quantité de matière n = C·V à doser est inchangée : V_E ne change pas (le saut de pH est seulement moins marqué en volume)."},
+ {q:"On dose 10,0 mL de solution d'acide chlorhydrique (C_A inconnue) par de la soude à 0,050 mol·L⁻¹ ; V_BE = 12,0 mL. Le pH initial est :", c:["1,22","2,22","0,05"], r:0, e:"C_A = 0,050×12,0/10,0 = 6,0×10⁻² mol·L⁻¹ ; acide fort : pH = −log(6,0×10⁻²) = 1,22."},
+ {q:"Le pK_A lu à la demi-équivalence vaut 3,8. L'acide dosé est :", c:["l'acide éthanoïque","l'acide propanoïque","l'acide méthanoïque"], r:2, e:"pK_A(HCOOH/HCOO⁻) = 3,8 ; CH₃COOH : 4,8 ; C₂H₅COOH : 4,9."},
+ {q:"Le dosage de 20,0 mL d'acide éthanoïque (0,050 mol·L⁻¹) par la soude (0,050 mol·L⁻¹) est arrêté à V_B = 5,0 mL. Le rapport [CH₃COO⁻]/[CH₃COOH] vaut :", c:["1/3","3","1"], r:0, e:"n₀(AH) = 1,00 mmol ; n(HO⁻) = 0,25 mmol : n(A⁻) = 0,25 et n(AH) = 0,75 mmol, d'où un rapport de 1/3 (pH = 4,8 − 0,48 = 4,3)."},
+ {q:"Après l'équivalence du dosage d'un acide par la soude, le pH du mélange est imposé par :", c:["la base conjuguée A⁻","les ions HO⁻ en excès","l'acide restant AH"], r:1, e:"Après E, le titrant est en excès : [HO⁻] = (n_versé − n₀)/V_total, pH = 14 + log[HO⁻]."},
+ {q:"Vrai ou faux : dans le dosage de l'acide éthanoïque par la soude, la réaction de dosage est plus totale que la réaction de l'acide éthanoïque avec l'eau.", c:["Vrai","Faux","Elles ont la même constante"], r:0, vf:true, e:"K(dosage) = 10^{9,2} ≫ 10⁴ (totale) alors que K_A = 10^{−4,8} ≪ 1 (la réaction avec l'eau est limitée, τ < 1)."},
+ {q:"Pour le dosage de la méthylamine (pK_A = 10,7) par l'acide chlorhydrique, la constante d'équilibre de la réaction de dosage vaut :", c:["10^{10,7}","10^{3,3}","10^{−10,7}"], r:0, e:"K = [CH₃NH₃⁺]/([CH₃NH₂][H₃O⁺]) = 1/K_A = 10^{pK_A} = 10^{10,7}."}
 ]
 };

@@ -1455,3 +1455,232 @@ AIDES['1bac/se/suivi'] = {
  ]
 };
 SIMS['1bac/se/suivi'] = 'suivi';
+
+FLASH['1bac/se/ec'] = [
+ {r:"Définition de l'énergie cinétique d'un solide en translation ?", v:"Ec = ½·m·v² (en J, m en kg, v en m·s⁻¹) : toujours positive."},
+ {r:"Énergie cinétique d'un solide en rotation autour d'un axe fixe ?", v:"Ec = ½·J_Δ·ω² avec J_Δ moment d'inertie (kg·m²) et ω en rad·s⁻¹."},
+ {r:"Que devient Ec si la vitesse est multipliée par 2 ?", v:"Elle est multipliée par 4, car Ec est proportionnelle à v²."},
+ {r:"Travail d'une force constante sur un déplacement rectiligne ?", v:"W = F·d·cos α, où α est l'angle entre la force et le déplacement."},
+ {r:"Quand un travail est-il moteur, résistant ou nul ?", v:"Moteur si 0 ≤ α < 90° ; résistant si 90° < α ≤ 180° ; nul si α = 90°."},
+ {r:"Travail du poids entre A et B ?", v:"W(P) = m·g·(z_A − z_B) : positif à la descente, négatif à la montée, indépendant du chemin."},
+ {r:"Travail d'une force de frottement constante f ?", v:"W = −f·d (f s'oppose au mouvement : α = 180°)."},
+ {r:"Pourquoi le travail de la réaction normale est-il nul ?", v:"Elle est perpendiculaire à la trajectoire : cos 90° = 0 (sans frottement, ou composante normale)."},
+ {r:"Énoncer le théorème de l'énergie cinétique.", v:"Entre deux positions, ΔEc = Ec(B) − Ec(A) = ΣW(forces extérieures)."},
+ {r:"Quel est le travail d'un couple de moment constant M ?", v:"W = M·Δθ, avec Δθ l'angle de rotation en rad."},
+ {r:"Comment convertir des tr·min⁻¹ en rad·s⁻¹ ?", v:"ω = 2π·N / 60."},
+ {r:"Comment convertir des km·h⁻¹ en m·s⁻¹ ?", v:"On divise par 3,6."},
+ {r:"Expression de la puissance moyenne ?", v:"P = W / Δt (en watt) ; puissance instantanée P = F·v."},
+ {r:"Comment retrouver la distance de freinage ?", v:"TEC : 0 − ½mv² = −f·d donc d = m·v² / (2f) ; elle est proportionnelle à v²."},
+ {r:"Vitesse d'un solide lâché de la hauteur h sur une piste lisse ?", v:"v = √(2gh) ; elle ne dépend ni de la masse ni de la forme de la piste."},
+ {r:"Que signifie une variation d'énergie cinétique nulle ?", v:"La somme des travaux est nulle : la vitesse (en norme) est constante."},
+ {r:"Pente de la courbe Ec = f(x) ?", v:"Elle donne la valeur de la force résultante le long du déplacement."},
+ {r:"Que faire pour une piste en plusieurs tronçons ?", v:"Appliquer le TEC sur chaque tronçon, ou globalement entre le départ et l'arrivée en sommant tous les travaux."},
+ {r:"Relation entre le fil déroulé et la rotation d'un tambour ?", v:"h = r·Δθ (le fil ne glisse pas) et v = r·ω."},
+ {r:"Dans quelles unités sont W, Ec et P ?", v:"W et Ec en joule (J = N·m) ; P en watt (W = J·s⁻¹)."}
+];
+ESSENTIEL['1bac/se/ec'] = [
+ "Ec = ½·m·v² (translation) ; Ec = ½·J_Δ·ω² (rotation).",
+ "Travail d'une force constante : W = F·d·cos α ; poids : W = m·g·(z_A − z_B) ; frottement : W = −f·d ; couple : W = M·Δθ.",
+ "Théorème de l'énergie cinétique : ΔEc = ΣW(forces) entre deux positions.",
+ "La réaction normale d'un support sans frottement ne travaille pas (cos 90° = 0).",
+ "Puissance : P = {{W|Δt}} ; instantanée P = F·v.",
+ "Conversions : v(m·s⁻¹) = {{v(km·h⁻¹)|3,6}} ; ω = {{2π·N|60}} (N en tr·min⁻¹)."
+];
+METHODES['1bac/se/ec'] = [
+ {id:"ec", titre:"Calculer une énergie cinétique ou une vitesse", quand:"On donne m et v, ou Ec et m.",
+  etapes:["Convertir : km·h⁻¹ vers m·s⁻¹ (÷ 3,6), g vers kg.", "Translation : Ec = ½·m·v² ; rotation : Ec = ½·J_Δ·ω².", "Pour retrouver v : v = √({{2Ec|m}}).", "Vérifier l'ordre de grandeur et l'unité (J)."],
+  exemple:"m = 1 200 kg, v = 30 m·s⁻¹ : Ec = ½ × 1 200 × 30² = 5,4×10⁵ J.",
+  piege:"Oublier le carré de la vitesse ou le facteur ½.", ex:"Application 1 : Ex 2, 3 · Application 2 : Ex 2 · Entraînement 1 : Ex 7"},
+ {id:"wf", titre:"Calculer le travail d'une force", quand:"Une force constante, un déplacement rectiligne.",
+  etapes:["Faire un schéma et repérer l'angle α entre la force et le déplacement.", "Appliquer W = F·d·cos α (poids : m·g·h avec signe selon montée/descente).", "Frottement : W = −f·d ; réaction normale : W = 0.", "Conclure : travail moteur (+), résistant (−) ou nul."],
+  exemple:"F = 60 N, α = 30°, d = 8 m : W = 60 × 8 × cos 30° = 416 J.",
+  piege:"Confondre l'angle de la force avec l'angle du plan incliné.", ex:"Application 1 : Ex 4 · Application 2 : Ex 3, 7 · Travail 1 : Ex 1, 2"},
+ {id:"tec", titre:"Appliquer le théorème de l'énergie cinétique", quand:"Trouver une vitesse, une distance ou une force inconnue.",
+  etapes:["Choisir le système et les deux positions A et B.", "Faire l'inventaire des forces et calculer le travail de chacune.", "Écrire ½·m·v_B² − ½·m·v_A² = ΣW.", "Résoudre l'équation en l'inconnue et vérifier le signe et l'unité."],
+  exemple:"Chariot de 20 kg tiré par 60 N sur 8 m avec f = 10 N : ½ × 20 × v² = (60 − 10) × 8, donc v = 6,3 m·s⁻¹.",
+  piege:"Oublier le travail d'une force (frottement ou poids) dans la somme.", ex:"Application 1 : Ex 5, 6 · Travail 1 : Ex 2, 3 · Entraînement 1 : Ex 2, 3"},
+ {id:"piste", titre:"Piste composée de plusieurs tronçons", quand:"Plan incliné, palier, arc de cercle enchaînés.",
+  etapes:["Découper la piste en tronçons homogènes (une même force résistante).", "Appliquer le TEC tronçon par tronçon pour trouver les vitesses intermédiaires.", "Sur un arc lisse : W(poids) = m·g·h avec h la dénivellation.", "Pour un arrêt, poser v = 0 et résoudre pour la distance."],
+  exemple:"Arc de rayon R lisse puis palier rugueux : v_B = √(2gR), puis BC = ½·m·v_B²/f.",
+  piege:"Utiliser la longueur de l'arc au lieu de la hauteur dans W(P).", ex:"Application 2 : Ex 6 · Travail 1 : Ex 3, 5 · Travail 2 : Ex 2, 3 · Entraînement 2 : Ex 4, 8"},
+ {id:"graph", titre:"Exploiter une courbe Ec = f(x)", quand:"Courbe ou tableau de mesures Ec, x, v² ou h.",
+  etapes:["Vérifier l'alignement des points ; tracer la droite moyenne.", "Calculer la pente : elle vaut la force résultante (F − f, ou m·g − f...).", "Retrouver m avec Ec = ½·m·v² ou une force inconnue par différence.", "Linéariser si nécessaire : tracer Ec = f(v²) ou v² = f(d)."],
+  exemple:"Pente = 3,0 J·m⁻¹ avec F = 5,0 N : f = 5,0 − 3,0 = 2,0 N.",
+  piege:"Prendre deux points trop proches pour calculer la pente.", ex:"Application 2 : Ex 5 · Travail 1 : Ex 6 · Travail 2 : Ex 5, 8 · Entraînement 1 : Ex 4, 7 · Entraînement 2 : Ex 3"},
+ {id:"rot", titre:"Rotation autour d'un axe fixe", quand:"Volant, meule, treuil, poulie.",
+  etapes:["Convertir en rad·s⁻¹ : ω = {{2π·N|60}}.", "Énergie cinétique de rotation : ½·J_Δ·ω².", "Travail d'un couple de moment constant : W = M·Δθ (Δθ en rad).", "Lien avec la translation d'un fil sans glissement : h = r·Δθ et v = r·ω."],
+  exemple:"Meule J = 0,80 kg·m² à 157 rad·s⁻¹ freinée par M = −6 N·m : Δθ = Ec/|M| = 1,6×10³ rad.",
+  piege:"Oublier de convertir les tours en radians (1 tour = 2π rad).", ex:"Application 1 : Ex 7 · Application 2 : Ex 2 · Travail 1 : Ex 4 · Travail 2 : Ex 4 · Entraînement 1 : Ex 4 · Entraînement 2 : Ex 1"}
+];
+AIDES['1bac/se/ec'] = {
+ 'application-1': [
+  ["Vrai ou faux justifié", "Ec = ½mv² ≥ 0 ; Ec est proportionnelle à v².", "Réaction normale ⟂ déplacement ; frottement s'oppose au déplacement.", 'wf'],
+  ["Calculer une énergie cinétique", "Convertis les vitesses en m·s⁻¹ (÷ 3,6).", "Ec = ½mv².", 'ec'],
+  ["Retrouver v ou m", "v = √({{2Ec|m}}) ; m = {{2Ec|v²}}.", "Vérifie l'ordre de grandeur.", 'ec'],
+  ["Travail de chaque force", "P et R_N : travail nul sur sol horizontal.", "W(F) = F·d·cos α ; W(f) = −f·d.", 'wf'],
+  ["Chariot sur plan horizontal", "Écris ½mv² − 0 = ΣW.", "Somme : travail de F moins celui de f.", 'tec'],
+  ["Distance de freinage", "0 − ½mv² = −f·d.", "d est proportionnelle à v² et inversement à f.", 'tec'],
+  ["Rotation de la Terre", "ω = {{2π|T}}.", "v = ω·R ; Ec = ½J_Δω².", 'rot']
+ ],
+ 'application-2': [
+  ["Choisir la bonne réponse", "Applique les formules de cours une par une.", "Vérifie les unités.", 'ec'],
+  ["Volant d'un moteur", "ω = {{2π·N|60}} ; Ec = ½J_Δω².", "Si ω double, Ec est multipliée par 4.", 'rot'],
+  ["Luge sur une pente", "W(P) = m·g·AB·sin α.", "Sans frottement : ½mv_B² = W(P) ; avec frottement : retranche f·AB.", 'tec'],
+  ["Balle lancée verticalement", "Seul le poids travaille : −m·g·h.", "Avec frottement : −(m·g + f)·h.", 'tec'],
+  ["Exploiter Ec = f(x)", "Pente = F − f.", "Déduis f puis v = √({{2Ec|m}}).", 'graph'],
+  ["Bille sur quart de cercle", "La réaction ne travaille pas.", "W(P) = m·g·R ; puis TEC sur BC avec f.", 'piste'],
+  ["Traîneau tiré par une corde", "W(T) = T·d·cos α.", "Ajoute l'énergie initiale ½mv₀².", 'tec']
+ ],
+ 'travail-1': [
+  ["Questions flash", "W = F·d·cos α ; α = 0° moteur, 180° résistant.", "W(P) = −m·g·h à la montée.", 'wf'],
+  ["Caisse sur plan incliné", "W(P) = −m·g·AB·sin α (montée).", "Après rupture du câble : poids et frottement freinent.", 'tec'],
+  ["Piste horizontale puis plan incliné", "Tronçon AB : TEC avec F − f.", "BC : ½mv_B² = (m·g·sin α + f)·BC.", 'piste'],
+  ["Frein de meule", "Ec₀ = ½J_Δω₀² ; W = M·Δθ.", "n = Δθ / 2π.", 'rot'],
+  ["Montagnes russes", "La réaction ne travaille pas : W(P) seul.", "v = √(2g·Δh) entre deux altitudes.", 'piste'],
+  ["Voiture sur trois zones", "La pente de Ec(x) est la force résultante.", "Zone constante : mouvement rectiligne uniforme.", 'graph'],
+  ["Remonte-pente", "Vitesse constante : ΔEc = 0.", "P = T·v.", 'tec'],
+  ["Parachutiste", "W(f) = ΔEc − W(P).", "f moyenne = |W(f)| / h.", 'tec'],
+  ["Cycliste en descente", "h = pente × distance.", "W(f) = ΔEc − W(P) ; P = W/Δt.", 'tec']
+ ],
+ 'travail-2': [
+  ["Vrai ou faux", "Réaction ⟂ déplacement ; énergie proportionnelle à m et v².", "Poids : W = m·g·(z_A − z_B).", 'wf'],
+  ["Piste en trois tronçons", "Applique le TEC tronçon par tronçon.", "Sur CD : (m·g·sin α₂ + f)·CD = Ec_C.", 'piste'],
+  ["Arc, palier, plan incliné", "v_B = √(2gR) ; palier : retire f·BC.", "Énergie totale à dissiper : m·g·R = f·ℓ.", 'piste'],
+  ["Treuil", "Vitesse constante : ΔEc = 0.", "h = r·Δθ ; M = m·g·r.", 'rot'],
+  ["Chariot : courbe", "Ec = (F − f)·d ; pente = F − f.", "f = F − pente.", 'graph'],
+  ["Camion en pente", "Vitesse constante : F = m·g·sin α + f.", "P = F·v.", 'tec'],
+  ["Mouton et pieu", "TEC entre le lâcher et l'arrêt : hauteur totale h + d.", "F = m·g·(h + d)/d.", 'tec'],
+  ["Freinage d'un wagon", "TEC : v² = v₀² − (2f/m)·d.", "Pente de v² = f(d) = −2f/m.", 'graph']
+ ],
+ 'entrainement-1': [
+  ["Choisir la bonne réponse", "Ec ∝ v² ; W = M·Δθ ; W = P·t.", "Le frottement travaille négativement.", 'wf'],
+  ["Luge tirée", "W(T) = T·d·cos α.", "Angle 0° : meilleur travail.", 'wf'],
+  ["Rampe puis sol", "W(f) = ½mv_B² − W(P).", "BC : ½mv_B² = f·BC.", 'piste'],
+  ["ω² = f(Δθ)", "TEC : ω² = ω₀² − (2|M|/J)·Δθ.", "Pente = −2|M|/J_Δ.", 'rot'],
+  ["Arc rugueux", "Sans frottement : v = √(2gR).", "W(f) = ½mv_B² − m·g·R.", 'tec'],
+  ["Accélération d'une voiture", "Ec = ½mv² avec v en m·s⁻¹.", "P = W/Δt.", 'ec'],
+  ["Retrouver m par linéarisation", "Trace Ec en fonction de v².", "Pente = ½m.", 'graph'],
+  ["Synthèse : arc, palier, montée", "Tronçon par tronçon.", "Dissipation par passage : f·BC.", 'piste']
+ ],
+ 'entrainement-2': [
+  ["Machine d'Atwood", "v = ω·r ; énergie : ½(m₁+m₂)v² + ½J_Δω².", "Travail moteur : (m₂ − m₁)·g·h.", 'rot'],
+  ["Deux solides reliés", "Même vitesse pour les deux (fil inextensible).", "TEC sur le système entier.", 'tec'],
+  ["Chute dans l'air", "Pente de Ec(h) = m·g − f.", "f = m·g − pente.", 'graph'],
+  ["Demi-cylindre", "h = R(1 − cos θ).", "v² = 2gR(1 − cos θ).", 'piste'],
+  ["Aller-retour sur plan incliné", "Montée : (m·g·sin α + f)·d.", "Retour : (m·g·sin α − f)·d.", 'tec'],
+  ["Voiture et caravane", "TEC sur l'ensemble puis sur la caravane.", "P = F·d/t.", 'tec'],
+  ["Démonstrations guidées", "Écris le TEC et simplifie la masse.", "Remplace h par L·sin α.", 'tec'],
+  ["Synthèse : élan puis montée", "Tronçon horizontal : (F − f)·AB.", "Pente : (m·g·sin α + f)·d.", 'piste']
+ ]
+};
+SIMS['1bac/se/ec'] = 'ec';
+
+FLASH['2bac/pc/dosage'] = [
+ {r:"Qu'est-ce qu'un dosage (titrage) direct ?", v:"Déterminer la concentration d'une solution (titrée) en la faisant réagir avec une solution de concentration connue (titrante) par une réaction rapide, unique et totale."},
+ {r:"Trois conditions de la réaction de dosage ?", v:"Rapide, unique (une seule réaction entre titré et titrant) et totale (K ≥ 10^{4})."},
+ {r:"Définir l'équivalence.", v:"Les réactifs sont dans les proportions stœchiométriques : n(titré)_{initial} = n(titrant)_{versé} (selon l'équation de dosage)."},
+ {r:"Relation à l'équivalence pour un acide AH dosé par HO^{−} ?", v:"C_A·V_A = C_B·V_{BE}, soit C_A = {{C_B·V_{BE}|V_A}}."},
+ {r:"K de la réaction acide faible + HO^{−} ?", v:"K = {{K_A|K_e}} = 10^{14−pK_A} (≥ 10^{4} : totale)."},
+ {r:"K de la réaction base faible + H_{3}O^{+} ?", v:"K = {{1|K_A}} = 10^{pK_A}."},
+ {r:"K de la réaction acide fort + base forte ?", v:"K = {{1|K_e}} = 10^{14}."},
+ {r:"Quelle courbe permet de repérer l'équivalence ?", v:"pH = f(V) : saut de pH (tangentes parallèles) ; dpH/dV = f(V) : maximum pour V = V_E."},
+ {r:"Décrire la méthode des tangentes parallèles.", v:"Deux tangentes parallèles à la courbe de part et d'autre du saut ; la parallèle équidistante coupe la courbe en E."},
+ {r:"Que vaut le pH à la demi-équivalence (acide faible) ?", v:"V = {{V_E|2}} : [AH] = [A^{−}] donc pH = pK_A."},
+ {r:"Que vaut le pH_E pour un acide faible dosé par une base forte ?", v:"pH_E > 7 : le mélange contient la base faible A^{−}."},
+ {r:"Que vaut le pH_E pour une base faible dosée par un acide fort ?", v:"pH_E < 7 : le mélange contient l'acide faible conjugué."},
+ {r:"Que vaut le pH_E pour fort / fort ?", v:"pH_E = 7 à 25 °C : Na^{+} et Cl^{−} sont des ions spectateurs."},
+ {r:"Quel indicateur choisir ?", v:"Celui dont la zone de virage contient pH_E."},
+ {r:"Que contient le mélange avant l'équivalence (acide faible + HO^{−}) ?", v:"AH restant, A^{−} formé : le réactif limitant est HO^{−} ; pH = pK_A + log{{[A^{−}]|[AH]}}."},
+ {r:"Et après l'équivalence ?", v:"HO^{−} en excès : [HO^{−}] = {{n_{versé} − n_0|V_{total}}}, pH = 14 + log[HO^{−}]."},
+ {r:"Comment diluer F fois une solution ?", v:"Prélever V_0 = {{V_f|F}} à la pipette jaugée, verser dans une fiole jaugée de V_f, compléter à l'eau distillée jusqu'au trait de jauge."},
+ {r:"Pourquoi ajoute-t-on de l'eau dans le bécher avant le dosage ?", v:"Pour immerger la sonde : la quantité n = C·V à doser ne change pas, donc V_E non plus."},
+ {r:"Calculer le pH avant E : composition à V_B < V_{BE} ?", v:"x_f = C_B·V_B ; n(AH) = n_0 − x_f ; n(A^{−}) = x_f ; puis pH = pK_A + log{{n(A^{−})|n(AH)}}."},
+ {r:"Pourquoi deux dosages d'acides de même C ont-ils le même V_E ?", v:"V_E = {{C_A·V_A|C_B}} ne dépend que de C_A, V_A, C_B : pas de la force de l'acide ; la force influence pH_0, pK_A et pH_E."}
+];
+ESSENTIEL['2bac/pc/dosage'] = [
+ "Dosage : réaction rapide, unique et totale ; équivalence : n(titré)_{initial} = n(titrant)_{versé}, soit C_A·V_A = C_B·V_{BE}.",
+ "K = {{K_A|K_e}} (acide faible + HO^{−}) ; K = 10^{pK_A} (base faible + H_{3}O^{+}) ; K = 10^{14} (fort/fort).",
+ "V_E : tangentes parallèles ou maximum de {{dpH|dV}} ; demi-équivalence : V = {{V_E|2}} et pH = pK_A.",
+ "pH_E > 7 (acide faible), pH_E < 7 (base faible), pH_E = 7 (fort/fort).",
+ "Indicateur adéquat : sa zone de virage contient pH_E.",
+ "Avant E : HO^{−} (ou H_{3}O^{+}) limitant ; après E : excès du titrant ; pH = pK_A + log{{[A^{−}]|[AH]}} avant E."
+];
+METHODES['2bac/pc/dosage'] = [
+ {id:'dil', titre:"Préparer une solution diluée", quand:"On dilue une solution commerciale avant de la doser (F fois).",
+  etapes:["F = {{V_f|V_0}} = {{C_0|C_f}}.","Calculer V_0 = {{V_f|F}} à prélever.","Prélever avec une pipette jaugée, verser dans une fiole jaugée de V_f, compléter jusqu'au trait de jauge, homogénéiser.","Après le dosage : C_0 = F·C_f."],
+  exemple:"Dilution 10 fois pour 100,0 mL : V_0 = 10,0 mL ; C_S = 8,3×10^{−2} mol·L^{−1} ⟹ C_0 = 0,83 mol·L^{−1}.",
+  piege:"Oublier le facteur de dilution en calculant C_0 ; utiliser une éprouvette au lieu de la pipette jaugée.",
+  ex:"Application 1 : Ex 3 · Travail 1 : Ex 1 · Entraînement 1 : Ex 3"},
+ {id:'eq', titre:"Déterminer l'équivalence et la concentration", quand:"On dispose de la courbe pH = f(V) et/ou de dpH/dV.",
+  etapes:["Repérer V_E : maximum de la dérivée ou tangentes parallèles.","Lire pH_E (ordonnée du point E).","C_A·V_A = C_B·V_{BE} ⟹ C_A = {{C_B·V_{BE}|V_A}}.","Revenir à la solution mère avec le facteur de dilution."],
+  exemple:"Acide éthanoïque : V_A = 10 mL, C_B = 1,5×10^{−2} mol·L^{−1}, V_{BE} = 10,0 mL ⟹ C_A = 1,5×10^{−2} mol·L^{−1}.",
+  piege:"Lire V_E sur l'axe des pH, ou prendre V_E au pH = 7 alors que pH_E ≠ 7.",
+  ex:"Application 1 : Ex 2, 3 · Travail 1 : Ex 2, 3 · Travail 2 : Ex 1 · Entraînement 1 : Ex 1, 5"},
+ {id:'kdos', titre:"Calculer K et conclure que le dosage est total", quand:"On demande la constante d'équilibre de la réaction de dosage.",
+  etapes:["Écrire l'équation de dosage.","Exprimer K avec les concentrations à l'équilibre.","Multiplier par {{[H_{3}O^{+}]|[H_{3}O^{+}]}} (ou {{[HO^{−}]|[HO^{−}]}}) pour faire apparaître K_A et K_e.","Comparer à 10^{4}."],
+  exemple:"CH_{3}COOH + HO^{−} : K = {{K_A|K_e}} = 10^{14−4,8} = 1,6×10^{9} ≥ 10^{4} : totale.",
+  piege:"Prendre K = K_A, ou écrire K = {{K_e|K_A}}.",
+  ex:"Application 2 : Ex 3 · Travail 1 : Ex 3 · Entraînement 1 : Ex 4 · Entraînement 2 : Ex 4"},
+ {id:'comp', titre:"Composition du mélange et pH pendant le dosage", quand:"On demande les quantités de matière ou le pH pour un volume V_B donné.",
+  etapes:["n_0 = C_A·V_A et n(HO^{−})_{versé} = C_B·V_B.","Tableau d'avancement : réactif limitant, x_f = x_{max}.","Avant E : n(AH) = n_0 − x_f ; n(A^{−}) = x_f ; pH = pK_A + log{{n(A^{−})|n(AH)}}.","Après E : [HO^{−}] = {{n_{versé} − n_0|V_A + V_B}} ; pH = 14 + log[HO^{−}]."],
+  exemple:"20,0 mL de CH_{3}COOH à 0,050 et V_B = 12,0 mL de soude à 0,050 : n(AH) = 0,40 mmol ; n(A^{−}) = 0,60 mmol ; pH = 4,8 + log 1,5 = 5,0.",
+  piege:"Oublier le volume total pour les concentrations ; utiliser la formule du pH après l'équivalence avant l'équivalence.",
+  ex:"Travail 1 : Ex 5 · Travail 2 : Ex 3, 4 · Entraînement 1 : Ex 3"},
+ {id:'ind', titre:"Choisir un indicateur coloré", quand:"On demande l'indicateur adéquat pour repérer l'équivalence.",
+  etapes:["Déterminer (ou lire) pH_E.","Comparer pH_E aux zones de virage du tableau.","Choisir celle qui contient pH_E ; justifier par la nature du mélange à l'équivalence."],
+  exemple:"Ammoniac + HCl : pH_E ≈ 5,3 < 7 (NH_{4}^{+} acide faible) ⟹ rouge de méthyle (4,2 – 6,2).",
+  piege:"Choisir le B.B.T par réflexe ; ne pas justifier pH_E ≷ 7.",
+  ex:"Application 1 : Ex 3 · Travail 1 : Ex 2, 3 · Entraînement 2 : Ex 1"},
+ {id:'pka', titre:"Déterminer le pK_A et identifier l'acide", quand:"On demande le pK_A à partir de la courbe, puis la nature de l'acide.",
+  etapes:["Repérer V_E et calculer {{V_E|2}}.","Lire le pH au point d'abscisse {{V_E|2}} : pH = pK_A.","Comparer le pK_A aux valeurs d'un tableau de couples.","Déduire la concentration massique : C_m = C_A·M."],
+  exemple:"pH(5,0 mL) = 4,2 avec V_E = 10,0 mL ⟹ pK_A = 4,2 : acide benzoïque (M = 122 g·mol^{−1}).",
+  piege:"Lire le pH à V_E ; oublier que le pK_A est lu à la demi-équivalence.",
+  ex:"Travail 1 : Ex 4, 6 · Travail 2 : Ex 5 · Entraînement 2 : Ex 2, 3"},
+ {id:'tav', titre:"Utiliser le tableau d'avancement d'un dosage", quand:"On demande le rapport des concentrations ou la composition à un volume donné.",
+  etapes:["Équation de dosage en en-tête.","Lignes : état initial (0), en cours (x), final (x_f).","Réaction totale : x_f = x_{max} (réactif limitant).","Déduire le rapport {{[A^{−}]|[AH]}} = {{n(A^{−})|n(AH)}} (même volume)."],
+  exemple:"Triméthylamine à V_A = 10 mL : n(base) = 0,80 mmol ; n(H_{3}O^{+}) = 0,40 mmol ⟹ rapport = 1 ⟹ pK_A = pH_Q = 9,9.",
+  piege:"Ne pas simplifier le volume dans le rapport ; confondre x_f et x_{max} quand la réaction est limitée.",
+  ex:"Application 2 : Ex 2 · Travail 2 : Ex 4 · Entraînement 1 : Ex 2 · Entraînement 2 : Ex 4, 5"}
+];
+AIDES['2bac/pc/dosage'] = {
+ 'application-1': [
+  ["Vrai ou faux", "Relis : équivalence, pH_E d'un acide faible, K = {{K_A|K_e}}, demi-équivalence, verrerie de dilution.", "pH_E > 7 pour un acide faible ; pH = pK_A à la demi-équivalence.", 'ind'],
+  ["Examen national 2015 (rattrapage)", "L'équivalence est au maximum de la courbe dérivée : lis V_{bE}.", "C_a = {{C_b·V_{bE}|v_a}} ; la demi-équivalence donne pH = pK_A.", 'eq'],
+  ["Dosage d'un vinaigre", "Dilution : V_0 = {{V_f|F}} ; C_S = {{C_B·V_{BE}|V_A}}.", "C_0 = F·C_S ; m = C_0·M·V ; indicateur : zone contenant pH_E.", 'dil']
+ ],
+ 'application-2': [
+  ["QCM", "Applique une relation à la fois : V_E, pH à la demi-équivalence, K, dilution.", "Élimine les propositions incohérentes avec les unités.", 'eq'],
+  ["Examen national 2023 (rattrapage)", "À l'équivalence : C_B·V_B = C_A·V_{AE} ; le rapport vaut 1 au point Q.", "Tableau : n(base) = 0,80 mmol ; n(H_{3}O^{+}) = 0,40 mmol ⟹ rapport = 1 ⟹ pK_A = pH.", 'tav'],
+  ["Constante de réaction et indicateur", "K = {{K_A|K_e}} ; K = {{1|K_A}} ; K = {{1|K_e}}.", "pH_E ≷ 7 selon le mélange à l'équivalence ; indicateur : zone contenant pH_E.", 'kdos']
+ ],
+ 'travail-1': [
+  ["Protocole expérimental", "Étalonnage du pH-mètre, pipette jaugée, burette de 25 mL.", "V_{BE} = {{C_A·V_A|C_B}} ; dilution : V_0 = {{V_f|F}}.", 'dil'],
+  ["Produit nettoyant à l'ammoniac", "Lis V_{AE} puis pH_E ; K = {{1|K_A}}.", "C_S = {{C_A·V_{AE}|V_B}} ; C_0 = 10·C_S ; demi-équivalence : pH = pK_A.", 'eq'],
+  ["Examen national 2016 (normale)", "K = {{K_A|K_e}} pour montrer que la réaction est totale.", "Indicateur : zone de virage contenant pH_E ; après V_{BE} la base A^{−} prédomine.", 'ind'],
+  ["Mesures de pH", "Calcule {{ΔpH|ΔV}} sur chaque intervalle.", "Le maximum du rapport donne V_{BE} ; pH(V_{BE}/2) = pK_A.", 'pka'],
+  ["Composition du mélange", "n_0 = C_A·V_A ; n(HO^{−}) = C_B·V_B ; réactif limitant.", "pH = pK_A + log{{n(A^{−})|n(AH)}} avant E ; HO^{−} en excès après E.", 'comp'],
+  ["Comparer deux acides", "Acide fort : pH_0 = −log C ; acides faibles : pH_0 plus élevé.", "pH(V_{BE}/2) = pK_A ; plus pK_A petit = acide plus fort.", 'pka']
+ ],
+ 'travail-2': [
+  ["Contrôle d'un médicament", "n(AH) dans la fiole = C_A·V_f ; m = n·M.", "Écart relatif = {{|m_{exp} − m_{ind}||m_{ind}|}} ; pH = pK_A pour V_B = {{V_{BE}|2}}.", 'eq'],
+  ["Examen national 2018 (normale)", "C_A = {{C_B·V_{BE}|V_A}} ; V_B = V_{BE} ⟹ lis pH_E.", "{{[A^{−}]|[AH]}} = 10^{pH − pK_A}.", 'ind'],
+  ["Acide fort et base forte", "pH_0 = −log C_A ; pH_E = 7 (ions spectateurs).", "Tableau : H_{3}O^{+} en excès avant E ; [H_{3}O^{+}] = {{n_{restant}|V_{total}}}.", 'comp'],
+  ["Base faible : méthylamine", "K = 10^{pK_A} ; V_{AE} = {{C_B·V_B|C_A}}.", "pH = pK_A + log{{n(base)|n(acide)}} ; pH_E < 7.", 'tav'],
+  ["Identifier un acide", "Lis V_{BE} puis le pH à {{V_{BE}|2}} : c'est le pK_A.", "Compare au tableau ; C_m = C_A·M.", 'pka']
+ ],
+ 'entrainement-1': [
+  ["Examen national 2021 (rattrapage)", "Éléments du montage : pH-mètre, burette, bécher, solution titrante.", "V_{bE} au maximum de C_2 ; C_a = {{C_b·V_{bE}|V_a}}.", 'eq'],
+  ["Examen national 2022 (normale)", "Dilution 10 fois : C_0 = 10·C_a ; m = C_0·M·V.", "Avant E : n(HO^{−}) = 0,25 mmol ; %AH = {{n(AH)|n_0}}×100.", 'tav'],
+  ["Un déboucheur liquide", "Dilution 100 fois : V_0 = {{V_f|100}} ; C_0 = 100·C_S.", "[HO^{−}] = {{n_{restant}|V_{total}}} ; pH = 14 + log[HO^{−}] ; pH_E = 7.", 'dil'],
+  ["Constante à partir des concentrations", "[H_{3}O^{+}] = 10^{−pH} ; [HO^{−}] = {{K_e|[H_{3}O^{+}]}}.", "K = {{[A^{−}]|[AH][HO^{−}]}} à comparer à {{K_A|K_e}}.", 'kdos'],
+  ["Vitamine C", "V_E : maximum de la dérivée ; C_A = {{C_B·V_{BE}|V_A}}.", "n = C_A·V_f ; m = n·M ; indicateur : zone contenant pH_E.", 'eq']
+ ],
+ 'entrainement-2': [
+  ["Examen national 2020 (normale)", "NH_{3} + H_{3}O^{+} ; C_b·V_b = C_a·V_{aE}.", "C_0 = 100·C_b ; indicateur : rouge de méthyle si pH_E < 7.", 'ind'],
+  ["Tangentes parallèles", "Deux tangentes parallèles de part et d'autre du saut ; parallèle équidistante.", "C_A = {{C_B·V_{BE}|V_A}} ; pK_A à {{V_{BE}|2}} ; tableau pour le rapport à V_B = 15 mL.", 'eq'],
+  ["Comparer deux bases", "Plus pK_A grand = base plus forte = pH_0 plus élevé.", "pH(V_{AE}/2) = pK_A ; rouge de méthyle pour les deux ?", 'pka'],
+  ["Du pH initial à pK_A", "τ = {{[H_{3}O^{+}]|C}} ; K_A = {{[H_{3}O^{+}]^{2}|C − [H_{3}O^{+}]}}.", "K(dosage) = {{K_A|K_e}} ; demi-équivalence : pH = pK_A.", 'kdos'],
+  ["Pourcentages des formes", "{{[A^{−}]|[AH]}} = 10^{pH − pK_A}.", "%AH = {{100|1 + 10^{pH − pK_A}}} ; compare avec le tableau d'avancement.", 'tav']
+ ]
+};
+SIMS['2bac/pc/dosage'] = 'dosage';

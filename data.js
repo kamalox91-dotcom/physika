@@ -208,6 +208,13 @@ Période : <span class="f">T = 2π / ω</span> (s) &nbsp;·&nbsp; Fréquence : <
 
 const CONTENT = {
   '1bac/se/rotation': { resume:'docs/1bac/rotation-resume.pdf' },
+  '1bac/se/ec': {
+    cours:[ {enonce:'docs/1bac/se/ec/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/1bac/se/ec/cours-2.pdf', titre:'version cahier'} ],
+    resume:[ {enonce:'docs/1bac/se/ec/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/1bac/se/ec/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/1bac/se/ec/application-1.pdf', correction:'docs/1bac/se/ec/application-1-correction.pdf'}, {enonce:'docs/1bac/se/ec/application-2.pdf', correction:'docs/1bac/se/ec/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/1bac/se/ec/travail-1.pdf', correction:'docs/1bac/se/ec/travail-1-correction.pdf'}, {enonce:'docs/1bac/se/ec/travail-2.pdf', correction:'docs/1bac/se/ec/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/1bac/se/ec/entrainement-1.pdf', correction:'docs/1bac/se/ec/entrainement-1-correction.pdf'}, {enonce:'docs/1bac/se/ec/entrainement-2.pdf', correction:'docs/1bac/se/ec/entrainement-2-correction.pdf'} ]
+  },
   '1bac/se/suivi': {
     cours:[ {enonce:'docs/1bac/se/suivi/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/1bac/se/suivi/cours-2.pdf', titre:'version cahier'} ],
     resume:[ {enonce:'docs/1bac/se/suivi/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/1bac/se/suivi/resume-2.pdf', titre:'imprimé'} ],
@@ -263,6 +270,13 @@ const CONTENT = {
     application:[ {enonce:'docs/2bac/pc/acidobase/application-1.pdf', correction:'docs/2bac/pc/acidobase/application-1-correction.pdf'}, {enonce:'docs/2bac/pc/acidobase/application-2.pdf', correction:'docs/2bac/pc/acidobase/application-2-correction.pdf'} ],
     travail:[ {enonce:'docs/2bac/pc/acidobase/travail-1.pdf', correction:'docs/2bac/pc/acidobase/travail-1-correction.pdf'}, {enonce:'docs/2bac/pc/acidobase/travail-2.pdf', correction:'docs/2bac/pc/acidobase/travail-2-correction.pdf'} ],
     entrainement:[ {enonce:'docs/2bac/pc/acidobase/entrainement-1.pdf', correction:'docs/2bac/pc/acidobase/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/pc/acidobase/entrainement-2.pdf', correction:'docs/2bac/pc/acidobase/entrainement-2-correction.pdf'} ]
+  },
+  '2bac/pc/dosage': {
+    cours:[ {enonce:'docs/2bac/pc/dosage/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/pc/dosage/cours-2.pdf', titre:'version activités'} ],
+    resume:[ {enonce:'docs/2bac/pc/dosage/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/pc/dosage/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/2bac/pc/dosage/application-1.pdf', correction:'docs/2bac/pc/dosage/application-1-correction.pdf'}, {enonce:'docs/2bac/pc/dosage/application-2.pdf', correction:'docs/2bac/pc/dosage/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/2bac/pc/dosage/travail-1.pdf', correction:'docs/2bac/pc/dosage/travail-1-correction.pdf'}, {enonce:'docs/2bac/pc/dosage/travail-2.pdf', correction:'docs/2bac/pc/dosage/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/2bac/pc/dosage/entrainement-1.pdf', correction:'docs/2bac/pc/dosage/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/pc/dosage/entrainement-2.pdf', correction:'docs/2bac/pc/dosage/entrainement-2-correction.pdf'} ]
   },
   '2bac/sm/acidobase': {
     cours:[ {enonce:'docs/2bac/sm/acidobase/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/sm/acidobase/cours-2.pdf', titre:'version activités'} ],
