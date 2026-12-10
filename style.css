@@ -90,7 +90,9 @@ h2.sec .dot{width:8px;height:8px;border-radius:50%;background:var(--brand)}
 .seg button.on.chi{background:var(--chi)}
 .seg button.on.ctl{background:#0b1d3a}
 .course-card.ctl .num{background:color-mix(in srgb,#0b1d3a 14%,transparent);color:#0b1d3a}
+.course-card.ctl.filled .num{background:#ffe6c7;color:#c2610c;border-color:#f6b36b}
 .course-card.ctl .s{font-size:.78rem;color:var(--muted);margin-top:2px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .course-card.ctl.filled .num{background:#5a3512;color:#ffc98a;border-color:#a8631f}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button.on.ctl{background:#3b5a8f}:root:not([data-theme="light"]) .course-card.ctl .num{color:#9db8e8}}
 
 .course-card .num{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:.9rem;flex:none;

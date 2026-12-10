@@ -1411,7 +1411,7 @@
       <div class="fade">
         ${subj==='controles' ? SEMESTRES.map(sm => `<div class="domain">${esc(sm.title)}</div>
           <div class="grid">${sm.controls.map(n => { const k = ctlKey(lid, fid, sm.id, n), c = (CONTROLES[k]||[]).length;
-            return `<button class="card course-card ctl" data-go="#/l/${lid}/${fid}/k/s${sm.id}c${n}">
+            return `<button class="card course-card ctl ${c?'filled':''}" data-go="#/l/${lid}/${fid}/k/s${sm.id}c${n}">
               <span class="num">${n}</span>
               <div style="flex:1"><div class="t">Contrôle n°${n}</div><div class="s">${c ? c+' modèle'+(c>1?'s':'') : 'Bientôt'}</div></div>${arrow}
             </button>`; }).join('')}</div>`).join('') : all[subj].map(d => `<div class="domain">${esc(d.domain)}</div>
