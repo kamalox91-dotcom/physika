@@ -185,6 +185,14 @@ const SEMESTRES = [
   {id:2, title:'Semestre 2', controls:[1,2,3]}
 ];
 const CONTROLES = {
+ '2bac/sm/s1c3': [
+  {titre:'Acide éthanoïque (diagramme de distribution) · parallèle RC · u_b RL', enonce:'docs/2bac/sm/controles/s1c3-m1.pdf', correction:'docs/2bac/sm/controles/s1c3-m1-corr.pdf'},
+  {titre:'Ammoniac & acide chloroéthanoïque · séries/parallèle RC · rupture RL', enonce:'docs/2bac/sm/controles/s1c3-m2.pdf', correction:'docs/2bac/sm/controles/s1c3-m2-corr.pdf'},
+  {titre:'Deux acides carboxyliques · décharge RC du/dt · ln(I_p − i) RL', enonce:'docs/2bac/sm/controles/s1c3-m3.pdf', correction:'docs/2bac/sm/controles/s1c3-m3-corr.pdf'},
+  {titre:'Acide benzoïque & vitamine C · ln u_C RC · oscilloscope RL', enonce:'docs/2bac/sm/controles/s1c3-m4.pdf', correction:'docs/2bac/sm/controles/s1c3-m4-corr.pdf'},
+  {titre:'Linéarisation 1/τ · partage de charge RC · RL à deux résistances (u_AB)', enonce:'docs/2bac/sm/controles/s1c3-m5.pdf', correction:'docs/2bac/sm/controles/s1c3-m5-corr.pdf'},
+  {titre:'pH(−log C) & méthylamine · puissance RC · énergie RL', enonce:'docs/2bac/sm/controles/s1c3-m6.pdf', correction:'docs/2bac/sm/controles/s1c3-m6-corr.pdf'}
+ ],
  '2bac/pc/s1c3': [
   {titre:'Vinaigre · charge RC · échelon RL', enonce:'docs/2bac/pc/controles/s1c3-m1.pdf', correction:'docs/2bac/pc/controles/s1c3-m1-corr.pdf'},
   {titre:'Ammoniac · décharge RC · rupture RL', enonce:'docs/2bac/pc/controles/s1c3-m2.pdf', correction:'docs/2bac/pc/controles/s1c3-m2-corr.pdf'},
