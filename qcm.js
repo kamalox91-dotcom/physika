@@ -242,6 +242,28 @@ const QCM = {
  {q:"L'énergie emmagasinée par un condensateur de capacité C sous la tension u est :", c:["½ C u", "C u²", "½ C u²"], r:2, e:"E_e = ½ C u_C² = q²/(2C)."},
  {q:"Si la tension aux bornes d'un condensateur double, son énergie est :", c:["inchangée", "multipliée par 4", "multipliée par 2"], r:1, e:"E_e est proportionnelle à u_C² : (2)² = 4."}
 ],
+'2bac/sm/dosage': [
+ {q:"L'équivalence d'un dosage est atteinte lorsque :", c:["les réactifs sont dans les proportions stœchiométriques", "le pH vaut 7", "le volume versé est égal au volume dosé"], r:0, e:"À l'équivalence, n(titré)_initial = n(titrant)_versé, selon les coefficients de l'équation de dosage."},
+ {q:"Pour le dosage d'un acide faible AH par HO⁻, la constante d'équilibre est :", c:["K_A·K_e", "K_A / K_e", "K_e / K_A"], r:1, e:"K = [A⁻]/([AH][HO⁻]) = K_A/K_e = 10^{14−pK_A}."},
+ {q:"Un acide faible de pK_A = 10,5 peut-il être dosé par la soude (condition K ≥ 10⁴) ?", c:["Oui, K = 10^{3,5} ≥ 10⁴", "Non, K = 10^{3,5} < 10⁴", "Oui, car la soude est une base forte"], r:1, e:"K = 10^{14−10,5} = 10^{3,5} ≈ 3×10³ < 10⁴ : la réaction n'est pas assez totale."},
+ {q:"Vrai ou faux : la méthode des tangentes parallèles permet de déterminer V_E sans calculer la dérivée.", c:["Vrai", "Faux", "Seulement pour un acide fort"], r:0, vf:true, e:"La parallèle équidistante aux deux tangentes coupe la courbe au point d'équivalence."},
+ {q:"Pour V_B = V_BE/2, lors du dosage de AH par HO⁻ :", c:["pH = 7", "pH = pK_A", "pH = pK_A/2"], r:1, e:"[A⁻] = [AH] ⟹ pH = pK_A + log 1 = pK_A."},
+ {q:"Avant l'équivalence, le rapport [A⁻]/[AH] vaut :", c:["V_B/(V_BE − V_B)", "(V_BE − V_B)/V_B", "V_B/V_BE"], r:0, e:"n(A⁻) = C_B V_B et n(AH) = C_B(V_BE − V_B), même volume."},
+ {q:"La relation V_B·10^{−pH} = K_A(V_BE − V_B) conduit à une droite lorsqu'on trace V_B·10^{−pH} en fonction de :", c:["pH", "V_B", "1/V_B"], r:1, e:"y = −K_A V_B + K_A V_BE : droite de pente −K_A, coupant l'axe des abscisses en V_BE."},
+ {q:"La droite [H₃O⁺] = f(1/V_B) (V_B < V_BE) a pour ordonnée à l'origine :", c:["K_A V_BE", "−K_A", "K_A"], r:1, e:"[H₃O⁺] = K_A V_BE/V_B − K_A : b = −K_A."},
+ {q:"Cette même droite coupe l'axe des abscisses en :", c:["V_BE", "1/V_BE", "K_A"], r:1, e:"[H₃O⁺] = 0 pour 1/V_B = 1/V_BE."},
+ {q:"Vrai ou faux : à l'équivalence du dosage de l'acide méthanoïque par la soude, pH_E = 7.", c:["Vrai", "Faux", "Seulement à 25 °C"], r:1, vf:true, e:"HCOO⁻ est une base faible : pH_E > 7."},
+ {q:"Pour doser l'éthylamine par l'acide chlorhydrique, on choisit en général :", c:["la phénolphtaléine", "le bleu de bromothymol (B.B.T)", "aucun indicateur : pH_E = 7"], r:1, e:"pH_E ≈ 6,3 < 7 : la zone du B.B.T (6,0–7,6) le contient."},
+ {q:"On dose 20,0 mL d'un acide HA par une base de même concentration C. Si C est divisée par 10, le saut de pH :", c:["est inchangé", "diminue d'environ 1 unité", "augmente d'environ 1 unité"], r:1, e:"Le même volume en excès apporte 10 fois moins d'ions : le saut perd environ une unité de pH."},
+ {q:"Un acide carboxylique C_nH_{2n+1}COOH a pour masse molaire :", c:["14n + 46 g·mol⁻¹", "14n + 44 g·mol⁻¹", "12n + 46 g·mol⁻¹"], r:0, e:"M = 12(n+1) + (2n+2) + 32 = 14n + 46."},
+ {q:"1,5 g d'acide dans 500 mL donne C_A = 3,4×10⁻² mol·L⁻¹. L'acide est :", c:["l'acide propanoïque (M = 74)", "l'acide butanoïque (M = 88)", "l'acide pentanoïque (M = 102)"], r:1, e:"n = 1,7×10⁻² mol ; M = 1,5/1,7×10⁻² = 88 g·mol⁻¹ ⟹ n = 3."},
+ {q:"Une solution commerciale est diluée F = 100 fois ; le dosage donne C_S = 5,0×10⁻² mol·L⁻¹. Alors C_0 vaut :", c:["5,0×10⁻⁴ mol·L⁻¹", "5,0 mol·L⁻¹", "5,0×10³ mol·L⁻¹"], r:1, e:"C_0 = F·C_S = 100×5,0×10⁻² = 5,0 mol·L⁻¹."},
+ {q:"Pourcentage massique : p = 80 %, d = 1,15, M = 46 g·mol⁻¹. La concentration C_0 vaut :", c:["20 mol·L⁻¹", "17,4 mol·L⁻¹", "0,80 mol·L⁻¹"], r:0, e:"C_0 = p·d·ρ_eau/M = 0,80×1150/46 = 20 mol·L⁻¹."},
+ {q:"Vrai ou faux : plus K est faible, plus le taux d'avancement final à l'équivalence s'éloigne de 1.", c:["Vrai", "Faux", "Cela dépend de V_A seulement"], r:0, vf:true, e:"À l'équivalence : K = τ/(C(1−τ)²) ; K faible ⟹ τ plus petit, saut de pH moins net."},
+ {q:"Pour un acide faible de concentration C_A, le taux d'avancement final τ vérifie :", c:["K_A = C_A τ²/(1 − τ)", "K_A = C_A τ/(1 − τ²)", "K_A = τ²/(C_A(1 − τ))"], r:0, e:"[A⁻] = [H₃O⁺] = τC_A et [AH] = C_A(1−τ) ⟹ K_A = C_A τ²/(1−τ)."},
+ {q:"Deux points avant l'équivalence (V_1, pH_1) et (V_2, pH_2) permettent d'obtenir K_A par :", c:["(V_1 10^{−pH_1} − V_2 10^{−pH_2})/(V_2 − V_1)", "(V_1 10^{−pH_1} + V_2 10^{−pH_2})/(V_2 + V_1)", "V_1 V_2/(pH_1 − pH_2)"], r:0, e:"En soustrayant les deux relations V 10^{−pH} = K_A(V_BE − V)."},
+ {q:"Vrai ou faux : dans l'établissement de pH = pK_A + log[V_B/(V_BE − V_B)], on suppose [H₃O⁺] négligeable devant [A⁻].", c:["Vrai", "Faux", "Seulement après l'équivalence"], r:0, vf:true, e:"L'hypothèse (réaction de dosage totale et faible dissociation) permet n(A⁻) = C_B V_B."}
+],
 '2bac/pc/dosage': [
  {q:"Au cours d'un dosage acide-base, l'équivalence est atteinte lorsque :", c:["le pH du mélange vaut 7","les réactifs ont été mélangés dans les proportions stœchiométriques","le volume de titrant versé est égal au volume de la solution dosée"], r:1, e:"À l'équivalence, le réactif titré et le réactif titrant sont entièrement consommés : n(titré)_initial = n(titrant)_versé, selon les coefficients de l'équation de dosage."},
  {q:"On dose 20,0 mL d'une solution d'acide éthanoïque par une solution de soude à 0,100 mol·L⁻¹ ; V_BE = 15,0 mL. La concentration de l'acide est :", c:["0,133 mol·L⁻¹","1,5×10⁻³ mol·L⁻¹","7,5×10⁻² mol·L⁻¹"], r:2, e:"C_A = C_B·V_BE / V_A = 0,100×15,0 / 20,0 = 7,5×10⁻² mol·L⁻¹."},

@@ -1684,3 +1684,113 @@ AIDES['2bac/pc/dosage'] = {
  ]
 };
 SIMS['2bac/pc/dosage'] = 'dosage';
+FLASH['2bac/sm/dosage'] = [
+ {r:"Condition pour qu'une réaction serve au dosage ?", v:"Rapide, unique et totale : K ≥ 10^{4}."},
+ {r:"K de la réaction AH + HO^{−} ?", v:"K = {{K_A|K_e}} = 10^{14−pK_A} ; dosage possible si pK_A ≤ 10."},
+ {r:"K de la réaction B + H_{3}O^{+} ?", v:"K = {{1|K_A}} = 10^{pK_A} ; dosage possible si pK_A ≥ 4."},
+ {r:"Relation à l'équivalence pour un dosage acide/base 1 : 1 ?", v:"C_A·V_A = C_B·V_{BE}."},
+ {r:"Deux méthodes pour trouver V_E sur la courbe ?", v:"Tangentes parallèles (la parallèle équidistante coupe la courbe en E) ; maximum de {{dpH|dV}}."},
+ {r:"pH à la demi-équivalence ?", v:"V_B = {{V_{BE}|2}} : [AH] = [A^{−}] donc pH = pK_A."},
+ {r:"Relation pH–V_B avant l'équivalence ?", v:"pH = pK_A + log{{V_B|V_{BE} − V_B}}."},
+ {r:"Expression de V_B en fonction du pH ?", v:"V_B = {{V_{BE}·10^{pH−pK_A}|1 + 10^{pH−pK_A}}}."},
+ {r:"Relation linéaire entre V_B et le pH (forme à connaître) ?", v:"V_B·10^{−pH} = K_A(V_{BE} − V_B) ; droite de V_B·10^{−pH} en fonction de V_B."},
+ {r:"Linéarisation de [H_{3}O^{+}] en fonction de {{1|V_B}} ?", v:"[H_{3}O^{+}] = K_A·V_{BE}·{{1|V_B}} − K_A : a = K_A V_{BE}, b = −K_A."},
+ {r:"Où la droite [H_{3}O^{+}] = f({{1|V_B}}) coupe-t-elle l'axe des abscisses ?", v:"En {{1|V_{BE}}} (car [H_{3}O^{+}] = 0 pour V_B = V_{BE})."},
+ {r:"Identifier un acide C_{n}H_{2n+1}COOH ?", v:"M = 14n + 46 ; n = {{M − 46|14}} avec M = {{m|n(AH)}} = {{m|C_A V}}."},
+ {r:"pH_E pour acide faible/base forte, base faible/acide fort, fort/fort ?", v:"pH_E > 7 ; pH_E < 7 ; pH_E = 7 à 25 °C."},
+ {r:"Comment choisir l'indicateur coloré ?", v:"Sa zone de virage contient pH_E (et se situe dans le saut de pH)."},
+ {r:"Dilution : relation entre C_0, C_S et le facteur F ?", v:"C_0 = F·C_S avec F = {{V_f|V_0}}."},
+ {r:"Pourcentage massique d'une solution commerciale ?", v:"p = {{C_0·M|d·ρ_{eau}}} (en fraction), à partir de C_0 = {{m_{pur}|M·V}}."},
+ {r:"Pourquoi le saut de pH diminue-t-il quand les solutions sont diluées ?", v:"Le même volume en excès apporte moins d'ions : le saut perd 1 unité de pH à chaque dilution par 10."},
+ {r:"Taux d'avancement final d'un acide faible dans l'eau ?", v:"τ = {{[H_{3}O^{+}]_f|C_A}} ; K_A = {{C_A τ^{2}|1 − τ}} ; τ < 1 : réaction limitée."},
+ {r:"Qu'est-ce que le taux d'avancement final à l'équivalence ?", v:"Pour un dosage limité (K peu élevé) : K = {{τ|C(1 − τ)^{2}}} ; plus K est petit, plus τ s'éloigne de 1."},
+ {r:"Comment déterminer K_A avec deux points avant E ?", v:"K_A = {{V_1·10^{−pH_1} − V_2·10^{−pH_2}|V_2 − V_1}}, valable si [H_{3}O^{+}] ≪ [A^{−}]."}
+];
+ESSENTIEL['2bac/sm/dosage'] = [
+ "Dosage : réaction rapide, unique, totale (K ≥ 10^{4}) ; K = {{K_A|K_e}} (AH + HO^{−}), K = {{1|K_A}} (B + H_{3}O^{+}).",
+ "V_E : tangentes parallèles ou maximum de {{dpH|dV}} ; C_A·V_A = C_B·V_{BE} ; pH_E > 7, < 7 ou = 7 selon le couple ; indicateur : zone de virage contenant pH_E.",
+ "Avant E : pH = pK_A + log{{V_B|V_{BE} − V_B}} ; demi-équivalence : pH = pK_A.",
+ "Linéarisations : V_B·10^{−pH} = K_A(V_{BE} − V_B) ; [H_{3}O^{+}] = K_A V_{BE}·{{1|V_B}} − K_A.",
+ "Identification : M = {{m|C_A V}} ; M(C_{n}H_{2n+1}COOH) = 14n + 46 ; dilution C_0 = F·C_S ; p = {{C_0 M|d ρ_{eau}}}.",
+ "τ = {{[H_{3}O^{+}]_f|C}} ; K_A = {{C τ^{2}|1 − τ}} ; plus la solution est diluée, plus le saut de pH est court."
+];
+METHODES['2bac/sm/dosage'] = [
+ {id:'dil', titre:"Dilution, concentration et pourcentage massique", quand:"On dose une solution commerciale diluée et on vérifie l'étiquette.",
+  etapes:["F = {{V_f|V_0}} = {{C_0|C_S}} ; verrerie : pipette jaugée + fiole jaugée.","C_S = {{C_B·V_{BE}|V_A}} puis C_0 = F·C_S.","C_m = C_0·M ; p = {{C_m|d·ρ_{eau}}}.","Comparer à l'étiquette (écart relatif)."],
+  exemple:"HCOOH : V_{BE} = 20 mL, V_A = 50 mL, C_B = 0,1 ⟹ C_S = 4,0×10^{−2} ; V_0 = 2,0 mL pour 1 L ⟹ C_0 = 20 mol·L^{−1} ; p = {{20×46|1150}} = 80 %.",
+  piege:"Oublier le facteur de dilution ; diviser par ρ_{eau} au lieu de d·ρ_{eau}.",
+  ex:"Travail 1 : Ex 1 · Travail 2 : Ex 1, 2 · Entraînement 1 : Ex 2 · Entraînement 2 : Ex 1, 3"},
+ {id:'eq', titre:"Équivalence par les tangentes ou la dérivée", quand:"On dispose de pH = f(V) et/ou de la courbe dérivée.",
+  etapes:["Tangentes parallèles ; parallèle équidistante ⟹ point E.","Ou maximum de {{dpH|dV}} ; calcul numérique {{ΔpH|ΔV}} au milieu des intervalles.","Lire V_{E} et pH_E.","C_A·V_A = C_B·V_{BE}."],
+  exemple:"Mesures de 14,0 à 18,0 mL : maximum de {{ΔpH|ΔV}} entre 15,8 et 16,2 ⟹ V_{BE} = 16,0 mL.",
+  piege:"Placer {{ΔpH|ΔV}} aux bornes de l'intervalle au lieu du milieu ; lire V_E sur l'axe des pH.",
+  ex:"Application 1 : Ex 2 · Entraînement 1 : Ex 1, 3, 4, 5 · Entraînement 2 : Ex 1, 4"},
+ {id:'kdos', titre:"Constante K, dosabilité et taux d'avancement", quand:"On demande si un dosage est possible ou le taux d'avancement final.",
+  etapes:["Écrire l'équation de dosage ; K = {{K_A|K_e}} ou {{1|K_A}}.","Comparer K à 10^{4}.","Tableau d'avancement à l'équivalence : [A] = C(1 − τ), [produit] = Cτ.","Résoudre τ = K·C(1 − τ)^{2}."],
+  exemple:"NH_{4}^{+} + HO^{−} : K = 10^{4,8} = 6,3×10^{4} ; C = 2,5×10^{−2} ⟹ τ = 0,975.",
+  piege:"Prendre K = K_A ; oublier que C est la concentration après mélange.",
+  ex:"Application 1 : Ex 3 · Travail 1 : Ex 4, 5 · Entraînement 1 : Ex 2, 6 · Entraînement 2 : Ex 4"},
+ {id:'rel', titre:"Établir pH = f(V_B) ou V_B·10^{−pH} = f(V_B)", quand:"Démonstration demandée avant l'équivalence.",
+  etapes:["Équation de dosage et tableau d'avancement.","Réaction totale : HO^{−} limitant ; n(A^{−}) = C_B V_B ; n(AH) = C_B(V_{BE} − V_B).","[A^{−}]/[AH] = {{V_B|V_{BE} − V_B}} (même volume).","K_A = {{[A^{−}][H_{3}O^{+}]|[AH]}} ⟹ la relation demandée."],
+  exemple:"V_B·10^{−pH} = K_A(V_{BE} − V_B) ; pour V_B = {{V_{BE}|2}} : 10^{−pH} = K_A.",
+  piege:"Oublier de justifier [H_{3}O^{+}] ≪ [A^{−}] ; simplifier le volume total sans l'expliquer.",
+  ex:"Application 2 : Ex 2 · Travail 1 : Ex 3 · Entraînement 1 : Ex 5 · Entraînement 2 : Ex 5, 6"},
+ {id:'lin', titre:"Exploiter une droite (linéarisation)", quand:"Le graphe est [H_{3}O^{+}] = f({{1|V_B}}) ou y = V_B·10^{−pH} = f(V_B).",
+  etapes:["Écrire la relation théorique sous la forme y = a x + b.","Identifier a et b à la pente et à l'ordonnée à l'origine.","Lire l'abscisse du point d'ordonnée nulle : {{1|V_{BE}}} (ou V_{BE}).","Déduire K_A (= −b ou −pente), puis C_A."],
+  exemple:"[H_{3}O^{+}] = f({{1|V_B}}) : b = −1,78×10^{−4} ⟹ K_A = 1,78×10^{−4} ; la droite coupe l'axe en 50 L^{−1} ⟹ V_{BE} = 20 mL.",
+  piege:"Confondre pente et ordonnée à l'origine ; oublier les unités du graphe (10^{−4} mol·L^{−1}, L^{−1}).",
+  ex:"Application 2 : Ex 3 · Travail 1 : Ex 3 · Travail 2 : Ex 4 · Entraînement 2 : Ex 3"},
+ {id:'acid', titre:"Identifier un acide carboxylique", quand:"On dose une masse m d'acide pur C_{n}H_{2n+1}COOH.",
+  etapes:["V_{BE} ⟹ C_A = {{C_B·V_{BE}|V_A}}.","n(AH) = C_A·V ⟹ M = {{m|n}}.","M = 14n + 46 ⟹ n = {{M − 46|14}}.","Vérifier avec pK_A (lu à la demi-équivalence)."],
+  exemple:"m = 1,5 g dans 500 mL ; C_A = 3,4×10^{−2} ⟹ M = 88 g·mol^{−1} ⟹ n = 3 : acide butanoïque.",
+  piege:"Oublier de multiplier par le volume V de la solution préparée (500 mL, pas V_A).",
+  ex:"Travail 1 : Ex 2 · Travail 2 : Ex 3 · Entraînement 2 : Ex 5"},
+ {id:'ind', titre:"Indicateur, saut de pH et précision", quand:"On demande l'indicateur adéquat ou l'influence de la concentration.",
+  etapes:["Lire pH_E (acide faible : > 7 ; base faible : < 7 ; fort/fort : 7).","Choisir la zone de virage contenant pH_E.","Pour les solutions diluées, le saut est court : un indicateur éloigné de pH_E donne une grande erreur.","Erreur : n_{exc} = [ion en excès]·V_{total} ; ΔV = {{n_{exc}|C}}."],
+  exemple:"Fort/fort à 10^{−3} mol·L^{−1} : saut de 6,3 à 7,7 ; seul le B.B.T convient.",
+  piege:"Choisir le B.B.T par réflexe quand pH_E ≠ 7.",
+  ex:"Travail 1 : Ex 5 · Travail 2 : Ex 5 · Entraînement 1 : Ex 2, 3, 4 · Entraînement 2 : Ex 2, 4"}
+];
+AIDES['2bac/sm/dosage'] = {
+ 'application-1': [
+  ["Vrai ou faux", "Relis : équivalence, pH_E, K = {{K_A|K_e}}, demi-équivalence, tangentes.", "pH_E > 7 pour un acide faible ; pH = pK_A à la demi-équivalence.", 'ind'],
+  ["Acide propanoïque", "Trace les tangentes parallèles : V_{BE} ; puis C_A = {{C_B·V_{BE}|V_A}}.", "pH_E dans la zone de virage de l'indicateur.", 'eq'],
+  ["Ammoniac dosé par HCl", "K = {{1|K_A}} ; V_{AE} = {{C_B·V_B|C_A}}.", "pH = pK_A + log{{V_{AE} − V_A|V_A}} avant E.", 'kdos']
+ ],
+ 'application-2': [
+  ["QCM", "Une relation à la fois ; élimine les réponses incohérentes avec les unités.", "V_B·10^{−pH} = K_A(V_{BE} − V_B).", 'rel'],
+  ["Acide benzoïque : V_B(pH)", "Tableau d'avancement ; HO^{−} limitant.", "{{V_B|V_{BE} − V_B}} = 10^{pH − pK_A}.", 'rel'],
+  ["Acide méthanoïque : droite pH = f(x)", "x = log{{V_B|V_{BE} − V_B}} ; pH = pK_A + x.", "L'ordonnée à l'origine est pK_A.", 'lin']
+ ],
+ 'travail-1': [
+  ["Vinaigre", "F = 20 ; V_0 = {{V_f|F}} ; C_S puis C_0 = F·C_S.", "p = {{C_m|d ρ_{eau}}} ; écart relatif avec l'étiquette.", 'dil'],
+  ["Comprimé de vitamine C", "C_A = {{C_B·V_{BE}|V_A}} ; n = C_A V ; m = n M.", "pK_A au point V_{BE}/2.", 'eq'],
+  ["Acide propanoïque : y = V_B·10^{−pH}", "y = K_A V_{BE} − K_A V_B ; droite de pente −K_A.", "Abscisse du point d'ordonnée nulle : V_{BE}.", 'lin'],
+  ["Méthylamine dosée par HCl", "K = {{1|K_A}} ; C_B = {{C_A V_{AE}|V_B}}.", "pH = pK_A + log{{V_{AE} − V_A|V_A}}.", 'kdos'],
+  ["Fort/fort", "Saut de pH pour ±0,02 mL ; indicateur dans le saut.", "n_{exc} = C·ΔV ; [ion] = {{n_{exc}|V_{total}}}.", 'ind']
+ ],
+ 'travail-2': [
+  ["Détartrant à l'acide chlorhydrique", "F = 100 ; C_0 = 100·C_S ; p massique.", "p = {{C_m|d ρ_{eau}}}.", 'dil'],
+  ["Acide benzoïque dans une boisson", "V_{BE} ⟹ C_A ; C_m = C_A M.", "Compare à la concentration annoncée.", 'dil'],
+  ["Acide pentanoïque", "M = {{m|C_A V}} ; M = 14n + 46.", "n = {{M − 46|14}} (entier).", 'acid'],
+  ["Droite [H_{3}O^{+}] = f({{1|V_B}})", "a = K_A V_{BE} ; b = −K_A.", "Ordonnée nulle en {{1|V_{BE}}}.", 'lin'],
+  ["Acide fort ou acide faible ?", "pH_0 = −log C pour l'acide fort ; plus élevé pour l'acide faible.", "τ = {{[H_{3}O^{+}]|C}} ; K_A = {{C τ^{2}|1 − τ}}.", 'kdos']
+ ],
+ 'entrainement-1': [
+  ["Examen national 2011 (normale)", "Tangentes parallèles ; V_{bE} ; pH_E ; acide faible ⟹ pH_E > 7.", "K_A = {{[H_{3}O^{+}]^{2}|C − [H_{3}O^{+}]}} avec pH_0.", 'eq'],
+  ["Produit à l'ammoniac", "Dilution F = 20 ; C_S = {{C_A V_{AE}|V_B}} ; p massique.", "pH_E < 7 : rouge de méthyle.", 'dil'],
+  ["Examen national 2013 (rattrapage)", "c = {{c_b V_{bE}|V}} ; pH_E ≈ 8,4.", "Phénolphtaléine : zone contenant pH_E.", 'ind'],
+  ["Dérivée numérique", "{{ΔpH|ΔV}} au milieu des intervalles.", "Maximum ⟹ V_{BE} ; pK_A à V_{BE}/2.", 'eq'],
+  ["Examen national 2015 (normale)", "Maximum de la dérivée : V_{BE} ; m = C_A V M.", "V_B·10^{−pH} = K_A(V_{BE} − V_B) ; V_B = 5 mL.", 'rel'],
+  ["Dosabilité", "K = 10^{14−pK_A} (acide) ; K ≥ 10^{4}.", "τ = K C(1 − τ)^{2} ; résoudre.", 'kdos']
+ ],
+ 'entrainement-2': [
+  ["Examen national 2017 (normale)", "C = {{C_B V_{BE}|V_A}} ; C_0 = {{C V_S|V_0}} ; p.", "n(HCOO^{−}) ≫ n(HCOOH) à V_B = 16 mL ; pH = pK_A + log{{n(A^{−})|n(AH)}}.", 'dil'],
+  ["Saut de pH et dilution", "n_{exc} = C ΔV ; pH = −log[H_{3}O^{+}] ou 14 + log[HO^{−}].", "ΔV = {{n_{exc}|C}}.", 'ind'],
+  ["Examen national 2023 (rattrapage)", "[H_{3}O^{+}] = K_A V_{BE}·{{1|V_B}} − K_A.", "Ordonnée nulle en {{1|V_{BE}}} ; b = −K_A.", 'lin'],
+  ["Éthylamine dosée par HCl", "K = 10^{pK_A} ; C_B = {{C_A V_{AE}|V_B}}.", "pH = pK_A + log{{V_{AE} − V_A|V_A}} ; B.B.T.", 'eq'],
+  ["Examen national 2024 (normale)", "V_B = {{V_{BE} 10^{pH−pK_A}|1 + 10^{pH−pK_A}}}.", "M = {{m|C_A V}} ; 14n + 46 = M.", 'acid'],
+  ["Méthode des deux points", "V_B·10^{−pH} = K_A(V_{BE} − V_B) en deux points.", "K_A = {{V_1 10^{−pH_1} − V_2 10^{−pH_2}|V_2 − V_1}}.", 'rel']
+ ]
+};
+SIMS['2bac/sm/dosage'] = 'dosage';

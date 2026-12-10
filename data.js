@@ -278,6 +278,13 @@ const CONTENT = {
     travail:[ {enonce:'docs/2bac/pc/dosage/travail-1.pdf', correction:'docs/2bac/pc/dosage/travail-1-correction.pdf'}, {enonce:'docs/2bac/pc/dosage/travail-2.pdf', correction:'docs/2bac/pc/dosage/travail-2-correction.pdf'} ],
     entrainement:[ {enonce:'docs/2bac/pc/dosage/entrainement-1.pdf', correction:'docs/2bac/pc/dosage/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/pc/dosage/entrainement-2.pdf', correction:'docs/2bac/pc/dosage/entrainement-2-correction.pdf'} ]
   },
+  '2bac/sm/dosage': {
+    cours:[ {enonce:'docs/2bac/sm/dosage/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/sm/dosage/cours-2.pdf', titre:'version activités'} ],
+    resume:[ {enonce:'docs/2bac/sm/dosage/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/sm/dosage/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/2bac/sm/dosage/application-1.pdf', correction:'docs/2bac/sm/dosage/application-1-correction.pdf'}, {enonce:'docs/2bac/sm/dosage/application-2.pdf', correction:'docs/2bac/sm/dosage/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/2bac/sm/dosage/travail-1.pdf', correction:'docs/2bac/sm/dosage/travail-1-correction.pdf'}, {enonce:'docs/2bac/sm/dosage/travail-2.pdf', correction:'docs/2bac/sm/dosage/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/2bac/sm/dosage/entrainement-1.pdf', correction:'docs/2bac/sm/dosage/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/sm/dosage/entrainement-2.pdf', correction:'docs/2bac/sm/dosage/entrainement-2-correction.pdf'} ]
+  },
   '2bac/sm/acidobase': {
     cours:[ {enonce:'docs/2bac/sm/acidobase/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/sm/acidobase/cours-2.pdf', titre:'version activités'} ],
     resume:[ {enonce:'docs/2bac/sm/acidobase/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/sm/acidobase/resume-2.pdf', titre:'imprimé'} ],
