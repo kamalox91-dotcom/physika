@@ -184,7 +184,16 @@ const SEMESTRES = [
   {id:1, title:'Semestre 1', controls:[1,2,3]},
   {id:2, title:'Semestre 2', controls:[1,2,3]}
 ];
-const CONTROLES = {};
+const CONTROLES = {
+ '2bac/pc/s1c3': [
+  {titre:'Vinaigre · charge RC · échelon RL', enonce:'docs/2bac/pc/controles/s1c3-m1.pdf', correction:'docs/2bac/pc/controles/s1c3-m1-corr.pdf'},
+  {titre:'Ammoniac · décharge RC · rupture RL', enonce:'docs/2bac/pc/controles/s1c3-m2.pdf', correction:'docs/2bac/pc/controles/s1c3-m2-corr.pdf'},
+  {titre:'Acide méthanoïque (conductimétrie) · courant RC · RL en créneaux', enonce:'docs/2bac/pc/controles/s1c3-m3.pdf', correction:'docs/2bac/pc/controles/s1c3-m3-corr.pdf'},
+  {titre:'Acide lactique · du/dt RC · deux lampes RL', enonce:'docs/2bac/pc/controles/s1c3-m4.pdf', correction:'docs/2bac/pc/controles/s1c3-m4-corr.pdf'},
+  {titre:'Acide propanoïque · RC : u_R · RL : di/dt', enonce:'docs/2bac/pc/controles/s1c3-m5.pdf', correction:'docs/2bac/pc/controles/s1c3-m5-corr.pdf'},
+  {titre:'Éthylamine · RC charge-décharge · RL deux bobines', enonce:'docs/2bac/pc/controles/s1c3-m6.pdf', correction:'docs/2bac/pc/controles/s1c3-m6-corr.pdf'}
+ ]
+};
 
 /* ---------- Contenu ----------
    Clé : "niveau/filiere/coursId"
