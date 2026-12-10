@@ -185,6 +185,14 @@ const SEMESTRES = [
   {id:2, title:'Semestre 2', controls:[1,2,3]}
 ];
 const CONTROLES = {
+ '2bac/sm/s1c2': [
+  {titre:'Acide méthanoïque (conductimétrie, dilution) · I-131 · courbe d\'Aston et fission', enonce:'docs/2bac/sm/controles/s1c2-m1.pdf', correction:'docs/2bac/sm/controles/s1c2-m1-corr.pdf'},
+  {titre:'Ag⁺/Fe²⁺ (Qr, évolution) · datation C-14 (ln(a₀/a)) · fusion D–T', enonce:'docs/2bac/sm/controles/s1c2-m2.pdf', correction:'docs/2bac/sm/controles/s1c2-m2-corr.pdf'},
+  {titre:'Ammoniaque (τ(C), ion commun) · radon 222 (ln a) · générateur au plutonium 238', enonce:'docs/2bac/sm/controles/s1c2-m3.pdf', correction:'docs/2bac/sm/controles/s1c2-m3-corr.pdf'},
+  {titre:'HF + F⁻ (ajout d\'un produit) · Co-60 et Cs-137 · diagramme énergétique Li + p', enonce:'docs/2bac/sm/controles/s1c2-m4.pdf', correction:'docs/2bac/sm/controles/s1c2-m4-corr.pdf'},
+  {titre:'Deux couples acide-base · datation U–Pb · Soleil (fusion p–p)', enonce:'docs/2bac/sm/controles/s1c2-m5.pdf', correction:'docs/2bac/sm/controles/s1c2-m5-corr.pdf'},
+  {titre:'Qr(x) et K · sodium 24 (volume sanguin) · centrale nucléaire U-235', enonce:'docs/2bac/sm/controles/s1c2-m6.pdf', correction:'docs/2bac/sm/controles/s1c2-m6-corr.pdf'}
+ ],
  '2bac/sm/s1c3': [
   {titre:'Acide éthanoïque (diagramme de distribution) · parallèle RC · u_b RL', enonce:'docs/2bac/sm/controles/s1c3-m1.pdf', correction:'docs/2bac/sm/controles/s1c3-m1-corr.pdf'},
   {titre:'Ammoniac & acide chloroéthanoïque · séries/parallèle RC · rupture RL', enonce:'docs/2bac/sm/controles/s1c3-m2.pdf', correction:'docs/2bac/sm/controles/s1c3-m2-corr.pdf'},
