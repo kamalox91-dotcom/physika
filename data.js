@@ -192,7 +192,7 @@ const CONTROLES = {
   {titre:'Acide benzoïque & vitamine C · ln u_C RC · oscilloscope RL', enonce:'docs/2bac/sm/controles/s1c3-m4.pdf', correction:'docs/2bac/sm/controles/s1c3-m4-corr.pdf'},
   {titre:'Linéarisation 1/τ · partage de charge RC · RL à deux résistances (u_AB)', enonce:'docs/2bac/sm/controles/s1c3-m5.pdf', correction:'docs/2bac/sm/controles/s1c3-m5-corr.pdf'},
   {titre:'pH(−log C) & méthylamine · puissance RC · énergie RL', enonce:'docs/2bac/sm/controles/s1c3-m6.pdf', correction:'docs/2bac/sm/controles/s1c3-m6-corr.pdf'},
-  {titre:'Deux couples (discriminant Δ) · lben · RC préchargé · RL en dérivation', enonce:'docs/2bac/sm/controles/s1c3-m7.pdf', correction:'docs/2bac/sm/controles/s1c3-m7-corr.pdf'},
+  {titre:'Deux couples (discriminant Δ) · lben · RC préchargé · RL en série', enonce:'docs/2bac/sm/controles/s1c3-m7.pdf', correction:'docs/2bac/sm/controles/s1c3-m7-corr.pdf'},
   {titre:'Loi d\'Ostwald · ammoniaque ménagère · RC courant · RL plan de phase', enonce:'docs/2bac/sm/controles/s1c3-m8.pdf', correction:'docs/2bac/sm/controles/s1c3-m8-corr.pdf'}
  ],
  '2bac/pc/s1c3': [
