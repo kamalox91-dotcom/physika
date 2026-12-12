@@ -305,6 +305,13 @@ const CONTENT = {
     travail:[ {enonce:'docs/2bac/sm/noyaux/travail-1.pdf', correction:'docs/2bac/sm/noyaux/travail-1-correction.pdf'}, {enonce:'docs/2bac/sm/noyaux/travail-2.pdf', correction:'docs/2bac/sm/noyaux/travail-2-correction.pdf'} ],
     entrainement:[ {enonce:'docs/2bac/sm/noyaux/entrainement-1.pdf', correction:'docs/2bac/sm/noyaux/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/sm/noyaux/entrainement-2.pdf', correction:'docs/2bac/sm/noyaux/entrainement-2-correction.pdf'} ]
   },
+  '2bac/sm/equilibre': {
+    cours:[ {enonce:'docs/2bac/sm/equilibre/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/sm/equilibre/cours-2.pdf', titre:'version activités'} ],
+    resume:[ {enonce:'docs/2bac/sm/equilibre/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/sm/equilibre/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/2bac/sm/equilibre/application-1.pdf', correction:'docs/2bac/sm/equilibre/application-1-correction.pdf'}, {enonce:'docs/2bac/sm/equilibre/application-2.pdf', correction:'docs/2bac/sm/equilibre/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/2bac/sm/equilibre/travail-1.pdf', correction:'docs/2bac/sm/equilibre/travail-1-correction.pdf'}, {enonce:'docs/2bac/sm/equilibre/travail-2.pdf', correction:'docs/2bac/sm/equilibre/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/2bac/sm/equilibre/entrainement-1.pdf', correction:'docs/2bac/sm/equilibre/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/sm/equilibre/entrainement-2.pdf', correction:'docs/2bac/sm/equilibre/entrainement-2-correction.pdf'} ]
+  },
   '2bac/pc/acidobase': {
     cours:[ {enonce:'docs/2bac/pc/acidobase/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/pc/acidobase/cours-2.pdf', titre:'version activités'} ],
     resume:[ {enonce:'docs/2bac/pc/acidobase/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/pc/acidobase/resume-2.pdf', titre:'imprimé'} ],
