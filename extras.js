@@ -1794,3 +1794,411 @@ AIDES['2bac/sm/dosage'] = {
  ]
 };
 SIMS['2bac/sm/dosage'] = 'dosage';
+
+FLASH['2bac/sm/radioactivite'] = [
+ {r:"Composition de {{A|Z}}X ?", v:"Z protons, N = A − Z neutrons, A nucléons."},
+ {r:"Équation d'une désintégration α ?", v:"{{A|Z}}X → {{A−4|Z−2}}Y + {{4|2}}He (noyau lourd)."},
+ {r:"Équation d'une désintégration β⁻ ?", v:"{{A|Z}}X → {{A|Z+1}}Y + {{0|−1}}e : un neutron devient un proton (excès de neutrons)."},
+ {r:"Équation d'une désintégration β⁺ ?", v:"{{A|Z}}X → {{A|Z−1}}Y + {{0|+1}}e : un proton devient un neutron (excès de protons)."},
+ {r:"Que représente l'émission γ ?", v:"La désexcitation du noyau fils {{A|Z}}Y* → {{A|Z}}Y + γ : A et Z ne changent pas."},
+ {r:"Lois de conservation de Soddy ?", v:"Conservation du nombre de nucléons A et de la charge (nombre Z)."},
+ {r:"De {{A|Z}}X à {{A'|Z'}}Y : x désintégrations α et y désintégrations β⁻ ?", v:"A − A' = 4x ; Z − Z' = 2x − y."},
+ {r:"Loi de décroissance radioactive ?", v:"{{dN|dt}} = −λ·N ⟹ N = N_0·e^{−λt}."},
+ {r:"Constante de temps et demi-vie ?", v:"τ = {{1|λ}} ; t_{1/2} = {{ln2|λ}} = 0,69·τ."},
+ {r:"Nombre de noyaux après n demi-vies ?", v:"N = {{N_0|2^{n}}} ; après un temps τ : N = 0,37·N_0."},
+ {r:"Définition de l'activité ?", v:"a = −{{dN|dt}} = λ·N = a_0·e^{−λt} ; en becquerel (Bq = s^{−1})."},
+ {r:"Activité d'une masse m de nucléide ?", v:"a = λ·{{m·N_A|M}} : convertir t_{1/2} en secondes d'abord."},
+ {r:"Tangente à N(t) à l'origine ?", v:"Elle coupe l'axe des temps en t = τ ; N = {{N_0|2}} à t = t_{1/2}."},
+ {r:"Linéariser l'activité ?", v:"ln a = ln a_0 − λ·t : droite de pente −λ ; t_{1/2} = {{ln2|λ}}."},
+ {r:"Datation par le carbone 14 ?", v:"t = {{1|λ}}·ln{{a_0|a}} (ou avec N) ; limite environ 50 000 ans."},
+ {r:"Datation uranium–plomb ?", v:"{{N_{Pb}|N_{U}}} = e^{λt} − 1 ⟹ t = {{1|λ}}·ln(1 + {{N_{Pb}|N_{U}}})."},
+ {r:"Durée de comptage très courte (Δt ≪ τ) ?", v:"ΔN ≈ a·Δt ; sinon intégrer : ΔN = N_0(e^{−λt_1} − e^{−λt_2})."},
+ {r:"Choisir un traceur médical ?", v:"Demi-vie courte (99mTc : 6,0 h), rayonnement γ peu ionisant, élimination rapide."},
+ {r:"Protection contre les rayonnements ?", v:"α : une feuille de papier ; β : aluminium (mm) ; γ : plomb (cm) ; distance, écran et durée d'exposition."},
+ {r:"Source à courte demi-vie, même nombre de noyaux : activité ?", v:"Plus grande : a = λ·N et λ est plus grand quand t_{1/2} est petit."}
+];
+
+ESSENTIEL['2bac/sm/radioactivite'] = [
+ "α : {{A|Z}}X → {{A−4|Z−2}}Y + {{4|2}}He ; β⁻ : Z + 1 ; β⁺ : Z − 1 ; γ : désexcitation ; conservation de A et Z.",
+ "Filiation : A − A' = 4x ; Z − Z' = 2x − y (x désintégrations α, y désintégrations β⁻).",
+ "N = N_0·e^{−λt} ; τ = {{1|λ}} ; t_{1/2} = {{ln2|λ}} ; N(n·t_{1/2}) = {{N_0|2^{n}}}.",
+ "a = λ·N = a_0·e^{−λt} (Bq) ; masse : a = λ·{{m·N_A|M}} ; ΔN ≈ a·Δt si Δt ≪ τ.",
+ "Graphes : tangente à N(t) à l'origine coupe l'axe en τ ; ln a = ln a_0 − λ·t, pente −λ.",
+ "Datation : t = {{1|λ}}·ln{{a_0|a}} (14C) ; t = {{1|λ}}·ln(1 + {{N_{Pb}|N_{U}}}) (U–Pb) ; t_{1/2} adapté à l'âge cherché."
+];
+
+METHODES['2bac/sm/radioactivite'] = [
+ {id:'eqnuc', titre:"Écrire une équation de désintégration", quand:"On donne le noyau père et le type de rayonnement ou le noyau fils.",
+  etapes:["Repérer le type : noyau lourd ⟹ α ; excès de neutrons ⟹ β⁻ ; excès de protons ⟹ β⁺.","Écrire l'équation avec la particule émise : {{4|2}}He, {{0|−1}}e ou {{0|+1}}e.","Appliquer la conservation de A puis de Z.","Identifier le noyau fils avec le tableau périodique."],
+  exemple:"{{210|84}}Po → {{206|82}}Pb + {{4|2}}He : 210 = 206 + 4 et 84 = 82 + 2.",
+  piege:"Oublier la particule émise ; inverser les signes de Z pour β⁻ et β⁺.",
+  ex:"Application 1 : Ex 2, 3 · Application 2 : Ex 2 · Travail 1 : Ex 1 · Entraînement 2 : Pb 5"},
+ {id:'soddy', titre:"Famille radioactive : nombre de désintégrations", quand:"On passe d'un noyau père à un noyau stable en plusieurs étapes.",
+  etapes:["x = {{A − A'|4}} (désintégrations α).","y = 2x − (Z − Z') (désintégrations β⁻).","Vérifier que x et y sont des entiers positifs.","Lire la chaîne dans le diagramme (N, Z) : α = 2 cases vers la gauche et vers le bas, β⁻ = une diagonale."],
+  exemple:"{{238|92}}U → {{206|82}}Pb : x = {{32|4}} = 8 ; y = 16 − 10 = 6.",
+  piege:"Utiliser Z − Z' au lieu de 2x − y ; ne pas vérifier que x est entier.",
+  ex:"Application 2 : Ex 2 · Travail 1 : Ex 1 · Entraînement 1 : Pb 7 · Entraînement 2 : Pb 5"},
+ {id:'decay', titre:"Utiliser N = N_0·e^{−λt}", quand:"On demande un nombre de noyaux, une durée, une demi-vie ou une fraction restante.",
+  etapes:["Convertir t_{1/2} en secondes ; λ = {{ln2|t_{1/2}}}.","Si t = n·t_{1/2} avec n entier : N = {{N_0|2^{n}}} directement.","Sinon : N = N_0·e^{−λt} ; pour une durée : t = {{1|λ}}·ln{{N_0|N}}.","Fraction désintégrée : 1 − {{N|N_0}}."],
+  exemple:"t_{1/2} = 8 j ; il reste 25 % ⟹ n = 2 ⟹ t = 16 j.",
+  piege:"Mélanger secondes et jours ; confondre τ et t_{1/2} (t_{1/2} = 0,69·τ).",
+  ex:"Application 1 : Ex 4, 5, 8 · Application 2 : Ex 3, 5 · Entraînement 1 : Pb 4, 5, 9 · Entraînement 2 : Pb 6"},
+ {id:'graph', titre:"Exploiter N(t), a(t) et ln a = f(t)", quand:"On fournit une courbe, un tableau de mesures ou une droite.",
+  etapes:["Écrire la relation sous la forme Y = α·X + β.","ln a = ln a_0 − λ·t : pente −λ, ordonnée à l'origine ln a_0.","Tangente à N(t) à l'origine : abscisse du point d'intersection avec l'axe des temps = τ.","N = {{N_0|2}} (ou a = {{a_0|2}}) à t = t_{1/2} : lecture directe."],
+  exemple:"Pente −0,26 j^{−1} ⟹ λ = 0,26 j^{−1} ⟹ t_{1/2} = {{0,693|0,26}} = 2,7 j.",
+  piege:"Oublier l'unité de a dans ln a ; prendre la pente avec un seul point au lieu de deux points éloignés.",
+  ex:"Application 1 : Ex 7 · Application 2 : Ex 3, 8 · Travail 1 : Ex 3 · Travail 2 : Ex 4 · Entraînement 2 : Pb 2"},
+ {id:'dating', titre:"Datation radioactive", quand:"On estime l'âge d'un échantillon (carbone 14, uranium–plomb, plomb 210, tritium).",
+  etapes:["Choisir le nucléide dont t_{1/2} est de l'ordre de l'âge cherché.","Écrire le rapport mesuré (a/a_0, N/N_0 ou N_{Pb}/N_{U}).","Exprimer t = {{1|λ}}·ln(...) en utilisant la loi de décroissance.","Convertir en années et commenter l'incertitude."],
+  exemple:"{{a|a_0}} = 0,60 ⟹ t = 8 267 × ln{{1|0,60}} ≈ 4,2×10^{3} ans.",
+  piege:"Appliquer le rapport inversé ; dépasser la limite d'utilisation du nucléide.",
+  ex:"Application 2 : Ex 6 · Travail 2 : Ex 1, 6 · Entraînement 1 : Pb 2, 3, 6 · Entraînement 2 : Pb 3"},
+ {id:'count', titre:"Activité d'une source et comptage", quand:"On donne une masse, un détecteur, une durée courte ou un rendement.",
+  etapes:["N = {{m·N_A|M}} ; a = λ·N en Bq.","Détecteur : comptage = ε·a·Δt − bruit de fond.","Δt ≪ τ : ΔN ≈ a·Δt ; sinon ΔN = N(t_1) − N(t_2).","Comparer deux sources : a = λ·N (même N ⟹ plus petit t_{1/2}, plus grande activité)."],
+  exemple:"1 g de {{226|88}}Ra : a ≈ 3,7×10^{10} Bq.",
+  piege:"Écrire a = N·e^{−λt} (oubli de λ) ; oublier le rendement du détecteur.",
+  ex:"Application 1 : Ex 6 · Application 2 : Ex 4, 7 · Travail 1 : Ex 4, 5, 6 · Entraînement 1 : Pb 1, 8 · Entraînement 2 : Pb 1, 4, 7"}
+];
+
+AIDES['2bac/sm/radioactivite'] = {
+ 'application-1': [
+  ["Vrai ou faux justifié", "Écris la relation du cours qui justifie chaque affirmation.", "a = λ·N ; N(t_{1/2}) = {{N_0|2}}.", 'decay'],
+  ["Équations de désintégration", "Conserve A puis Z.", "β⁻ : Z + 1 ; β⁺ : Z − 1 ; α : {{4|2}}He.", 'eqnuc'],
+  ["Diagramme (N, Z)", "α : −2 en N et −2 en Z ; β⁻ : N − 1, Z + 1.", "Vallée de stabilité : noyaux stables au centre.", 'eqnuc'],
+  ["Demi-vie de l'iridium 192", "t_{1/2} = {{ln2|λ}} ; fraction restante = {{1|2^{n}}}.", "Vérifier avec N = N_0·e^{−λt}.", 'decay'],
+  ["Démonstration", "Partir de {{dN|dt}} = −λ·N et séparer les variables.", "t_{1/2} : N = {{N_0|2}} ⟹ e^{−λt_{1/2}} = {{1|2}}.", 'decay'],
+  ["Activité d'un gramme de radium", "N = {{m·N_A|M}} ; λ en s^{−1}.", "a = λ·N doit donner l'ordre de 10^{10} Bq.", 'count'],
+  ["Courbe N(t)", "Lire t_{1/2} à N = {{N_0|2}} ; tangente à l'origine : τ.", "Comparer avec τ = {{t_{1/2}|0,69}}.", 'graph'],
+  ["L'or 198 en médecine", "a = a_0·e^{−λt} ; pourcentage restant.", "Durée pour a = {{a_0|10}} : t = {{ln10|λ}}.", 'decay']
+ ],
+ 'application-2': [
+  ["QCM justifié", "Justifie chaque choix par une relation du cours.", "Attention à l'unité du temps dans λ.", 'decay'],
+  ["Famille de l'uranium 235", "x = {{A − A'|4}} puis y = 2x − (Z − Z').", "Vérifie que x et y sont entiers.", 'soddy'],
+  ["Strontium 90 : ln a = f(t)", "Droite de pente −λ.", "t_{1/2} = {{ln2|λ}} ; compare avec la valeur tabulée.", 'graph'],
+  ["Radioactivité du corps humain", "N = {{m·N_A|M}} puis a = λ·N.", "Ordre de grandeur : quelques kBq.", 'count'],
+  ["Technétium 99m", "t_{1/2} courte : a diminue vite.", "Fraction restante après n·t_{1/2} : {{1|2^{n}}}.", 'decay'],
+  ["Datation par le carbone 14", "t = {{1|λ}}·ln{{a_0|a}}.", "Convertir t_{1/2} = 5 730 ans en λ.", 'dating'],
+  ["Durée de comptage courte", "Δt ≪ τ : ΔN ≈ a·Δt.", "Sinon ΔN = N(t_1) − N(t_2).", 'count'],
+  ["Suivi d'une source de fer 59", "Tracer ln a = f(t) ; pente = −λ.", "Détermine t_{1/2} puis prévois a(t).", 'graph']
+ ],
+ 'travail-1': [
+  ["Famille du thorium 232", "Compter les cases du diagramme (N, Z).", "Vérifier x et y avec Soddy.", 'soddy'],
+  ["Montre à tritium", "Père : N_p = N_0·e^{−λt} ; fils : N_f = N_0 − N_p.", "Rapport {{N_f|N_p}} = e^{λt} − 1.", 'decay'],
+  ["Gammagraphie", "Tangente à a(t) en t_1 : pente −λ·a(t_1).", "Le nombre de désintégrations nécessaires fixe le temps de pose : Δt ≈ {{ΔN|a}}.", 'graph'],
+  ["Activité massique du polonium 210", "a_m = λ·{{N_A|M}} (activité par gramme).", "t_{1/2} en secondes.", 'count'],
+  ["Radiothérapie interne : yttrium 90", "N = {{a|λ}} ; masse = N·{{M|N_A}}.", "β⁻ : Z + 1, fils zirconium 90.", 'count'],
+  ["Deux sources, même activité", "a = λ·N : N_1·λ_1 = N_2·λ_2.", "Rapport des nombres de noyaux = {{t_{1/2,1}|t_{1/2,2}}}.", 'count'],
+  ["Raisonner sans calculer", "Utilise {{N_0|2^{n}}} et a = λ·N.", "Compare les durées en demi-vies.", 'decay']
+ ],
+ 'travail-2': [
+  ["Datation uranium–plomb", "Droite : ln(1 + {{N_{Pb}|N_{U}}}) = λ·t.", "Pente = λ ; âge = {{ln(1 + R)|λ}}.", 'dating'],
+  ["Césium 134 et 137", "Deux exponentielles : a = a_{134}e^{−λ_{134}t} + a_{137}e^{−λ_{137}t}.", "Chaque nucléide a sa propre demi-vie : traite-les séparément.", 'decay'],
+  ["Détecteur de fumée à américium", "N = {{m·N_A|M}} ; a = λ·N.", "Compare l'ordre de grandeur de a à la valeur donnée.", 'count'],
+  ["Mesurer une demi-vie avec un compteur", "Corriger le bruit de fond.", "ln(a − a_{bruit}) = f(t) : droite.", 'graph'],
+  ["Vrai ou faux justifié", "Relation du cours pour chaque affirmation.", "τ ≠ t_{1/2}.", 'decay'],
+  ["Rapport ¹⁴C/¹²C", "N(¹⁴C) = N_0·e^{−λt} ; N(¹²C) constant.", "Rapport {{R|R_0}} = e^{−λt}.", 'dating'],
+  ["Déchets de plutonium 239", "Durée pour a = {{a_0|1000}} : t = {{ln1000|λ}}.", "En demi-vies : 10 environ.", 'decay']
+ ],
+ 'entrainement-1': [
+  ["Analyse par activation : deux radioéléments", "a = a_1e^{−λ_1t} + a_2e^{−λ_2t}.", "Pour t grand, seul le plus long subsiste : droite ln a = f(t).", 'graph'],
+  ["Charbon et carbone 14", "Comptage : n = ε·a·Δt − bruit.", "Puis t = {{1|λ}}·ln{{a_0|a}}.", 'dating'],
+  ["Uranium naturel et Oklo", "Rapport {{N_{235}|N_{238}}} : chaque isotope suit sa loi N = N_0·e^{−λt}.", "Remonter dans le temps : t devient négatif dans l'exponentielle.", 'dating'],
+  ["Radon 222 dans une cave", "Production constante et décroissance : régime permanent.", "a = λ·N ; convertir en Bq·m^{−3}.", 'count'],
+  ["Cobalt 60 en radiothérapie", "a(t) = a_0e^{−λt} ; durée d'irradiation ∝ {{1|a}}.", "Changer de source quand a baisse trop.", 'decay'],
+  ["Un grand cru authentique ? Tritium", "Comparer a mesuré et a attendu pour l'année annoncée.", "t = {{1|λ}}·ln{{a_0|a}}.", 'dating'],
+  ["Démonstrations : demi-vies et conservation", "Écrire la définition de t_{1/2} ; N(n·t_{1/2}) = {{N_0|2^{n}}}.", "Soddy : A − A' = 4x, Z − Z' = 2x − y.", 'soddy'],
+  ["Krypton 85 : ampoule scellée", "N = {{m·N_A|M}} ; a = λ·N.", "Fraction décomposée après t : 1 − e^{−λt}.", 'count'],
+  ["Constante de temps : démonstration", "Tangente à N(t) en t = 0 : pente −λ·N_0.", "Coupe l'axe des temps en τ = {{1|λ}}.", 'graph'],
+  ["QCM de synthèse justifié", "Écrire la relation puis comparer aux propositions.", "Vérifier les unités.", 'decay']
+ ],
+ 'entrainement-2': [
+  ["Tomographie par émission de positons", "β⁺ : ¹⁸F → ¹⁸O + {{0|+1}}e.", "a décroît : l'activité injectée doit tenir compte du temps de transport.", 'decay'],
+  ["Histogramme de comptage : baryum 137", "Aires des classes : nombre de comptages.", "a moyenne ; ΔN ≈ a·Δt.", 'count'],
+  ["Datation par le plomb 210", "Choisir t_{1/2} = 22,3 ans.", "t = {{1|λ}}·ln{{a_0|a}}.", 'dating'],
+  ["Iode 131 : période effective", "λ_{eff} = λ_{phys} + λ_{bio}.", "t_{eff} = {{ln2|λ_{eff}}}.", 'decay'],
+  ["Famille dans le diagramme (N, Z)", "Chaque flèche : α ou β⁻.", "Compter x et y.", 'soddy'],
+  ["Démonstrations loi de décroissance", "Intégrer {{dN|dt}} = −λ·N.", "τ = {{1|λ}} ; t_{1/2} = τ·ln2.", 'decay'],
+  ["Césium 137 : étalonnage et sol", "a_{surf} = {{a|S}} (Bq·m^{−2}).", "Pourcentage restant après n ans.", 'count'],
+  ["Vrai ou faux argumenté", "Relation puis conclusion.", "Attention à τ ≠ t_{1/2}.", 'decay']
+ ]
+};
+
+FLASH['2bac/sm/noyaux'] = [
+ {r:"Relation d'équivalence masse-énergie ?", v:"E = m·c² ; ΔE = Δm·c² ; c = 3,00×10^{8} m·s^{−1}."},
+ {r:"Valeurs de conversion utiles ?", v:"1 u = 931,494 MeV·c^{−2} = 1,66054×10^{−27} kg ; 1 MeV = 1,6022×10^{−13} J."},
+ {r:"Défaut de masse d'un noyau {{A|Z}}X ?", v:"Δm = Z·m_p + (A − Z)·m_n − m(noyau) > 0."},
+ {r:"Énergie de liaison ?", v:"E_ℓ = Δm·c² : énergie minimale pour dissocier le noyau au repos en nucléons isolés au repos."},
+ {r:"Énergie de liaison par nucléon ?", v:"{{E_ℓ|A}} en MeV/nucléon : plus elle est grande, plus le noyau est stable."},
+ {r:"Où est le minimum de la courbe d'Aston ?", v:"Vers {{56|26}}Fe : −{{E_ℓ|A}} = −8,79 MeV/nucléon ; noyaux les plus stables."},
+ {r:"Quels noyaux fusionnent ou fissionnent ?", v:"Fusion : A < 20 ; fission : A > 190 ; on passe à des noyaux plus liés."},
+ {r:"Bilan énergétique d'une réaction nucléaire ?", v:"ΔE = [Σm(produits) − Σm(réactifs)]·c² ; libérée si ΔE < 0 : énergie libérée = |ΔE|."},
+ {r:"Bilan avec les énergies de liaison ?", v:"|ΔE| = ΣE_ℓ(produits) − ΣE_ℓ(réactifs)."},
+ {r:"Désintégration α : énergie libérée ?", v:"E = [m({{A|Z}}X) − m({{A−4|Z−2}}Y) − m({{4|2}}He)]·c² (masses des noyaux)."},
+ {r:"Fission de l'uranium 235 ?", v:"{{1|0}}n + {{235|92}}U → {{94|38}}Sr + {{140|54}}Xe + 2 {{1|0}}n ; environ 185 MeV ; réaction en chaîne."},
+ {r:"Fusion D + T ?", v:"{{2|1}}H + {{3|1}}H → {{4|2}}He + {{1|0}}n : |ΔE| = 17,6 MeV."},
+ {r:"Fusion dans le Soleil ?", v:"4 {{1|1}}H → {{4|2}}He + 2 {{0|+1}}e : environ 24,7 MeV par noyau d'hélium formé."},
+ {r:"Énergie libérée par une masse m ?", v:"E = {{m|M}}·N_A·|ΔE| : convertir |ΔE| en joules avant de multiplier."},
+ {r:"Rendement d'une centrale ?", v:"r = {{W|E_{nuc}}} ; puissance électrique P = {{W|Δt}}."},
+ {r:"Pourquoi fusion et fission libèrent-elles de l'énergie ?", v:"Les produits sont plus liés ({{E_ℓ|A}} plus grande) : leur masse totale est plus petite que celle des réactifs."},
+ {r:"Diagramme énergétique : que représente un écart de niveaux ?", v:"En masse : Δm ; en énergie : Δm·c². Le niveau le plus bas est le plus stable."},
+ {r:"Comparer la stabilité de deux noyaux ?", v:"Avec {{E_ℓ|A}}, non avec E_ℓ : un noyau plus gros a une énergie de liaison totale plus grande."},
+ {r:"Combustible enrichi ?", v:"m({{235|92}}U) = p·m (p : pourcentage massique) ; N = {{m_{235}|M}}·N_A."}
+];
+
+ESSENTIEL['2bac/sm/noyaux'] = [
+ "E = m·c² ; 1 u = 931,494 MeV·c^{−2} ; 1 MeV = 1,6022×10^{−13} J.",
+ "Δm = Z·m_p + (A − Z)·m_n − m(noyau) ; E_ℓ = Δm·c² ; stabilité : {{E_ℓ|A}} la plus grande.",
+ "Courbe d'Aston : −{{E_ℓ|A}} = f(A), minimum vers {{56|26}}Fe ; fusion (A < 20) et fission (A > 190).",
+ "ΔE = [Σm(prod) − Σm(réact)]·c² ; libérée : |ΔE| = ΣE_ℓ(prod) − ΣE_ℓ(réact).",
+ "Fission {{235|92}}U ≈ 185 MeV ; fusion D + T : 17,6 MeV ; Soleil : 24,7 MeV pour 4 protons.",
+ "E_{tot} = {{m|M}}·N_A·|ΔE| ; r = {{W|E_{nuc}}} ; P = {{W|Δt}} ; convertir MeV en J."
+];
+
+METHODES['2bac/sm/noyaux'] = [
+ {id:'dm', titre:"Défaut de masse et énergie de liaison", quand:"On donne les masses d'un noyau, du proton et du neutron.",
+  etapes:["Écrire Δm = Z·m_p + (A − Z)·m_n − m(noyau).","E_ℓ = Δm·c² = Δm × 931,494 MeV (Δm en u).","Calculer {{E_ℓ|A}} pour comparer la stabilité.","Convertir en joules si on demande E_ℓ en J."],
+  exemple:"{{4|2}}He : Δm = 0,03037 u ⟹ E_ℓ = 28,3 MeV ; {{E_ℓ|A}} = 7,07 MeV/nucléon.",
+  piege:"Utiliser la masse de l'atome au lieu du noyau ; comparer E_ℓ et non {{E_ℓ|A}}.",
+  ex:"Application 1 : Ex 2, 3, 4 · Application 2 : Ex 3, 9 · Travail 1 : Ex 1 · Entraînement 1 : Ex 5"},
+ {id:'aston', titre:"Lire la courbe d'Aston", quand:"On fournit −E_ℓ/A en fonction de A.",
+  etapes:["Repérer le minimum ({{56|26}}Fe) : noyaux les plus stables.","Fusion : A petit vers A = 56 ; fission : A grand vers A = 56.","Lire {{E_ℓ|A}} pour chaque noyau, multiplier par A.","|ΔE| = ΣE_ℓ(produits) − ΣE_ℓ(réactifs)."],
+  exemple:"{{235|92}}U : 7,59 ; fragments : 8,5 ⟹ |ΔE| ≈ 235 × (8,5 − 7,59) ≈ 210 MeV.",
+  piege:"Lire l'axe des ordonnées sans tenir compte du signe (−E_ℓ/A) ; oublier de multiplier par A.",
+  ex:"Application 2 : Ex 5 · Travail 1 : Ex 2 · Entraînement 1 : Ex 8"},
+ {id:'bilan', titre:"Bilan énergétique d'une réaction", quand:"Fission, fusion, désintégration : on demande l'énergie libérée.",
+  etapes:["Écrire l'équation (conservation de A et Z).","Δm = Σm(produits) − Σm(réactifs) (négatif si libération).","ΔE = Δm·c² ; |ΔE| = |Δm| × 931,494 MeV.","Interpréter : énergie libérée ou à fournir."],
+  exemple:"D + T : Δm = −0,01889 u ⟹ |ΔE| = 17,6 MeV.",
+  piege:"Inverser produits et réactifs ; compter les neutrons libérés.",
+  ex:"Application 1 : Ex 5, 6, 7 · Application 2 : Ex 4, 8 · Travail 1 : Ex 8, 10 · Travail 2 : Ex 10, 11 · Entraînement 1 : Ex 1, 3, 4, 7"},
+ {id:'diag', titre:"Exploiter un diagramme énergétique", quand:"On fournit des niveaux de masse ou d'énergie.",
+  etapes:["Le niveau le plus haut : nucléons isolés ou réactifs.","Écart entre deux niveaux = Δm (ou Δm·c²).","Lire |ΔE| = (m_1 − m_2)·c² entre état initial et final.","Le niveau le plus bas est le plus stable."],
+  exemple:"Écart de 0,0189 u ⟹ |ΔE| = 17,6 MeV.",
+  piege:"Confondre l'état initial et final ; oublier la conversion u ⟶ MeV.",
+  ex:"Application 1 : Ex 2 · Application 2 : Ex 6 · Entraînement 2 : Ex 5"},
+ {id:'cent', titre:"Énergie d'une masse, centrale nucléaire", quand:"On passe d'une réaction à une masse de combustible, une puissance ou un rendement.",
+  etapes:["N = {{m|M}}·N_A noyaux consommés.","E = N·|ΔE| ; convertir MeV en J : × 1,6022×10^{−13}.","r = {{W|E_{nuc}}} ; P = {{W|Δt}}.","Masse consommée : m = {{E·M|N_A·|ΔE|}}."],
+  exemple:"1 kg de {{235|92}}U : E ≈ 7,6×10^{13} J.",
+  piege:"Oublier de convertir MeV en J ; mélanger puissance thermique et électrique.",
+  ex:"Application 1 : Ex 7, 9 · Application 2 : Ex 7 · Travail 1 : Ex 3, 5, 7 · Travail 2 : Ex 3, 4, 6, 9 · Entraînement 1 : Ex 2, 6, 9 · Entraînement 2 : Ex 7, 8"},
+ {id:'radio', titre:"Énergie d'une désintégration et conservation", quand:"On demande l'énergie libérée par α, β⁺ ou β⁻ et l'énergie de la particule émise.",
+  etapes:["Écrire l'équation avec les noyaux et la particule.","Δm = m(fils) + m(particule) − m(père).","|ΔE| = |Δm|·c².","Cette énergie se répartit en énergie cinétique du fils et de la particule."],
+  exemple:"{{222|86}}Rn (α) : |ΔE| ≈ 5,6 MeV.",
+  piege:"Utiliser les masses atomiques sans corriger les électrons pour β⁺.",
+  ex:"Application 1 : Ex 5 · Application 2 : Ex 4 · Travail 1 : Ex 8 · Entraînement 2 : Ex 1, 3, 4"}
+];
+
+AIDES['2bac/sm/noyaux'] = {
+ 'application-1': [
+  ["Vrai ou faux justifié", "Écris la définition ou la formule correspondante.", "E_ℓ est toujours positive.", 'dm'],
+  ["Équivalence masse-énergie", "E = m·c² ; 1 u = 931,494 MeV·c^{−2}.", "Convertir les unités avec soin.", 'dm'],
+  ["Le carbone 12", "Δm = 6m_p + 6m_n − m({{12|6}}C).", "{{E_ℓ|A}} = {{E_ℓ|12}}.", 'dm'],
+  ["Stabilité comparée", "Calcule {{E_ℓ|A}} pour chaque noyau.", "Le plus grand rapport est le plus stable.", 'dm'],
+  ["Désintégration α du radon 222", "Équation puis Δm = m(Po) + m(He) − m(Rn).", "|ΔE| = |Δm|·c².", 'bilan'],
+  ["Fusion D–D", "Conservation de A et Z pour les produits.", "Δm = Σm(prod) − Σm(réact).", 'bilan'],
+  ["Fission et centrale", "Écrire l'équation puis |ΔE| en MeV.", "N = {{m|M}}·N_A ; E = N·|ΔE|.", 'cent'],
+  ["Le Soleil perd de la masse", "P = {{ΔE|Δt}} et Δm = {{ΔE|c^{2}}}.", "Rapporter à la masse solaire.", 'cent'],
+  ["Énergie d'un gramme de matière", "E = m·c² en joules.", "Comparer à l'énergie d'un combustible.", 'cent']
+ ],
+ 'application-2': [
+  ["QCM justifié", "Justifie chaque réponse par une relation.", "Signe de ΔE et définition de E_ℓ.", 'bilan'],
+  ["Démonstration", "Partir de Δm = Σm(prod) − Σm(réact).", "Exprimer à l'aide des énergies de liaison.", 'dm'],
+  ["Le phosphore 32", "β⁻ : Z + 1 ; Δm avec masses nucléaires.", "|ΔE| = Δm·931,494.", 'radio'],
+  ["Radioactivité β⁺ du fluor 18", "Équation avec {{0|+1}}e.", "Attention aux masses : noyaux et non atomes.", 'radio'],
+  ["Courbe d'Aston", "Lire {{E_ℓ|A}} pour chaque noyau et multiplier par A.", "Fission ou fusion : −{{E_ℓ|A}} diminue.", 'aston'],
+  ["Conversions d'énergie", "1 MeV = 1,6022×10^{−13} J.", "kWh : 1 kWh = 3,6×10^{6} J.", 'cent'],
+  ["Bilan de puissance d'une centrale", "P_{th} = {{P_{él}|r}}.", "E = P·Δt puis nombre de noyaux.", 'cent'],
+  ["Fusion dans le Soleil", "Équation : 4 {{1|1}}H → {{4|2}}He + 2 {{0|+1}}e.", "|ΔE| en MeV puis par kilogramme.", 'bilan'],
+  ["Le lithium 7", "Δm = 3m_p + 4m_n − m({{7|3}}Li).", "E_ℓ et {{E_ℓ|A}}.", 'dm']
+ ],
+ 'travail-1': [
+  ["Isotopes de l'oxygène", "Énergie de séparation d'un neutron : S_n = [m({{A−1|8}}O) + m_n − m({{A|8}}O)]·c².", "Comparer pour les trois isotopes.", 'dm'],
+  ["Estimer l'énergie de fission", "Lire {{E_ℓ|A}} sur la courbe, multiplier par A.", "|ΔE| = ΣE_ℓ(frag) − E_ℓ(U).", 'aston'],
+  ["Générateur au plutonium 238", "a = λ·N ; puissance = a × énergie par désintégration.", "t_{1/2} = 87,7 ans.", 'cent'],
+  ["Fusion ou fission", "Énergie par nucléon : comparer |ΔE| ÷ nombre de nucléons.", "Énergie par kilogramme de combustible.", 'cent'],
+  ["De la fission au réseau électrique", "Chaîne : thermique → mécanique → électrique ; chaque rendement.", "r_{total} = r_1·r_2·r_3.", 'cent'],
+  ["Plutonium 239 dans un réacteur", "Capture n puis β⁻ ; équations successives.", "Conservation de A et Z.", 'bilan'],
+  ["Comparaison des sources d'énergie", "Énergie massique en J·kg^{−1}.", "Rapport entre deux combustibles.", 'cent'],
+  ["Désintégration α et énergies de liaison", "|ΔE| = E_ℓ(Y) + E_ℓ(He) − E_ℓ(X).", "Comparer avec le calcul par les masses.", 'radio'],
+  ["Questions flash", "Une relation par question.", "Signe de Δm et de ΔE.", 'bilan'],
+  ["Triple-α", "3 {{4|2}}He → {{12|6}}C : Δm puis |ΔE|.", "E libérée par kg.", 'bilan'],
+  ["Énergie solaire reçue par la Terre", "E = P·Δt puis Δm = {{E|c^{2}}}.", "Surface éclairée de la Terre.", 'cent']
+ ],
+ 'travail-2': [
+  ["Du kilogramme au MeV", "Conversions : 1 u, 1 MeV, 1 J.", "Chaque conversion en une ligne.", 'dm'],
+  ["Isobares A = 14", "Comparer les masses nucléaires.", "Le noyau le plus lourd se désintègre vers le plus léger.", 'radio'],
+  ["Fusion D–Li", "Équation puis |ΔE| par réaction.", "Énergie d'un litre d'eau de mer.", 'bilan'],
+  ["Consommation électrique d'un pays", "E = P·Δt ; nombre de noyaux.", "Masse de combustible.", 'cent'],
+  ["Détecteur à américium 241", "Équation α ; énergie de la particule.", "Ordre de grandeur de la puissance.", 'radio'],
+  ["Refroidir une centrale", "P_{perdue} = P_{th} − P_{él}.", "Débit d'eau : P = {{m·c·Δθ|Δt}}.", 'cent'],
+  ["Chimique ou nucléaire", "Comparer Δm de chaque réaction.", "Rapport des énergies par nucléon.", 'bilan'],
+  ["QCM justifié", "Justifie chaque réponse.", "Unités et signes.", 'bilan'],
+  ["Pastille de combustible", "N = {{m|M}}·N_A ; enrichissement p.", "E = N·|ΔE|.", 'cent'],
+  ["Branches de la fusion D + D", "Deux équations ; |ΔE| pour chacune.", "Comparer.", 'bilan'],
+  ["Fusion de deux noyaux identiques", "Écrire l'équation avec A et Z conservés.", "Δm négatif.", 'bilan'],
+  ["Questions flash", "Une relation par question.", "Signe de ΔE.", 'bilan'],
+  ["Le tritium radioactif", "β⁻ : ³H → ³He + e ; énergie.", "t_{1/2} = 12,3 ans.", 'radio'],
+  ["Classer les transformations", "Ordre croissant de |ΔE| par nucléon.", "Chimique < fission < fusion (par kg).", 'bilan']
+ ],
+ 'entrainement-1': [
+  ["Examen national 2011 : carbone 14", "Équation de désintégration puis énergie.", "Datation : t = {{1|λ}}·ln{{a_0|a}}.", 'radio'],
+  ["Examen national 2013 : énergie nucléaire", "Bilan énergétique et centrale.", "Convertir MeV en J.", 'cent'],
+  ["Examen national 2015 : transformations nucléaires", "Équation, Δm puis |ΔE|.", "Fusion ou fission.", 'bilan'],
+  ["Examen national 2021 : fission de l'U 235", "Équation puis |ΔE|.", "Énergie par noyau puis par masse.", 'bilan'],
+  ["Énergie et énergie de liaison", "|ΔE| = ΣE_ℓ(prod) − ΣE_ℓ(réact).", "Comparer aux masses.", 'dm'],
+  ["Puissance et énergie d'un réseau", "P = {{W|Δt}} ; rendement.", "Nombre de noyaux.", 'cent'],
+  ["Première transmutation artificielle", "α + {{14|7}}N → ... ; conservation.", "Énergie de la réaction.", 'bilan'],
+  ["Construire la courbe d'Aston", "Calcule {{E_ℓ|A}} pour chaque noyau.", "Place les points et trace.", 'aston'],
+  ["Réacteur de fusion expérimental", "D + T : |ΔE| et puissance.", "Masse de combustible par an.", 'cent'],
+  ["Questions flash", "Une relation par question.", "Signes et unités.", 'bilan']
+ ],
+ 'entrainement-2': [
+  ["Examen national 2020 : polonium", "Équation α ; activité.", "a = λ·N.", 'radio'],
+  ["Examen national 2023 : Rb–Sr", "Équation β⁻ ; datation.", "t = {{1|λ}}·ln(1 + {{N_{Sr}|N_{Rb}}}).", 'radio'],
+  ["Examen national 2024 : polonium (partie 2)", "Énergie de la désintégration α.", "Puissance = a × E.", 'radio'],
+  ["Examen national 2026 : potassium", "Équations β⁻ et capture.", "Énergie libérée.", 'radio'],
+  ["Diagramme énergétique D–T", "Niveaux de masse : écart = Δm.", "|ΔE| = Δm·c².", 'diag'],
+  ["U 235 et neutrons lents", "Énergie de seuil et courbe.", "Lire la courbe d'Aston.", 'aston'],
+  ["Puissance d'une source de polonium", "P = a·E_α.", "Convertir en J.", 'cent'],
+  ["Sous-marin nucléaire", "P_{él} = r·P_{th} ; masse consommée.", "Durée de mission.", 'cent'],
+  ["Questions de synthèse", "Relation puis conclusion.", "Unités.", 'bilan'],
+  ["Détection des neutrons", "Équation de la réaction avec le détecteur.", "Énergie libérée.", 'bilan']
+ ]
+};
+
+FLASH['2bac/sm/equilibre'] = [
+ {r:"Taux d'avancement final ?", v:"τ = {{x_f|x_{max}}} (entre 0 et 1) ; τ < 1 : transformation non totale, τ = 1 : totale."},
+ {r:"Qu'est-ce qu'un équilibre dynamique ?", v:"Les réactions directe et inverse se poursuivent à la même vitesse : la composition reste constante à l'échelle macroscopique."},
+ {r:"Quotient de réaction pour aA + bB ⇌ cC + dD ?", v:"Q_r = {{[C]^{c}·[D]^{d}|[A]^{a}·[B]^{b}}} ; ni solvant ni solide."},
+ {r:"Définition de la constante d'équilibre ?", v:"K = Q_{r,éq} : même valeur pour tout état d'équilibre à T donnée."},
+ {r:"De quoi dépend K ?", v:"Uniquement de l'équation de la réaction et de la température."},
+ {r:"Sens d'évolution spontanée ?", v:"Q_{r,i} < K : sens direct ; Q_{r,i} > K : sens inverse ; Q_{r,i} = K : équilibre."},
+ {r:"Réaction inverse et coefficients multipliés par n ?", v:"Inverse : {{1|K}} ; équation × n : K^{n} ; somme de deux équations : K_1·K_2."},
+ {r:"Acide faible AH dans l'eau : K ?", v:"K = {{[A^{−}][H_3O^{+}]|[AH]}} = {{C·τ^{2}|1 − τ}} = {{x_f^{2}|V(CV − x_f)}} = {{10^{−2pH}|C − 10^{−pH}}}."},
+ {r:"Réactifs en proportions égales, A + B ⇌ C + D ?", v:"τ = {{√K|1 + √K}} (sans produits au départ)."},
+ {r:"Excès d'un réactif ?", v:"Augmente τ (par rapport au réactif limitant) sans changer K."},
+ {r:"Effet de la dilution sur un acide faible ?", v:"τ augmente quand C diminue : {{τ^{2}|1 − τ}} = {{K|C}}."},
+ {r:"Équation générale du second degré ?", v:"(K − 1)x^{2} − [K(c_1 + c_2) + c_3 + c_4]x + Kc_1c_2 − c_3c_4 = 0."},
+ {r:"Conductivité d'une solution ?", v:"σ = Σλ_i[X_i] ; x_f = {{σ_f − σ_0|Δλ}} (Δλ = Σλ produits − Σλ réactifs, si seuls ions)."},
+ {r:"Mesure du pH et τ ?", v:"[H_3O^{+}] = 10^{−pH} ; τ = {{[H_3O^{+}]|C}} pour un monoacide faible."},
+ {r:"K en fonction de x_{max} et τ ?", v:"x_f = x_{max}τ et x_{max} = CV ⟹ K = {{x_{max}·τ^{2}|V(1 − τ)}}."},
+ {r:"Réaction quasi totale ?", v:"K ≥ 10^{4} environ : τ proche de 1."},
+ {r:"Évolution de Q_r au cours du temps ?", v:"Q_r tend vers K en restant du même côté de K ; à l'équilibre Q_r = K."},
+ {r:"Effet d'un catalyseur ?", v:"Accélère la transformation, ne modifie ni K ni l'état d'équilibre."},
+ {r:"État final et état initial inverse ?", v:"Un même équilibre peut être atteint dans les deux sens à partir de compositions initiales différentes."},
+ {r:"Étapes pour calculer un état d'équilibre ?", v:"Tableau d'avancement ⟹ K = Q_{r,éq} ⟹ équation en x ⟹ racine < x_{max} ⟹ composition ⟹ vérifier Q_{r,éq} = K."}
+];
+
+ESSENTIEL['2bac/sm/equilibre'] = [
+ "τ = {{x_f|x_{max}}} ; Q_r = {{[C]^{c}[D]^{d}|[A]^{a}[B]^{b}}} (sans solvant ni solide) ; K = Q_{r,éq}.",
+ "K ne dépend que de l'équation et de T : inverse {{1|K}} ; × n : K^{n} ; somme : K_1·K_2.",
+ "Q_{r,i} < K : sens direct ; Q_{r,i} > K : sens inverse ; équilibre : Q_r = K.",
+ "Acide faible : K = {{C·τ^{2}|1 − τ}} = {{10^{−2pH}|C − 10^{−pH}}} = {{x_{max}τ^{2}|V(1 − τ)}} ; dilution : τ augmente ; K inchangé.",
+ "A + B ⇌ C + D, proportions égales : τ = {{√K|1 + √K}} ; équation générale en x du 2ᵉ degré.",
+ "Mesures : [H_3O^{+}] = 10^{−pH} ; σ = Σλ_i[X_i] ⟹ x_f = {{Δσ|Δλ}} ; vérifier Q_{r,éq} = K."
+];
+
+METHODES['2bac/sm/equilibre'] = [
+ {id:'qr', titre:"Écrire Q_r et K, prévoir le sens d'évolution", quand:"On donne une équation et des concentrations initiales.",
+  etapes:["Écrire Q_r avec les espèces dissoutes (pas de solvant ni de solide).","Calculer Q_{r,i} avec les concentrations initiales.","Comparer à K : Q_{r,i} < K ⟹ sens direct, > K ⟹ sens inverse.","Les exposants sont les coefficients stœchiométriques."],
+  exemple:"Q_{r,i} = 4 < K = 40 ⟹ le système évolue dans le sens direct.",
+  piege:"Mettre l'eau ou un solide dans Q_r ; inverser produits et réactifs.",
+  ex:"Application 1 : Ex 2, 4, 5 · Application 2 : Ex 5 · Travail 1 : Ex 2, 7 · Travail 2 : Ex 6, 7 · Entraînement 1 : Ex 3, 9"},
+ {id:'combi', titre:"Combiner des constantes", quand:"On inverse, on multiplie ou on additionne des équations.",
+  etapes:["Inverse : K' = {{1|K}} ; équation × n : K' = K^{n}.","Somme de deux équations : K = K_1·K_2.","Classer : K ≥ 10^{4} ⟹ quasi totale."],
+  exemple:"K_1 = 130 et K_2 = 3,2 : la somme des équations a K_3 = K_1K_2 = 4,2×10².",
+  piege:"Oublier que × 2 donne K² ; additionner les constantes au lieu de les multiplier.",
+  ex:"Application 1 : Ex 5 · Travail 1 : Ex 2, 9 · Travail 2 : Ex 5, 6 · Entraînement 1 : Ex 3, 6 · Entraînement 2 : Ex 7"},
+ {id:'xf', titre:"Calculer l'état d'équilibre", quand:"On connaît K et l'état initial, on cherche x_f, τ et la composition.",
+  etapes:["Tableau d'avancement (évolution dans le sens prévu).","K = Q_{r,éq} avec les expressions en x.","Résoudre l'équation du 2ᵉ degré ; garder la racine 0 < x_f < x_{max}.","Vérifier Q_{r,éq} = K."],
+  exemple:"A + B ⇌ C + D, K = 4, 0,10 mol·L^{−1} de A et de B : τ = {{2|3}} = 67 %.",
+  piege:"Garder la racine supérieure à x_{max} ; oublier un produit déjà présent.",
+  ex:"Application 1 : Ex 6 · Application 2 : Ex 5, 6, 7 · Travail 1 : Ex 3, 8 · Travail 2 : Ex 2, 6 · Entraînement 1 : Ex 2, 3, 5, 9 · Entraînement 2 : Ex 4, 5"},
+ {id:'acide', titre:"Acide ou base faible : τ, K, dilution", quand:"On donne un pH, une concentration, ou on dilue.",
+  etapes:["[H_3O^{+}] = 10^{−pH} ; [A^{−}] = [H_3O^{+}] ; [AH] = C − [H_3O^{+}].","τ = {{[H_3O^{+}]|C}} ; K = {{C·τ^{2}|1 − τ}}.","K se lit aussi : {{10^{−2pH}|C − 10^{−pH}}} ou {{x_{max}τ^{2}|V(1 − τ)}}.","Dilution : C diminue, τ augmente, K inchangé."],
+  exemple:"C = 1,0×10^{−2}, pH = 3,4 ⟹ τ = 4,0 % ; K = 1,7×10^{−5}.",
+  piege:"Confondre [AH] et C ; oublier de diviser x par V.",
+  ex:"Application 1 : Ex 3 · Application 2 : Ex 2, 3 · Travail 1 : Ex 4, 5 · Travail 2 : Ex 4, 8 · Entraînement 1 : Ex 1, 7, 8 · Entraînement 2 : Ex 1, 3, 6"},
+ {id:'demo', titre:"Démontrer une expression de K", quand:"L'énoncé demande : « montrer que K = … en fonction de … ».",
+  etapes:["Écrire K = Q_{r,éq} avec les concentrations à l'équilibre.","Exprimer chaque concentration : [H_3O^{+}] = 10^{−pH} ou {{x_f|V}} ou Cτ.","Remplacer [AH] = C − [H_3O^{+}] (ou C(1 − τ)).","Simplifier ; vérifier l'homogénéité et une valeur numérique."],
+  exemple:"[A^{−}] = [H_3O^{+}] = 10^{−pH} ⟹ K = {{10^{−2pH}|C − 10^{−pH}}}.",
+  piege:"Oublier V quand on passe des quantités de matière aux concentrations ; K n'a pas d'unité.",
+  ex:"Application 2 : Ex 2, 3 · Travail 1 : Ex 6, 9, 10 · Travail 2 : Ex 8, 9 · Entraînement 1 : Ex 1, 6, 8 · Entraînement 2 : Ex 1, 3, 4, 8"},
+ {id:'conduc', titre:"Suivi conductimétrique d'un équilibre", quand:"On donne σ avant et après réaction et les conductivités molaires ioniques.",
+  etapes:["σ = Σλ_i[X_i] avec [X_i] en mol·m^{−3}.","Identifier les ions spectateurs (inchangés).","σ = σ_0 + Δλ·x ; Δλ = Σλ(produits) − Σλ(réactifs).","x_f = {{σ_f − σ_0|Δλ}} ; τ = {{x_f|x_{max}}}."],
+  exemple:"Ag⁺ + Fe²⁺ ⇌ Ag + Fe³⁺ : Δλ = λ_{Fe³⁺} − λ_{Ag⁺} − λ_{Fe²⁺}.",
+  piege:"Oublier de convertir mol·L^{−1} en mol·m^{−3}.",
+  ex:"Application 2 : Ex 4 · Travail 1 : Ex 6 · Travail 2 : Ex 3 · Entraînement 1 : Ex 1, 9 · Entraînement 2 : Ex 6"},
+ {id:'lin', titre:"Linéarisations et graphes", quand:"On fournit τ = f(C), Q_r = f(x), pH = f(pC) ou 1/τ = f(Cτ).",
+  etapes:["Partir de K = {{C·τ^{2}|1 − τ}} ; isoler les grandeurs du graphe.","{{1|τ}} = 1 + {{C·τ|K}} : droite, pente {{1|K}}.","[H_3O^{+}]^{2} = K·(C − [H_3O^{+}]) : droite par l'origine, pente K.","pH ≈ {{1|2}}(pC − log K) si τ ≪ 1 : pente 1/2."],
+  exemple:"Pente de 1/τ = f(Cτ) : 5,75×10^{4} L·mol^{−1} ⟹ K = 1,74×10^{−5}.",
+  piege:"Confondre les axes ; oublier l'unité de C.",
+  ex:"Application 1 : Ex 7 · Travail 1 : Ex 5 · Travail 2 : Ex 4, 7 · Entraînement 1 : Ex 1 · Entraînement 2 : Ex 3"}
+];
+
+AIDES['2bac/sm/equilibre'] = {
+ 'application-1': [
+  ["Vrai ou faux justifié", "Relation du cours pour chaque affirmation.", "K ne dépend que de T et de l'équation.", 'qr'],
+  ["Écrire des quotients de réaction", "Écrire Q_r avec les exposants = coefficients.", "Pas de solvant ni de solide.", 'qr'],
+  ["Acide méthanoïque dans l'eau", "[H_3O^{+}] = 10^{−pH} ; τ = {{[H_3O^{+}]|C}}.", "K = {{C·τ^{2}|1 − τ}}.", 'acide'],
+  ["Calculer une constante d'équilibre", "Concentrations à l'équilibre dans Q_{r,éq}.", "K = Q_{r,éq}.", 'qr'],
+  ["Constante et écriture de l'équation", "Inverse : {{1|K}} ; × n : K^{n}.", "Somme : K_1·K_2.", 'combi'],
+  ["Réactifs en proportions égales", "τ = {{√K|1 + √K}}.", "Puis la composition finale.", 'xf'],
+  ["Exploiter x(t)", "Lire x_f sur le palier ; x_{max} par le réactif limitant.", "τ = {{x_f|x_{max}}}.", 'xf']
+ ],
+ 'application-2': [
+  ["QCM justifié", "Écris la relation correspondante.", "Attention aux exposants dans Q_r.", 'qr'],
+  ["Exprimer K avec x_f, C et V", "[X] = {{n|V}} ; x_{max} = CV.", "K = {{x_f^{2}|V(CV − x_f)}} = {{x_{max}τ^{2}|V(1 − τ)}}.", 'demo'],
+  ["Dilution d'une solution d'acide benzoïque", "K ne change pas avec C.", "Compare τ avant et après.", 'acide'],
+  ["Mesure de la conductivité", "σ = Σλ_i[X_i] ; [X_i] en mol·m^{−3}.", "x_f = {{Δσ|Δλ}}.", 'conduc'],
+  ["Deux états initiaux, un même équilibre", "Calculer Q_{r,i} dans chaque cas.", "Même K, même Q_{r,éq}.", 'xf'],
+  ["Tableau d'avancement en quantités de matière", "Ajouter le volume : [X] = {{n|V}}.", "K = Q_{r,éq}.", 'xf'],
+  ["Mélange avec des produits au départ", "Q_{r,i} donne le sens.", "Équation générale du second degré.", 'xf']
+ ],
+ 'travail-1': [
+  ["QCM justifié", "Justifie chaque choix par une relation.", "τ dépend de l'état initial.", 'qr'],
+  ["Constantes et combinaison", "Inverse : {{1|K}} ; somme : K_1K_2.", "Une équation × n : K^{n}.", 'combi'],
+  ["Réactifs en proportions quelconques", "Q_r avec c_1 ≠ c_2.", "Équation du second degré, racine < x_{max}.", 'xf'],
+  ["Acide propanoïque et dilution", "τ augmente avec la dilution.", "K = {{C·τ^{2}|1 − τ}}.", 'acide'],
+  ["Linéarisation et détermination de K", "Exprimer τ²/(1 − τ) en fonction de {{1|C}}.", "Pente = K.", 'lin'],
+  ["Conductivité d'acide méthanoïque", "σ = (λ_{H₃O⁺} + λ_{HCOO⁻})[H_3O^{+}].", "Puis τ et K.", 'conduc'],
+  ["Évolution de Q_r", "Q_r tend vers K.", "Tangente ou limite en x_f.", 'qr'],
+  ["Quel excès pour τ = 0,95 ?", "Exprimer r en fonction de τ et K.", "Vérifier Q_{r,éq} = K.", 'xf'],
+  ["Une réaction quasi totale", "{{τ|1 − τ}} = √K.", "1 − τ = {{1|1 + √K}} ; composition résiduelle.", 'demo'],
+  ["Une isomérisation", "K = {{τ|1 − τ}} : c_0 se simplifie.", "τ = {{K|1 + K}} ; inverse : {{1|1 + K}}.", 'demo']
+ ],
+ 'travail-2': [
+  ["Vrai ou faux justifié", "Relation puis conclusion.", "Catalyseur : K inchangé.", 'qr'],
+  ["Mélange avec produit au départ", "Équation en x : coefficients à calculer.", "Rejeter la racine > x_{max}.", 'xf'],
+  ["Suivi conductimétrique", "Identifier les ions spectateurs.", "σ = σ_0 + Δλ·x.", 'conduc'],
+  ["Linéarisation [H₃O⁺]² = f(C − [H₃O⁺])", "Droite par l'origine, pente K.", "Calculer y et z pour chaque solution.", 'lin'],
+  ["K et température", "K = {{x_f|(a − x_f)^{2}}}.", "Comparer τ à deux températures.", 'combi'],
+  ["Réaction dans le sens inverse", "Q_{r,i} > K : sens inverse.", "Avancement algébrique ou y_f > 0.", 'xf'],
+  ["Lire Q_r(x)", "Intersection avec la droite Q_r = K.", "Asymptote : réactif épuisé.", 'lin'],
+  ["Trois écritures de K", "Exprimer [A^{−}] de trois façons : pH, x_f, τ.", "K = {{10^{−2pH}|C − 10^{−pH}}} = {{x_f^{2}|V(CV − x_f)}}.", 'demo'],
+  ["Le volume intervient-il dans K ?", "[X] = {{n|V}} dans Q_r.", "Compte les espèces dissoutes de chaque côté.", 'demo']
+ ],
+ 'entrainement-1': [
+  ["Acide éthanoïque : droite d'Ostwald", "{{1|τ}} = 1 + {{C·τ|K}}.", "Pente {{1|K}}, ordonnée 1.", 'lin'],
+  ["Le triiodure : déplacer l'équilibre", "Q_r juste après l'ajout.", "Q_r < K : sens direct.", 'qr'],
+  ["Quatre mélanges, un seul équilibre", "Q_{r,i} pour chaque mélange.", "Équation du second degré pour M3.", 'xf'],
+  ["Le thiocyanate de fer et la température", "K diminue quand T augmente.", "K·c_0 = {{τ|(1 − τ)^{2}}}.", 'xf'],
+  ["Dilution au moment du mélange", "Concentrations divisées par 2.", "Q_r augmente quand on dilue.", 'xf'],
+  ["Quand K est très grand", "{{τ|1 − τ}} = √K.", "1 − τ = {{1|1 + √K}} ; vérifier Q_{r,éq} = K.", 'demo'],
+  ["Dilution et τ", "f(τ) = {{τ^{2}|1 − τ}} croissante.", "τ ≈ √({{K|C}}) si τ ≪ 1.", 'acide'],
+  ["Démonstrations autour de K et du pH", "[A^{−}] = [H_3O^{+}] = 10^{−pH}.", "K = {{10^{−2pH}|C − 10^{−pH}}} ⟹ C = 10^{−pH} + {{10^{−2pH}|K}}.", 'demo'],
+  ["L'acide benzoïque, de l'eau à l'ion éthanoate", "τ' = {{5K|C}}(√(1 + {{2C|5K}}) − 1) vient de Cτ'² + Kτ' − K = 0.", "σV = Σλ_i n_i ⟹ x_f ; K' = {{x_f^{2}|(n_0 − x_f)^{2}}}.", 'conduc']
+ ],
+ 'entrainement-2': [
+  ["Dilution et sens d'évolution", "Concentrations ÷ n juste après dilution.", "Q_r' = K/n pour AH ; n·K pour A + B ⇌ C.", 'qr'],
+  ["Une réaction et son inverse", "K' = {{1|K}} ; τ' = 1 − τ pour proportions égales.", "Même état d'équilibre.", 'xf'],
+  ["pH et dilution d'un acide faible", "pH ≈ {{1|2}}(pC − log K).", "Ordonnée à l'origine = −{{log K|2}}.", 'lin'],
+  ["HF et ion éthanoate", "(K − 1)x^{2} − K(a + b)x + Kab = 0.", "Quantités × 2 : x_f × 2, τ inchangé.", 'xf'],
+  ["Perturber un équilibre", "Q_r juste après l'ajout.", "Repartir de l'état initial.", 'xf'],
+  ["L'acide benzoïque, conservateur alimentaire", "Pente de τ²/(1 − τ) = f(1/C) : K.", "α = {{C_1·K·10^{pH_2}|10^{−pH_2} + K}} ; τ = {{σV − …|n_0Δλ}}.", 'demo'],
+  ["Vrai ou faux avec démonstration", "Écrire Q_r avec les concentrations.", "K' = K^{2} pour une équation doublée.", 'combi'],
+  ["Unicité de l'état d'équilibre", "Numérateur croissant, dénominateur décroissant.", "Q_r va de 0 à +∞ : une seule solution.", 'qr']
+ ]
+};
+SIMS['2bac/sm/radioactivite'] = 'dec';
+SIMS['2bac/sm/noyaux'] = 'nuc';
+SIMS['2bac/sm/equilibre'] = 'eqx';

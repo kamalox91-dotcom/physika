@@ -258,7 +258,7 @@
      ico:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>'},
     {id:'flash', title:'Flashcards', sub:'Retourne la carte, vérifie ta mémoire', color:'#d946ef', has:k => FL(k),
      ico:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>'},
-    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
+    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, E_ℓ/A et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M3 20h18M4 18c3-12 6-12 8-6s5 6 8-6"/></svg>'},
     {id:'methodes', title:'Fiches méthode', sub:'Comment résoudre chaque type de question', color:'#f97316', has:k => MT(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>'}
@@ -278,7 +278,7 @@
     if(tid === 'flash') flashDeck(root, FL(k));
     else if(tid === 'revision') revision(root, k, base);
     else if(tid === 'methodes') methodes(root, MT(k));
-    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, rl:simRL, suivi:simSuivi, ec:simEc, dosage:simDosage}[SM(k)] || simRC)(root);
+    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, eqx:simEq, rl:simRL, suivi:simSuivi, ec:simEc, dosage:simDosage}[SM(k)] || simRC)(root);
   }
 
   /* ----- Flashcards ----- */
@@ -869,6 +869,202 @@
     $('sB').oninput = e => { st.b = +e.target.value; draw(); };
     $('sX').oninput = e => { st.f = +e.target.value; draw(); };
     draw();
+  }
+
+  /* ----- Simulation : décroissance radioactive N(t), activité, demi-vie ----- */
+  function simDec(root){
+    const NU = [
+      {n:'Iode 131', th:8.02*86400, u:'j', k:86400},
+      {n:'Technétium 99m', th:6.0*3600, u:'h', k:3600},
+      {n:'Radon 222', th:3.82*86400, u:'j', k:86400},
+      {n:'Polonium 210', th:138.4*86400, u:'j', k:86400},
+      {n:'Cobalt 60', th:5.27*365.25*86400, u:'ans', k:365.25*86400},
+      {n:'Carbone 14', th:5730*365.25*86400, u:'ans', k:365.25*86400}
+    ];
+    const st = {i:0, e:12, t:1.0};
+    const num = (v, d = 2) => (Math.abs(v) < 1e-12 ? 0 : v).toFixed(d).replace('.', ',');
+    const sci = v => { if(!isFinite(v) || v === 0) return '0'; const e = Math.floor(Math.log10(Math.abs(v))), m = v/Math.pow(10, e); return num(m, 2) + '×10<sup>' + e + '</sup>'; };
+    const DEF = [
+      {q:'Place le curseur sur t = 1 demi-vie : il doit rester la moitié des noyaux.', ok:() => Math.abs(st.t - 1) < 0.03},
+      {q:'Trouve t = 3 demi-vies : il reste {{1|8}} des noyaux.', ok:() => Math.abs(st.t - 3) < 0.03},
+      {q:'Choisis une durée pour laquelle il reste environ 37 % des noyaux (t = τ).', ok:() => Math.abs(st.t - 1/Math.LN2) < 0.04},
+      {q:'Choisis le carbone 14 et vérifie que τ est supérieur à 8 000 ans.', ok:() => st.i === 5}
+    ];
+    root.innerHTML = `<div class="sim fade">
+      <div class="sim-ctl">
+        <label>Nucléide<select id="nS">${NU.map((x, i) => `<option value="${i}">${x.n}</option>`).join('')}</select></label>
+        <label>Nombre de noyaux initial : N₀ = <b id="vN"></b><input type="range" id="sN" min="6" max="20" step="1" value="${st.e}"></label>
+        <label>Durée écoulée : t = <b id="vT"></b><input type="range" id="sT" min="0" max="6" step="0.05" value="${st.t}"></label>
+      </div>
+      <div class="sim-out"><div>λ<br><b id="oL"></b></div><div>τ = 1/λ<br><b id="oTa"></b></div><div>N(t)<br><b id="oN"></b></div><div>a(t) = λ·N<br><b id="oA"></b></div></div>
+      <div class="sim-g"><div class="sim-gt">N(t)/N₀ en fonction de t / t<sub>1/2</sub> (trait pointillé : tangente à l'origine)</div><svg id="gD" viewBox="0 0 600 230"></svg></div>
+      <div class="sim-read" id="rd"></div>
+      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
+      <p class="sim-note">Après n demi-vies, il reste N₀/2<sup>n</sup> noyaux. La tangente à l'origine coupe l'axe des temps en τ = t<sub>1/2</sub>/ln 2 ≈ 1,44 t<sub>1/2</sub>. L'activité est proportionnelle au nombre de noyaux restants.</p>
+    </div>`;
+    const $ = id => root.querySelector('#' + id);
+    function draw(){
+      const X = NU[st.i], lam = Math.LN2/X.th, N0 = Math.pow(10, st.e), t = st.t*X.th;
+      const N = N0*Math.exp(-lam*t), a = lam*N;
+      $('vN').innerHTML = '10<sup>' + st.e + '</sup>'; $('vT').innerHTML = num(st.t, 2) + ' t<sub>1/2</sub> = ' + num(t/X.k, 2) + ' ' + X.u;
+      $('oL').innerHTML = sci(lam) + ' s<sup>−1</sup>'; $('oTa').textContent = num(1/lam/X.k, 2) + ' ' + X.u;
+      $('oN').innerHTML = sci(N) + ' (' + num(100*N/N0, 1) + ' %)'; $('oA').innerHTML = sci(a) + ' Bq';
+      const H = 230, L0 = 52, B = H - 28, T = 14, R0 = 570, sx = v => L0 + v/6*(R0 - L0), sy = v => B - v*(B - T);
+      let g = '';
+      for(let i = 0; i <= 6; i++) g += `<line x1="${sx(i)}" y1="${T}" x2="${sx(i)}" y2="${B}" class="gl gm"/><text x="${sx(i)}" y="${H - 12}" class="tk" text-anchor="middle">${i}</text>`;
+      for(let i = 0; i <= 4; i++) g += `<line x1="${L0}" y1="${sy(i/4)}" x2="${R0}" y2="${sy(i/4)}" class="gl gm"/><text x="${L0 - 6}" y="${sy(i/4) + 4}" class="tk" text-anchor="end">${num(i/4, 2)}</text>`;
+      g += `<line x1="${L0}" y1="${B}" x2="${R0}" y2="${B}" class="ax"/><line x1="${L0}" y1="${T}" x2="${L0}" y2="${B}" class="ax"/><text x="${R0}" y="${B - 6}" class="tk" text-anchor="end">t / t½</text><text x="${L0 + 6}" y="${T + 10}" class="tk">N / N₀</text>`;
+      let d = ''; for(let i = 0; i <= 120; i++){ const v = 6*i/120; d += (i ? 'L' : 'M') + sx(v) + ' ' + sy(Math.pow(2, -v)); }
+      g += `<path d="${d}" fill="none" stroke="#2563eb" stroke-width="2.6"/>`;
+      g += `<line x1="${sx(0)}" y1="${sy(1)}" x2="${sx(1/Math.LN2)}" y2="${sy(0)}" stroke="#e5484d" stroke-width="1.8" stroke-dasharray="5 4"/>`;
+      g += `<circle cx="${sx(1)}" cy="${sy(0.5)}" r="4" fill="#0d9488"/><text x="${sx(1) + 6}" y="${sy(0.5) - 6}" class="tk" fill="#0d9488">½</text>`;
+      g += `<line x1="${sx(st.t)}" y1="${T}" x2="${sx(st.t)}" y2="${B}" class="mk"/><circle cx="${sx(st.t)}" cy="${sy(Math.pow(2, -st.t))}" r="5" fill="#e5484d"/>`;
+      $('gD').innerHTML = g;
+      $('rd').innerHTML = `<span>n = t/t½ = <b>${num(st.t, 2)}</b></span><span>N/N₀ = 2<sup>−n</sup> = <b>${num(Math.pow(2, -st.t), 4)}</b></span><span>t½ = <b>${num(X.th/X.k, 2)} ${X.u}</b></span>`;
+      DEF.forEach((dd, i) => root.querySelector('#d' + i).classList.toggle('ok', dd.ok()));
+    }
+    $('nS').onchange = e => { st.i = +e.target.value; draw(); };
+    $('sN').oninput = e => { st.e = +e.target.value; draw(); };
+    $('sT').oninput = e => { st.t = +e.target.value; draw(); };
+    draw();
+  }
+
+  /* ----- Simulation : énergie de liaison et bilans de réactions nucléaires ----- */
+  function simNuc(root){
+    const mp = 1.00728, mn = 1.00866, U = 931.494, NA = 6.022e23, MEV = 1.6022e-13;
+    const NO = [
+      {n:'Deutérium', s:'²H', A:2, Z:1, m:2.01355}, {n:'Hélium 4', s:'⁴He', A:4, Z:2, m:4.00151},
+      {n:'Lithium 7', s:'⁷Li', A:7, Z:3, m:7.01435}, {n:'Carbone 12', s:'¹²C', A:12, Z:6, m:11.99671},
+      {n:'Oxygène 16', s:'¹⁶O', A:16, Z:8, m:15.99052}, {n:'Fer 56', s:'⁵⁶Fe', A:56, Z:26, m:55.92067},
+      {n:'Uranium 235', s:'²³⁵U', A:235, Z:92, m:234.99342}
+    ];
+    const RX = [
+      {n:'Fusion D + T → ⁴He + n', re:[2.01355, 3.01550], pr:[4.00151, 1.00866], M:5.029},
+      {n:'Fusion D + D → ³He + n', re:[2.01355, 2.01355], pr:[3.01493, 1.00866], M:4.027},
+      {n:'Désintégration α : ²²²Rn → ²¹⁸Po + ⁴He', re:[221.97037], pr:[217.96285, 4.00151], M:222}
+    ];
+    const st = {mode:0, i:1, r:0, g:1};
+    const num = (v, d = 2) => (Math.abs(v) < 1e-12 ? 0 : v).toFixed(d).replace('.', ',');
+    const sci = v => { if(!isFinite(v) || v === 0) return '0'; const e = Math.floor(Math.log10(Math.abs(v))), m = v/Math.pow(10, e); return num(m, 2) + '×10<sup>' + e + '</sup>'; };
+    const DEF = [
+      {q:'Sélectionne le noyau le plus stable de la liste (plus grande énergie de liaison par nucléon).', ok:() => st.mode === 0 && st.i === 5},
+      {q:'Affiche une réaction libérant plus de 15 MeV.', ok:() => { const r = RX[st.r]; return st.mode === 1 && (r.re.reduce((a, b) => a + b, 0) - r.pr.reduce((a, b) => a + b, 0))*U > 15; }},
+      {q:'Choisis la fusion D + D et compare son |ΔE| avec celui de D + T.', ok:() => st.mode === 1 && st.r === 1}
+    ];
+    root.innerHTML = `<div class="sim fade">
+      <div class="sim-ctl">
+        <label>Étude<select id="mS"><option value="0">Énergie de liaison d'un noyau</option><option value="1">Bilan d'une réaction</option></select></label>
+        <label id="lN">Noyau<select id="nS">${NO.map((x, i) => `<option value="${i}">${x.n} (${x.s})</option>`).join('')}</select></label>
+        <label id="lR">Réaction<select id="rS">${RX.map((x, i) => `<option value="${i}">${x.n}</option>`).join('')}</select></label>
+        <label id="lG">Masse de combustible : <b id="vG"></b><input type="range" id="sG" min="0" max="3" step="1" value="${st.g}"></label>
+      </div>
+      <div class="sim-out" id="out"></div>
+      <div class="sim-g"><div class="sim-gt" id="gt"></div><svg id="gN" viewBox="0 0 600 230"></svg></div>
+      <div class="sim-read" id="rd"></div>
+      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
+      <p class="sim-note">Δm = Z·m<sub>p</sub> + (A − Z)·m<sub>n</sub> − m(noyau) ; E<sub>ℓ</sub> = Δm·931,494 MeV. Pour une réaction : ΔE = (Σm<sub>produits</sub> − Σm<sub>réactifs</sub>)·931,494 MeV ; elle libère de l'énergie si ΔE &lt; 0. Masses des noyaux en u.</p>
+    </div>`;
+    const $ = id => root.querySelector('#' + id);
+    const GM = [0.001, 1, 1000, 1e6];
+    function draw(){
+      $('lN').style.display = st.mode === 0 ? '' : 'none'; $('lR').style.display = $('lG').style.display = st.mode === 1 ? '' : 'none';
+      if(st.mode === 0){
+        const X = NO[st.i], dm = X.Z*mp + (X.A - X.Z)*mn - X.m, El = dm*U;
+        $('out').innerHTML = `<div>Δm<br><b>${num(dm, 5)} u</b></div><div>E<sub>ℓ</sub><br><b>${num(El, 1)} MeV</b></div><div>E<sub>ℓ</sub>/A<br><b>${num(El/X.A, 2)} MeV</b></div>`;
+        $('gt').textContent = 'Énergie de liaison par nucléon E_ℓ/A (MeV) : le noyau choisi est en rouge';
+        const H = 230, L0 = 52, B = H - 28, T = 14, R0 = 580, w = (R0 - L0)/NO.length; let g = '';
+        for(let i = 0; i <= 4; i++){ const yv = 2*i, y = B - yv/10*(B - T); g += `<line x1="${L0}" y1="${y}" x2="${R0}" y2="${y}" class="gl gm"/><text x="${L0 - 6}" y="${y + 4}" class="tk" text-anchor="end">${yv}</text>`; }
+        g += `<line x1="${L0}" y1="${B}" x2="${R0}" y2="${B}" class="ax"/>`;
+        NO.forEach((o, i) => { const e = (o.Z*mp + (o.A - o.Z)*mn - o.m)*U/o.A, h = e/10*(B - T);
+          g += `<rect x="${L0 + i*w + 8}" y="${B - h}" width="${w - 16}" height="${h}" fill="${i === st.i ? '#e5484d' : '#2563eb'}" rx="3"/><text x="${L0 + i*w + w/2}" y="${B - h - 5}" class="tk" text-anchor="middle">${num(e, 2)}</text><text x="${L0 + i*w + w/2}" y="${H - 12}" class="tk" text-anchor="middle">${o.s}</text>`; });
+        $('gN').innerHTML = g;
+        $('rd').innerHTML = `<span>Z·m<sub>p</sub> + N·m<sub>n</sub> = <b>${num(X.Z*mp + (X.A - X.Z)*mn, 5)} u</b></span><span>m(noyau) = <b>${num(X.m, 5)} u</b></span>`;
+      } else {
+        const R = RX[st.r], mr = R.re.reduce((a, b) => a + b, 0), mpd = R.pr.reduce((a, b) => a + b, 0), dm = mpd - mr, dE = dm*U;
+        const m = GM[st.g], N = m/R.M*NA, E = N*Math.abs(dE)*MEV;
+        $('vG').textContent = m >= 1000 ? num(m/1000, 0) + ' kg' : (m < 1 ? num(m*1000, 0) + ' mg' : num(m, 0) + ' g');
+        $('out').innerHTML = `<div>Δm<br><b>${num(dm, 5)} u</b></div><div>ΔE<br><b>${num(dE, 2)} MeV</b></div><div>${dE < 0 ? 'libérée' : 'à fournir'}<br><b>${sci(Math.abs(dE)*MEV)} J</b></div><div>E pour la masse choisie<br><b>${sci(E)} J</b></div>`;
+        $('gt').textContent = 'Masses avant et après la réaction (u)';
+        const H = 230, L0 = 52, B = H - 28, T = 14, R0 = 580, lo = Math.min(mr, mpd) - 0.02, hi = Math.max(mr, mpd) + 0.02, sy = v => B - (v - lo)/(hi - lo)*(B - T);
+        let g = `<line x1="${L0}" y1="${B}" x2="${R0}" y2="${B}" class="ax"/>`;
+        [[mr, 'Σm réactifs', '#2563eb', 120], [mpd, 'Σm produits', '#e5484d', 360]].forEach(([v, l, c, x]) => {
+          g += `<rect x="${x}" y="${sy(v)}" width="120" height="${B - sy(v)}" fill="${c}" rx="3"/><text x="${x + 60}" y="${sy(v) - 6}" class="tk" text-anchor="middle">${num(v, 5)}</text><text x="${x + 60}" y="${H - 12}" class="tk" text-anchor="middle">${l}</text>`; });
+        $('gN').innerHTML = g;
+        $('rd').innerHTML = `<span>${R.n}</span><span>|ΔE| = |Δm|·931,494 = <b>${num(Math.abs(dE), 2)} MeV</b></span>`;
+      }
+      DEF.forEach((d, i) => root.querySelector('#d' + i).classList.toggle('ok', d.ok()));
+    }
+    $('mS').onchange = e => { st.mode = +e.target.value; draw(); };
+    $('nS').onchange = e => { st.i = +e.target.value; draw(); };
+    $('rS').onchange = e => { st.r = +e.target.value; draw(); };
+    $('sG').oninput = e => { st.g = +e.target.value; draw(); };
+    $('nS').value = st.i; draw();
+  }
+
+  /* ----- Simulation : équilibre A + B ⇌ C + D, Q_r, sens d'évolution et taux d'avancement ----- */
+  function simEq(root){
+    const KS = [0.25, 1, 4, 10, 40];
+    const st = {k:2, a:10, b:10, c:0, d:0};
+    const num = (v, d = 3) => (Math.abs(v) < 1e-12 ? 0 : v).toFixed(d).replace('.', ',');
+    function calc(){
+      const K = KS[st.k], a = st.a/100, b = st.b/100, c = st.c/100, d = st.d/100;
+      const qi = (a*b === 0) ? Infinity : c*d/(a*b);
+      const A = K - 1, B = -(K*(a + b) + c + d), C = K*a*b - c*d;
+      let roots = [];
+      if(Math.abs(A) < 1e-12) { if(B !== 0) roots = [-C/B]; }
+      else { const D = B*B - 4*A*C; if(D >= 0) roots = [(-B - Math.sqrt(D))/(2*A), (-B + Math.sqrt(D))/(2*A)]; }
+      const lo = -Math.min(c, d), hi = Math.min(a, b);
+      const x = roots.find(r => r >= lo - 1e-9 && r <= hi + 1e-9);
+      return {K, a, b, c, d, qi, x, lo, hi};
+    }
+    const DEF = [
+      {q:'Choisis des concentrations pour que le système soit déjà à l\'équilibre (Q_r,i = K).', ok:() => { const s = calc(); return isFinite(s.qi) && Math.abs(s.qi - s.K)/s.K < 0.04 && s.a > 0; }},
+      {q:'Place des produits au départ pour que le système évolue dans le sens inverse.', ok:() => { const s = calc(); return s.a > 0 && s.b > 0 && s.qi > s.K*1.04; }},
+      {q:'Avec K = 4 et A = B = 0,10 sans produit, retrouve τ = 67 %.', ok:() => { const s = calc(); return s.K === 4 && s.c === 0 && s.d === 0 && s.a === 0.1 && s.b === 0.1; }},
+      {q:'Augmente [B] sans changer le reste : le taux d\'avancement (par rapport à A) augmente.', ok:() => { const s = calc(); return s.b > s.a && s.c === 0 && s.d === 0 && s.a > 0; }}
+    ];
+    root.innerHTML = `<div class="sim fade">
+      <div class="sim-ctl">
+        <label>Constante K<select id="kS">${KS.map((k, i) => `<option value="${i}">K = ${String(k).replace('.', ',')}</option>`).join('')}</select></label>
+        <label>[A]₀ = <b id="vA"></b><input type="range" id="sA" min="0" max="20" step="1" value="${st.a}"></label>
+        <label>[B]₀ = <b id="vB"></b><input type="range" id="sB" min="0" max="20" step="1" value="${st.b}"></label>
+        <label>[C]₀ = <b id="vC"></b><input type="range" id="sC" min="0" max="20" step="1" value="${st.c}"></label>
+        <label>[D]₀ = <b id="vD"></b><input type="range" id="sD" min="0" max="20" step="1" value="${st.d}"></label>
+      </div>
+      <div class="sim-out"><div>Q<sub>r,i</sub><br><b id="oQ"></b></div><div>Sens d'évolution<br><b id="oS"></b></div><div>x<sub>f</sub><br><b id="oX"></b></div><div>τ<br><b id="oT"></b></div></div>
+      <div class="sim-g"><div class="sim-gt">Q<sub>r</sub> en fonction de l'avancement x (trait rouge : K)</div><svg id="gQ" viewBox="0 0 600 230"></svg></div>
+      <div class="sim-read" id="rd"></div>
+      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
+      <p class="sim-note">Concentrations en mol·L⁻¹. Si Q<sub>r,i</sub> &lt; K le système évolue dans le sens direct, si Q<sub>r,i</sub> &gt; K dans le sens inverse. À l'équilibre Q<sub>r,éq</sub> = K : la courbe Q<sub>r</sub>(x) coupe la droite Q<sub>r</sub> = K en x<sub>f</sub>.</p>
+    </div>`;
+    const $ = id => root.querySelector('#' + id);
+    function draw(){
+      const s = calc();
+      $('vA').textContent = num(s.a, 2); $('vB').textContent = num(s.b, 2); $('vC').textContent = num(s.c, 2); $('vD').textContent = num(s.d, 2);
+      const sens = !isFinite(s.qi) ? 'aucun réactif' : (Math.abs(s.qi - s.K)/s.K < 1e-3 ? 'équilibre' : (s.qi < s.K ? 'sens direct' : 'sens inverse'));
+      $('oQ').textContent = isFinite(s.qi) ? num(s.qi, 2) : '∞'; $('oS').textContent = sens;
+      $('oX').textContent = s.x === undefined ? '—' : num(s.x, 4) + ' mol·L⁻¹';
+      const xm = s.x >= 0 ? s.hi : s.lo;
+      $('oT').textContent = (s.x === undefined || !xm) ? '—' : num(100*s.x/xm, 1) + ' %';
+      const H = 230, L0 = 52, B = H - 28, T = 14, R0 = 570, lo = Math.min(s.lo, 0) - 0.01, hi = Math.max(s.hi, 0.02) + 0.01, QM = Math.max(2*s.K, 2);
+      const sx = v => L0 + (v - lo)/(hi - lo)*(R0 - L0), sy = v => B - Math.min(v, QM)/QM*(B - T);
+      let g = `<line x1="${L0}" y1="${B}" x2="${R0}" y2="${B}" class="ax"/><line x1="${L0}" y1="${T}" x2="${L0}" y2="${B}" class="ax"/><text x="${R0}" y="${B - 6}" class="tk" text-anchor="end">x (mol·L⁻¹)</text><text x="${L0 + 6}" y="${T + 10}" class="tk">Q_r</text>`;
+      for(let i = 0; i <= 4; i++){ const v = QM*i/4; g += `<line x1="${L0}" y1="${sy(v)}" x2="${R0}" y2="${sy(v)}" class="gl gm"/><text x="${L0 - 6}" y="${sy(v) + 4}" class="tk" text-anchor="end">${num(v, 1)}</text>`; }
+      for(let i = 0; i <= 5; i++){ const v = lo + (hi - lo)*i/5; g += `<line x1="${sx(v)}" y1="${T}" x2="${sx(v)}" y2="${B}" class="gl gm"/><text x="${sx(v)}" y="${H - 12}" class="tk" text-anchor="middle">${num(v, 2)}</text>`; }
+      g += `<line x1="${L0}" y1="${sy(s.K)}" x2="${R0}" y2="${sy(s.K)}" stroke="#e5484d" stroke-width="2" stroke-dasharray="6 4"/><text x="${R0 - 4}" y="${sy(s.K) - 6}" class="tk" fill="#e5484d" text-anchor="end">K</text>`;
+      let d = '', first = true;
+      for(let i = 0; i <= 200; i++){ const x = s.lo + (s.hi - s.lo)*i/200, den = (s.a - x)*(s.b - x); if(!(den > 1e-12)) continue;
+        d += (first ? 'M' : 'L') + sx(x) + ' ' + sy((s.c + x)*(s.d + x)/den); first = false; }
+      if(d) g += `<path d="${d}" fill="none" stroke="#2563eb" stroke-width="2.6"/>`;
+      if(s.x !== undefined) g += `<line x1="${sx(s.x)}" y1="${T}" x2="${sx(s.x)}" y2="${B}" class="mk"/><circle cx="${sx(s.x)}" cy="${sy(s.K)}" r="5" fill="#e5484d"/>`;
+      $('gQ').innerHTML = g;
+      $('rd').innerHTML = s.x === undefined ? '<span>Choisis des concentrations non nulles pour A et B (ou pour C et D).</span>'
+        : `<span>[A] = <b>${num(s.a - s.x, 4)}</b></span><span>[B] = <b>${num(s.b - s.x, 4)}</b></span><span>[C] = <b>${num(s.c + s.x, 4)}</b></span><span>[D] = <b>${num(s.d + s.x, 4)}</b></span><span>Q<sub>r,éq</sub> = <b>${num((s.c + s.x)*(s.d + s.x)/((s.a - s.x)*(s.b - s.x)), 2)}</b></span>`;
+      DEF.forEach((dd, i) => root.querySelector('#d' + i).classList.toggle('ok', dd.ok()));
+    }
+    $('kS').onchange = e => { st.k = +e.target.value; draw(); };
+    ['A', 'B', 'C', 'D'].forEach(L => { $('s' + L).oninput = e => { st[L.toLowerCase()] = +e.target.value; draw(); }; });
+    $('kS').value = st.k; draw();
   }
 
   /* ----- Simulation : acide ou base faible en solution, pH, taux d'avancement et diagramme de distribution ----- */
