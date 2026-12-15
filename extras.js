@@ -2319,7 +2319,13 @@ AIDES['2bac/pc/equilibre'] = {
   ["Dilution d'une solution d'acide éthanoïque", "Q_{r,i} = {{K|n}}.", "Résoudre Cτ² + Kτ − K = 0.", 'acide'],
   ["Quand une transformation est-elle quasi totale ?", "τ = {{√K|1 + √K}}.", "τ = 0,99 ⟹ √K = 99.", 'demo'],
   ["Dimérisation de NO₂", "K = {{x_f|(n_0 − 2x_f)^{2}}}.", "Racine ≤ {{n_0|2}}.", 'xf'],
-  ["Réaction acide-base quasi totale", "√K = {{x_f|c_0 − x_f}}.", "c_0 − x_f = {{c_0|1 + √K}}.", 'xf']
+  ["Réaction acide-base quasi totale", "√K = {{x_f|c_0 − x_f}}.", "c_0 − x_f = {{c_0|1 + √K}}.", 'xf'],
+  ["Acide fluorhydrique et dilution", "Q_{r,i} = {{K|4}} après dilution × 4.", "Cτ'² + Kτ' − K = 0.", 'acide'],
+  ["Réaction dans le sens inverse", "Q_{r,i} > K : sens inverse.", "Équation du 2ᵉ degré en y.", 'xf'],
+  ["Influence de la température", "K change avec T : τ = {{√K|1 + √K}} à chaque T.", "Q_r inchangé au premier instant.", 'xf'],
+  ["Vrai ou faux avec justification", "Relation puis conclusion.", "Dilution : Q_r change selon l'équation.", 'qr'],
+  ["Conductimétrie de l'acide méthanoïque", "[H_3O^{+}] = {{σ|Λ}}.", "Puis τ, K, pH.", 'conduc'],
+  ["Influence de K sur τ et le pH", "τ = {{−K + √(K^{2} + 4CK)|2C}}.", "τ ≈ √({{K|C}}) si τ ≪ 1.", 'acide']
  ],
  'entrainement-2': [
   ["Conductimétrie d'une solution d'ammoniac", "σ = (λ_{NH_4^{+}} + λ_{HO^{−}})[HO^{−}].", "pH = 14 + log[HO^{−}].", 'demo'],
@@ -2330,7 +2336,13 @@ AIDES['2bac/pc/equilibre'] = {
   ["Formation de l'ion triiodure", "Équation en x de degré 2.", "Racine < a.", 'xf'],
   ["Affirmations à justifier", "Q_{r,i} = K : équilibre.", "K ne dépend pas de C ; τ si.", 'qr'],
   ["Quatre situations, un seul critère", "Q_r avec [Fe^{3+}] au numérateur.", "L'argent solide n'intervient pas.", 'qr'],
-  ["Dilution et équilibre : démonstration", "Concentrations ÷ n.", "Q_{r,i} = {{K|n}} < K.", 'acide']
+  ["Dilution et équilibre : démonstration", "Concentrations ÷ n.", "Q_{r,i} = {{K|n}} < K.", 'acide'],
+  ["Une base faible : la méthylamine", "[HO^{−}] = 10^{pH − 14}.", "Dilution × 10 : Q_{r,i} = {{K|10}}.", 'acide'],
+  ["Mélange de deux solutions", "Concentrations après mélange : ÷ 2.", "τ = {{√K|1 + √K}}.", 'xf'],
+  ["Tableau de mesures", "x_f = valeur du palier ; t_{1/2} : x = {{x_f|2}}.", "K = Q_{r,éq}.", 'lin'],
+  ["Évolution de Q_r", "[A] = c_0 − [C] ; Q_r croît vers K.", "x_f par √K = {{x_f|c_0 − x_f}}.", 'qr'],
+  ["Acide fort et acide faible : conductivités", "σ = Σλ_i[X_i] ; [X] en mol·m^{−3}.", "τ ≪ 1 : peu d'ions.", 'conduc'],
+  ["Ajout d'un produit à l'équilibre", "Q_r juste après l'ajout.", "Sens inverse : y, 3y² + 0,450y − 0,00333 = 0.", 'xf']
  ]
 };
 SIMS['2bac/pc/equilibre'] = 'eqx';
