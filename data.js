@@ -203,13 +203,23 @@ const CONTROLES = {
   {titre:'Deux couples (discriminant Δ) · lben · RC préchargé · RL en série', enonce:'docs/2bac/sm/controles/s1c3-m7.pdf', correction:'docs/2bac/sm/controles/s1c3-m7-corr.pdf'},
   {titre:'Loi d\'Ostwald · ammoniaque ménagère · RC courant · RL plan de phase', enonce:'docs/2bac/sm/controles/s1c3-m8.pdf', correction:'docs/2bac/sm/controles/s1c3-m8-corr.pdf'}
  ],
+ '2bac/pc/s1c2': [
+  {titre:'Acide méthanoïque (dilution, Qr) · iode 131 : ln(a₀/a) · fission de l\'uranium 235', enonce:'docs/2bac/pc/controles/s1c2-m1.pdf', correction:'docs/2bac/pc/controles/s1c2-m1-corr.pdf'},
+  {titre:'Acide éthanoïque (conductimétrie) · carbone 14 : a(t) · fusion D–T', enonce:'docs/2bac/pc/controles/s1c2-m2.pdf', correction:'docs/2bac/pc/controles/s1c2-m2-corr.pdf'},
+  {titre:'Fe³⁺/Ag (Qr(t)) · cobalt 60 : ln N · triple alpha (diagramme)', enonce:'docs/2bac/pc/controles/s1c2-m3.pdf', correction:'docs/2bac/pc/controles/s1c2-m3-corr.pdf'},
+  {titre:'Isomérisation du butane (n(t)) · polonium 210 : N(t) · énergie de la désintégration α', enonce:'docs/2bac/pc/controles/s1c2-m4.pdf', correction:'docs/2bac/pc/controles/s1c2-m4-corr.pdf'},
+  {titre:'Dissociation de N₂O₄ · datation U–Pb · courbe d\'Aston et fusion D–D', enonce:'docs/2bac/pc/controles/s1c2-m5.pdf', correction:'docs/2bac/pc/controles/s1c2-m5-corr.pdf'},
+  {titre:'Acide propanoïque (pH = f(pC)) · radon 222 : a = f(N) · fluor 18 (β⁺, annihilation)', enonce:'docs/2bac/pc/controles/s1c2-m6.pdf', correction:'docs/2bac/pc/controles/s1c2-m6-corr.pdf'},
+ ],
  '2bac/pc/s1c3': [
   {titre:'Vinaigre · charge RC · échelon RL', enonce:'docs/2bac/pc/controles/s1c3-m1.pdf', correction:'docs/2bac/pc/controles/s1c3-m1-corr.pdf'},
   {titre:'Ammoniac · décharge RC · rupture RL', enonce:'docs/2bac/pc/controles/s1c3-m2.pdf', correction:'docs/2bac/pc/controles/s1c3-m2-corr.pdf'},
   {titre:'Acide méthanoïque (conductimétrie) · courant RC · RL en créneaux', enonce:'docs/2bac/pc/controles/s1c3-m3.pdf', correction:'docs/2bac/pc/controles/s1c3-m3-corr.pdf'},
   {titre:'Acide lactique · du/dt RC · deux lampes RL', enonce:'docs/2bac/pc/controles/s1c3-m4.pdf', correction:'docs/2bac/pc/controles/s1c3-m4-corr.pdf'},
   {titre:'Acide propanoïque · RC : u_R · RL : di/dt', enonce:'docs/2bac/pc/controles/s1c3-m5.pdf', correction:'docs/2bac/pc/controles/s1c3-m5-corr.pdf'},
-  {titre:'Éthylamine · RC charge-décharge · RL deux bobines', enonce:'docs/2bac/pc/controles/s1c3-m6.pdf', correction:'docs/2bac/pc/controles/s1c3-m6-corr.pdf'}
+  {titre:'Éthylamine · RC charge-décharge · RL deux bobines', enonce:'docs/2bac/pc/controles/s1c3-m6.pdf', correction:'docs/2bac/pc/controles/s1c3-m6-corr.pdf'},
+  {titre:'Deux couples (pH = ½(pK_A1+pK_A2)) · décharge RC (u_R) · RL : quatre tensions', enonce:'docs/2bac/pc/controles/s1c3-m7.pdf', correction:'docs/2bac/pc/controles/s1c3-m7-corr.pdf'},
+  {titre:'Aspirine (prédominance, dosage) · RC : ln(E−u_C) · RL : u_b', enonce:'docs/2bac/pc/controles/s1c3-m8.pdf', correction:'docs/2bac/pc/controles/s1c3-m8-corr.pdf'}
  ]
 };
 
@@ -311,6 +321,13 @@ const CONTENT = {
     application:[ {enonce:'docs/2bac/sm/equilibre/application-1.pdf', correction:'docs/2bac/sm/equilibre/application-1-correction.pdf'}, {enonce:'docs/2bac/sm/equilibre/application-2.pdf', correction:'docs/2bac/sm/equilibre/application-2-correction.pdf'} ],
     travail:[ {enonce:'docs/2bac/sm/equilibre/travail-1.pdf', correction:'docs/2bac/sm/equilibre/travail-1-correction.pdf'}, {enonce:'docs/2bac/sm/equilibre/travail-2.pdf', correction:'docs/2bac/sm/equilibre/travail-2-correction.pdf'} ],
     entrainement:[ {enonce:'docs/2bac/sm/equilibre/entrainement-1.pdf', correction:'docs/2bac/sm/equilibre/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/sm/equilibre/entrainement-2.pdf', correction:'docs/2bac/sm/equilibre/entrainement-2-correction.pdf'} ]
+  },
+  '2bac/pc/equilibre': {
+    cours:[ {enonce:'docs/2bac/pc/equilibre/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/pc/equilibre/cours-2.pdf', titre:'version activités'} ],
+    resume:[ {enonce:'docs/2bac/pc/equilibre/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/pc/equilibre/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/2bac/pc/equilibre/application-1.pdf', correction:'docs/2bac/pc/equilibre/application-1-correction.pdf'}, {enonce:'docs/2bac/pc/equilibre/application-2.pdf', correction:'docs/2bac/pc/equilibre/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/2bac/pc/equilibre/travail-1.pdf', correction:'docs/2bac/pc/equilibre/travail-1-correction.pdf'}, {enonce:'docs/2bac/pc/equilibre/travail-2.pdf', correction:'docs/2bac/pc/equilibre/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/2bac/pc/equilibre/entrainement-1.pdf', correction:'docs/2bac/pc/equilibre/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/pc/equilibre/entrainement-2.pdf', correction:'docs/2bac/pc/equilibre/entrainement-2-correction.pdf'} ]
   },
   '2bac/pc/acidobase': {
     cours:[ {enonce:'docs/2bac/pc/acidobase/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/pc/acidobase/cours-2.pdf', titre:'version activités'} ],

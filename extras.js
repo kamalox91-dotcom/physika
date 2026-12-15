@@ -2202,3 +2202,136 @@ AIDES['2bac/sm/equilibre'] = {
 SIMS['2bac/sm/radioactivite'] = 'dec';
 SIMS['2bac/sm/noyaux'] = 'nuc';
 SIMS['2bac/sm/equilibre'] = 'eqx';
+
+FLASH['2bac/pc/equilibre'] = [
+ {r:"Taux d'avancement final ?", v:"τ = {{x_f|x_{max}}} (entre 0 et 1) ; τ < 1 : transformation non totale, τ = 1 : totale."},
+ {r:"Qu'est-ce qu'un équilibre dynamique ?", v:"Les réactions directe et inverse se poursuivent à la même vitesse : la composition reste constante à l'échelle macroscopique."},
+ {r:"Quotient de réaction pour aA + bB ⇌ cC + dD ?", v:"Q_r = {{[C]^{c}·[D]^{d}|[A]^{a}·[B]^{b}}} ; ni solvant ni solide."},
+ {r:"Définition de la constante d'équilibre ?", v:"K = Q_{r,éq} : même valeur pour tout état d'équilibre à T donnée."},
+ {r:"De quoi dépend K ?", v:"Uniquement de l'équation de la réaction et de la température."},
+ {r:"Sens d'évolution spontanée ?", v:"Q_{r,i} < K : sens direct ; Q_{r,i} > K : sens inverse ; Q_{r,i} = K : équilibre."},
+ {r:"Réaction inverse et coefficients multipliés par n ?", v:"Inverse : {{1|K}} ; équation × n : K^{n}."},
+ {r:"Acide faible AH dans l'eau : K ?", v:"K = {{[A^{−}][H_3O^{+}]|[AH]}} = {{C·τ^{2}|1 − τ}} = {{10^{−2pH}|C − 10^{−pH}}}."},
+ {r:"Réactifs en proportions égales, A + B ⇌ C + D ?", v:"τ = {{√K|1 + √K}} (sans produits au départ)."},
+ {r:"Excès d'un réactif ?", v:"Augmente τ (par rapport au réactif limitant) sans changer K."},
+ {r:"Effet de la dilution sur un acide faible ?", v:"τ augmente quand C diminue : {{τ^{2}|1 − τ}} = {{K|C}} ; juste après dilution Q_{r,i} = {{K|n}} < K."},
+ {r:"Conductivité d'une solution ?", v:"σ = Σλ_i[X_i] avec [X_i] en mol·m^{−3} ; pour un acide faible σ = (λ_{H_3O^{+}} + λ_{A^{−}})[H_3O^{+}]."},
+ {r:"Mesure du pH et τ ?", v:"[H_3O^{+}] = 10^{−pH} ; τ = {{[H_3O^{+}]|C}} pour un monoacide faible."},
+ {r:"Réaction quasi totale ?", v:"K ≥ 10^{4} environ : τ proche de 1."},
+ {r:"Évolution de Q_r au cours du temps ?", v:"Q_r tend vers K en restant du même côté de K ; à l'équilibre Q_r = K."},
+ {r:"Effet d'un catalyseur ?", v:"Accélère la transformation, ne modifie ni K ni l'état d'équilibre."},
+ {r:"État final atteint dans les deux sens ?", v:"Un même équilibre peut être atteint à partir de compositions initiales différentes (réactifs seuls ou produits seuls)."},
+ {r:"Étapes pour calculer un état d'équilibre ?", v:"Tableau d'avancement ⟹ K = Q_{r,éq} ⟹ équation en x ⟹ racine < x_{max} ⟹ composition ⟹ vérifier Q_{r,éq} = K."}
+];
+
+ESSENTIEL['2bac/pc/equilibre'] = [
+ "τ = {{x_f|x_{max}}} ; Q_r = {{[C]^{c}[D]^{d}|[A]^{a}[B]^{b}}} (sans solvant ni solide) ; K = Q_{r,éq}.",
+ "K ne dépend que de l'équation et de T : inverse {{1|K}} ; × n : K^{n}.",
+ "Q_{r,i} < K : sens direct ; Q_{r,i} > K : sens inverse ; équilibre : Q_r = K.",
+ "Acide faible : K = {{C·τ^{2}|1 − τ}} = {{10^{−2pH}|C − 10^{−pH}}} ; dilution : τ augmente ; K inchangé.",
+ "A + B ⇌ C + D, proportions égales : τ = {{√K|1 + √K}} ; un excès d'un réactif augmente τ.",
+ "Mesures : [H_3O^{+}] = 10^{−pH} ; σ = Σλ_i[X_i] ; vérifier Q_{r,éq} = K."
+];
+
+METHODES['2bac/pc/equilibre'] = [
+ {id:'qr', titre:"Écrire Q_r et K, prévoir le sens d'évolution", quand:"On donne une équation et des concentrations initiales.",
+  etapes:["Écrire Q_r avec les espèces dissoutes (pas de solvant ni de solide).","Calculer Q_{r,i} avec les concentrations initiales.","Comparer à K : Q_{r,i} < K ⟹ sens direct, > K ⟹ sens inverse, = K ⟹ équilibre.","Les exposants sont les coefficients stœchiométriques."],
+  exemple:"Q_{r,i} = 4 < K = 40 ⟹ le système évolue dans le sens direct.",
+  piege:"Mettre l'eau ou un solide dans Q_r ; inverser produits et réactifs ; se tromper de sens.",
+  ex:"Application 1 : Ex 2, 6 · Application 2 : Ex 7 · Travail 1 : Ex 3, 5 · Travail 2 : Ex 5 · Entraînement 1 : Ex 4 · Entraînement 2 : Ex 8, 9"},
+ {id:'combi', titre:"Constante d'une équation inversée ou multipliée", quand:"On inverse une équation ou on multiplie ses coefficients.",
+  etapes:["Inverse : K' = {{1|K}} ; équation × n : K' = K^{n}.","Équation divisée par 2 : K' = √K.","Classer : K ≥ 10^{4} ⟹ quasi totale."],
+  exemple:"K = 50 pour H₂ + I₂ ⇌ 2 HI : pour {{1|2}}H₂ + {{1|2}}I₂ ⇌ HI, K' = √50 = 7,1.",
+  piege:"Oublier que × 2 donne K² ; garder K au lieu de {{1|K}} pour l'inverse.",
+  ex:"Application 1 : Ex 5 · Travail 1 : Ex 8 · Travail 2 : Ex 7, 8 · Entraînement 1 : Ex 7"},
+ {id:'xf', titre:"Calculer l'état d'équilibre", quand:"On connaît K et l'état initial, on cherche x_f, τ et la composition.",
+  etapes:["Tableau d'avancement (évolution dans le sens prévu).","K = Q_{r,éq} avec les expressions en x.","Résoudre ; garder la racine 0 < x_f < x_{max} (cas équimolaire : √K = {{x_f|c_0 − x_f}}).","Vérifier Q_{r,éq} = K."],
+  exemple:"A + B ⇌ C + D, K = 4, 0,10 mol·L^{−1} de A et de B : τ = {{2|3}} = 67 %.",
+  piege:"Garder la racine supérieure à x_{max} ; oublier un produit déjà présent ; oublier V.",
+  ex:"Application 1 : Ex 4, 7 · Application 2 : Ex 5, 6 · Travail 1 : Ex 3, 5, 6 · Travail 2 : Ex 2, 4, 5 · Entraînement 1 : Ex 5, 8, 9 · Entraînement 2 : Ex 2, 4, 6"},
+ {id:'acide', titre:"Acide ou base faible : τ, K, dilution", quand:"On donne un pH, une concentration, ou on dilue.",
+  etapes:["[H_3O^{+}] = 10^{−pH} ; [A^{−}] = [H_3O^{+}] ; [AH] = C − [H_3O^{+}] (pour une base : [HO^{−}] = 10^{pH−14}).","τ = {{[H_3O^{+}]|C}} ; K = {{C·τ^{2}|1 − τ}}.","K se lit aussi : {{10^{−2pH}|C − 10^{−pH}}}.","Dilution : C diminue, τ augmente, K inchangé."],
+  exemple:"C = 1,0×10^{−2}, pH = 3,4 ⟹ τ = 4,0 % ; K = 1,7×10^{−5}.",
+  piege:"Confondre [AH] et C ; oublier que K est le même après dilution.",
+  ex:"Application 1 : Ex 3 · Application 2 : Ex 2, 4 · Travail 1 : Ex 1, 2, 7 · Travail 2 : Ex 1, 3, 6 · Entraînement 1 : Ex 1, 6 · Entraînement 2 : Ex 5, 9"},
+ {id:'demo', titre:"Démontrer une expression de K ou de τ", quand:"L'énoncé demande : « démontrer que K = … » ou « montrer que τ = … ».",
+  etapes:["Écrire K = Q_{r,éq} avec les concentrations à l'équilibre.","Exprimer chaque concentration : Cτ, {{x_f|V}}, 10^{−pH}.","Remplacer [AH] = C(1 − τ) et simplifier.","Vérifier une valeur numérique."],
+  exemple:"[A^{−}] = [H_3O^{+}] = Cτ ⟹ K = {{C·τ^{2}|1 − τ}}.",
+  piege:"Oublier V entre quantités de matière et concentrations ; K n'a pas d'unité.",
+  ex:"Application 2 : Ex 1 · Travail 1 : Ex 1 · Entraînement 1 : Ex 1, 2, 7 · Entraînement 2 : Ex 1, 2, 9"},
+ {id:'conduc', titre:"Conductimétrie d'un acide ou d'une base faible", quand:"On donne σ et les conductivités molaires ioniques.",
+  etapes:["σ = Σλ_i[X_i] avec [X_i] en mol·m^{−3}.","Les ions présents : H₃O⁺ et A⁻ (de même concentration).","[H_3O^{+}] = {{σ|λ_{H_3O^{+}} + λ_{A^{−}}}}.","Puis τ, K et pH."],
+  exemple:"σ = 1,59×10^{−2} S·m^{−1}, Λ = 38,99 mS·m²·mol^{−1} ⟹ [H₃O⁺] = 0,41 mol·m^{−3}.",
+  piege:"Oublier de convertir mol·m^{−3} en mol·L^{−1} (÷ 1000) ou les mS en S.",
+  ex:"Application 2 : Ex 3 · Entraînement 1 : Ex 2 · Entraînement 2 : Ex 1"},
+ {id:'lin', titre:"Exploiter un graphe", quand:"On fournit x(t), Q_r(t), Q_r(x), τ(C), ou une droite linéarisée.",
+  etapes:["Repérer le palier : x_f, K = Q_{r,éq}.","Relation à droite : {{τ^{2}|1 − τ}} = K·{{1|C}} (droite par l'origine, pente K).","[H_3O^{+}]^{2} = K·(C − [H_3O^{+}]) : droite par l'origine, pente K.","Lire une valeur, puis vérifier par le calcul."],
+  exemple:"Pente de τ²/(1 − τ) = f(1/C) : 6,3×10^{−5} mol·L^{−1} ⟹ K = 6,3×10^{−5}.",
+  piege:"Confondre les axes ; oublier les unités de C ou les puissances de 10.",
+  ex:"Application 2 : Ex 5 · Travail 1 : Ex 3 · Travail 2 : Ex 3 · Entraînement 1 : Ex 3, 4 · Entraînement 2 : Ex 3, 4"}
+];
+
+AIDES['2bac/pc/equilibre'] = {
+ 'application-1': [
+  ["Vrai ou faux justifié", "Relation du cours pour chaque affirmation.", "K ne dépend que de T et de l'équation.", 'qr'],
+  ["Écrire des quotients de réaction", "Écrire Q_r avec les exposants = coefficients.", "Pas de solvant ni de solide.", 'qr'],
+  ["Acide benzoïque dans l'eau", "[H_3O^{+}] = 10^{−pH} ; τ = {{[H_3O^{+}]|C}}.", "K = {{[A^{−}][H_3O^{+}]|[AH]}}.", 'acide'],
+  ["Fer(III) et thiocyanate", "Concentrations à l'équilibre : c_0 − {{x_f|V}}.", "K = Q_{r,éq}.", 'xf'],
+  ["Constante et écriture de l'équation", "Inverse : {{1|K}} ; × n : K^{n}.", "Équation ÷ 2 : √K.", 'combi'],
+  ["Prévoir le sens d'évolution", "Calculer Q_{r,i} pour chaque mélange.", "Comparer à K.", 'qr'],
+  ["Exploiter x(t)", "Lire x_f sur le palier ; x_{max} par le réactif limitant.", "τ = {{x_f|x_{max}}} ; t_{1/2} : x = {{x_f|2}}.", 'xf']
+ ],
+ 'application-2': [
+  ["Questions flash", "Écris la relation correspondante.", "Équimolaire : τ = {{√K|1 + √K}}.", 'demo'],
+  ["Ammoniac en solution", "[HO^{−}] = 10^{pH − 14}.", "K = {{[HO^{−}]^{2}|C − [HO^{−}]}}.", 'acide'],
+  ["Conductivité de l'acide éthanoïque", "[H_3O^{+}] = {{σ|Λ}} avec σ en S·m^{−1}.", "Convertir mol·m^{−3} en mol·L^{−1}.", 'conduc'],
+  ["Effet de la dilution", "K ne change pas avec C.", "Compare τ avant et après.", 'acide'],
+  ["Courbe Q_r(x)", "Lire l'abscisse où Q_r = K.", "x_f puis τ.", 'lin'],
+  ["Influence d'un excès", "√K = {{x_f|c_0 − x_f}} pour proportions égales.", "Compare τ_1 et τ_2.", 'xf'],
+  ["Diiode et ions iodure", "Q_{r,i} pour chaque mélange.", "L'ajout de I⁻ fait baisser Q_r.", 'qr']
+ ],
+ 'travail-1': [
+  ["Acide propanoïque : démonstration", "[A^{−}] = Cτ ; [AH] = C(1 − τ).", "K = {{C·τ^{2}|1 − τ}} = {{10^{−2pH}|C − 10^{−pH}}}.", 'demo'],
+  ["Effet de la dilution sur τ et K", "Tableau : τ, puis K pour chaque C.", "Q_{r,i} = {{K|10}} après dilution × 10.", 'acide'],
+  ["Courbe Q_r(t)", "Q_r(0) = 0 ; palier = K.", "√(Q_r) = {{x|a − x}} pour proportions égales.", 'lin'],
+  ["Transformation quasi totale", "K ≫ 10^{4}.", "[Cu^{2+}] = {{[Zn^{2+}]|K}}.", 'qr'],
+  ["Ajout d'un réactif à l'équilibre", "Q_r juste après l'ajout.", "Nouvelle équation en x'.", 'xf'],
+  ["Dissociation de N₂O₄", "K = {{4x_f^{2}|V(n_0 − x_f)}}.", "Volume doublé : Q_{r,i} = {{K|2}}.", 'xf'],
+  ["Comparer deux acides", "τ et K à même concentration.", "Équimolaire K' = 13 : τ = {{√K'|1 + √K'}}.", 'acide'],
+  ["Vrai ou faux justifié", "Relation puis conclusion.", "Équilibre dynamique : v₁ = v₂.", 'combi']
+ ],
+ 'travail-2': [
+  ["Solutions d'ammoniac", "[HO^{−}] = 10^{pH − 14} ; τ = {{[HO^{−}]|C}}.", "K constante pour les 3 solutions.", 'acide'],
+  ["Réactifs en proportions non égales", "Équation du second degré à résoudre.", "Racine < x_{max}.", 'xf'],
+  ["Courbe τ(C)", "τ augmente quand C diminue.", "K = {{C·τ^{2}|1 − τ}} ; C = {{K(1 − τ)|τ^{2}}}.", 'acide'],
+  ["Mélange de deux solutions", "Dilution au mélange : V = V_1 + V_2.", "K = {{x_f·V|(n_0 − x_f)^{2}}}.", 'xf'],
+  ["Équilibre atteint dans les deux sens", "Q_{r,i} → sens inverse si très grand.", "Même état d'équilibre.", 'qr'],
+  ["Acide lactique", "n_0 = {{m|M}} ; C = {{n_0|V}}.", "Dilution × 2 : Q_{r,i} = {{K|2}}.", 'acide'],
+  ["Lire une constante d'équilibre", "τ = {{√K|1 + √K}}.", "K ≥ 10^{4} : quasi totale.", 'combi'],
+  ["Questions à choix multiples", "Relation correspondante.", "K inchangé par la dilution.", 'combi']
+ ],
+ 'entrainement-1': [
+  ["Démonstrations sur un acide faible", "K = {{C·τ^{2}|1 − τ}} ⟹ Cτ² + Kτ − K = 0.", "τ ≪ 1 : τ ≈ √({{K|C}}).", 'demo'],
+  ["Conductimétrie et constante d'équilibre", "[H_3O^{+}] = {{σ|Λ}}.", "K = {{σ^{2}|Λ(ΛC − σ)}}.", 'demo'],
+  ["Linéarisation τ²/(1 − τ) = f(1/C)", "y = K·{{1|C}}.", "Pente = K.", 'lin'],
+  ["Un même équilibre atteint de deux façons", "Q_{r,i} dans chaque expérience.", "Même composition finale.", 'lin'],
+  ["Une isomérisation", "K = {{n(β)|n(α)}} : V disparaît.", "x_f = {{K|1 + K}}n_0.", 'xf'],
+  ["Dilution d'une solution d'acide éthanoïque", "Q_{r,i} = {{K|n}}.", "Résoudre Cτ² + Kτ − K = 0.", 'acide'],
+  ["Quand une transformation est-elle quasi totale ?", "τ = {{√K|1 + √K}}.", "τ = 0,99 ⟹ √K = 99.", 'demo'],
+  ["Dimérisation de NO₂", "K = {{x_f|(n_0 − 2x_f)^{2}}}.", "Racine ≤ {{n_0|2}}.", 'xf'],
+  ["Réaction acide-base quasi totale", "√K = {{x_f|c_0 − x_f}}.", "c_0 − x_f = {{c_0|1 + √K}}.", 'xf']
+ ],
+ 'entrainement-2': [
+  ["Conductimétrie d'une solution d'ammoniac", "σ = (λ_{NH_4^{+}} + λ_{HO^{−}})[HO^{−}].", "pH = 14 + log[HO^{−}].", 'demo'],
+  ["Cas général : proportions quelconques", "(K − 1)x² − K(a + b)x + Kab = 0.", "Choisir la racine < a.", 'demo'],
+  ["Linéarisation [H₃O⁺]² = f(C − [H₃O⁺])", "Droite par l'origine, pente K.", "Calculer X et Y pour chaque solution.", 'lin'],
+  ["Influence d'un excès sur τ", "K = {{τ^{2}|(1 − τ)(r − τ)}}.", "r = τ + {{τ^{2}|K(1 − τ)}}.", 'lin'],
+  ["Deux acides de même pH", "C_2 = [H_3O^{+}] + {{[H_3O^{+}]^{2}|K}}.", "Dilution : le pH d'un acide faible varie moins.", 'acide'],
+  ["Formation de l'ion triiodure", "Équation en x de degré 2.", "Racine < a.", 'xf'],
+  ["Affirmations à justifier", "Q_{r,i} = K : équilibre.", "K ne dépend pas de C ; τ si.", 'qr'],
+  ["Quatre situations, un seul critère", "Q_r avec [Fe^{3+}] au numérateur.", "L'argent solide n'intervient pas.", 'qr'],
+  ["Dilution et équilibre : démonstration", "Concentrations ÷ n.", "Q_{r,i} = {{K|n}} < K.", 'acide']
+ ]
+};
+SIMS['2bac/pc/equilibre'] = 'eqx';
+

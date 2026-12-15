@@ -330,6 +330,28 @@ const QCM = {
  {q:"Un noyau {{A|Z}}X a une énergie de liaison par nucléon plus petite que celle de ses produits de fission. L'énergie de la réaction est :", c:["libérée","absorbée","nulle"], r:0, e:"Les produits sont plus liés : la masse totale diminue, l'énergie est libérée."},
  {q:"L'énergie libérée par 1 kg de {{235|92}}U fissionné est de l'ordre de :", c:["10^{14} J","10^{6} J","10^{20} J"], r:0, e:"≈ 7,6×10^{13} J (environ 2,5 millions de kg de charbon)."}
 ],
+'2bac/pc/equilibre': [
+ {q:"Le taux d'avancement final d'une transformation non totale vérifie :", c:["τ = 1","0 < τ < 1","τ > 1"], r:1, e:"τ = {{x_f|x_{max}}} avec x_f < x_{max}."},
+ {q:"À l'équilibre chimique :", c:["les réactions s'arrêtent","les deux réactions se poursuivent à la même vitesse","tous les réactifs ont disparu"], r:1, e:"L'équilibre est dynamique."},
+ {q:"Pour 2A + B ⇌ C, le quotient de réaction est :", c:["{{[C]|[A]^{2}[B]}}","{{[C]|2[A][B]}}","{{[A]^{2}[B]|[C]}}"], r:0, e:"Les coefficients sont les exposants ; produits au numérateur."},
+ {q:"Dans Q_r, l'eau solvant et un solide :", c:["apparaissent avec leur concentration","n'apparaissent pas","apparaissent avec le coefficient 1"], r:1, e:"Leur activité est prise égale à 1."},
+ {q:"La constante d'équilibre K dépend :", c:["des concentrations initiales","de l'équation et de la température","du catalyseur"], r:1, e:"K = Q_{r,éq} ne dépend que de l'équation et de T."},
+ {q:"Si Q_{r,i} > K, le système évolue :", c:["dans le sens direct","dans le sens inverse","il est à l'équilibre"], r:1, e:"Q_r doit diminuer pour atteindre K."},
+ {q:"Si Q_{r,i} < K, le système évolue :", c:["dans le sens direct","dans le sens inverse","il est à l'équilibre"], r:0, e:"Q_r doit augmenter jusqu'à K."},
+ {q:"Si la constante de la réaction est K, celle de la réaction inverse est :", c:["−K","{{1|K}}","K^{2}"], r:1, e:"Q_r' = {{1|Q_r}}."},
+ {q:"Si l'on multiplie les coefficients d'une équation par 2, la constante devient :", c:["2K","K^{2}","{{K|2}}"], r:1, e:"Les exposants sont doublés."},
+ {q:"Pour un acide faible AH de concentration C, K = :", c:["{{C·τ^{2}|1 − τ}}","C·τ","{{τ|C}}"], r:0, e:"[A⁻] = [H₃O⁺] = Cτ ; [AH] = C(1 − τ)."},
+ {q:"Pour A + B ⇌ C + D en proportions égales sans produits au départ, τ = :", c:["{{√K|1 + √K}}","{{K|1 + K}}","{{1|1 + K}}"], r:0, e:"K = {{τ^{2}|(1 − τ)^{2}}} ⟹ {{τ|1 − τ}} = √K."},
+ {q:"Vrai ou faux : un catalyseur modifie la constante d'équilibre.", vf:true, c:["Vrai","Faux","Seulement pour une réaction totale"], r:1, e:"Il accélère la transformation, sans changer K ni l'état d'équilibre."},
+ {q:"Quand on dilue une solution d'acide faible, τ :", c:["augmente","diminue","ne change pas"], r:0, e:"{{τ^{2}|1 − τ}} = {{K|C}} augmente quand C diminue."},
+ {q:"Pour une solution d'acide faible (concentration C) de pH mesuré, τ vaut :", c:["{{10^{−pH}|C}}","{{C|10^{−pH}}}","10^{−pH}·C"], r:0, e:"[H₃O⁺] = 10^{−pH} = C·τ."},
+ {q:"Un excès d'un réactif, pour la même quantité du réactif limitant, :", c:["augmente τ","diminue K","ne change rien à τ"], r:0, e:"Le système évolue davantage vers les produits ; K est inchangé."},
+ {q:"Une réaction est considérée comme quasi totale si :", c:["K < 10^{−4}","K ≈ 1","K ≥ 10^{4}"], r:2, e:"Alors τ est très proche de 1."},
+ {q:"La conductivité d'une solution ionique est :", c:["σ = Σλ_i[X_i]","σ = Σ{{λ_i|[X_i]}}","σ = Πλ_i[X_i]"], r:0, e:"Somme sur les ions de λ_i[X_i], avec [X_i] en mol·m^{−3}."},
+ {q:"Vrai ou faux : à l'équilibre, Q_{r,éq} = K quel que soit l'état initial.", vf:true, c:["Vrai","Faux","Seulement si τ = 1"], r:0, e:"C'est la définition de K."},
+ {q:"Pour un acide faible (concentration C, pH mesuré), K s'écrit :", c:["{{10^{−2pH}|C − 10^{−pH}}}","{{10^{−pH}|C}}","{{C|10^{−2pH}}}"], r:0, e:"[A⁻] = [H₃O⁺] = 10^{−pH} ; [AH] = C − 10^{−pH}."},
+ {q:"Dilution d'une solution à l'équilibre de AH + H₂O ⇌ A⁻ + H₃O⁺ (volume × n) : juste après, Q_r vaut :", c:["K·n","{{K|n}}","K"], r:1, e:"Trois concentrations divisées par n : Q_{r,i} = {{K|n}} < K."}
+],
 '2bac/sm/equilibre': [
  {q:"Le taux d'avancement final d'une transformation non totale vérifie :", c:["τ = 1","0 < τ < 1","τ > 1"], r:1, e:"τ = {{x_f|x_{max}}} avec x_f < x_{max}."},
  {q:"À l'équilibre chimique :", c:["les réactions s'arrêtent","les deux réactions se poursuivent à la même vitesse","tous les réactifs ont disparu"], r:1, e:"L'équilibre est dynamique."},
