@@ -266,6 +266,13 @@ const CONTENT = {
     travail:[ {enonce:'docs/1bac/sm/conductimetrie/travail-1.pdf', correction:'docs/1bac/sm/conductimetrie/travail-1-correction.pdf'}, {enonce:'docs/1bac/sm/conductimetrie/travail-2.pdf', correction:'docs/1bac/sm/conductimetrie/travail-2-correction.pdf'} ],
     entrainement:[ {enonce:'docs/1bac/sm/conductimetrie/entrainement-1.pdf', correction:'docs/1bac/sm/conductimetrie/entrainement-1-correction.pdf'}, {enonce:'docs/1bac/sm/conductimetrie/entrainement-2.pdf', correction:'docs/1bac/sm/conductimetrie/entrainement-2-correction.pdf'} ]
   },
+  '1bac/sm/ec': {
+    cours:[ {enonce:'docs/1bac/sm/ec/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/1bac/sm/ec/cours-2.pdf', titre:'version cahier'} ],
+    resume:[ {enonce:'docs/1bac/sm/ec/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/1bac/sm/ec/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/1bac/sm/ec/application-1.pdf', correction:'docs/1bac/sm/ec/application-1-correction.pdf'}, {enonce:'docs/1bac/sm/ec/application-2.pdf', correction:'docs/1bac/sm/ec/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/1bac/sm/ec/travail-1.pdf', correction:'docs/1bac/sm/ec/travail-1-correction.pdf'}, {enonce:'docs/1bac/sm/ec/travail-2.pdf', correction:'docs/1bac/sm/ec/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/1bac/sm/ec/entrainement-1.pdf', correction:'docs/1bac/sm/ec/entrainement-1-correction.pdf'}, {enonce:'docs/1bac/sm/ec/entrainement-2.pdf', correction:'docs/1bac/sm/ec/entrainement-2-correction.pdf'} ]
+  },
   '1bac/sm/epp': {
     cours:[ {enonce:'docs/1bac/sm/epp/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/1bac/sm/epp/cours-2.pdf', titre:'version cahier'} ],
     resume:[ {enonce:'docs/1bac/sm/epp/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/1bac/sm/epp/resume-2.pdf', titre:'imprimé'} ],

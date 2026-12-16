@@ -2347,3 +2347,132 @@ AIDES['2bac/pc/equilibre'] = {
 };
 SIMS['2bac/pc/equilibre'] = 'eqx';
 
+
+
+/* ===== 1ère Bac SM – Physique – Travail et énergie cinétique ===== */
+FLASH['1bac/sm/ec'] = [
+ {r:"Énergie cinétique d'un solide en translation ?", v:"E_c = {{1|2}}·m·v² (J) ; E_c ≥ 0 ; elle dépend du référentiel."},
+ {r:"Énergie cinétique d'un solide en rotation autour d'un axe fixe ?", v:"E_c = {{1|2}}·J_Δ·ω² avec J_Δ = Σ m_i·r_i² (kg·m²)."},
+ {r:"Pourquoi E_c = {{1|2}}·J_Δ·ω² ?", v:"Chaque point a v_i = ω·r_i, donc E_c = Σ {{1|2}}m_i·ω²·r_i² = {{1|2}}(Σ m_i r_i²)ω²."},
+ {r:"Moments d'inertie usuels (axe de symétrie) ?", v:"Cylindre/disque plein {{1|2}}MR² ; anneau MR² ; sphère pleine {{2|5}}MR² ; masse ponctuelle m·r²."},
+ {r:"Convertir 3 000 tr·min⁻¹ en rad·s⁻¹ ?", v:"ω = 2π·3 000/60 = 314 rad·s⁻¹."},
+ {r:"Travail d'une force constante ?", v:"W = F·AB·cos α : moteur (α < 90°), résistant (α > 90°), nul (α = 90°)."},
+ {r:"Travail du poids ?", v:"W = m·g·(z_A − z_B) : ne dépend que de la dénivellation, pas du chemin."},
+ {r:"Travail du poids sur un plan incliné de longueur AB ?", v:"± m·g·AB·sin α : + à la descente, − à la montée."},
+ {r:"Travail d'un frottement constant ?", v:"W = −f·ℓ où ℓ est la longueur du chemin parcouru : toujours résistant."},
+ {r:"Travail de la réaction normale d'un support ?", v:"Nul (perpendiculaire au déplacement)."},
+ {r:"Travail d'un couple de moment constant ?", v:"W = ℳ·Δθ (Δθ en rad) ; pour une force tangentielle à la distance R : ℳ = F·R."},
+ {r:"Puissance moyenne, instantanée en translation et en rotation ?", v:"P_m = {{W|Δt}} ; P = F·v ; P = ℳ·ω (watt)."},
+ {r:"Rendement ?", v:"η = {{P_utile|P_absorbée}} ≤ 1."},
+ {r:"Énoncé du théorème de l'énergie cinétique ?", v:"ΔE_c = E_c(B) − E_c(A) = ΣW_{A→B}(forces extérieures) ; translation et rotation."},
+ {r:"Que dit le signe de ΣW ?", v:"ΣW > 0 : le solide accélère ; ΣW < 0 : il ralentit ; ΣW = 0 : sa vitesse ne change pas."},
+ {r:"Distance d'arrêt sur route horizontale ?", v:"d = {{m·v²|2f}} : proportionnelle à v² (v×2 ⟹ d×4)."},
+ {r:"Distance d'arrêt à la montée d'un plan rugueux ?", v:"d = {{v_0²|2(g·sin α + f/m)}}."},
+ {r:"Vitesse en bas d'un quart de cercle lisse de rayon R ?", v:"v = √(2·g·R), indépendante de la masse."},
+ {r:"Vitesse sur un arc de cercle à l'angle θ (départ θ_0) ?", v:"v = √(2·g·R·(cos θ − cos θ_0))."},
+ {r:"Que vaut la vitesse à l'arrivée d'un vol ?", v:"v_D = √(v_C² + 2g(z_C − z_D)) : seul le poids travaille, la forme de la trajectoire n'intervient pas."},
+ {r:"Masse et poulie : vitesse après une chute h ?", v:"v = √({{2·m·g·h|m + J_Δ/r²}}) ; cylindre plein : m + M/2 ; fil sans glissement v = ω·r."},
+ {r:"Volant freiné par un couple constant ?", v:"Δθ = J_Δ·ω_0² / (2·|ℳ_f|) ∝ ω_0²."},
+ {r:"Démarrage à puissance constante ?", v:"P·Δt = {{1|2}}J_Δ·ω² ; le moment ℳ = P/ω n'est pas constant."},
+ {r:"Treuil : relation entre longueur de câble et angle ?", v:"d = r·Δθ ; W(moteur) = ℳ·d/r."},
+ {r:"Parcours A→B→C→D : comment procéder ?", v:"TEC portion par portion, ou de A à D en additionnant tous les travaux ; vol : poids seul."}
+];
+ESSENTIEL['1bac/sm/ec'] = [
+ "E_c = {{1|2}}·m·v² (translation) ; E_c = {{1|2}}·J_Δ·ω² avec J_Δ = Σ m_i·r_i² (rotation) ; on additionne pour plusieurs solides.",
+ "W(F) = F·AB·cos α ; W(P) = m·g·(z_A − z_B) ; W(R_N) = 0 ; W(f) = −f·ℓ ; couple : W = ℳ·Δθ.",
+ "P = {{W|Δt}} = F·v = ℳ·ω ; rendement η = {{P_u|P_a}}.",
+ "TEC : ΔE_c = ΣW(F_ext) entre A et B : on relie directement deux états sans connaître le détail du mouvement.",
+ "Parcours : TEC portion par portion ou en une équation ; en vol seul le poids travaille (v indépendante de la trajectoire).",
+ "Systèmes couplés : v = ω·r ; E_c totale = Σ {{1|2}}m_i v_i² + Σ {{1|2}}J_k ω_k² ; les travaux de la tension d'un fil s'annulent."
+];
+METHODES['1bac/sm/ec'] = [
+ {id:'ecin', titre:"Calculer une énergie cinétique", quand:"Un solide se translate, tourne, ou fait les deux.",
+  etapes:["Convertir : v en m·s^{−1} (÷3,6), N en rad·s^{−1} (ω = 2πN/60).", "Translation : {{1|2}}·m·v².", "Rotation : {{1|2}}·J_Δ·ω² (J_Δ donné ou Σ m·r²).", "Plusieurs solides : additionner ; relier v et ω (v = ω·r)."],
+  exemple:"J_Δ = 0,56 kg·m² et ω = 13,7 rad·s^{−1} : E_c = {{1|2}}×0,56×13,7² = 52,6 J.",
+  piege:"Garder des km·h^{−1} ou des tr·min^{−1} dans la formule.", ex:"Application 1 : Ex 2 · Entraînement 1 : Ex 2, 8"},
+ {id:'wforces', titre:"Calculer le travail des forces", quand:"On demande ΣW ou le travail d'une force précise.",
+  etapes:["Schéma et bilan des forces.", "Poids : m·g·(z_A − z_B) ; R_N : 0 ; frottement : −f·ℓ.", "Force oblique : F·AB·cos α ; couple : ℳ·Δθ.", "Garder le signe de chaque travail et additionner."],
+  exemple:"Caisse tirée sur 12 m (T = 140 N à 35°, f = 45 N) : W(T) = 1 376 J, W(f) = −540 J, ΣW = 836 J.",
+  piege:"Mettre un signe + à un frottement ; utiliser la longueur du chemin pour le poids.", ex:"Application 1 : Ex 3, 4 · Travail 1 : Ex 9 · Travail 2 : Ex 9"},
+ {id:'tec', titre:"Appliquer le théorème de l'énergie cinétique à un parcours", quand:"Vitesse, distance ou force à trouver entre deux positions.",
+  etapes:["Choisir les états A et B (souvent départ et arrêt) et le système.", "Écrire chaque travail en littéral avec son signe.", "{{1|2}}·m·v_B² − {{1|2}}·m·v_A² = ΣW.", "Isoler l'inconnue en littéral, puis application numérique."],
+  exemple:"Montée lisse : 0 − {{1|2}}m·v_0² = −m·g·d·sin α, donc d = {{v_0²|2g·sin α}} (la masse se simplifie).",
+  piege:"Oublier un tronçon rugueux ou compter le travail de la réaction normale.", ex:"Application 1 : Ex 4, 5, 7 · Travail 1 : Ex 1, 5 · Entraînement 1 : Ex 1, 9"},
+ {id:'vol', titre:"Traiter une phase de vol", quand:"Le solide quitte la piste et retombe plus bas ou plus haut.",
+  etapes:["Montrer que seul le poids travaille en vol.", "W = m·g·(z_C − z_D) (altitude de départ moins altitude d'arrivée).", "{{1|2}}·m·v_D² = {{1|2}}·m·v_C² + m·g·(z_C − z_D).", "Conclure : v_D ne dépend pas de l'angle de départ."],
+  exemple:"v_C = 7,7 m·s^{−1}, descente de 1,5 m : v_D = √(60 + 30) = 9,5 m·s^{−1}.",
+  piege:"Chercher la durée ou la portée : hors programme ici ; on ne demande que la vitesse.", ex:"Travail 1 : Ex 1 · Travail 2 : Ex 3 · Entraînement 1 : Ex 9"},
+ {id:'couplage', titre:"Système avec poulie, tambour ou courroie", quand:"Une masse entraîne (ou est entraînée par) un solide en rotation.",
+  etapes:["Fil sans glissement : v = ω·r (courroie : ω₁r₁ = ω₂r₂).", "E_c totale = {{1|2}}Σm v² + {{1|2}}ΣJ ω² = {{1|2}}(m + J/r²)v².", "TEC sur le système : tensions non comptées.", "Isoler v ou le couple."],
+  exemple:"m = 0,50 kg, poulie M = 1,0 kg, h = 0,80 m : {{1|2}}(m + M/2)v² = m·g·h donne v = 2,8 m·s^{−1}.",
+  piege:"Oublier l'énergie de la poulie ou écrire ω = v·r.", ex:"Application 2 : Ex 4 · Travail 1 : Ex 4, 6 · Entraînement 1 : Ex 4, 8 · Entraînement 2 : Ex 2"},
+ {id:'graphes', titre:"Exploiter un graphe d'énergie ou de vitesse", quand:"Graphes E_c(x), v²(d), ω²(θ), E_c(v²), F(x).",
+  etapes:["Écrire la relation théorique (TEC) entre les deux grandeurs.", "Identifier la forme : droite, origine, pente.", "Pente de E_c(x) = résultante des forces ; pente de v²(d) = 2·ΣF/m.", "Lire pente et ordonnée, en déduire les inconnues."],
+  exemple:"Montée : pente −8 ; descente : pente +2 (m·s^{−2}) : g·sin α = 2,5 donc sin α = 0,25, et f/m = 1,5.",
+  piege:"Confondre pente de E_c(x) (en N) et pente de v²(d) (en m·s^{−2}).", ex:"Application 2 : Ex 2 · Travail 1 : Ex 2, 3 · Travail 2 : Ex 1 · Entraînement 2 : Ex 3, 7"}
+];
+AIDES['1bac/sm/ec'] = {
+ 'application-1': [
+  ["Vrai ou faux justifié", "Rappelle E_c = {{1|2}}mv², W(P) = mg(z_A − z_B), v = ωr, W = ℳΔθ.", "(a) ½m₁v₁² = ½m₂v₂² ; (c) distingue chaque force et leur somme ; (e) v = ωr varie avec r.", 'tec'],
+  ["Énergies cinétiques", "v en m·s⁻¹ (÷3,6) ; ω = 2πN/60.", "E_c = ½mv² et ½J_Δω² ; pour (c) : v = √(2E_c/m).", 'ecin'],
+  ["Bilan des travaux", "W(T) = T·d·cos α ; W(f) = −f·d ; P et R_N : 0.", "Plan lisse : seul le poids travaille ; v = √(2W/m).", 'wforces'],
+  ["Chariot poussé", "Départ du repos : ½mv_B² = (F cos α − f)·AB.", "Sur BC : ΣW = 0 donc v constante ; angle limite : F cos α₀ = f.", 'tec'],
+  ["Montée sur un plan rugueux", "0 − ½mv₀² = −(mg sin α + f)·d.", "Il redescend si mg sin α > f ; aller-retour : poids 0, frottement −2fd.", 'tec'],
+  ["Arrêt d'un volant", "ω = 2πN/60 ; E_c = ½J_Δω².", "0 − E_c = ℳ_f·Δθ donc Δθ = E_c/|ℳ_f| ; tours = Δθ/2π.", 'tec'],
+  ["Quart de cercle puis plat", "AB : poids de A à B descend de R, R_N : 0.", "BC : 0 − ½mv_B² = −f·BC ; avec frottement sur AB : W(f) = ΔE_c − mgR.", 'tec']
+ ],
+ 'application-2': [
+  ["Une seule bonne réponse", "Écris la formule puis applique le facteur (m×2, v×3).", "Poids : seule la dénivellation compte ; v = √(2gh) ; E_c = ½Jω² ∝ ω².", 'ecin'],
+  ["Graphe E_c(v²)", "E_c = ½m·v² : droite passant par l'origine.", "Pente = m/2 ; ΔE_c = pente × Δ(v²) = ΣW.", 'graphes'],
+  ["Luge : pente puis plat", "A→C : départ et arrivée au repos ; mg·L·sin α − f(L + BC) = 0.", "Si f = kmg, m se simplifie : BC = L(sin α/k − 1).", 'tec'],
+  ["Masse et poulie", "E_c = ½(m + M/2)v² (fil sans glissement).", "W(P) = mgh ; comparer avec √(2gh) ; énergies : translation et rotation.", 'couplage'],
+  ["Puissance d'une grue", "Vitesse constante : P_u = m·g·v.", "η = P_u/P_a ; E = P·Δt ; ω = v/r ; ℳ = P/ω.", 'wforces'],
+  ["Perceuse", "P = ℳ·ω avec ω = 2πN/60.", "W = ℳ·Δθ ; ½Jω² = ℳ·Δθ pour le démarrage.", 'wforces'],
+  ["Distance d'arrêt", "0 − ½mv² = −f·d donc d = mv²/(2f).", "Montée : f devient f + mg sin α ; rapport = f/(f + mg sin α).", 'tec']
+ ],
+ 'travail-1': [
+  ["Parcours plat, rampe, vol", "AB : ½mv_B² = (F − f)AB ; BC : poids résistant ; vol : poids seul.", "v_D = √(v_C² + 2gh) = v_B ; sans F : ½mv_A² = f·AB + mgh.", 'vol'],
+  ["Volant freiné : graphe ω²(θ)", "TEC : ½Jω² − ½Jω₀² = −|ℳ_f|θ.", "Pente = −2|ℳ_f|/J ; θ_a ∝ ω₀² et ∝ J.", 'graphes'],
+  ["Pente d'un graphe E_c(x)", "ΔE_c = ΣF_x·Δx : la pente est la résultante des forces.", "CD : −f ; AB : F − f ; BC : −(mg sin α + f).", 'graphes'],
+  ["Treuil et charge sur une pente", "Câble sans glissement : d = r·Δθ.", "E_c = ½(m + J/r²)v² ; ℳ_min = (mg sin α + f)·r.", 'couplage'],
+  ["Arc de cercle puis plat", "h = R(1 − cos θ₀) ; v_B = √(2gh).", "En M : W(P) = mgR(cos θ − cos θ₀) ; BC = mgh/f.", 'tec'],
+  ["Deux masses et poulie massive", "E_c = ½(m₁ + m₂ + M/2)v².", "W = m₂gd − m₁gd sin α − fd ; condition : m₂ > m₁ sin α.", 'couplage'],
+  ["Voiture sur une rampe", "v constante : F = mg sin α + f ; P = F·v.", "Point mort : 0 − ½mv² = −F·d ; v_lim = P_max/F.", 'wforces'],
+  ["Bras tournant puis vol", "W = ℳ·Δθ ; le poids est ⟂ au déplacement : 0.", "J = J₀ + mℓ² ; v = ωℓ ; en vol : v_sol = √(v² + 2gH).", 'couplage'],
+  ["Questions courtes à justifier", "Tension ⟂ vitesse : travail nul ; Ec égale ⟹ d = E/f.", "Anneau/disque : J ×2 ; 2ᵉ phase : (100² − 50²)/50² = 3.", 'tec']
+ ],
+ 'travail-2': [
+  ["Montée puis descente : graphes v²(d)", "Montée : v² = v₀² − 2(g sin α + f/m)d ; descente : v² = 2(g sin α − f/m)d.", "Somme et différence des pentes donnent g sin α et f/m.", 'graphes'],
+  ["Meule freinée", "ℳ_f = −f·R ; J = ½MR² ; E_c = ½Jω².", "Δθ = E_c/(f·R) ; s = R·Δθ ; W = −f·s.", 'tec'],
+  ["Saut à ski", "AB : ½mv_B² = mgL sin α − fL ; BC : −f·BC ; CD : −(mg sin β + f)·CD.", "Vol : v_E = √(v_D² + 2gH) ; L_min par le TEC de A à D.", 'vol'],
+  ["Rouler ou glisser ?", "Roulement sans glissement : le frottement statique ne travaille pas.", "E_c = ¾Mv² (cylindre) ; sphère : 7/10 Mv².", 'couplage'],
+  ["Rotor à puissance constante", "P·Δt = ½Jω² ; ℳ = P/ω.", "Au bout de t : ω = √(2Pt/J).", 'wforces'],
+  ["Ascenseur à contrepoids", "Vitesse constante : P = (m_c − m_w)g·v.", "Démarrage : W_m = E_c + (m_c − m_w)g·d ; ℳ_moy = W_m/(d/r).", 'couplage'],
+  ["Piste en V", "TEC entre deux arrêts : mg(h − h₁) = f(h/sin α₁ + h₁/sin α₂).", "Arrêt final en bas : mgh = f·s.", 'tec'],
+  ["Masse tombante et volant", "h = r·Δθ₁ ; TEC avec −|ℳ_f|Δθ₁.", "Ensuite le volant seul : E_c = |ℳ_f|·Δθ₂.", 'couplage'],
+  ["Rampes de chargement", "v constante : F = mg sin α + f ; W = F·L avec L = h/sin α.", "W = mgh + f·h/sin α ; sans f, W = mgh (on gagne en force, pas en travail).", 'wforces']
+ ],
+ 'entrainement-1': [
+  ["Rampe de skate", "AB : v_B = √(2gz_A) ; BC : −f·BC ; CD : le poids monte de R₂.", "h = z_A − R₂ − f·BC/(mg) ; v_D = 0 pour BC = mg(z_A − R₂)/f.", 'tec'],
+  ["Tige tournante chargée", "J = m₁r₁² + m₂r₂² ; W = ℳ·Δθ.", "ω = √(2W/J) ; v_i = ω·r_i ; frein : |ℳ_f| = E_c/Δθ.", 'ecin'],
+  ["Camion en descente", "Vitesse constante : F_b = mg sin α − f.", "Sans frein : v² = v₀² + 2(mg sin α − f)d/m ; rampe : d = ½mv²/(…).", 'tec'],
+  ["Chariot, poulie et masse", "E_c = ½(m₁ + m₂ + J/r²)v².", "Bilan : m₂gh = E_c,1 + E_c,2 + E_c,p + f·h ; ensuite −f·d'.", 'couplage'],
+  ["Deux toboggans", "ℓ = h/sin α ; W(f) = −f·h/sin α.", "v = √(2gh − 2fh/(m sin α)) ; α_min : sin α = f/(mg).", 'tec'],
+  ["Téléski", "F = mg sin α + f ; P = F·v.", "P_tot = 40·P ; P_e = P_tot/η ; après la perche : d = ½mv²/F.", 'wforces'],
+  ["Exploitation de mesures", "v² = v₀² − 2g sin α·x.", "Pente −2(g sin α + f/m) sur plan rugueux : en déduire f.", 'graphes'],
+  ["Roue de Maxwell", "v = ω·r ; E_c = ½(m + J/r²)v².", "mgh = ½(m + J/r²)v² ; fraction rotation = (J/r²)/(m + J/r²).", 'couplage'],
+  ["Kart : accélération, rampe et saut", "AB : ½mv_B² = (F − f)AB ; BC : −(mg h + f·BC).", "Vol : v_D² = v_C² + 2g(z_C − z_D).", 'vol']
+ ],
+ 'entrainement-2': [
+  ["Looping dans un tube", "v = √(2g(z_A − z)) ; tube : v_T > 0 suffit.", "Plat : d = mg z_A/f.", 'tec'],
+  ["Deux poulies et une courroie", "ω₁r₁ = ω₂r₂ ; J_éq = J₁ + J₂(r₁/r₂)².", "Avec charge : ½J_éq ω₁² = ℳθ₁ − |ℳ₂|θ₁r₁/r₂.", 'couplage'],
+  ["Force motrice par paliers", "W = F × longueur du palier (aires).", "TEC à chaque fin de palier ; v max quand F − f change de signe.", 'graphes'],
+  ["Bille dans le sable", "v = √(2gh) ; de l'arrêt : mg(h + d) = F·d.", "d' = m'gh/(F − m'g).", 'tec'],
+  ["Une moto, deux roues", "E_c = ½(m + 2J_w/R²)v².", "Freinage : d = E_c/f_b ; côte : d = E_c/(mg sin α + f).", 'couplage'],
+  ["Freinage à disque", "Roue sans glisser : Δθ = d/R ; ℳ_b = E_c/Δθ.", "ℳ_b = F_p·r_d ; P = ℳ_b·ω.", 'wforces'],
+  ["Chute dans l'huile", "E_c = (mg − f)h : droite.", "Pente = mg − f ; h = ½mv²/(mg − f).", 'graphes'],
+  ["Problème inverse : frottements", "Chaque portion : ΔE_c = ΣW donne f.", "AB : f₁ = mg sin α − mv_B²/(2L₁) ; Q = f·L.", 'tec'],
+  ["Turbine hydraulique", "W = ρQΔt·g·h donc P = ρQgh.", "P_u = η·P ; ℳ = P_u/ω ; Δt = E_c/P_u.", 'wforces']
+ ]
+};
+SIMS['1bac/sm/ec'] = 'ec';

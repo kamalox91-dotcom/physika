@@ -373,5 +373,28 @@ const QCM = {
  {q:"Vrai ou faux : à l'équilibre, Q_{r,éq} = K quel que soit l'état initial.", vf:true, c:["Vrai","Faux","Seulement si τ = 1"], r:0, e:"C'est la définition de K."},
  {q:"Pour un acide faible (concentration C, pH mesuré), K s'écrit :", c:["{{10^{−2pH}|C − 10^{−pH}}}","{{10^{−pH}|C}}","{{C|10^{−2pH}}}"], r:0, e:"[A⁻] = [H₃O⁺] = 10^{−pH} ; [AH] = C − 10^{−pH}."},
  {q:"La droite 1/τ = f(Cτ) pour un acide faible a pour pente :", c:["{{1|K}}","K","1"], r:0, e:"{{1|τ}} = 1 + {{C·τ|K}}."}
-]
+],
+'1bac/sm/ec': [
+ {q:"La masse d'un solide est doublée et sa vitesse divisée par 2 : son énergie cinétique est multipliée par :", c:["2","{{1|2}}","1"], r:1, e:"E_c = {{1|2}}·m·v² : 2 × (1/2)² = 1/2."},
+ {q:"Une voiture de 900 kg roule à 108 km·h⁻¹. Son énergie cinétique vaut :", c:["4,05×10⁵ J","5,25×10⁶ J","1,35×10⁴ J"], r:0, e:"v = 30 m·s⁻¹ ; E_c = {{1|2}}·900·30² = 4,05×10⁵ J."},
+ {q:"Deux masses m₁ et m₂ sont placées à r₁ et r₂ de l'axe d'une tige de masse négligeable. Le moment d'inertie vaut :", c:["m₁r₁² + m₂r₂²","(m₁ + m₂)(r₁ + r₂)","m₁r₁ + m₂r₂"], r:0, e:"J_Δ = Σ m_i·r_i² : les moments d'inertie s'ajoutent."},
+ {q:"Un rotor tourne à 600 tr·min⁻¹. Sa vitesse angulaire vaut :", c:["62,8 rad·s⁻¹","10 rad·s⁻¹","3 770 rad·s⁻¹"], r:0, e:"ω = 2π·600/60 = 62,8 rad·s⁻¹."},
+ {q:"Un anneau et un disque pleins, de même masse et même rayon, tournent à la même vitesse angulaire. Le rapport E_c(anneau)/E_c(disque) vaut :", c:["2","1","{{1|2}}"], r:0, e:"J_anneau = MR², J_disque = {{1|2}}MR² : rapport 2."},
+ {q:"Une force de 50 N inclinée de 60° par rapport au déplacement de 4,0 m travaille :", c:["100 J","200 J","173 J"], r:0, e:"W = F·d·cos 60° = 50×4,0×0,5 = 100 J."},
+ {q:"Un solide de 5,0 kg descend de 10 m le long d'un plan incliné de 30°. Le travail de son poids vaut :", c:["250 J","500 J","433 J"], r:0, e:"W = m·g·AB·sin α = 5,0×10×10×0,5 = 250 J (dénivellation 5,0 m)."},
+ {q:"Un frottement constant de 10 N s'exerce sur un aller-retour de 3,0 m dans chaque sens. Son travail total vaut :", c:["−60 J","0","−30 J"], r:0, e:"W = −f×(longueur du chemin) = −10×6,0 = −60 J."},
+ {q:"Un couple de moment 2,0 N·m fait tourner une roue de 3 tours. Son travail vaut :", c:["37,7 J","6,0 J","12 J"], r:0, e:"W = ℳ·Δθ = 2,0 × 3 × 2π = 37,7 J."},
+ {q:"Un couple de moment 5,0 N·m fait tourner un arbre à 300 rad·s⁻¹. La puissance vaut :", c:["1 500 W","60 W","1 500 J"], r:0, e:"P = ℳ·ω = 5,0×300 = 1 500 W."},
+ {q:"Si la somme des travaux des forces extérieures sur un parcours est nulle, alors :", c:["la vitesse finale est égale à la vitesse initiale","la vitesse est nulle","le mouvement est rectiligne"], r:0, e:"ΔE_c = ΣW = 0 : même énergie cinétique, donc même vitesse (en norme)."},
+ {q:"Un solide abandonné sans vitesse en haut d'un quart de cercle lisse de rayon R = 1,25 m arrive en bas avec la vitesse :", c:["5,0 m·s⁻¹","2,5 m·s⁻¹","7,1 m·s⁻¹"], r:0, e:"v = √(2gR) = √(2×10×1,25) = 5,0 m·s⁻¹."},
+ {q:"Vrai ou faux : après avoir quitté une rampe lisse, un solide qui retombe au niveau du départ revient avec la même vitesse qu'au départ de la rampe, quel que soit l'angle de la rampe.", vf:true, c:["Vrai","Faux","Seulement si α = 45°"], r:0, e:"Entre les deux points de même altitude le travail du poids est nul (aucune autre force ne travaille en vol)."},
+ {q:"Sur route horizontale, la vitesse d'une voiture est multipliée par 3. La distance d'arrêt (même force de freinage) est multipliée par :", c:["9","3","6"], r:0, e:"d = {{m·v²|2f}} ∝ v²."},
+ {q:"Un palet est lancé à 6,0 m·s⁻¹ vers le haut d'un plan lisse incliné de 30°. Il monte de :", c:["3,6 m le long du plan","1,8 m le long du plan","7,2 m le long du plan"], r:0, e:"d = {{v_0²|2g·sin α}} = {{36|10}} = 3,6 m."},
+ {q:"Une masse m = 1,0 kg tombe de h = 1,0 m en faisant tourner une poulie pleine de masse M = 2,0 kg (fil sans glissement). Sa vitesse vaut :", c:["3,2 m·s⁻¹","4,5 m·s⁻¹","2,0 m·s⁻¹"], r:0, e:"v = √({{2mgh|m + M/2}}) = √({{20|2}}) = 3,2 m·s⁻¹."},
+ {q:"Un moteur fournit une puissance constante : quand la vitesse angulaire double, le moment du couple moteur :", c:["est divisé par 2","double","ne change pas"], r:0, e:"ℳ = {{P|ω}}."},
+ {q:"On freine un volant avec un couple constant. Si sa vitesse angulaire initiale double, l'angle parcouru avant l'arrêt est multiplié par :", c:["4","2","8"], r:0, e:"Δθ = J·ω_0² / (2·|ℳ_f|) ∝ ω_0²."},
+ {q:"Une machine absorbe 1 000 W et fournit une puissance utile de 800 W. Son rendement vaut :", c:["0,80","1,25","200"], r:0, e:"η = {{P_u|P_a}} = 0,80."},
+ {q:"Vrai ou faux : sur un plan rugueux, la réaction totale du plan ne travaille jamais.", vf:true, c:["Vrai","Faux","Seulement à la descente"], r:1, e:"Seule la composante normale ne travaille pas ; la composante tangentielle (frottement) travaille, négativement."}
+],
+
 };
