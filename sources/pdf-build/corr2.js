@@ -1,0 +1,82 @@
+const r = String.raw;
+module.exports = { n: 2, ex: [
+[ // 1 Terre Lune
+r`**1.** $E_m$ conservée : $\frac12mv_0^2=mgz_{\max}$ $\Rightarrow$ $z_{\max}=\dfrac{v_0^2}{2g}$ : Terre [[$z_{\max}=7{,}2\,\m$]] ; Lune : $\dfrac{144}{2\times1{,}6}=$ [[$45\,\m$]]`,
+r`**2.** $v=\sqrt{v_0^2-2gz}$ : Terre $\sqrt{144-60}$ $\Rightarrow$ [[$v\approx9{,}2\,\ms$]] ; Lune $\sqrt{144-9{,}6}$ $\Rightarrow$ [[$v\approx11{,}6\,\ms$]]`,
+r`**3.** $E_c=E_{pp}=\frac12E_m=18\,\J$ : $mgz=18$ $\Rightarrow$ Terre [[$z=3{,}6\,\m$]] ; Lune $z=\dfrac{18}{0{,}50\times1{,}6}=$ [[$22{,}5\,\m$]]`,
+r`**4.** $E_m=\frac12mv_0^2=\frac12\times0{,}50\times12^2=$ [[$36\,\J$]] au départ (sol, $E_{pp}=0$) : **identique** sur la Terre et sur la Lune ; seule la répartition entre $E_c$ et $E_{pp}$ change.`],
+[ // 2 pendule table
+r`**1.** $z=\ell-\ell\cos\theta=\ell(1-\cos\theta)$ ; $z=0{,}40\,;\,0{,}23\,;\,0{,}11\,;\,0{,}027\,;\,0\,\m$ pour $\theta=60,45,30,15,0^\circ$.`,
+r`**2.** $E_c=\frac12\times0{,}10\,v^2$ ; $E_{pp}=mgz=z$ (en J) :`,
+r`<table class="tb"><tr><th>$\theta$ (°)</th><th>60</th><th>45</th><th>30</th><th>15</th><th>0</th></tr><tr><th>$E_c$ (J)</th><td>0</td><td>0,162</td><td>0,288</td><td>0,367</td><td>0,392</td></tr><tr><th>$E_{pp}$ (J)</th><td>0,400</td><td>0,234</td><td>0,107</td><td>0,027</td><td>0</td></tr><tr><th>$E_m$ (J)</th><td>0,400</td><td>0,396</td><td>0,395</td><td>0,394</td><td>0,392</td></tr></table>`,
+r`**3.** $E_m$ diminue légèrement : elle se conserve **approximativement** (frottements faibles) ; énergie dissipée $=0{,}400-0{,}392=$ [[$0{,}008\,\J$]]`,
+r`**4.** Théorie : $v=\sqrt{2g\ell(1-\cos60^\circ)}=\sqrt{2\times10\times0{,}40}=$ [[$2{,}83\,\ms$]] ; mesurée $2{,}80\,\ms$ : écart $\approx1\,\%$.`],
+[ // 3 graphes plan incliné
+r`**1.** (a) décroît depuis $4{,}0$ : $E_c$ ; (b) croît depuis $0$ : $E_{pp}$. $E_c(0)=\frac12mv_0^2=4{,}0$ $\Rightarrow$ $v_0=\sqrt{\dfrac{2\times4{,}0}{0{,}50}}=$ [[$4{,}0\,\ms$]]`,
+r`**2.** $E_{pp}=mgx\sin\alpha$ ; pente de (b) $=\dfrac{2{,}4}{1{,}6}=1{,}5\,\N=mg\sin\alpha$ $\Rightarrow$ $\sin\alpha=\dfrac{1{,}5}{5{,}0}=$ [[$0{,}30$]] $\Rightarrow$ [[$\alpha\approx17^\circ$]]`,
+r`**3.** $E_m=E_c+E_{pp}$ : $4{,}0\,\J$ en $x=0$ ; $2{,}4\,\J$ en $x=1{,}6\,\m$ : droite **décroissante** (de $4{,}0$ à $2{,}4$), donc frottements ; $f=\dfrac{4{,}0-2{,}4}{1{,}6}=$ [[$f=1{,}0\,\N$]]`,
+r`**4.** Retour en $O$ : $E_c=2{,}4-1{,}0\times1{,}6=0{,}8\,\J$ $\Rightarrow$ $v=\sqrt{\dfrac{2\times0{,}8}{0{,}50}}=$ [[$v\approx1{,}8\,\ms$]]`],
+[ // 4 demi cylindre
+r`**1.** $E_m$ conservée : $\frac12mv^2=mgR$ $\Rightarrow$ $v=\sqrt{2\times10\times3{,}0}=$ [[$7{,}7\,\ms$]]`,
+r`**2.** $v_M=\sqrt{2g(R-z_M)}=\sqrt{20\times0{,}60}=$ [[$3{,}5\,\ms$]] ; $z_M=R(1-\cos\theta)$ $\Rightarrow$ $\cos\theta=1-\dfrac{2{,}4}{3{,}0}=0{,}20$ $\Rightarrow$ [[$\theta\approx78^\circ$]]`,
+r`**3.** $Q=mgR-\frac12mv^2=1500-\frac12\times50\times7{,}0^2=1500-1225=$ [[$275\,\J$]]`,
+r`**4.** $mgz=1225$ $\Rightarrow$ $z=\dfrac{1225}{500}=$ [[$2{,}45\,\m$]] au-dessus de $O'$ (inférieure à $3{,}0\,\m$).`],
+[ // 5 marteau
+r`**1.** $v=\sqrt{2gh}=\sqrt{2\times10\times2{,}0}=$ [[$6{,}3\,\ms$]]`,
+r`**2.** TEC entre le départ et l'arrêt : $0-0=mg(h+d)-F\,d$ $\Rightarrow$ $F=\dfrac{mg(h+d)}{d}=\dfrac{400\times10\times2{,}05}{0{,}050}$ $\Rightarrow$ [[$F\approx1{,}6\times10^5\,\N$]]`,
+r`**3.** Chaleur : $Q=F\,d=$ [[$\approx8{,}2\times10^3\,\J$]] (toute l'énergie $mg(h+d)$ est dissipée) ; nombre de coups : $\dfrac{3{,}0}{0{,}050}=$ [[$60$ coups]]`],
+[ // 6 halfpipe
+r`@Partie A`,
+r`**1.** $W(\vec P)=mg\,AB\sin\alpha=70\times10\times40\times0{,}342=$ [[$9{,}6\times10^3\,\J$]] ; TEC : $E_c(B)=9577-40\times40=$ [[$\approx7{,}98\times10^3\,\J$]] ; $v_B=\sqrt{\dfrac{2\times7977}{70}}$ $\Rightarrow$ [[$v_B\approx15\,\ms$]]`,
+r`@Partie B`,
+r`**2.** $Q=f'\times BC=60\times10=$ [[$600\,\J$]] ; $E_c(C)=7977-600=7377\,\J$ $\Rightarrow$ [[$v_C\approx14{,}5\,\ms$]]`,
+r`@Partie C`,
+r`**3.** $E_c(D)=7377-mgR=7377-4200=$ [[$3177\,\J$]] ; $v_D=\sqrt{\dfrac{2\times3177}{70}}$ $\Rightarrow$ [[$v_D\approx9{,}5\,\ms$]]`,
+r`**4.** Vitesse verticale : montée libre jusqu'à $E_c=0$ : $mgh'=3177$ $\Rightarrow$ [[$h'\approx4{,}5\,\m$]]`,
+r`@Partie D`,
+r`**5.** Il repasse en $C$ avec $7377\,\J$ (arc lisse) puis perd $600\,\J$ sur $BC$ : [[$E_c(B)=6777\,\J$]]`,
+r`**6.** TEC sur la pente : $0-6777=-(mg\sin\alpha+f)\,x=-(239+40)\,x$ $\Rightarrow$ [[$x\approx24\,\m$]] sur $AB$ (moins de $40\,\m$).`],
+[ // 7 jouet
+r`@Partie A`,
+r`**1.** $E_c(A)=\frac12\times0{,}20\times5{,}0^2=$ [[$2{,}5\,\J$]] ; $Q=f\,AB=0{,}50\times1{,}5=$ [[$0{,}75\,\J$]] ; $E_c(B)=1{,}75\,\J$ $\Rightarrow$ [[$v_B\approx4{,}2\,\ms$]]`,
+r`@Partie B`,
+r`**2.** $z_C=BC\sin30^\circ=$ [[$0{,}50\,\m$]] ; TEC : $E_c(C)=1{,}75-mgz_C-f\,BC=1{,}75-1{,}0-0{,}50=0{,}25\,\J$ $\Rightarrow$ [[$v_C\approx1{,}6\,\ms$]]`,
+r`**3.** Condition $E_c(C)\ge0$ : $\frac12mv_A^2\ge0{,}75+1{,}0+0{,}50=2{,}25\,\J$ $\Rightarrow$ [[$v_A\ge4{,}7\,\ms$]]`,
+r`@Partie C`,
+r`**4.** $v_S=v_C\cos30^\circ=$ [[$1{,}4\,\ms$]] ; $E_c(S)=\frac12\times0{,}20\times1{,}37^2=0{,}19\,\J$ ; $mg\,\Delta z=0{,}25-0{,}19$ $\Rightarrow$ [[$\Delta z\approx3\,\mathrm{cm}$]]`,
+r`**5.** $E_c(D)=0{,}25+mg\times0{,}50=1{,}25\,\J$ $\Rightarrow$ $v_D=\sqrt{\dfrac{2\times1{,}25}{0{,}20}}$ $\Rightarrow$ [[$v_D\approx3{,}5\,\ms$]]`],
+[ // 8 seau tambour
+r`**1.** $E_c=\frac12mv^2+\frac12J_\Delta\omega^2$ avec $\omega=v/r$ $\Rightarrow$ [[$E_c=\frac12\left(m+\dfrac{J_\Delta}{r^2}\right)v^2$]]`,
+r`**2.** $\dfrac{J_\Delta}{r^2}=\dfrac{0{,}20}{0{,}20^2}=5{,}0\,\kg$ ; $mgh=\frac12(m+5{,}0)v^2$ $\Rightarrow$ $v=\sqrt{\dfrac{2\times200}{10}}=$ [[$6{,}3\,\ms$]] ; $\omega=\dfrac vr=$ [[$32\,\mathrm{rad\cdot s^{-1}}$]]`,
+r`**3.** $\Delta\theta=\dfrac hr=\dfrac{4{,}0}{0{,}20}=$ [[$20\,\mathrm{rad}$]] ($\approx3{,}2$ tours) ; $W=-1{,}0\times20=-20\,\J$ ; TEC : $\frac12(10)v^2=200-20$ $\Rightarrow$ $v=\sqrt{36}=$ [[$6{,}0\,\ms$]]`],
+[ // 9 saut ski
+r`@Partie A`,
+r`**1.** $W(\vec P)=mg\,AB\sin35^\circ=75\times10\times60\times0{,}574=25\,811\,\J$ ; $E_c(B)=25811-45\times60=$ [[$23\,111\,\J$]] ; $v_B=\sqrt{\dfrac{2\times23111}{75}}$ $\Rightarrow$ [[$v_B\approx25\,\ms$]]`,
+r`@Partie B`,
+r`**2.** En $B$, le rayon fait $35^\circ$ avec la verticale : $z_B=R-R\cos35^\circ=R(1-\cos35^\circ)=40\times0{,}181=$ [[$7{,}2\,\m$]]`,
+r`**3.** Arc lisse : $E_c(C)=23111+75\times10\times7{,}23=28\,536\,\J$ $\Rightarrow$ [[$v_C\approx28\,\ms$]]`,
+r`@Partie C`,
+r`**4.** Montée de $CD\sin10^\circ=1{,}39\,\m$ : $E_c(D)=28536-75\times10\times1{,}39=27\,494\,\J$ $\Rightarrow$ $v_D=\sqrt{\dfrac{2\times27494}{75}}=27{,}1\,\ms$ $\Rightarrow$ [[$v_D\approx97\,\kmh$]]`,
+r`@Partie D`,
+r`**5.** $v_S=v_D\cos10^\circ=$ [[$26{,}7\,\ms$]] ; $E_c(S)=\frac12\times75\times26{,}67^2=26\,665\,\J$ ; $mg\,\Delta z=27494-26665$ $\Rightarrow$ [[$\Delta z\approx1{,}1\,\m$]]`,
+r`**6.** $E_c(E)=27494+75\times10\times12=36\,494\,\J$ $\Rightarrow$ [[$v_E\approx31\,\ms$]]`],
+[ // 10 bille
+r`@Partie A`,
+r`**1.** $E_m(A)=mgz_A=0{,}050\times10\times1{,}20=$ [[$0{,}60\,\J$]] ; $v_B=\sqrt{2gz_A}=\sqrt{24}$ $\Rightarrow$ [[$v_B\approx4{,}9\,\ms$]]`,
+r`**2.** En $C$ : $E_c(C)=0{,}60-0{,}050\times10\times0{,}80=0{,}20\,\J>0$ : la bille franchit $C$ ; $v_C=\sqrt{\dfrac{2\times0{,}20}{0{,}050}}$ $\Rightarrow$ [[$v_C\approx2{,}8\,\ms$]]`,
+r`@Partie B`,
+r`**3.** $Q=f\times EF=0{,}040\times2{,}0=$ [[$0{,}080\,\J$]] par traversée.`,
+r`**4.** Après $EF$ : $E_m=0{,}52\,\J<mgz_G=0{,}55\,\J$ : elle ne franchit **pas** $G$ ; $mgz_{\max}=0{,}52$ $\Rightarrow$ [[$z_{\max}=1{,}04\,\m$]]`,
+r`@Partie C`,
+r`**5.** Après deux traversées, $E_m=0{,}44\,\J>mgz_C=0{,}40\,\J$ : elle **franchit** $C$ (avec $E_c(C)=0{,}04\,\J$), monte à $0{,}88\,\m$ sur le côté de $A$, puis revient.`,
+r`**6.** Elle s'arrête quand toute l'énergie est dissipée : $f\,d_{tot}=0{,}60$ $\Rightarrow$ [[$d_{tot}=15\,\m$]] $=7\times2{,}0+1{,}0$ : après sept traversées elle est en $F$, puis fait $1{,}0\,\m$ en sens inverse : elle s'arrête au **milieu de $EF$**.`],
+[ // 11 tige
+r`**1.** $J_\Delta=\frac13\times0{,}40\times0{,}60^2+0{,}10\times0{,}60^2=0{,}048+0{,}036=$ [[$0{,}084\,\kg\cdot\m^2$]]`,
+r`**2.** Le centre de la tige descend de $\frac\ell2\sin\theta$, la bille de $\ell\sin\theta$ : $\Delta E_{pp}=-\left(\dfrac{M}{2}+m\right)g\,\ell\sin\theta=$ [[$-1{,}8\sin\theta$ (en J)]]`,
+r`**3.** Verticale ($\theta=90^\circ$) : $\frac12J_\Delta\omega^2=1{,}8\,\J$ $\Rightarrow$ $\omega=\sqrt{\dfrac{2\times1{,}8}{0{,}084}}=$ [[$6{,}5\,\mathrm{rad\cdot s^{-1}}$]] ; $v_A=\ell\omega=$ [[$3{,}9\,\ms$]]`,
+r`**4.** $\frac12J_\Delta\omega^2=1{,}8\sin40^\circ=1{,}157\,\J$ $\Rightarrow$ [[$\omega\approx5{,}2\,\mathrm{rad\cdot s^{-1}}$]]`],
+[ // 12 volant
+r`**1.** $J_\Delta=\frac12\times200\times0{,}50^2=$ [[$25\,\kg\cdot\m^2$]] ; $E_c=\frac12\times25\times100^2=$ [[$1{,}25\times10^5\,\J$]]`,
+r`**2.** $v=10\,\ms$ : $E_c=\frac12\times12000\times10^2=$ [[$6{,}0\times10^5\,\J$]]`,
+r`**3.** Énergie récupérée $=0{,}80\times6{,}0\times10^5=4{,}8\times10^5\,\J$ ; $\frac12J_\Delta\omega'^2=1{,}25\times10^5+4{,}8\times10^5=6{,}05\times10^5$ $\Rightarrow$ $\omega'=\sqrt{\dfrac{2\times6{,}05\times10^5}{25}}=$ [[$220\,\mathrm{rad\cdot s^{-1}}$]] $=$ [[$2{,}1\times10^3\,\mathrm{tr\cdot min^{-1}}$]]`],
+] };

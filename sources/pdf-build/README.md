@@ -6,3 +6,5 @@
 - Réglages finals SM : S1 `10.6,1.2,1.45,3.8,1.0,1.5` ; S2 `10.4,1.3,1.4,3.6,0.9,1.5` (fs, fig, lh, gap, qg, fg).
 
 Utilisation : `npm install` (katex), puis `node run1.js 1 <réglages>` (SM) ; PDF = Chromium/Playwright. `pg.py` mesure le remplissage des pages.
+
+Corrections SM : `corr1.js` / `corr2.js` + `build_corr.js` (+ `frame.py` pour le cadre ; polices @fontsource/comic-relief et poppins). Réglages : S1 `11.5,1.7,4,2.4`, S2 `11.3,1.7,4,2.4` (`node build_corr.js <n> <fs,lh,eg,qg>`).
