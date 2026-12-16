@@ -2476,3 +2476,134 @@ AIDES['1bac/sm/ec'] = {
  ]
 };
 SIMS['1bac/sm/ec'] = 'ec';
+
+/* ===== 1ère Bac SM – Chimie – Suivi d'une transformation chimique ===== */
+FLASH['1bac/sm/suivi'] = [
+ {r:"Qu'est-ce qu'un système chimique et comment décrit-on son état ?", v:"L'ensemble des espèces présentes ; son état : nature, état physique et quantité de matière de chaque espèce, T et P."},
+ {r:"Réactifs, produits, espèces spectatrices ?", v:"Réactifs : disparaissent. Produits : apparaissent. Spectatrices : ne changent pas et n'apparaissent pas dans l'équation."},
+ {r:"Que doit respecter une équation de réaction ?", v:"La conservation de chaque élément et de la charge électrique ; nombres stœchiométriques entiers les plus petits."},
+ {r:"Définition de l'avancement x ?", v:"Grandeur en mol, nulle à l'état initial, telle que n(A) = n₀(A) − a·x et n(C) = n₀(C) + c·x."},
+ {r:"Relation entre x et la variation d'une espèce ?", v:"x = {{n₀(A) − n(A)|a}} = {{n(C) − n₀(C)|c}} : les variations sont proportionnelles aux coefficients."},
+ {r:"Que contient un tableau d'avancement ?", v:"3 lignes : état initial (x = 0), état intermédiaire (x), état final (x_max). Le coefficient figure dans chaque case."},
+ {r:"Comment trouve-t-on x_max ?", v:"On résout n(R) = 0 pour chaque réactif ; x_max = la plus petite valeur : min({{n₀(A)|a}} , {{n₀(B)|b}})."},
+ {r:"Pourquoi la plus petite valeur ?", v:"Au-delà, une quantité deviendrait négative : le réactif limitant est entièrement consommé en premier."},
+ {r:"Quand le mélange est-il stœchiométrique ?", v:"Quand {{n₀(A)|a}} = {{n₀(B)|b}} : tous les réactifs disparaissent en même temps."},
+ {r:"Quantité finale du réactif en excès B quand A est limitant ?", v:"n_f(B) = n₀(B) − {{b|a}}·n₀(A)  (positive)."},
+ {r:"Comment calculer n₀ ?", v:"n = {{m|M}} (solide, liquide) ; n = C·V (soluté) ; n = {{V|V_m}} ou {{PV|RT}} (gaz)."},
+ {r:"Concentration finale d'un ion après mélange ?", v:"[X] = {{n_f(X)|V₁ + V₂}} : on utilise le volume total."},
+ {r:"Que représente la pente d'une droite n = f(x) ?", v:"−ν pour un réactif ; +ν pour un produit. L'ordonnée à l'origine est n₀."},
+ {r:"Comment lit-on x_max sur le graphe n = f(x) ?", v:"C'est l'abscisse où la première droite de réactif atteint n = 0."},
+ {r:"Volume d'un gaz formé en fonction de x ?", v:"V = ν_g·x·V_m (ou V = {{ν_g·x·RT|P}})."},
+ {r:"Pression d'un mélange gazeux en vase clos ?", v:"P = {{n_tot·R·T|V}} avec n_tot = quantité de gaz seulement (solides et liquides exclus)."},
+ {r:"Expression de P(x) ?", v:"P = P₀ + Δν_g·{{RT|V}}·x avec Δν_g = Σν(gaz produits) − Σν(gaz réactifs)."},
+ {r:"Si Δν_g = 0, que devient P à V, T constants ?", v:"Elle reste constante : n_tot de gaz ne change pas."},
+ {r:"Variation de masse d'une plaque métallique ?", v:"Δm = x·(ν_dép·M_dép − ν_cons·M_cons) : masse déposée moins masse dissoute."},
+ {r:"Zn + Cu²⁺ : la lame s'alourdit-elle ?", v:"Non : Δm = x(63,5 − 65) = −1,5·x < 0 ; le cuivre déposé est plus léger que le zinc dissous."},
+ {r:"Pourquoi la masse d'un flacon ouvert diminue-t-elle si un gaz se dégage ?", v:"Le gaz quitte le système ; la perte vaut n(gaz)·M. Dans un système fermé la masse est conservée."},
+ {r:"Gaz mesurés dans les mêmes conditions de T et P ?", v:"V ∝ n : on peut raisonner directement avec les volumes (même V_m)."},
+ {r:"Pureté d'un échantillon ?", v:"p = {{m(espèce pure)|m(échantillon)}} × 100 ; m(pure) se déduit de x_max et de la stœchiométrie."},
+ {r:"Méthode pour tout problème de suivi ?", v:"Équilibrer → n₀ → tableau → x_max (plus petite valeur) → état final → convertir (m, V, [X], P)."}
+];
+ESSENTIEL['1bac/sm/suivi'] = [
+ "n = {{m|M}} = C·V = {{V|V_m}} = {{PV|RT}} : on commence toujours par calculer les quantités initiales.",
+ "n(A) = n₀(A) − a·x ; n(C) = n₀(C) + c·x : le coefficient figure dans chaque case du tableau.",
+ "x_max = min({{n₀(A)|a}} , {{n₀(B)|b}}) : on compare n₀/coefficient, jamais n₀ seuls.",
+ "Graphe n = f(x) : pente −ν (réactif) ou +ν (produit), ordonnée à l'origine n₀, x_max = premier zéro.",
+ "Gaz en vase clos : P = P₀ + Δν_g·{{RT|V}}·x ; plaque : Δm = x·(ν_dép·M_dép − ν_cons·M_cons).",
+ "Après un mélange, [X] = {{n_f|V₁ + V₂}} ; un ion spectateur garde sa quantité."
+];
+METHODES['1bac/sm/suivi'] = [
+ {id:'eq', titre:"Équilibrer une équation", quand:"On donne les formules des réactifs et des produits.",
+  etapes:["Équilibrer chaque élément (C, puis H, puis O…).", "Équilibrer la charge avec les ions.", "Supprimer les fractions en multipliant tout par le dénominateur.", "Vérifier : éléments et charge conservés."],
+  exemple:"C₄H₁₀ + O₂ → CO₂ + H₂O : 4 CO₂ et 5 H₂O → 13 O → 6,5 O₂ → ×2 : 2 C₄H₁₀ + 13 O₂ → 8 CO₂ + 10 H₂O.",
+  piege:"Garder un coefficient fractionnaire ; oublier la charge pour les ions.", ex:"Application 1 : Ex 2 · Application 2 : Ex 1 · Travail 1 : Ex 1"},
+ {id:'tab', titre:"Dresser le tableau d'avancement", quand:"Il faut suivre l'évolution d'un système chimique.",
+  etapes:["Calculer les quantités initiales (m/M, C·V, V/V_m).", "Écrire l'équation en en-tête, état initial (x = 0).", "État intermédiaire : n₀ − ν·x (réactif) et n₀ + ν·x (produit).", "État final : remplacer x par x_max."],
+  exemple:"Zn + 2 H₃O⁺ → … avec 20 et 32 mmol : n(Zn) = 20 − x ; n(H₃O⁺) = 32 − 2x ; n(Zn²⁺) = n(H₂) = x.",
+  piege:"Oublier le coefficient 2 dans la case de H₃O⁺.", ex:"Application 1 : Ex 3, 5 · Application 2 : Ex 3 · Entraînement 1 : Ex 1"},
+ {id:'xmax', titre:"Déterminer x_max et le réactif limitant", quand:"Plusieurs réactifs sont mélangés avec des quantités données.",
+  etapes:["Pour chaque réactif : n₀ − ν·x = 0 donne x_R = {{n₀|ν}}.", "x_max = la plus petite valeur.", "Le réactif qui la donne est limitant (quantité nulle à la fin).", "Mélange stœchiométrique si les x_R sont égaux."],
+  exemple:"A + 3 B : {{4,0|1}} = 4,0 et {{9,0|3}} = 3,0 → x_max = 3,0 mmol ; B limitant.",
+  piege:"Comparer directement n₀(A) et n₀(B).", ex:"Application 1 : Ex 1, 4 · Travail 1 : Ex 1 · Travail 2 : Ex 1"},
+ {id:'final', titre:"Composition finale et concentrations", quand:"On demande ce qui reste à la fin.",
+  etapes:["Remplacer x par x_max dans chaque ligne du tableau.", "Convertir : m = n·M ; V = n·V_m ou {{nRT|P}} ; [X] = {{n|V_tot}}.", "Dans un mélange, V_tot = V₁ + V₂.", "Vérifier l'électroneutralité (somme des charges + = somme des charges −)."],
+  exemple:"Ag⁺ (1,0 mmol) + Cl⁻ (1,5 mmol) dans 40 mL : Cl⁻ restant = 0,5 mmol → [Cl⁻] = {{0,5|40}} = 0,0125 mol·L⁻¹.",
+  piege:"Oublier la dilution ; garder des mmol avec des litres.", ex:"Application 1 : Ex 4, 6 · Travail 1 : Ex 4 · Entraînement 1 : Ex 6"},
+ {id:'gaz', titre:"Gaz : volume et pression", quand:"Un gaz est formé ou consommé.",
+  etapes:["Compter n_tot de GAZ seulement (pas de solide ni de liquide).", "Δν_g = Σν(gaz produits) − Σν(gaz réactifs).", "P = P₀ + Δν_g·{{RT|V}}·x ; T en K, V en m³, P en Pa.", "Mêmes T et P : V ∝ n."],
+  exemple:"2 NO + O₂ → 2 NO₂ : Δν_g = −1, P = P₀ − {{RT|V}}·x.",
+  piege:"Mettre V en litres dans PV = nRT ; compter l'eau liquide comme gaz.", ex:"Application 2 : Ex 7 · Travail 1 : Ex 6 · Travail 2 : Ex 3 · Entraînement 2 : Ex 4, 8"},
+ {id:'masse', titre:"Variation de masse d'une plaque", quand:"Un métal se dépose sur une lame et un autre se dissout.",
+  etapes:["Identifier le métal déposé (d) et le métal consommé (c).", "Δm = x·(ν_d·M_d − ν_c·M_c).", "Δm = m_f − m_i donne x.", "En déduire m déposée et concentrations."],
+  exemple:"Cu + 2 Ag⁺ : Δm = x(2×108 − 63,5) = 152,5·x ; Δm = 1,52 g → x = 10 mmol.",
+  piege:"Oublier le coefficient ν ; Δm n'est pas toujours positif (Zn + Cu²⁺ : −1,5·x).", ex:"Application 2 : Ex 5 · Travail 1 : Ex 3 · Travail 2 : Ex 6 · Entraînement 1 : Ex 5"},
+ {id:'graph', titre:"Exploiter un graphe", quand:"On donne n = f(x), m = f(V) ou P = f(x).",
+  etapes:["Repérer les droites : décroissante = réactif, croissante = produit.", "Pente = ∓ν et ordonnée à l'origine = n₀.", "Un coude ou un palier marque le changement de réactif limitant.", "Écrire la loi littérale puis identifier avec la pente."],
+  exemple:"m(BaSO₄) = M·C₂·V jusqu'à V_E puis palier : pente → C₂ ; palier → C₁.",
+  piege:"Lire x_max sur une droite de produit ; oublier l'unité des axes.", ex:"Application 1 : Ex 7 · Application 2 : Ex 2 · Travail 1 : Ex 2, 4, 8 · Entraînement 1 : Ex 3, 7 · Entraînement 2 : Ex 3, 7"}
+];
+AIDES['1bac/sm/suivi'] = {
+ 'application-1': [
+  ["Vrai ou faux", "Réactif limitant : compare n₀/coefficient.", "Mélange stœchiométrique : {{n₀(A)|a}} = {{n₀(B)|b}}.", 'xmax'],
+  ["Équilibrer", "Éléments puis charge.", "Pas de fractions : multiplie par le dénominateur.", 'eq'],
+  ["Tableau de Zn + H₃O⁺", "n₀(Zn) = {{m|M}} ; n₀(H₃O⁺) = C·V.", "n(H₃O⁺) = n₀ − 2x ; x_max = plus petite valeur.", 'tab'],
+  ["Précipitation Fe³⁺ / HO⁻", "Stœchiométrie : n₀(HO⁻) = 3·n₀(Fe³⁺).", "Concentrations finales : divise par V₁ + V₂.", 'final'],
+  ["Combustion du butane", "n = {{m|M}} ; n(O₂) = {{V|V_m}} ; compare {{n₀|2}} et {{n₀|13}}.", "n(CO₂) = 8x_max ; V = n·V_m.", 'xmax'],
+  ["Ions Ag⁺ et Cl⁻", "Chaque n = C·V ; x_max = plus petite valeur.", "Ions spectateurs : leur quantité ne change pas ; [X] = {{n|V_tot}}.", 'final'],
+  ["Lire le graphe", "Pente négative → réactif ; positive → produit.", "ν = |pente| ; x_max = premier zéro.", 'graph']
+ ],
+ 'application-2': [
+  ["QCM justifié", "Calcule x_max et fais le test avec n₀/ν.", "P = {{n_tot·RT|V}}.", 'xmax'],
+  ["Graphe V(H₂) = f(m)", "Avant le palier : V = {{m|M}}·V_m ; au palier : V = {{n₀(H₃O⁺)|2}}·V_m.", "C = {{n₀(H₃O⁺)|V_s}}.", 'graph'],
+  ["Aluminothermie", "n = {{m|M}} ; compare {{n₀(Fe₂O₃)|1}} et {{n₀(Al)|2}}.", "Masse initiale = masse finale (système fermé).", 'tab'],
+  ["Marbre et acide", "n(H₃O⁺) = 2·n₀(CaCO₃) pour tout dissoudre.", "V(CO₂) = x_max·V_m.", 'xmax'],
+  ["Lame de cuivre", "Δm = x·(2M(Ag) − M(Cu)).", "[Cu²⁺] = {{x|V}} ; NO₃⁻ spectateur.", 'masse'],
+  ["Mélange de gaz", "Mêmes T et P : V ∝ n.", "x_max en volume ; gaz restant = excès.", 'gaz'],
+  ["Pression en vase clos", "P₀ = {{n₀RT|V}} avec V en m³.", "Δν_g = −1 : P = P₀ − {{RT|V}}·x.", 'gaz']
+ ],
+ 'travail-1': [
+  ["Raisonnement justifié", "A limitant ⟺ {{n₀(A)|a}} ≤ {{n₀(B)|b}}.", "Excès : n_f(B) = n₀(B) − {{b|a}}·n₀(A).", 'xmax'],
+  ["Équation d'après le graphe", "Pentes = ∓ν.", "Intersection : écris n(A) = n(C) en fonction de x.", 'graph'],
+  ["Lame de zinc et Pb²⁺", "Δm = x·(M(Pb) − M(Zn)) = 142·x.", "Lame retirée avant la fin : x < x_max.", 'masse'],
+  ["Graphe de précipitation", "Avant V_E : m = M·C₂·V ; après : palier = M·C₁·V₁.", "Pente → C₂ ; palier → C₁.", 'graph'],
+  ["Combustion dans l'air", "V(O₂) = 20 % du volume d'air.", "Volumes proportionnels aux quantités.", 'gaz'],
+  ["Décomposition thermique", "Seuls CO₂ et H₂O sont gazeux : n_gaz = 2x.", "P = {{2x·RT|V}}.", 'gaz'],
+  ["Alliage Mg–Zn", "n(H₂) = n₁ + n₂ ; 24·n₁ + 65·n₂ = m.", "Résous le système.", 'final'],
+  ["Variations continues", "Si A limitant : x_max = {{C·V₁|a}} ; si B : {{C·(V_T − V₁)|b}}.", "Maximum quand les deux sont égaux : V₁ = {{a|a+b}}·V_T.", 'graph'],
+  ["Vinaigre et bicarbonate", "Coefficients tous égaux à 1.", "Flacon ouvert : perte de masse = m(CO₂).", 'final']
+ ],
+ 'travail-2': [
+  ["Vrai ou faux argumenté", "Δν = (c + d) − (a + b) change la somme des n.", "Un système fermé conserve sa masse.", 'xmax'],
+  ["Reconstituer une équation", "Δn des espèces proportionnelles à ν.", "Divise par le plus petit Δn.", 'eq'],
+  ["Graphe P = f(x)", "Pente = Δν_g·{{RT|V}}.", "P₀ → n_tot,0 ; V à partir de la pente.", 'gaz'],
+  ["Comprimé antiacide", "Compare n₀(CaCO₃) et {{n₀(H₃O⁺)|2}}.", "V = {{nRT|P}} avec T = 310 K.", 'final'],
+  ["Électroneutralité", "n₀(Fe³⁺) = C·V ; Zn limitant ?", "Σ charges + = Σ charges − (SO₄²⁻ spectateur).", 'final'],
+  ["Laine de fer", "Δm = x·(2M(Fe₂O₃) − 4M(Fe)).", "Gain de masse = masse d'O₂ fixé.", 'masse'],
+  ["Formule d'un hydrocarbure", "CO₂ absorbé = volume avant − après potasse.", "O₂ consommé = (x + y/4)·V(CxHy).", 'gaz'],
+  ["Construire un graphe", "Deux droites : origine puis palier.", "V_E par intersection ; m_max au palier.", 'graph'],
+  ["Coussin gonflable", "n(N₂) = {{PV|RT}}.", "n(NaN₃) = 2x ; m = n·M.", 'gaz']
+ ],
+ 'entrainement-1': [
+  ["Tableau à compléter", "n(H₂) = 3x_max.", "n₀ = n_f + ν·x_max.", 'tab'],
+  ["Alliage Al–Cu", "Cu ne réagit pas ; n(H₂) = {{V|V_m}}.", "n(Al) = 2x ; % = {{m(Al)|m}}.", 'final'],
+  ["Mesures de pression", "ΔP = {{x·RT|V}} ; palier ⟹ H₃O⁺ limitant.", "n₀(H₃O⁺) = 2x_max ; C = {{n₀|V_s}}.", 'gaz'],
+  ["Deux hydrocarbures", "V₁ + V₂ = V_total ; V₁ + 2·V₂ = V(CO₂).", "Résous puis calcule V(O₂).", 'gaz'],
+  ["Masse qui diminue", "Δm = −1,5·x pour Zn + Cu²⁺.", "[Cu²⁺] = {{n₀ − x|V}}.", 'masse'],
+  ["Bilan ionique", "n(Cl⁻) = 2·C·V pour BaCl₂.", "Ba²⁺ et NO₃⁻ spectateurs ; vérifie l'électroneutralité.", 'final'],
+  ["n_f en fonction de n₀(B)", "Deux droites ; coude pour n₀(B) = {{b|a}}·n₀(A).", "Pente de n_f(A) : −{{a|b}}.", 'graph'],
+  ["Combustion d'un carburant", "m = ρ·V ; n = {{m|M}}.", "x_max = {{n|2}} ; n(CO₂) = 16x_max.", 'final'],
+  ["Comprimé effervescent", "Compare {{n(acide)|1}} et {{n(HCO₃⁻)|3}}.", "Flacon ouvert : perte de masse = m(CO₂).", 'xmax']
+ ],
+ 'entrainement-2': [
+  ["Mélange stœchiométrique", "C₁V₁ = {{C₂V₂|3}} et V₁ + V₂ = V_T.", "Résous en V₁ puis V₂.", 'xmax'],
+  ["Deux réactions successives", "x₁ : CaC₂ → C₂H₂ ; n(C₂H₂) = x₁.", "Puis réaction 2 avec n(O₂) disponible : x₂ = min({{n(C₂H₂)|2}} , {{n(O₂)|5}}).", 'xmax'],
+  ["Eau de chaux et CO₂", "Montée : réaction (1) ; descente : réaction (2).", "Deux volumes possibles pour une même masse (deux branches).", 'graph'],
+  ["Bombe fermée", "Δν_g = 0 : P ∝ T.", "Après refroidissement : eau liquide, hors du calcul de P.", 'gaz'],
+  ["Réduction d'un oxyde", "Δm = −x·M(O).", "Solide final = Cu formé + CuO restant.", 'masse'],
+  ["Ballon d'hydrogène", "n(H₂) = {{PV|RT}} ; n(Al) = 2x.", "n(HO⁻)min = 2x.", 'gaz'],
+  ["Détartrage", "m_r = m₀ − {{M·C|2}}·V ; palier = impuretés.", "Pureté = {{m(CaCO₃)|m₀}}.", 'graph'],
+  ["Piston libre ou rigide", "Rigide : P ∝ n_tot. Piston : V ∝ n_tot.", "La masse totale est conservée.", 'gaz'],
+  ["Eau oxygénée à 10 volumes", "n(O₂) = {{V|22,4}} ; n(H₂O₂) = 2x.", "C = {{n(H₂O₂)|V}}.", 'final']
+ ]
+};
+SIMS['1bac/sm/suivi'] = 'suivi';

@@ -397,4 +397,26 @@ const QCM = {
  {q:"Vrai ou faux : sur un plan rugueux, la réaction totale du plan ne travaille jamais.", vf:true, c:["Vrai","Faux","Seulement à la descente"], r:1, e:"Seule la composante normale ne travaille pas ; la composante tangentielle (frottement) travaille, négativement."}
 ],
 
+'1bac/sm/suivi': [
+ {q:"Pour A + 3 B → C avec n₀(A) = 4,0 mmol et n₀(B) = 9,0 mmol, x_max vaut :", c:["3,0 mmol","4,0 mmol","1,3 mmol"], r:0, e:"A : 4,0/1 = 4,0 ; B : 9,0/3 = 3,0. La plus petite valeur : x_max = 3,0 mmol (B limitant)."},
+ {q:"Le réactif limitant est celui qui :", c:["a la plus petite quantité initiale","donne la plus petite valeur de n₀/ν","a la plus petite masse molaire"], r:1, e:"On compare n₀/ν, pas n₀ : 2 mmol de A (ν = 1) et 3 mmol de B (ν = 3) → B est limitant."},
+ {q:"On double toutes les quantités initiales de tous les réactifs. x_max :", c:["ne change pas","double","est multiplié par 4"], r:1, e:"x_max = min(n₀/ν) est homogène aux n₀ : il double."},
+ {q:"Pour 2 A + B → 3 C, quand x = 0,10 mol il s'est formé :", c:["0,10 mol de C","0,30 mol de C","0,60 mol de C"], r:1, e:"n(C) = n₀(C) + 3x = 0,30 mol."},
+ {q:"Vrai ou faux : l'avancement x a la même valeur quelle que soit l'espèce utilisée pour le calculer.", vf:true, c:["Vrai","Faux","Seulement pour les gaz"], r:0, e:"x = Δn(A)/(−a) = Δn(C)/c : c'est la définition de l'avancement."},
+ {q:"Pour 2 Al + 6 H₃O⁺ → 2 Al³⁺ + 3 H₂ + 6 H₂O, n(H₂) formé quand x = 5,0 mmol vaut :", c:["5,0 mmol","10 mmol","15 mmol"], r:2, e:"ν(H₂) = 3 ⟹ n(H₂) = 3x = 15 mmol."},
+ {q:"Dans un mélange stœchiométrique :", c:["il reste un réactif en excès","tous les réactifs sont entièrement consommés","les quantités initiales sont égales"], r:1, e:"n₀(A)/a = n₀(B)/b : les deux réactifs disparaissent en même temps."},
+ {q:"Une espèce spectatrice :", c:["figure dans l'équation de la réaction","ne participe pas à la réaction","est toujours un gaz"], r:1, e:"Par exemple SO₄²⁻ dans Zn + Cu²⁺ : sa quantité ne change pas, elle n'apparaît pas dans l'équation."},
+ {q:"Sur le graphe n = f(x), la pente de la droite d'un réactif vaut :", c:["+ν","−ν","−n₀"], r:1, e:"n = n₀ − ν·x : pente −ν. Pour un produit, pente +ν."},
+ {q:"On mélange V₁ = 20 mL de AgNO₃ à 0,10 mol·L⁻¹ et V₂ = 30 mL de NaCl à 0,10 mol·L⁻¹ (Ag⁺ + Cl⁻ → AgCl). [Cl⁻] à l'état final :", c:["0,020 mol·L⁻¹","0,040 mol·L⁻¹","0,10 mol·L⁻¹"], r:0, e:"n(Ag⁺) = 2,0 mmol, n(Cl⁻) = 3,0 mmol, x_max = 2,0 : Cl⁻ restant = 1,0 mmol dans 50 mL → 0,020 mol·L⁻¹."},
+ {q:"Pour N₂ + 3 H₂ → 2 NH₃ dans un récipient rigide à T constante, la pression au cours de la réaction :", c:["augmente","diminue","reste constante"], r:1, e:"Δν_g = 2 − 4 = −2 : la quantité de gaz diminue, donc P diminue : P = P₀ − 2x·RT/V."},
+ {q:"Pour une réaction avec Δν_g = 0 (gaz) à V et T constants, la pression :", c:["reste constante","double","diminue"], r:0, e:"n_tot de gaz est constante : P = n_tot·RT/V ne varie pas."},
+ {q:"Dans P(x) = P₀ + Δν_g·(RT/V)·x, la pente du graphe P = f(x) pour 2 SO₂ + O₂ → 2 SO₃ est :", c:["positive","nulle","négative"], r:2, e:"Δν_g = 2 − 3 = −1 < 0 : la droite P(x) est décroissante."},
+ {q:"Une lame de cuivre dans Ag⁺ (Cu + 2 Ag⁺ → Cu²⁺ + 2 Ag) : sa masse :", c:["diminue","augmente","ne change pas"], r:1, e:"Δm = x(2M(Ag) − M(Cu)) = 152,5·x > 0 : l'argent déposé est plus lourd que le cuivre dissous."},
+ {q:"Une lame de zinc dans Cu²⁺ (Zn + Cu²⁺ → Zn²⁺ + Cu) : sa masse :", c:["augmente","diminue","ne change pas"], r:1, e:"Δm = x(M(Cu) − M(Zn)) = −1,5·x < 0 : le cuivre déposé (63,5) est plus léger que le zinc dissous (65)."},
+ {q:"Combien de grammes de CO₂ se forment par la combustion de 0,10 mol de propane (C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O) ? (M(CO₂) = 44)", c:["4,4 g","13 g","22 g"], r:1, e:"n(CO₂) = 3x = 0,30 mol → m = 0,30 × 44 = 13 g."},
+ {q:"Dans un flacon ouvert, une réaction produit un gaz. La balance indique :", c:["la même masse","une masse qui diminue","une masse qui augmente"], r:1, e:"Le gaz s'échappe : le système ouvert perd de la masse (égale à m(gaz) = n·M)."},
+ {q:"Vrai ou faux : le volume de gaz formé ne dépend que de x_max et pas des conditions de température et de pression.", vf:true, c:["Vrai","Faux","Seulement à 0 °C"], r:1, e:"V = n·V_m avec V_m (ou PV = nRT) qui dépend de T et P."},
+ {q:"Pour x_max, on résout n(R) = 0 pour chaque réactif et on garde :", c:["la plus grande valeur","la plus petite valeur","la moyenne"], r:1, e:"Pour une valeur supérieure à la plus petite, une quantité deviendrait négative : impossible."},
+ {q:"Une laine de fer chauffée gagne de la masse (4 Fe + 3 O₂ → 2 Fe₂O₃). Pour Δm = +0,48 g, x vaut (M(Fe₂O₃) = 160 ; M(Fe) = 56) :", c:["5,0 mmol","15 mmol","20 mmol"], r:0, e:"Δm = x(2×160 − 4×56) = 96·x ⟹ x = 0,48/96 = 5,0 mmol."}
+],
 };
