@@ -1,0 +1,8 @@
+# Sources de construction des PDF (séries d'entraînement, énergie mécanique)
+
+- `content1.js` / `content2.js` + `figs1.js` / `figs2.js` + `build.js` : séries 1ère Bac SE (figures à côté des énoncés, cas particulier).
+- `sm1.js` / `sm2.js` + `figsm.js` + `build_sm.js` : séries 1ère Bac SM (texte pleine largeur, figure centrée dessous, parties A/B/C…).
+- `svglib.js` : petite bibliothèque SVG pour les figures.
+- Réglages finals SM : S1 `10.6,1.2,1.45,3.8,1.0,1.5` ; S2 `10.4,1.3,1.4,3.6,0.9,1.5` (fs, fig, lh, gap, qg, fg).
+
+Utilisation : `npm install` (katex), puis `node run1.js 1 <réglages>` (SM) ; PDF = Chromium/Playwright. `pg.py` mesure le remplissage des pages.
