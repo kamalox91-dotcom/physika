@@ -388,3 +388,11 @@ const CONTENT = {
     entrainement:[ {enonce:'docs/1bac/sm/rotation/entrainement-1.pdf', correction:'docs/1bac/sm/rotation/entrainement-1-correction.pdf'}, {enonce:'docs/1bac/sm/rotation/entrainement-2.pdf', correction:'docs/1bac/sm/rotation/entrainement-2-correction.pdf'} ]
   }
 };
+
+/* ---------- Nationaux (2ème Bac) ----------
+   Clé : "niveau/filiere" ; sous-clé : "<année><N|R>" (N = session normale, R = rattrapage)
+   Valeur : { enonce:'docs/2bac/pc/nationaux/2008N.pdf', correction:'docs/2bac/pc/nationaux/2008N-corr.pdf' }
+   Les années vont de 2008 à 2026 ; une session sans fichier affiche « Bientôt ». */
+const NATIONAUX_ANNEES = Array.from({length:19}, (_, i) => 2008 + i);
+const NATIONAUX_TITRE = {pc:'Nationaux Sciences Physiques', sm:'Nationaux Sciences Maths'};
+const NATIONAUX = { '2bac/pc': {}, '2bac/sm': {} };

@@ -1604,6 +1604,8 @@
         <button data-subj="chimie" class="chi ${subj==='chimie'?'on':''}">Chimie</button>
         <button data-subj="controles" class="ctl ${subj==='controles'?'on':''}">Contrôles</button>
       </div>
+      ${lid==='2bac' ? `<button class="card nat-card" data-go="#/l/${lid}/${fid}/n"><span class="nat-ico">${SEC_ICON.controles}</span>
+        <div style="flex:1"><div class="t">${esc(NATIONAUX_TITRE[fid]||'Nationaux')}</div><div class="s">Sujets des examens nationaux 2008 → 2026 avec corrections</div></div>${arrow}</button>` : ''}
       <div class="fade">
         ${subj==='controles' ? SEMESTRES.map(sm => `<div class="domain">${esc(sm.title)}</div>
           <div class="grid">${sm.controls.map(n => { const k = ctlKey(lid, fid, sm.id, n), c = (CONTROLES[k]||[]).length;
@@ -1618,6 +1620,31 @@
             </button>`).join('')}</div>`).join('')}
       </div>`;
     app.querySelectorAll('[data-subj]').forEach(b => b.onclick = () => { store.set('subj', b.dataset.subj); pageFiliere(lid, fid); });
+  }
+
+  function pageNationaux(lid, fid){
+    const lv = level(lid), fil = lv && lv.filieres.find(f => f.id === fid), D = NATIONAUX[`${lid}/${fid}`];
+    if(!fil || !D) return go('#/');
+    const base = `#/l/${lid}/${fid}/n`;
+    setCrumbs([['Accueil','#/'],[lv.title,`#/l/${lid}`],[fil.tag,`#/l/${lid}/${fid}`],['Nationaux','']]);
+    const btn = (k, s, lab, part) => D[k] && D[k][part] ? `<button class="btn ${part==='correction'?'green':''}" data-go="${base}/${k}/${part}">${lab}</button>` : `<button class="btn ${part==='correction'?'green':''}" disabled>${lab}</button>`;
+    app.innerHTML = `<div class="course-head fade"><div class="ico ctl-ico" style="background:#0b1d3a">${SEC_ICON.controles}</div>
+      <div><div class="meta">Examens nationaux · ${esc(lv.title)} ${fil.tag}</div><h1>${esc(NATIONAUX_TITRE[fid]||'Nationaux')}</h1></div></div>` +
+      NATIONAUX_ANNEES.map(y => `<div class="domain">${y}</div>` + ['N','R'].map(s => { const k = `${y}${s}`;
+        return `<div class="item fade"><div class="row"><div class="name">${s==='N'?'Session normale':'Session de rattrapage'}${D[k]?'':' · <span style="color:var(--muted);font-weight:500">Bientôt</span>'}</div>${btn(k,s,'Énoncé','enonce')}${btn(k,s,'Correction','correction')}</div></div>`; }).join('')).join('');
+  }
+  function pageNationalItem(lid, fid, key, part){
+    const lv = level(lid), fil = lv && lv.filieres.find(f => f.id === fid), it = (NATIONAUX[`${lid}/${fid}`] || {})[key];
+    if(!fil || !it || !it[part]) return go('#/');
+    const base = `#/l/${lid}/${fid}/n`, y = key.slice(0,4), sess = key[4]==='N' ? 'session normale' : 'session de rattrapage';
+    setCrumbs([['Accueil','#/'],[fil.tag,`#/l/${lid}/${fid}`],['Nationaux',base],[`${y} ${key[4]}`,'']]);
+    app.innerHTML = `<article class="doc fade"><h1>${part==='correction'?'Correction – ':''}National ${y} – ${sess}</h1>
+      <div class="doc-sub">${esc(NATIONAUX_TITRE[fid]||'Nationaux')} · ${esc(lv.title)} ${fil.tag}</div>
+      ${renderBody(it[part])}
+      <div class="row" style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap">
+        ${part==='enonce' && it.correction ? `<button class="btn green" data-go="${base}/${key}/correction">Voir la correction</button>` : ''}
+        ${part==='correction' ? `<button class="btn alt" data-go="${base}/${key}/enonce">Revoir l'énoncé</button>` : ''}
+      </div></article>`;
   }
 
   function ctlKey(lid, fid, s, n){ return `${lid}/${fid}/s${s}c${n}`; }
@@ -1739,6 +1766,10 @@
     window.scrollTo(0,0);
     stopExam();
     if(p[0] !== 'l') return pageHome();
+    if(p[3] === 'n'){
+      if(p[5]) return pageNationalItem(p[1], p[2], p[4], p[5] === 'correction' ? 'correction' : 'enonce');
+      return pageNationaux(p[1], p[2]);
+    }
     if(p[3] === 'k'){
       if(p[6]) return pageControleItem(p[1], p[2], p[4], +p[5], p[6] === 'correction' ? 'correction' : 'enonce');
       return pageControle(p[1], p[2], p[4]);
