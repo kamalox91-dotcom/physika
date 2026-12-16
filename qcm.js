@@ -44,6 +44,28 @@ const QCM = {
  {q:"Sur un plan incliné de α, la force motrice minimale pour monter à vitesse constante un solide de masse m (sans frottement) vaut :", c:["m·g", "m·g·sin α", "m·g·cos α"], r:1, e:"ΔEc = 0 donc F·d = m·g·d·sin α."},
  {q:"Une poulie ou un tambour de rayon r tourne de Δθ : la longueur de fil déroulé est :", c:["r·Δθ", "Δθ/r", "r²·Δθ"], r:0, e:"Arc : s = r·Δθ (Δθ en rad)."}
 ],
+'1bac/se/epp': [
+ {q:"Axe Oz vers le haut : le travail du poids entre A et B s'écrit :", c:["m·g·(z_A − z_B)", "m·g·(z_B − z_A)", "m·g·z_B"], r:0, e:"W(P) = m·g·(z_A − z_B) : positif à la descente, négatif à la montée."},
+ {q:"Un sac de 5,0 kg est monté de 1,6 m (g = 10 N·kg⁻¹). Le travail de son poids vaut :", c:["+80 J", "−80 J", "−8,0 J"], r:1, e:"W = 5,0×10×(0 − 1,6) = −80 J : travail résistant."},
+ {q:"Vrai ou faux : le travail du poids dépend du chemin suivi entre A et B.", c:["Vrai", "Faux"], r:1, e:"Il ne dépend que des altitudes z_A et z_B.", vf:true},
+ {q:"L'énergie potentielle de pesanteur s'écrit :", c:["E_pp = ½·m·v²", "E_pp = m·g·z + C", "E_pp = m·g / z"], r:1, e:"La constante C dépend de l'état de référence."},
+ {q:"Un vase de 1,5 kg est sur une table de 0,80 m. Référence : le sol. Son E_pp vaut :", c:["1,2 J", "12 J", "120 J"], r:1, e:"E_pp = 1,5×10×0,80 = 12 J."},
+ {q:"Un objet situé sous l'état de référence a une énergie potentielle :", c:["positive", "nulle", "négative"], r:2, e:"z < 0 donc E_pp = m·g·z < 0."},
+ {q:"Vrai ou faux : la variation ΔE_pp entre deux positions dépend de la référence.", c:["Vrai", "Faux"], r:1, e:"ΔE_pp = m·g·(z_B − z_A) = −W(P) : indépendante de la référence.", vf:true},
+ {q:"La droite E_pp = f(z) a une pente de 20 N (g = 10 N·kg⁻¹). La masse vaut :", c:["0,50 kg", "2,0 kg", "20 kg"], r:1, e:"Pente = m·g, donc m = 20 / 10 = 2,0 kg."},
+ {q:"L'énergie mécanique d'un corps est :", c:["E_c − E_pp", "E_c + E_pp", "E_c × E_pp"], r:1, e:"E_m = E_c + E_pp."},
+ {q:"Une balle de 0,50 kg à 2,0 m du sol (référence) a une vitesse de 6,0 m·s⁻¹. Son E_m vaut :", c:["10 J", "19 J", "28 J"], r:1, e:"E_m = ½×0,50×36 + 0,50×10×2,0 = 9,0 + 10 = 19 J."},
+ {q:"L'énergie mécanique se conserve lorsque :", c:["seul le poids travaille", "le corps est freiné", "un moteur tire le corps"], r:0, e:"Chute libre, glissement sans frottement, pendule simple."},
+ {q:"Une bille est lâchée sans vitesse de 1,8 m (sans frottement, g = 10 N·kg⁻¹). Sa vitesse en bas :", c:["3,6 m·s⁻¹", "6,0 m·s⁻¹", "18 m·s⁻¹"], r:1, e:"v = √(2×10×1,8) = √36 = 6,0 m·s⁻¹."},
+ {q:"Deux billes de masses différentes tombent sans frottement de la même hauteur. En bas :", c:["la plus lourde va plus vite", "elles ont la même vitesse", "la plus légère va plus vite"], r:1, e:"v = √(2·g·h) ne dépend pas de la masse."},
+ {q:"Un caillou est lancé vers le haut à 6,0 m·s⁻¹ (g = 10 N·kg⁻¹). Il monte de :", c:["0,60 m", "1,8 m", "3,6 m"], r:1, e:"h_max = v₀² / (2g) = 36 / 20 = 1,8 m."},
+ {q:"Pendule de longueur ℓ écarté de θ₀ : l'élévation de la bille est :", c:["ℓ·cos θ₀", "ℓ·(1 − cos θ₀)", "ℓ·sin θ₀"], r:1, e:"h = ℓ − ℓ·cos θ₀."},
+ {q:"Vrai ou faux : la tension du fil d'un pendule travaille pendant les oscillations.", c:["Vrai", "Faux"], r:1, e:"Elle est perpendiculaire à la vitesse : W(T) = 0.", vf:true},
+ {q:"En présence de frottements, l'énergie mécanique :", c:["augmente", "reste constante", "diminue"], r:2, e:"ΔE_m = W(f) < 0."},
+ {q:"E_m passe de 50 J à 35 J sur 5,0 m. La force de frottement (constante) vaut :", c:["3,0 N", "7,0 N", "15 N"], r:0, e:"Q = |ΔE_m| = 15 J = f × 5,0, donc f = 3,0 N."},
+ {q:"L'énergie mécanique perdue à cause des frottements devient :", c:["de l'énergie potentielle", "de l'énergie thermique (chaleur)", "rien : elle disparaît"], r:1, e:"Q = |ΔE_m| ; l'énergie totale se conserve."},
+ {q:"Un ascenseur monte à vitesse constante. Son énergie mécanique :", c:["augmente", "reste constante", "diminue"], r:0, e:"E_c constante mais E_pp augmente : le câble fournit un travail moteur."}
+],
 '1bac/se/suivi': [
  {q:"Pour la réaction Zn + 2 H₃O⁺ → Zn²⁺ + H₂ + 2 H₂O, avec n₀(Zn) = 6,0 mmol et n₀(H₃O⁺) = 10 mmol, x_max vaut :", c:["6,0 mmol","5,0 mmol","10 mmol"], r:1, e:"Zn : 6,0 ; H₃O⁺ : 10/2 = 5,0. La plus petite valeur est x_max = 5,0 mmol (H₃O⁺ limitant)."},
  {q:"Le réactif limitant est celui qui :", c:["a la plus petite quantité initiale","donne la plus petite valeur de n₀/coefficient","a la plus grande masse molaire"], r:1, e:"C'est le premier réactif entièrement consommé : celui qui donne le plus petit x."},
