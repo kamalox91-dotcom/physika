@@ -250,7 +250,11 @@ const NATIONAUX = {
   {annee:2008, session:'Session normale', enonce:'docs/2bac/pc/nationaux/pc-2008-normale-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2008-normale-corrige.pdf'},
   {annee:2008, session:'Session de rattrapage', enonce:'docs/2bac/pc/nationaux/pc-2008-rattrapage-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2008-rattrapage-corrige.pdf'},
   {annee:2009, session:'Session normale', enonce:'docs/2bac/pc/nationaux/pc-2009-normale-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2009-normale-corrige.pdf'},
-  {annee:2009, session:'Session de rattrapage', enonce:'docs/2bac/pc/nationaux/pc-2009-rattrapage-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2009-rattrapage-corrige.pdf'}
+  {annee:2009, session:'Session de rattrapage', enonce:'docs/2bac/pc/nationaux/pc-2009-rattrapage-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2009-rattrapage-corrige.pdf'},
+  {annee:2010, session:'Session normale', enonce:'docs/2bac/pc/nationaux/pc-2010-normale-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2010-normale-corrige.pdf'},
+  {annee:2010, session:'Session de rattrapage', enonce:'docs/2bac/pc/nationaux/pc-2010-rattrapage-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2010-rattrapage-corrige.pdf'},
+  {annee:2011, session:'Session normale', enonce:'docs/2bac/pc/nationaux/pc-2011-normale-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2011-normale-corrige.pdf'},
+  {annee:2011, session:'Session de rattrapage', enonce:'docs/2bac/pc/nationaux/pc-2011-rattrapage-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2011-rattrapage-corrige.pdf'}
  ]
 };
 
