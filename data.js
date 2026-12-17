@@ -294,6 +294,13 @@ const CONTENT = {
     travail:[ {enonce:'docs/1bac/sm/epp/travail-1.pdf', correction:'docs/1bac/sm/epp/travail-1-correction.pdf'}, {enonce:'docs/1bac/sm/epp/travail-2.pdf', correction:'docs/1bac/sm/epp/travail-2-correction.pdf'} ],
     entrainement:[ {enonce:'docs/1bac/sm/epp/entrainement-1.pdf', correction:'docs/1bac/sm/epp/entrainement-1-correction.pdf'}, {enonce:'docs/1bac/sm/epp/entrainement-2.pdf', correction:'docs/1bac/sm/epp/entrainement-2-correction.pdf'} ]
   },
+  '1bac/sm/einterne': {
+    cours:[ {enonce:'docs/1bac/sm/einterne/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/1bac/sm/einterne/cours-2.pdf', titre:'version cahier'} ],
+    resume:[ {enonce:'docs/1bac/sm/einterne/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/1bac/sm/einterne/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/1bac/sm/einterne/application-1.pdf', correction:'docs/1bac/sm/einterne/application-1-correction.pdf'}, {enonce:'docs/1bac/sm/einterne/application-2.pdf', correction:'docs/1bac/sm/einterne/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/1bac/sm/einterne/travail-1.pdf', correction:'docs/1bac/sm/einterne/travail-1-correction.pdf'}, {enonce:'docs/1bac/sm/einterne/travail-2.pdf', correction:'docs/1bac/sm/einterne/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/1bac/sm/einterne/entrainement-1.pdf', correction:'docs/1bac/sm/einterne/entrainement-1-correction.pdf'}, {enonce:'docs/1bac/sm/einterne/entrainement-2.pdf', correction:'docs/1bac/sm/einterne/entrainement-2-correction.pdf'} ]
+  },
   '2bac/pc/rc': {
     cours:[ {enonce:'docs/2bac/pc/rc/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/pc/rc/cours-2.pdf', titre:'version cahier'} ],
     resume:[ {enonce:'docs/2bac/pc/rc/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/pc/rc/resume-2.pdf', titre:'imprimé'} ],
