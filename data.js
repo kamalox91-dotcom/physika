@@ -248,7 +248,9 @@ Période : <span class="f">T = 2π / ω</span> (s) &nbsp;·&nbsp; Fréquence : <
 const NATIONAUX = {
  '2bac/pc': [
   {annee:2008, session:'Session normale', enonce:'docs/2bac/pc/nationaux/pc-2008-normale-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2008-normale-corrige.pdf'},
-  {annee:2008, session:'Session de rattrapage', enonce:'docs/2bac/pc/nationaux/pc-2008-rattrapage-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2008-rattrapage-corrige.pdf'}
+  {annee:2008, session:'Session de rattrapage', enonce:'docs/2bac/pc/nationaux/pc-2008-rattrapage-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2008-rattrapage-corrige.pdf'},
+  {annee:2009, session:'Session normale', enonce:'docs/2bac/pc/nationaux/pc-2009-normale-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2009-normale-corrige.pdf'},
+  {annee:2009, session:'Session de rattrapage', enonce:'docs/2bac/pc/nationaux/pc-2009-rattrapage-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2009-rattrapage-corrige.pdf'}
  ]
 };
 
