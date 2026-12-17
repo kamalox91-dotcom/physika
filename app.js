@@ -1603,8 +1603,8 @@
       <div class="seg">
         <button data-subj="physique" class="${subj==='physique'?'on':''}">Physique</button>
         <button data-subj="chimie" class="chi ${subj==='chimie'?'on':''}">Chimie</button>
-        <button data-subj="controles" class="ctl ${subj==='controles'?'on':''}">Contrôles</button>
-        ${nat.length ? `<button data-subj="nationaux" class="ctl ${subj==='nationaux'?'on':''}">Nationaux</button>` : ''}
+        <button data-subj="controles" class="ctl ctr ${subj==='controles'?'on':''}">Contrôles</button>
+        ${nat.length ? `<button data-subj="nationaux" class="ctl nat ${subj==='nationaux'?'on':''}">Nationaux</button>` : ''}
       </div>
       <div class="fade">
         ${subj==='nationaux' ? `<div class="domain">Examens nationaux du baccalauréat</div><div class="grid">${nat.map((x,i) => `<button class="card course-card ctl filled" data-go="#/l/${lid}/${fid}/n/${i+1}"><span class="num">${String(x.annee).slice(2)}</span><div style="flex:1"><div class="t">Examen national ${x.annee}</div><div class="s">${esc(x.session)}</div></div>${arrow}</button>`).join('')}</div>` : subj==='controles' ? SEMESTRES.map(sm => `<div class="domain">${esc(sm.title)}</div>
