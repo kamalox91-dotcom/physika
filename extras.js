@@ -2779,3 +2779,143 @@ AIDES['1bac/sm/suivi'] = {
  ]
 };
 SIMS['1bac/sm/suivi'] = 'suivi';
+
+/* ===== 1ère Bac SM – Physique – Travail et énergie interne ===== */
+FLASH['1bac/sm/einterne'] = [
+ {r:"Comment passe-t-on des °C aux kelvins ?", v:"T(K) = θ(°C) + 273 ; le zéro absolu 0 K = −273 °C ; ΔT = Δθ."},
+ {r:"Définition de la pression d'un gaz ?", v:"P = {{F|S}} : force pressante (⟂ à la paroi) sur surface S ; en pascal (1 bar = 10^{5} Pa)."},
+ {r:"Pourquoi un gaz exerce-t-il une pression ?", v:"Les chocs incessants de ses molécules sur les parois exercent une force pressante."},
+ {r:"Équation d'état du gaz parfait ?", v:"P·V = n·R·T avec P en Pa, V en m³, T en K et R = 8,31 J·mol^{−1}·K^{−1}."},
+ {r:"Loi de Boyle-Mariotte ?", v:"À T et n constants : P·V = constante, donc P_{1}·V_{1} = P_{2}·V_{2}."},
+ {r:"Relation entre deux états d'un gaz parfait (n constant) ?", v:"{{P_{1}·V_{1}|T_{1}}} = {{P_{2}·V_{2}|T_{2}}} (T en kelvin)."},
+ {r:"Volume molaire d'un gaz parfait ?", v:"V_{m} = {{R·T|P}} ; à 0 °C et 1,013×10^{5} Pa : 22,4 L·mol^{−1}."},
+ {r:"Expression du travail des forces de pression (P constante) ?", v:"W = −P·ΔV ; compression : W > 0 (reçu) ; détente : W < 0 (cédé) ; isochore : W = 0."},
+ {r:"Travail d'un piston de section S déplacé de d ?", v:"W = F·d = P·S·d, avec ΔV = −S·d en compression."},
+ {r:"Que représente l'aire sous la courbe de Clapeyron ?", v:"La valeur absolue du travail |W| ; 1 bar·L = 100 J."},
+ {r:"Forme des isobare, isochore, isotherme dans le diagramme P(V) ?", v:"Isobare : segment horizontal ; isochore : segment vertical ; isotherme : hyperbole P·V = cte."},
+ {r:"Définition de l'énergie interne ?", v:"Somme des énergies microscopiques (agitation thermique et interactions) des particules du système, en J."},
+ {r:"De quoi dépend U pour un gaz parfait ?", v:"Uniquement de T : T constante → ΔU = 0."},
+ {r:"Variation d'énergie interne et capacité thermique ?", v:"ΔU = C·ΔT (sans changement d'état) ; C en J·K^{−1}, donnée de l'énoncé."},
+ {r:"U est-elle une fonction d'état ?", v:"Oui : ΔU ne dépend que de l'état initial et de l'état final, pas du chemin (contrairement à W et Q)."},
+ {r:"Convention de signes pour W et Q ?", v:"Énergie reçue par le système : positive ; énergie cédée : négative."},
+ {r:"Énoncé du premier principe ?", v:"ΔU = W + Q pour un système au repos macroscopique."},
+ {r:"Que deviennent W, Q, ΔU en isochore ?", v:"W = 0 donc ΔU = Q."},
+ {r:"Que deviennent W, Q, ΔU en isotherme (gaz parfait) ?", v:"ΔU = 0 donc W = −Q."},
+ {r:"Que deviennent W, Q, ΔU en adiabatique ?", v:"Q = 0 donc ΔU = W (compression : T augmente)."},
+ {r:"Que devient l'énergie mécanique perdue par frottements ?", v:"Elle est transformée en énergie interne : ΔE_{m} + ΔU = 0, soit ΔU = −ΔE_{m}."},
+ {r:"Bilan de l'expérience de Joule ?", v:"Calorimètre isolé : ΔU = N·m·g·h = C·ΔT ; rendement η = {{ΔU|W}}."}
+];
+ESSENTIEL['1bac/sm/einterne'] = [
+ "T(K) = θ + 273 ; P = {{F|S}} ; P·V = n·R·T avec P en Pa, V en m³, T en K ; Boyle : P·V = cte à T constante.",
+ "Travail des forces de pression à P constante : W = −P·ΔV (compression W > 0, détente W < 0, isochore W = 0).",
+ "Diagramme de Clapeyron P(V) : |W| = aire sous la courbe ; isobare horizontale, isochore verticale, isotherme hyperbole.",
+ "Énergie interne : ΔU = C·ΔT ; pour un gaz parfait U ne dépend que de T (isotherme : ΔU = 0) ; fonction d'état.",
+ "Premier principe : ΔU = W + Q (reçu +, cédé −) ; isochore ΔU = Q ; isotherme W = −Q ; adiabatique ΔU = W.",
+ "Frottements, marteau, Joule : l'énergie mécanique perdue devient énergie interne : ΔU = −ΔE_{m} = C·ΔT."
+];
+METHODES['1bac/sm/einterne'] = [
+ {id:"pression", titre:"Pression, force pressante et conversions", quand:"On donne une force et une surface, ou on veut une force à partir d'une pression.",
+  etapes:["Convertir : 1 cm² = 10^{−4} m² ; 1 bar = 10^{5} Pa ; 1 L = 10^{−3} m³.","P = {{F|S}} (F ⟂ à la surface) ou F = P·S.","Si deux pressions s'opposent : F_{résultante} = (P_{1} − P_{2})·S.","Conclure avec l'unité (Pa ou bar)."],
+  exemple:"300 N sur 60 cm² : P = {{300|60×10^{−4}}} = 5,0×10^{4} Pa.",
+  piege:"Oublier de convertir cm² en m², ou de faire la différence des pressions pour la force résultante.", ex:"Application 1 : Ex 1, 2 · Entraînement 1 : Ex 2 · Entraînement 2 : Ex 1, 2, 13"},
+ {id:"gp", titre:"Loi des gaz parfaits et conversions", quand:"On cherche P, V, n ou T, ou on compare deux états d'un même gaz.",
+  etapes:["Convertir : T en kelvin, V en m³, P en pascal.","Un seul état : P·V = n·R·T avec R = 8,31 J·mol^{−1}·K^{−1}.","Deux états, même n : {{P_{1}·V_{1}|T_{1}}} = {{P_{2}·V_{2}|T_{2}}}.","Cas simples : T constante → P·V = cte ; V constant → P/T = cte ; P constante → V/T = cte."],
+  exemple:"n = 0,50 mol, 12 L, 300 K : P = {{0,50×8,31×300|12×10^{−3}}} ≈ 1,04×10^{5} Pa.",
+  piege:"Garder T en °C ou V en litre dans PV = nRT avec R = 8,31.", ex:"Application 1 : Ex 3 · Application 2 : Ex 3 · Travail 2 : Ex 2 · Entraînement 1 : Ex 3, 7, 11, 12 · Entraînement 2 : Ex 3, 9, 11"},
+ {id:"wpress", titre:"Calculer le travail des forces de pression", quand:"Un piston se déplace ou le volume d'un gaz varie à pression constante.",
+  etapes:["Calculer ΔV = V_{f} − V_{i} en m³ (ΔV = −S·d si le piston avance de d).","W = −P·ΔV avec P en pascal.","Signe : compression ΔV < 0 donc W > 0 (reçu) ; détente W < 0 (cédé).","Vérifier avec W = F·d = P·S·d."],
+  exemple:"P = 1,0×10^{5} Pa, ΔV = −2,0×10^{−4} m³ : W = +20 J.",
+  piege:"Oublier le signe moins ; si P n'est pas constante, utiliser l'aire du diagramme.", ex:"Application 1 : Ex 4 · Application 2 : Ex 2 · Travail 1 : Ex 1 · Travail 2 : Ex 6 · Entraînement 2 : Ex 6"},
+ {id:"clap", titre:"Exploiter un diagramme de Clapeyron", quand:"On donne ou on demande une courbe P = f(V), un cycle ou des aires.",
+  etapes:["Lire P et V aux points (convertir bar et litre).","Identifier : horizontale = isobare, verticale = isochore, hyperbole = isotherme.","|W| = aire sous la courbe ; signe : V augmente → W < 0, V diminue → W > 0.","Sur un cycle : |W_{tot}| = aire intérieure ; ΔU_{cycle} = 0 donc W_{tot} = −Q_{tot}."],
+  exemple:"Isobare à 2,0 bar de 3 L à 5 L : aire = 2,0×10^{5}×2,0×10^{−3} = 400 J → W = −400 J.",
+  piege:"Un carreau vaut 1 bar × 1 L = 100 J, pas 1 J ; ΔU ne se lit pas comme une aire.", ex:"Application 1 : Ex 6 · Travail 1 : Ex 2 · Travail 2 : Ex 3, 4, 7, 8 · Entraînement 1 : Ex 4, 10 · Entraînement 2 : Ex 4, 10"},
+ {id:"premier", titre:"Appliquer le premier principe", quand:"On connaît deux grandeurs parmi ΔU, W, Q et on cherche la troisième.",
+  etapes:["Fixer la convention : reçu +, cédé −.","Écrire ΔU = W + Q.","Isoler : Q = ΔU − W ou W = ΔU − Q.","Interpréter le signe (énergie reçue ou cédée, T qui monte ou baisse)."],
+  exemple:"W = +120 J, Q = −45 J : ΔU = +75 J.",
+  piege:"Mélanger les signes : un transfert « cédé » est négatif.", ex:"Application 1 : Ex 5 · Entraînement 1 : Ex 13"},
+ {id:"transf", titre:"Transformations particulières", quand:"L'énoncé précise isochore, isobare, isotherme ou adiabatique (ou « rapide », « calorifugé »).",
+  etapes:["Repérer la condition : V cste, P cste, T cste, Q = 0.","Isochore : W = 0 → ΔU = Q. Adiabatique : Q = 0 → ΔU = W.","Isotherme (gaz parfait) : ΔU = 0 → Q = −W.","Isobare : W = −P·ΔV puis Q = ΔU − W."],
+  exemple:"Compression adiabatique, W = 180 J : ΔU = 180 J ; avec C = 12,5 J·K^{−1} : ΔT = 14,4 K.",
+  piege:"Adiabatique ne signifie pas isotherme : la température d'un gaz comprimé rapidement augmente.", ex:"Application 2 : Ex 1, 5 · Travail 1 : Ex 6 · Travail 2 : Ex 1 · Entraînement 1 : Ex 1, 6, 8, 9 · Entraînement 2 : Ex 7"},
+ {id:"iso", titre:"Compression ou détente isotherme", quand:"Un gaz parfait est comprimé ou détendu lentement, à température constante.",
+  etapes:["Boyle-Mariotte : P_{1}·V_{1} = P_{2}·V_{2}.","ΔU = 0 (gaz parfait, T constante).","Q = −W : le travail reçu est cédé sous forme de chaleur.","n = {{P·V|R·T}} si on cherche la quantité de matière."],
+  exemple:"P_{1} = 1,0 bar, V_{1} = 6,0 L → V_{2} = 2,0 L : P_{2} = 3,0 bar ; W = +660 J donc Q = −660 J.",
+  piege:"Utiliser ΔU = C·ΔT : en isotherme ΔT = 0 donc ΔU = 0.", ex:"Application 2 : Ex 4 · Travail 1 : Ex 3, 5, 7 · Entraînement 2 : Ex 14"},
+ {id:"joule", titre:"Conversion travail mécanique → énergie interne", quand:"Frottements, freinage, marteau, chute répétée (Joule), agitateur.",
+  etapes:["Calculer l'énergie mécanique perdue (E_{c}, m·g·h, N·m·g·h ou P·t).","Système isolé : ΔU = énergie perdue (avec rendement η si donné).","ΔT = {{ΔU|C}} (C donnée).","Conclure : l'énergie mécanique n'est pas conservée mais l'énergie totale l'est."],
+  exemple:"Palet 2,0 kg à 3,0 m·s^{−1} arrêté, C = 4,5 J·K^{−1} : ΔU = 9,0 J ; ΔT = 2,0 K.",
+  piege:"Oublier que le rendement est inférieur à 1 ; ΔU n'est pas toujours égale à l'énergie fournie.", ex:"Application 1 : Ex 7 · Application 2 : Ex 6 · Travail 1 : Ex 4, 8 · Travail 2 : Ex 5 · Entraînement 1 : Ex 5, 14 · Entraînement 2 : Ex 5, 8, 12"}
+];
+AIDES['1bac/sm/einterne'] = {
+ 'application-1': [
+  ["Vrai ou faux justifié","Chocs sur les parois → pression ; la force pressante est ⟂ à la paroi ; T = θ + 273.","Compression : ΔV < 0 donc W > 0 ; ΔU = W + Q ; zéro absolu : 0 K = −273 °C.","pression"],
+  ["Conversions et pression","T = θ + 273 ; 1 L = 10⁻³ m³ ; 1 bar = 10⁵ Pa ; 1 cm² = 10⁻⁴ m².","P = F/S avec S en m² donne P en Pa ; puis divise par 10⁵ pour le bar.","pression"],
+  ["Équation des gaz parfaits","Convertis d\'abord : V en m³, T en kelvin, P en pascal.","P = nRT/V ; n = PV/(RT) ; attention : 1 bar = 10⁵ Pa.","gp"],
+  ["Compression dans un cylindre","F = P·S avec S en m² ; le déplacement est dans le sens de F : W = F·d.","ΔV = −S·d (volume qui diminue) ; −PΔV = P·S·d = F·d.","wpress"],
+  ["Premier principe","ΔU = W + Q ; signe + = énergie reçue par le système, signe − = cédée.","Isole l\'inconnue : Q = ΔU − W ou W = ΔU − Q.","premier"],
+  ["Détente isobare sur un diagramme","Lis P (constante) et les volumes en litres ; convertis en m³.","|W| = aire sous la courbe ; détente → W < 0 ; puis ΔU = W + Q.","clap"],
+  ["Marteler un bloc de cuivre","Q = 0 : tout le travail reçu augmente l\'énergie interne.","ΔT = ΔU / C ; un écart de 1 K vaut un écart de 1 °C.","joule"]
+ ],
+ 'application-2': [
+  ["QCM : une seule réponse exacte","Isochore : V constant ; adiabatique : Q = 0 ; isotherme : T constante.","Revois W = −PΔV et PV = nRT pour la dernière question.","transf"],
+  ["Chauffage isobare","Isobare : P constante ; W = −P(V₂ − V₁) avec V en m³.","ΔU = W + Q ; pour un gaz parfait ΔU > 0 signifie que T augmente.","wpress"],
+  ["Bouteille rigide chauffée","Volume constant → ΔV = 0 → W = 0, donc ΔU = Q.","À n et V constants, P/T est constant (T en kelvin).","gp"],
+  ["Compression isotherme","n = PV/(RT) ; Boyle-Mariotte : P₁V₁ = P₂V₂.","Gaz parfait, T constante → ΔU = 0 donc Q = −W.","iso"],
+  ["Compression adiabatique","Calorifugé → Q = 0 ; donc ΔU = W.","ΔT = ΔU / C.","transf"],
+  ["Expérience de Joule","Travail du poids pour une descente : W = mgh.","Calorimètre isolé : Q = 0 ; ΔT = ΔU / C.","joule"]
+ ],
+ 'travail-1': [
+  ["Piston lesté","Équilibre : la force du gaz équilibre le poids du piston plus la force de l\'air extérieur.","P = P₀ + mg/S ; ΔV = S·d ; W = −P·ΔV ; puis ΔU = W + Q.","wpress"],
+  ["Transformations successives d\'un gaz parfait","AB et CD : P constante ; BC et DA : V constant.","U = 3/2 PV ; W = −PΔV (nul si V constant) ; Q = ΔU − W.","clap"],
+  ["Seringue bouchée","Gaz parfait à T constante : P₁V₁ = P₂V₂.","Équilibre du piston : F + P₀S = P₂S ; ΔU = 0 pour un gaz parfait isotherme.","iso"],
+  ["Forger un bloc de plomb","En chute libre l\'énergie mécanique se conserve : mgh = ½mv².","Énergie reçue par le bloc : 80 % de Ec par choc, puis ΔT = ΔU / C.","joule"],
+  ["Exploiter une série de mesures","Calcule P×V pour chaque colonne du tableau.","P = nRT × (1/V) : droite en fonction de 1/V ; 1 bar·L = 100 J.","iso"],
+  ["Compression puis chauffage","Isotherme : ΔU = 0 donc Q = −W ; isochore : W = 0 donc ΔU = Q.","ΔT = ΔU / C puis P₃V₃/T₃ = P₁V₁/T₁.","transf"],
+  ["Bouteille de plongée","n = PV/(RT) avec P en Pa, V en m³.","À T constante : P₁V₁ = P₂V₂ ; volume utilisable = (200 − 50)×12 L à 1 bar.","iso"],
+  ["Mesurer une capacité thermique","W = N·m·g·h ; Q = 0 donc ΔU = W = C·ΔT.","ΔT = (mgh/C)·N : pente a = mgh/C.","joule"]
+ ],
+ 'travail-2': [
+  ["Interpréter des situations","Compression rapide : Q ≈ 0 ; ΔU = W.","PV = nRT : à V et n constants, P est proportionnelle à T.","transf"],
+  ["Pression d\'un pneu","Convertis en kelvin ; n = P₁V/(RT₁).","À V et n constants : P₂ = P₁·T₂/T₁ ; V constant → W = 0.","gp"],
+  ["Parcours dans le diagramme de Clapeyron","Lis P et V ; AB isochore (W = 0), BC isobare.","Aire sous CA : trapèze ; puis Q = ΔU − W pour chaque étape ; somme des ΔU = 0.","clap"],
+  ["Deux chemins, mêmes états extrêmes","ΔU ne dépend que de l\'état initial et final.","W = −aire ou −PΔV étape par étape ; Q = ΔU − W.","clap"],
+  ["Freinage d\'une voiture","Théorème de l\'énergie cinétique : ΔEc = W(f) = −f·d.","Énergie reçue par les disques = 90 % de l\'énergie dissipée ; ΔT = ΔU / C.","joule"],
+  ["Ballon refroidi","P constante : V/T = constante (T en kelvin).","W = −P(V₂ − V₁) ; ΔU = W + Q.","wpress"],
+  ["Compression isotherme ou adiabatique","U = 3/2 PV ; adiabatique : Q = 0 donc W = ΔU.","Isotherme : ΔU = 0 donc Q = −W. Compare ensuite les aires.","clap"],
+  ["Estimer un travail par comptage de carreaux","1 carreau = 1 bar × 1 L = 100 J.","Détente → W < 0 ; isotherme → ΔU = 0 donc Q = −W.","clap"]
+ ],
+ 'entrainement-1': [
+  ["Vrai ou faux","Température absolue en kelvin ; isochore : V constant ; adiabatique : Q = 0.","U est une fonction d\'état ; l\'aire sous la courbe de Clapeyron donne |W|.","transf"],
+  ["La ventouse","F = P·S avec S en m² ; les deux forces pressantes sont opposées.","Force résultante = F_ext − F_int ; M = F/g.","pression"],
+  ["Tableau de gaz parfaits","Convertis V en m³ et P en pascal avant d\'appliquer PV = nRT.","À V et n constants : P\'/P = T\'/T.","gp"],
+  ["Un gaz parcourt trois transformations","Isobare : V/T constant ; isochore : W = 0 ; isotherme : ΔU = 0.","ΔU = C·ΔT ; Q = ΔU − W ; sur un cycle ΔU = 0.","clap"],
+  ["Glissade avec frottements","Em = Ec + Epp ; ΔEm = W(f) < 0 avec frottements.","L\'énergie mécanique perdue devient énergie interne ; ΔT = ΔU / C.","joule"],
+  ["La pompe à vélo chauffe","U = 3/2 PV ; adiabatique : Q = 0 donc W = ΔU.","T₂ = T₁·(P₂V₂)/(P₁V₁) avec T en kelvin.","transf"],
+  ["Pression d\'un gaz à volume constant","Calcule P/T avec T en kelvin pour chaque mesure.","P = (nR/V)·T : droite par l\'origine ; P = 0 ⟺ T = 0 K.","gp"],
+  ["Détente dans le vide","Parois rigides : W = 0 ; calorifugé : Q = 0.","ΔU = 0 → T constante (gaz parfait) ; P₁V₁ = P_f(V₁ + V₂).","transf"],
+  ["Bouteille qui se vide","Transformation très rapide : Q ≈ 0 donc ΔU = W.","W < 0 donc ΔU < 0 ; ΔT = ΔU / C.","transf"],
+  ["Travail sur une transformation en escalier","Isobare : W = −PΔV ; isochore : W = 0.","|W| = aire sous la courbe ; Q = ΔU − W ; T_D = T_A·(P_DV_D)/(P_AV_A).","clap"],
+  ["L\'air d\'une salle de classe","n = PV/(RT) ; m = n·M avec M en kg/mol.","ρ = m/V = PM/(RT) ; même P : m inversement proportionnelle à T.","gp"],
+  ["Volume molaire d\'un gaz","PV = nRT donne V/n = RT/P.","n = m/M ; V = n·Vm.","gp"],
+  ["Bilan de signes","Reçu : signe + ; cédé : signe − ; ΔU = W + Q.","Isotherme : ΔU = 0 ; adiabatique : Q = 0 ; isochore : W = 0.","premier"],
+  ["L\'agitateur motorisé","W = P·t avec t en secondes.","ΔU = C·ΔT ; η = ΔU / W.","joule"]
+ ],
+ 'entrainement-2': [
+  ["Questions flash","T = θ + 273 ; P = F/S avec S en m².","PV = cte à T constante ; ΔU = W + Q avec les signes de reçu/cédé.","pression"],
+  ["Pneus d\'une voiture","Poids = mg ; il se répartit sur 4 pneus.","P = F/S avec S en m² (1 cm² = 10⁻⁴ m²).","pression"],
+  ["Ballon-sonde","n constante : P₁V₁/T₁ = P₂V₂/T₂ (T en kelvin).","V₂ = V₁·(P₁/P₂)·(T₂/T₁) ; à T constante P·V = cte.","gp"],
+  ["Isotherme, isochore, adiabatique","Isotherme : ΔU = 0 ; isochore : W = 0 ; adiabatique : Q = 0.","ΔU = C·ΔT ; sur un cycle la somme des ΔU est nulle.","clap"],
+  ["Joule : l\'énergie perdue","W = N·m·g·h ; ΔU = C·ΔT.","Rendement = ΔU / W ; pense aux frottements.","joule"],
+  ["On ajoute une masse sur le piston","Équilibre du piston : P = P₀ + (poids)/S.","À T constante P₁V₁ = P₂V₂ ; d = |ΔV|/S ; ΔU = 0 donc Q = −W.","wpress"],
+  ["Pistolet à air comprimé","Ec = ½mv² avec m en kg.","Q = 0 donc ΔU = W = −Ec ; ΔT = ΔU / C.","transf"],
+  ["Le tube retourné","Energie potentielle perdue par chute : mgL.","N chutes : ΔU = N·mgL ; ΔT = ΔU / C.","joule"],
+  ["Gonfler un réservoir","n = PV/(RT) au début et à la fin, T constante.","Volume ajouté à 1 bar = Δn·RT/P₀ ; divise par 2 L par coup.","gp"],
+  ["Une détente qui n\'est pas isotherme","Aire du trapèze = (P_A + P_B)/2 × ΔV.","ΔU = 0 si T_A = T_B ; ensuite Q = −W ; compare PV au milieu.","clap"],
+  ["Cinq états d\'une même quantité de gaz","T = PV/(nR) avec P en Pa, V en m³.","Même PV → même T ; ΔU = 3/2 Δ(PV).","gp"],
+  ["Au pied d\'une chute d\'eau","Ep = mgh pour chaque kg ; ΔU = Ep (tout est transformé).","ΔT = ΔU / C ; puissance = énergie par seconde.","joule"],
+  ["La cocotte-minute","F = P·S pour l\'intérieur et pour l\'extérieur.","Équilibre de la soupape : (P − P₀)s = mg.","pression"],
+  ["Vérifier la loi de Boyle-Mariotte","Pour rester à T constante : mouvement lent du piston.","P = a·(1/V) avec a = nRT ; 1 bar·mL = 0,1 J.","iso"]
+ ]
+};
+SIMS['1bac/sm/einterne'] = 'gaz';

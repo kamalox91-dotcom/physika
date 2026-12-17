@@ -8,3 +8,10 @@
 Utilisation : `npm install` (katex), puis `node run1.js 1 <réglages>` (SM) ; PDF = Chromium/Playwright. `pg.py` mesure le remplissage des pages.
 
 Corrections SM : `corr1.js` / `corr2.js` + `build_corr.js` (+ `frame.py` pour le cadre ; polices @fontsource/comic-relief et poppins). Réglages : S1 `11.5,1.7,4,2.4`, S2 `11.3,1.7,4,2.4` (`node build_corr.js <n> <fs,lh,eg,qg>`).
+
+## Leçon « Travail et énergie interne » (1ère Bac SM) : `einterne/`
+- Séries : `app1/app2.js` (application), `trav1/trav2.js` (+ `add1/add2.js`), `ent1/ent2.js` (+ `adde1/adde2.js`). Chaque exercice contient énoncé (`intro`, `parts`), correction (`sol`) et indices de l'app (`aide`) ; les nombres sont calculés dans le code (`eilib.js`).
+- `build_ei.js` (énoncés, 4 thèmes) ; `build_ei_corr.js` (corrections manuscrites + `frame.py`) ; `ei_figs.js` (figures SVG).
+- Cours : `cours_content.js`, `cours1.js` (version illustrée), `cours2.js` (version cahier), `build_cours.js`. Résumés : `build_resume.js`.
+- Réglage des pages : `make.js`/`make2.js` (énoncés), `corr_only.js` (corrections), `mkcours.js`, `mkres2.js`.
+- `gen_app.js` génère QCM, flashcards, essentiel, fiches méthode et aides de l'app à partir des séries.

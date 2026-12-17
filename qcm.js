@@ -441,4 +441,26 @@ const QCM = {
  {q:"Pour x_max, on résout n(R) = 0 pour chaque réactif et on garde :", c:["la plus grande valeur","la plus petite valeur","la moyenne"], r:1, e:"Pour une valeur supérieure à la plus petite, une quantité deviendrait négative : impossible."},
  {q:"Une laine de fer chauffée gagne de la masse (4 Fe + 3 O₂ → 2 Fe₂O₃). Pour Δm = +0,48 g, x vaut (M(Fe₂O₃) = 160 ; M(Fe) = 56) :", c:["5,0 mmol","15 mmol","20 mmol"], r:0, e:"Δm = x(2×160 − 4×56) = 96·x ⟹ x = 0,48/96 = 5,0 mmol."}
 ],
+'1bac/sm/einterne': [
+ {q:"La température de 27 °C correspond, en kelvin, à :", c:["246 K","300 K","27 K"], r:1, e:"T(K) = θ(°C) + 273 = 27 + 273 = 300 K."},
+ {q:"Le zéro absolu vaut :", c:["0 °C","−273 °C","−100 °C"], r:1, e:"T = 0 K correspond à θ = −273 °C : l'agitation thermique y est minimale."},
+ {q:"Une force pressante de 300 N s'exerce perpendiculairement sur 60 cm². La pression vaut :", c:["5,0×10⁴ Pa","5,0×10⁶ Pa","5,0 Pa"], r:0, e:"P = F/S = 300 / (60×10⁻⁴) = 5,0×10⁴ Pa (1 cm² = 10⁻⁴ m²)."},
+ {q:"À température constante, on divise par 2 le volume d'un gaz parfait. Sa pression :", c:["est divisée par 2","est multipliée par 2","ne change pas"], r:1, e:"Boyle-Mariotte : P·V = constante, donc si V est divisé par 2, P est multipliée par 2."},
+ {q:"Un gaz parfait de volume constant passe de 300 K à 600 K. Sa pression :", c:["double","est divisée par 2","reste constante"], r:0, e:"P/T = nR/V est constant : P est proportionnelle à T (en kelvin), elle double."},
+ {q:"n = 0,50 mol de gaz parfait occupe 12 L à 300 K (R = 8,31 J·mol⁻¹·K⁻¹). La pression vaut environ :", c:["1,04×10⁵ Pa","1,04×10² Pa","3,5×10⁵ Pa"], r:0, e:"P = nRT/V = 0,50 × 8,31 × 300 / (12×10⁻³) ≈ 1,04×10⁵ Pa."},
+ {q:"Un gaz est comprimé à pression constante. Le travail des forces de pression qu'il reçoit est :", c:["positif","nul","négatif"], r:0, e:"W = −P·ΔV avec ΔV < 0 en compression : W > 0, le gaz reçoit du travail."},
+ {q:"Un gaz sous un piston de section 25 cm² est comprimé par P = 1,0×10⁵ Pa ; le piston avance de 8,0 cm. Le travail reçu vaut :", c:["+20 J","−20 J","+200 J"], r:0, e:"F = P·S = 250 N ; W = F·d = 250 × 0,080 = +20 J."},
+ {q:"Dans un diagramme de Clapeyron P = f(V), l'aire sous la courbe représente :", c:["la valeur absolue du travail |W|","le transfert thermique Q","la variation d'énergie interne ΔU"], r:0, e:"Pour une transformation de V₁ à V₂, |W| est égale à l'aire sous la courbe."},
+ {q:"Lors d'une transformation isochore, le travail des forces de pression est :", c:["nul","égal à −P·V","toujours positif"], r:0, e:"ΔV = 0 donc W = −P·ΔV = 0."},
+ {q:"Détente à P = 2,0×10⁵ Pa de V = 3,0 L à V = 5,0 L. Le travail reçu par le gaz vaut :", c:["−400 J","+400 J","−4,0×10⁻³ J"], r:0, e:"W = −P·ΔV = −2,0×10⁵ × 2,0×10⁻³ = −400 J : le gaz cède du travail."},
+ {q:"Pour un gaz parfait, lors d'une transformation isotherme :", c:["ΔU = 0","W = 0","Q = 0"], r:0, e:"U ne dépend que de T pour un gaz parfait : T constante → ΔU = 0 donc Q = −W."},
+ {q:"Vrai ou faux : la variation d'énergie interne d'un gaz entre deux états dépend du chemin suivi.", c:["Vrai","Faux","Seulement pour un gaz parfait"], r:1, e:"U est une fonction d'état : ΔU ne dépend que des états initial et final ; seuls W et Q dépendent du chemin.", vf:true},
+ {q:"Un gaz reçoit W = +120 J et Q = −45 J. Sa variation d'énergie interne est :", c:["+75 J","+165 J","−75 J"], r:0, e:"ΔU = W + Q = 120 − 45 = +75 J."},
+ {q:"Lors d'une transformation adiabatique :", c:["Q = 0","W = 0","ΔU = 0"], r:0, e:"Adiabatique signifie sans transfert thermique : Q = 0, donc ΔU = W."},
+ {q:"Vrai ou faux : lors d'une compression adiabatique, la température du gaz reste constante.", c:["Vrai","Faux","On ne peut pas conclure"], r:1, e:"ΔU = W > 0 : l'énergie interne augmente, donc la température aussi. C'est l'isotherme qui garde T constante.", vf:true},
+ {q:"Un gaz parfait est comprimé lentement à température constante : W = +660 J. Le transfert thermique Q vaut :", c:["−660 J","+660 J","0"], r:0, e:"ΔU = 0 donc Q = −W = −660 J : le gaz cède de la chaleur."},
+ {q:"Un bloc de capacité thermique C = 77 J·K⁻¹ s'échauffe de 20 K. Sa variation d'énergie interne vaut :", c:["1,5×10³ J","3,9 J","97 J"], r:0, e:"ΔU = C·ΔT = 77 × 20 = 1,5×10³ J."},
+ {q:"Un palet de 2,0 kg lancé à 3,0 m·s⁻¹ s'arrête par frottements. L'énergie transformée en énergie interne vaut :", c:["9,0 J","18 J","6,0 J"], r:0, e:"ΔU = Ec = ½·m·v² = ½ × 2,0 × 3,0² = 9,0 J."},
+ {q:"Dans l'expérience de Joule (masse 10 kg, 20 chutes de 2,0 m, C = 2,1×10³ J·K⁻¹), l'élévation de température est :", c:["≈ 1,9 K","≈ 19 K","≈ 0,19 K"], r:0, e:"ΔU = N·m·g·h = 20×10×10×2,0 = 4000 J ; ΔT = 4000 / 2100 ≈ 1,9 K."}
+],
 };
