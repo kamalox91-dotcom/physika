@@ -243,6 +243,15 @@ const RESUME_ROTATION = `
 Période : <span class="f">T = 2π / ω</span> (s) &nbsp;·&nbsp; Fréquence : <span class="f">f = 1 / T</span> (Hz)</div>
 <ul><li>1 tour = 2π rad ; un tr/min = 2π/60 rad·s⁻¹.</li><li>θ₀ : abscisse angulaire à l'instant t = 0.</li></ul>`;
 
+/* ---------- Examens nationaux (2ème Bac) ----------
+   Clé : "niveau/filiere" ; valeur : liste d'examens (année, session, énoncé, correction). */
+const NATIONAUX = {
+ '2bac/pc': [
+  {annee:2008, session:'Session normale', enonce:'docs/2bac/pc/nationaux/pc-2008-normale-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2008-normale-corrige.pdf'},
+  {annee:2008, session:'Session de rattrapage', enonce:'docs/2bac/pc/nationaux/pc-2008-rattrapage-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2008-rattrapage-corrige.pdf'}
+ ]
+};
+
 const CONTENT = {
   '1bac/se/rotation': { resume:'docs/1bac/rotation-resume.pdf' },
   '1bac/se/ec': {
@@ -251,13 +260,6 @@ const CONTENT = {
     application:[ {enonce:'docs/1bac/se/ec/application-1.pdf', correction:'docs/1bac/se/ec/application-1-correction.pdf'}, {enonce:'docs/1bac/se/ec/application-2.pdf', correction:'docs/1bac/se/ec/application-2-correction.pdf'} ],
     travail:[ {enonce:'docs/1bac/se/ec/travail-1.pdf', correction:'docs/1bac/se/ec/travail-1-correction.pdf'}, {enonce:'docs/1bac/se/ec/travail-2.pdf', correction:'docs/1bac/se/ec/travail-2-correction.pdf'} ],
     entrainement:[ {enonce:'docs/1bac/se/ec/entrainement-1.pdf', correction:'docs/1bac/se/ec/entrainement-1-correction.pdf'}, {enonce:'docs/1bac/se/ec/entrainement-2.pdf', correction:'docs/1bac/se/ec/entrainement-2-correction.pdf'} ]
-  },
-  '1bac/se/epp': {
-    cours:[ {enonce:'docs/1bac/se/epp/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/1bac/se/epp/cours-2.pdf', titre:'version cahier'} ],
-    resume:[ {enonce:'docs/1bac/se/epp/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/1bac/se/epp/resume-2.pdf', titre:'imprimé'} ],
-    application:[ {enonce:'docs/1bac/se/epp/application-1.pdf', correction:'docs/1bac/se/epp/application-1-correction.pdf'}, {enonce:'docs/1bac/se/epp/application-2.pdf', correction:'docs/1bac/se/epp/application-2-correction.pdf'} ],
-    travail:[ {enonce:'docs/1bac/se/epp/travail-1.pdf', correction:'docs/1bac/se/epp/travail-1-correction.pdf'}, {enonce:'docs/1bac/se/epp/travail-2.pdf', correction:'docs/1bac/se/epp/travail-2-correction.pdf'} ],
-    entrainement:[ {enonce:'docs/1bac/se/epp/entrainement-1.pdf', correction:'docs/1bac/se/epp/entrainement-1-correction.pdf'}, {enonce:'docs/1bac/se/epp/entrainement-2.pdf', correction:'docs/1bac/se/epp/entrainement-2-correction.pdf'} ]
   },
   '1bac/se/suivi': {
     cours:[ {enonce:'docs/1bac/se/suivi/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/1bac/se/suivi/cours-2.pdf', titre:'version cahier'} ],
@@ -293,13 +295,6 @@ const CONTENT = {
     application:[ {enonce:'docs/1bac/sm/epp/application-1.pdf', correction:'docs/1bac/sm/epp/application-1-correction.pdf'}, {enonce:'docs/1bac/sm/epp/application-2.pdf', correction:'docs/1bac/sm/epp/application-2-correction.pdf'} ],
     travail:[ {enonce:'docs/1bac/sm/epp/travail-1.pdf', correction:'docs/1bac/sm/epp/travail-1-correction.pdf'}, {enonce:'docs/1bac/sm/epp/travail-2.pdf', correction:'docs/1bac/sm/epp/travail-2-correction.pdf'} ],
     entrainement:[ {enonce:'docs/1bac/sm/epp/entrainement-1.pdf', correction:'docs/1bac/sm/epp/entrainement-1-correction.pdf'}, {enonce:'docs/1bac/sm/epp/entrainement-2.pdf', correction:'docs/1bac/sm/epp/entrainement-2-correction.pdf'} ]
-  },
-  '1bac/sm/einterne': {
-    cours:[ {enonce:'docs/1bac/sm/einterne/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/1bac/sm/einterne/cours-2.pdf', titre:'version cahier'} ],
-    resume:[ {enonce:'docs/1bac/sm/einterne/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/1bac/sm/einterne/resume-2.pdf', titre:'imprimé'} ],
-    application:[ {enonce:'docs/1bac/sm/einterne/application-1.pdf', correction:'docs/1bac/sm/einterne/application-1-correction.pdf'}, {enonce:'docs/1bac/sm/einterne/application-2.pdf', correction:'docs/1bac/sm/einterne/application-2-correction.pdf'} ],
-    travail:[ {enonce:'docs/1bac/sm/einterne/travail-1.pdf', correction:'docs/1bac/sm/einterne/travail-1-correction.pdf'}, {enonce:'docs/1bac/sm/einterne/travail-2.pdf', correction:'docs/1bac/sm/einterne/travail-2-correction.pdf'} ],
-    entrainement:[ {enonce:'docs/1bac/sm/einterne/entrainement-1.pdf', correction:'docs/1bac/sm/einterne/entrainement-1-correction.pdf'}, {enonce:'docs/1bac/sm/einterne/entrainement-2.pdf', correction:'docs/1bac/sm/einterne/entrainement-2-correction.pdf'} ]
   },
   '2bac/pc/rc': {
     cours:[ {enonce:'docs/2bac/pc/rc/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/pc/rc/cours-2.pdf', titre:'version cahier'} ],
@@ -395,11 +390,3 @@ const CONTENT = {
     entrainement:[ {enonce:'docs/1bac/sm/rotation/entrainement-1.pdf', correction:'docs/1bac/sm/rotation/entrainement-1-correction.pdf'}, {enonce:'docs/1bac/sm/rotation/entrainement-2.pdf', correction:'docs/1bac/sm/rotation/entrainement-2-correction.pdf'} ]
   }
 };
-
-/* ---------- Nationaux (2ème Bac) ----------
-   Clé : "niveau/filiere" ; sous-clé : "<année><N|R>" (N = session normale, R = rattrapage)
-   Valeur : { enonce:'docs/2bac/pc/nationaux/2008N.pdf', correction:'docs/2bac/pc/nationaux/2008N-corr.pdf' }
-   Les années vont de 2008 à 2026 ; une session sans fichier affiche « Bientôt ». */
-const NATIONAUX_ANNEES = Array.from({length:19}, (_, i) => 2008 + i);
-const NATIONAUX_TITRE = {pc:'Nationaux Sciences Physiques', sm:'Nationaux Sciences Maths'};
-const NATIONAUX = { '2bac/pc': {}, '2bac/sm': {} };

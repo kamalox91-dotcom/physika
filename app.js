@@ -258,7 +258,7 @@
      ico:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>'},
     {id:'flash', title:'Flashcards', sub:'Retourne la carte, vérifie ta mémoire', color:'#d946ef', has:k => FL(k),
      ico:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>'},
-    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, E_ℓ/A et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
+    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, E_ℓ/A et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M3 20h18M4 18c3-12 6-12 8-6s5 6 8-6"/></svg>'},
     {id:'methodes', title:'Fiches méthode', sub:'Comment résoudre chaque type de question', color:'#f97316', has:k => MT(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>'}
@@ -278,7 +278,7 @@
     if(tid === 'flash') flashDeck(root, FL(k));
     else if(tid === 'revision') revision(root, k, base);
     else if(tid === 'methodes') methodes(root, MT(k));
-    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, eqx:simEq, rl:simRL, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz}[SM(k)] || simRC)(root);
+    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, eqx:simEq, rl:simRL, suivi:simSuivi, ec:simEc, dosage:simDosage}[SM(k)] || simRC)(root);
   }
 
   /* ----- Flashcards ----- */
@@ -704,81 +704,6 @@
       DEF.forEach((d, i) => root.querySelector('#d' + i).classList.toggle('ok', d.ok()));
     }
     [['sm','m'],['sF','F'],['sf','f'],['sa','a'],['sd','d'],['s0','v0']].forEach(([id, k]) => { $(id).oninput = e => { st[k] = +e.target.value; draw(); }; });
-    draw();
-  }
-  /* ----- Simulation : gaz parfait sous piston (isochore, isobare, isotherme, adiabatique) ----- */
-  function simGaz(root){
-    const R = 8.31;
-    const st = {mode:'iso', n:0.20, T1:300, V1:6, Vf:2, Tf:450, W:200};
-    const num = (v, d = 1) => (Math.abs(v) < 1e-9 ? 0 : v).toFixed(d).replace('.', ',');
-    const MODES = [['iso', 'Isotherme'], ['isb', 'Isobare'], ['isc', 'Isochore'], ['adi', 'Adiabatique']];
-    function calc(){
-      const C = 1.5*st.n*R, P1 = st.n*R*st.T1/(st.V1*1e-3);   // P en Pa, C donnée (gaz monoatomique)
-      let Vf = st.Vf, Tf = st.T1, W = 0, Q = 0, dU = 0, path = [];
-      if(st.mode === 'iso'){ Tf = st.T1; dU = 0; const k = P1*st.V1;
-        for(let i = 0; i <= 40; i++){ const v = st.V1 + (Vf - st.V1)*i/40; path.push([v, k/v]); }
-        let a = 0; for(let i = 0; i < 400; i++){ const v0 = st.V1 + (Vf - st.V1)*i/400, v1 = st.V1 + (Vf - st.V1)*(i + 1)/400; a += (k/((v0 + v1)/2))*(v1 - v0)*1e-3; }
-        W = -a; Q = -W; }
-      else if(st.mode === 'isb'){ Tf = st.T1*Vf/st.V1; path = [[st.V1, P1], [Vf, P1]]; W = -P1*(Vf - st.V1)*1e-3; dU = C*(Tf - st.T1); Q = dU - W; }
-      else if(st.mode === 'isc'){ Vf = st.V1; Tf = st.Tf; path = [[st.V1, P1], [st.V1, P1*Tf/st.T1]]; W = 0; dU = C*(Tf - st.T1); Q = dU; }
-      else { W = st.W; dU = W; Q = 0; Tf = st.T1 + dU/C; path = [[st.V1, P1], [Vf, st.n*R*Tf/(Vf*1e-3)]]; }
-      const Pf = st.n*R*Tf/(Vf*1e-3);
-      return {C, P1, Vf, Tf, Pf, W, Q, dU, path};
-    }
-    const DEF = [
-      {q:'En isotherme, comprime le gaz pour que la pression finale dépasse 3×10⁵ Pa.', ok:() => st.mode === 'iso' && calc().Pf > 3e5},
-      {q:'En isobare, obtiens ΔU > 0 avec un travail W négatif (détente).', ok:() => { const c = calc(); return st.mode === 'isb' && c.dU > 0 && c.W < 0; }},
-      {q:'En isochore, trouve la température finale qui donne Q = −300 J (±15 J).', ok:() => st.mode === 'isc' && Math.abs(calc().Q + 300) <= 15},
-      {q:'En adiabatique, obtiens une élévation de température d\'au moins 100 K.', ok:() => st.mode === 'adi' && calc().Tf - st.T1 >= 100}
-    ];
-    root.innerHTML = `<div class="sim fade">
-      <div class="sim-ctl">
-        <label>Transformation<select id="sMode" style="margin-left:6px;padding:4px 8px;border-radius:8px">${MODES.map(m => `<option value="${m[0]}">${m[1]}</option>`).join('')}</select></label>
-        <label>Quantité de matière n = <b id="vn"></b><input type="range" id="sn" min="0.05" max="0.5" step="0.01" value="${st.n}"></label>
-        <label>Température initiale T₁ = <b id="vT"></b><input type="range" id="sT" min="250" max="400" step="5" value="${st.T1}"></label>
-        <label>Volume initial V₁ = <b id="vV"></b><input type="range" id="sV" min="2" max="10" step="0.5" value="${st.V1}"></label>
-        <label id="lVf">Volume final V_f = <b id="vVf"></b><input type="range" id="sVf" min="1" max="12" step="0.5" value="${st.Vf}"></label>
-        <label id="lTf">Température finale T_f = <b id="vTf"></b><input type="range" id="sTf" min="200" max="600" step="5" value="${st.Tf}"></label>
-        <label id="lW">Travail reçu W = <b id="vW"></b><input type="range" id="sW" min="-300" max="400" step="10" value="${st.W}"></label>
-      </div>
-      <div class="sim-out"><div>W<br><b id="oW"></b></div><div>Q<br><b id="oQ"></b></div><div>ΔU<br><b id="oU"></b></div></div>
-      <div class="sim-g"><div class="sim-gt">Diagramme de Clapeyron P = f(V) (aire sous la courbe = |W|)</div><svg id="gP" viewBox="0 0 600 240"></svg></div>
-      <div class="sim-g"><div class="sim-gt">Bilan : W, Q et ΔU</div><div id="bars" class="bars"></div></div>
-      <div class="sim-read" id="rd"></div>
-      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
-      <p class="sim-note">Premier principe : ΔU = W + Q (reçu = positif, cédé = négatif). Isotherme d'un gaz parfait : ΔU = 0 donc Q = −W. Isochore : W = 0 donc ΔU = Q. Isobare : W = −P·ΔV. Adiabatique : Q = 0 donc ΔU = W. Ici le gaz a la capacité thermique C = 3nR/2 (donnée).</p>
-    </div>`;
-    const $ = id => root.querySelector('#' + id);
-    function draw(){
-      const c = calc();
-      $('vn').textContent = num(st.n, 2) + ' mol'; $('vT').textContent = st.T1 + ' K'; $('vV').textContent = num(st.V1) + ' L';
-      $('vVf').textContent = num(st.Vf) + ' L'; $('vTf').textContent = st.Tf + ' K'; $('vW').textContent = st.W + ' J';
-      $('lVf').style.display = st.mode === 'isc' ? 'none' : ''; $('lTf').style.display = st.mode === 'isc' ? '' : 'none'; $('lW').style.display = st.mode === 'adi' ? '' : 'none';
-      $('oW').textContent = num(c.W, 0) + ' J'; $('oQ').textContent = num(c.Q, 0) + ' J'; $('oU').textContent = num(c.dU, 0) + ' J';
-      const items = [['W', c.W, '#e5484d'], ['Q', c.Q, '#2563eb'], ['ΔU', c.dU, '#0d9488']];
-      const mx = Math.max(1, ...items.map(i => Math.abs(i[1])));
-      $('bars').innerHTML = items.map(i => `<div class="bar"><span class="bl">${i[0]}</span><span class="bt"><i style="width:${Math.abs(i[1])/mx*100}%;background:${i[2]}"></i></span><span class="bv">${num(i[1], 0)} J</span></div>`).join('');
-      const H = 240, L0 = 60, B = H - 30, T = 14, R0 = 570;
-      const vs = c.path.map(p => p[0]), ps = c.path.map(p => p[1]/1e5);
-      const vm = Math.max(12, ...vs) * 1.02, pm = Math.max(1, ...ps) * 1.15;
-      const sx = v => L0 + v/vm*(R0 - L0), sy = p => B - p/pm*(B - T);
-      let g = '';
-      for(let i = 0; i <= 6; i++){ const xv = vm*i/6, yv = pm*i/6;
-        g += `<line x1="${sx(xv)}" y1="${T}" x2="${sx(xv)}" y2="${B}" class="gl gm"/><text x="${sx(xv)}" y="${H - 14}" class="tk" text-anchor="middle">${num(xv, 0)}</text>`;
-        g += `<line x1="${L0}" y1="${sy(yv)}" x2="${R0}" y2="${sy(yv)}" class="gl gm"/><text x="${L0 - 6}" y="${sy(yv) + 4}" class="tk" text-anchor="end">${num(yv, 1)}</text>`; }
-      g += `<line x1="${L0}" y1="${B}" x2="${R0}" y2="${B}" class="ax"/><line x1="${L0}" y1="${T}" x2="${L0}" y2="${B}" class="ax"/><text x="${R0}" y="${B - 6}" class="tk" text-anchor="end">V (L)</text><text x="${L0 + 6}" y="${T + 10}" class="tk">P (bar)</text>`;
-      const poly = c.path.map(p => sx(p[0]) + ',' + sy(p[1]/1e5));
-      if(st.mode === 'iso' || st.mode === 'isb') g += `<polygon fill="rgba(37,99,235,.18)" stroke="none" points="${sx(c.path[0][0])},${B} ${poly.join(' ')} ${sx(c.path[c.path.length - 1][0])},${B}"/>`;
-      g += `<polyline fill="none" stroke="#2563eb" stroke-width="2.8" ${st.mode === 'adi' ? 'stroke-dasharray="6 4"' : ''} points="${poly.join(' ')}"/>`;
-      g += `<circle cx="${sx(c.path[0][0])}" cy="${sy(c.path[0][1]/1e5)}" r="5" fill="#16a34a"/><text x="${sx(c.path[0][0]) + 8}" y="${sy(c.path[0][1]/1e5) - 6}" class="tk">1</text>`;
-      const L = c.path[c.path.length - 1];
-      g += `<circle cx="${sx(L[0])}" cy="${sy(L[1]/1e5)}" r="5" fill="#e5484d"/><text x="${sx(L[0]) + 8}" y="${sy(L[1]/1e5) - 6}" class="tk">2</text>`;
-      $('gP').innerHTML = g;
-      $('rd').innerHTML = `<span>État 1 : <b>${num(c.P1/1e5, 2)} bar</b>, ${num(st.V1)} L, ${st.T1} K</span><span>État 2 : <b>${num(c.Pf/1e5, 2)} bar</b>, ${num(c.Vf)} L, ${num(c.Tf, 0)} K</span>` + (st.mode === 'adi' ? '<span>Adiabatique : le chemin entre 1 et 2 est en pointillés (non précisé) ; W et ΔU sont donnés par ton choix de W.</span>' : '');
-      DEF.forEach((d, i) => root.querySelector('#d' + i).classList.toggle('ok', d.ok()));
-    }
-    $('sMode').onchange = e => { st.mode = e.target.value; draw(); };
-    [['sn','n'],['sT','T1'],['sV','V1'],['sVf','Vf'],['sTf','Tf'],['sW','W']].forEach(([id, k]) => { $(id).oninput = e => { st[k] = +e.target.value; draw(); }; });
     draw();
   }
   /* ----- Simulation : dosage acido-basique pH-métrique (courbe pH = f(V), dérivée, indicateurs) ----- */
@@ -1669,7 +1594,8 @@
     const lv = level(lid), fil = lv && lv.filieres.find(f => f.id === fid);
     if(!fil) return go('#/');
     const sv = store.get('subj');
-    const subj = sv === 'chimie' ? 'chimie' : sv === 'controles' ? 'controles' : 'physique';
+    const nat = (typeof NATIONAUX !== 'undefined' && NATIONAUX[`${lid}/${fid}`]) || [];
+    const subj = sv === 'chimie' ? 'chimie' : sv === 'controles' ? 'controles' : (sv === 'nationaux' && nat.length) ? 'nationaux' : 'physique';
     const all = coursesOf(lv, fil);
     setCrumbs([['Accueil','#/'],[lv.title,`#/l/${lid}`],[fil.tag,'']]);
     app.innerHTML = `
@@ -1678,11 +1604,10 @@
         <button data-subj="physique" class="${subj==='physique'?'on':''}">Physique</button>
         <button data-subj="chimie" class="chi ${subj==='chimie'?'on':''}">Chimie</button>
         <button data-subj="controles" class="ctl ${subj==='controles'?'on':''}">Contrôles</button>
+        ${nat.length ? `<button data-subj="nationaux" class="ctl ${subj==='nationaux'?'on':''}">Nationaux</button>` : ''}
       </div>
-      ${lid==='2bac' ? `<button class="card nat-card" data-go="#/l/${lid}/${fid}/n"><span class="nat-ico">${SEC_ICON.controles}</span>
-        <div style="flex:1"><div class="t">${esc(NATIONAUX_TITRE[fid]||'Nationaux')}</div><div class="s">Sujets des examens nationaux 2008 → 2026 avec corrections</div></div>${arrow}</button>` : ''}
       <div class="fade">
-        ${subj==='controles' ? SEMESTRES.map(sm => `<div class="domain">${esc(sm.title)}</div>
+        ${subj==='nationaux' ? `<div class="domain">Examens nationaux du baccalauréat</div><div class="grid">${nat.map((x,i) => `<button class="card course-card ctl filled" data-go="#/l/${lid}/${fid}/n/${i+1}"><span class="num">${String(x.annee).slice(2)}</span><div style="flex:1"><div class="t">Examen national ${x.annee}</div><div class="s">${esc(x.session)}</div></div>${arrow}</button>`).join('')}</div>` : subj==='controles' ? SEMESTRES.map(sm => `<div class="domain">${esc(sm.title)}</div>
           <div class="grid">${sm.controls.map(n => { const k = ctlKey(lid, fid, sm.id, n), c = (CONTROLES[k]||[]).length;
             return `<button class="card course-card ctl ${c?'filled':''}" data-go="#/l/${lid}/${fid}/k/s${sm.id}c${n}">
               <span class="num">${n}</span>
@@ -1697,28 +1622,25 @@
     app.querySelectorAll('[data-subj]').forEach(b => b.onclick = () => { store.set('subj', b.dataset.subj); pageFiliere(lid, fid); });
   }
 
-  function pageNationaux(lid, fid){
-    const lv = level(lid), fil = lv && lv.filieres.find(f => f.id === fid), D = NATIONAUX[`${lid}/${fid}`];
-    if(!fil || !D) return go('#/');
-    const base = `#/l/${lid}/${fid}/n`;
-    setCrumbs([['Accueil','#/'],[lv.title,`#/l/${lid}`],[fil.tag,`#/l/${lid}/${fid}`],['Nationaux','']]);
-    const btn = (k, s, lab, part) => D[k] && D[k][part] ? `<button class="btn ${part==='correction'?'green':''}" data-go="${base}/${k}/${part}">${lab}</button>` : `<button class="btn ${part==='correction'?'green':''}" disabled>${lab}</button>`;
-    app.innerHTML = `<div class="course-head fade"><div class="ico ctl-ico" style="background:#0b1d3a">${SEC_ICON.controles}</div>
-      <div><div class="meta">Examens nationaux · ${esc(lv.title)} ${fil.tag}</div><h1>${esc(NATIONAUX_TITRE[fid]||'Nationaux')}</h1></div></div>` +
-      NATIONAUX_ANNEES.map(y => `<div class="domain">${y}</div>` + ['N','R'].map(s => { const k = `${y}${s}`;
-        return `<div class="item fade"><div class="row"><div class="name">${s==='N'?'Session normale':'Session de rattrapage'}${D[k]?'':' · <span style="color:var(--muted);font-weight:500">Bientôt</span>'}</div>${btn(k,s,'Énoncé','enonce')}${btn(k,s,'Correction','correction')}</div></div>`; }).join('')).join('');
-  }
-  function pageNationalItem(lid, fid, key, part){
-    const lv = level(lid), fil = lv && lv.filieres.find(f => f.id === fid), it = (NATIONAUX[`${lid}/${fid}`] || {})[key];
-    if(!fil || !it || !it[part]) return go('#/');
-    const base = `#/l/${lid}/${fid}/n`, y = key.slice(0,4), sess = key[4]==='N' ? 'session normale' : 'session de rattrapage';
-    setCrumbs([['Accueil','#/'],[fil.tag,`#/l/${lid}/${fid}`],['Nationaux',base],[`${y} ${key[4]}`,'']]);
-    app.innerHTML = `<article class="doc fade"><h1>${part==='correction'?'Correction – ':''}National ${y} – ${sess}</h1>
-      <div class="doc-sub">${esc(NATIONAUX_TITRE[fid]||'Nationaux')} · ${esc(lv.title)} ${fil.tag}</div>
-      ${renderBody(it[part])}
+  function pageNational(lid, fid, idx, part){
+    const lv = level(lid), fil = lv && lv.filieres.find(f => f.id === fid), it = fil && ((typeof NATIONAUX !== 'undefined' && NATIONAUX[`${lid}/${fid}`]) || [])[idx-1];
+    if(!it) return go('#/');
+    store.set('subj', 'nationaux');
+    const base = `#/l/${lid}/${fid}/n/${idx}`, name = `Examen national ${it.annee} – ${it.session}`;
+    setCrumbs([['Accueil','#/'],[lv.title,`#/l/${lid}`],[fil.tag,`#/l/${lid}/${fid}`],[`${it.annee} · ${it.session}`, part ? base : '']].concat(part ? [[part==='correction'?'Correction':'Sujet','']] : []));
+    if(!part){
+      app.innerHTML = `<div class="course-head fade"><div class="ico ctl-ico" style="background:#0b1d3a">${SEC_ICON.controles}</div>
+        <div><div class="meta">Nationaux · ${esc(lv.title)} ${fil.tag}</div><h1>${esc(name)}</h1></div></div>
+        <div class="item fade"><div class="row"><div class="name">${it.annee} – ${esc(it.session)}</div>
+          <button class="btn" data-go="${base}/enonce">Sujet</button>
+          <button class="btn green" data-go="${base}/correction" ${it.correction?'':'disabled'}>Correction</button></div></div>`;
+      return;
+    }
+    app.innerHTML = `<article class="doc fade"><h1>${part==='correction'?'Correction – ':''}${esc(name)}</h1>
+      <div class="doc-sub">${esc(lv.title)} ${fil.tag}</div>${renderBody(it[part])}
       <div class="row" style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap">
-        ${part==='enonce' && it.correction ? `<button class="btn green" data-go="${base}/${key}/correction">Voir la correction</button>` : ''}
-        ${part==='correction' ? `<button class="btn alt" data-go="${base}/${key}/enonce">Revoir l'énoncé</button>` : ''}
+        ${part==='enonce' && it.correction ? `<button class="btn green" data-go="${base}/correction">Voir la correction</button>` : ''}
+        ${part==='correction' ? `<button class="btn alt" data-go="${base}/enonce">Revoir le sujet</button>` : ''}
       </div></article>`;
   }
 
@@ -1841,10 +1763,7 @@
     window.scrollTo(0,0);
     stopExam();
     if(p[0] !== 'l') return pageHome();
-    if(p[3] === 'n'){
-      if(p[5]) return pageNationalItem(p[1], p[2], p[4], p[5] === 'correction' ? 'correction' : 'enonce');
-      return pageNationaux(p[1], p[2]);
-    }
+    if(p[3] === 'n') return pageNational(p[1], p[2], +p[4], p[5] === 'correction' ? 'correction' : p[5] ? 'enonce' : '');
     if(p[3] === 'k'){
       if(p[6]) return pageControleItem(p[1], p[2], p[4], +p[5], p[6] === 'correction' ? 'correction' : 'enonce');
       return pageControle(p[1], p[2], p[4]);
