@@ -254,7 +254,21 @@ const NATIONAUX = {
   {annee:2010, session:'Session normale', enonce:'docs/2bac/pc/nationaux/pc-2010-normale-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2010-normale-corrige.pdf'},
   {annee:2010, session:'Session de rattrapage', enonce:'docs/2bac/pc/nationaux/pc-2010-rattrapage-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2010-rattrapage-corrige.pdf'},
   {annee:2011, session:'Session normale', enonce:'docs/2bac/pc/nationaux/pc-2011-normale-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2011-normale-corrige.pdf'},
-  {annee:2011, session:'Session de rattrapage', enonce:'docs/2bac/pc/nationaux/pc-2011-rattrapage-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2011-rattrapage-corrige.pdf'}
+  {annee:2011, session:'Session de rattrapage', enonce:'docs/2bac/pc/nationaux/pc-2011-rattrapage-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2011-rattrapage-corrige.pdf'},
+  {annee:2012, session:'Session normale', enonce:'docs/2bac/pc/nationaux/pc-2012-normale-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2012-normale-corrige.pdf'},
+  {annee:2012, session:'Session de rattrapage', enonce:'docs/2bac/pc/nationaux/pc-2012-rattrapage-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2012-rattrapage-corrige.pdf'},
+  {annee:2013, session:'Session normale', enonce:'docs/2bac/pc/nationaux/pc-2013-normale-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2013-normale-corrige.pdf'},
+  {annee:2013, session:'Session de rattrapage', enonce:'docs/2bac/pc/nationaux/pc-2013-rattrapage-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2013-rattrapage-corrige.pdf'},
+  {annee:2014, session:'Session normale', enonce:'docs/2bac/pc/nationaux/pc-2014-normale-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2014-normale-corrige.pdf'},
+  {annee:2014, session:'Session de rattrapage', enonce:'docs/2bac/pc/nationaux/pc-2014-rattrapage-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2014-rattrapage-corrige.pdf'},
+  {annee:2015, session:'Session normale', enonce:'docs/2bac/pc/nationaux/pc-2015-normale-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2015-normale-corrige.pdf'},
+  {annee:2015, session:'Session de rattrapage', enonce:'docs/2bac/pc/nationaux/pc-2015-rattrapage-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2015-rattrapage-corrige.pdf'},
+  {annee:2016, session:'Session normale', enonce:'docs/2bac/pc/nationaux/pc-2016-normale-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2016-normale-corrige.pdf'},
+  {annee:2016, session:'Session de rattrapage', enonce:'docs/2bac/pc/nationaux/pc-2016-rattrapage-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2016-rattrapage-corrige.pdf'},
+  {annee:2017, session:'Session normale', enonce:'docs/2bac/pc/nationaux/pc-2017-normale-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2017-normale-corrige.pdf'},
+  {annee:2017, session:'Session de rattrapage', enonce:'docs/2bac/pc/nationaux/pc-2017-rattrapage-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2017-rattrapage-corrige.pdf'},
+  {annee:2018, session:'Session normale', enonce:'docs/2bac/pc/nationaux/pc-2018-normale-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2018-normale-corrige.pdf'},
+  {annee:2018, session:'Session de rattrapage', enonce:'docs/2bac/pc/nationaux/pc-2018-rattrapage-sujet.pdf', correction:'docs/2bac/pc/nationaux/pc-2018-rattrapage-corrige.pdf'}
  ]
 };
 
