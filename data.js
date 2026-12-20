@@ -243,6 +243,23 @@ const RESUME_ROTATION = `
 Période : <span class="f">T = 2π / ω</span> (s) &nbsp;·&nbsp; Fréquence : <span class="f">f = 1 / T</span> (Hz)</div>
 <ul><li>1 tour = 2π rad ; un tr/min = 2π/60 rad·s⁻¹.</li><li>θ₀ : abscisse angulaire à l'instant t = 0.</li></ul>`;
 
+/* ---------- Nationaux 2ème Bac PC regroupés par leçon (corrigés 2008 → 2026) ---------- */
+const NATIONAUX_LECONS = {
+ '2bac/pc': [
+  {domaine:'Chimie', titre:'Acide-base et dosage', pdf:'docs/2bac/pc/nationaux/pc-theme-chimie-acide-base-dosage-corriges.pdf'},
+  {domaine:'Chimie', titre:'Suivi temporel d\'une transformation', pdf:'docs/2bac/pc/nationaux/pc-theme-chimie-suivi-temporel-corriges.pdf'},
+  {domaine:'Chimie', titre:'Estérification et hydrolyse', pdf:'docs/2bac/pc/nationaux/pc-theme-chimie-esterification-hydrolyse-corriges.pdf'},
+  {domaine:'Chimie', titre:'Piles et électrolyse', pdf:'docs/2bac/pc/nationaux/pc-theme-chimie-piles-electrolyse-corriges.pdf'},
+  {domaine:'Ondes et nucléaire', titre:'Ondes mécaniques et lumineuses', pdf:'docs/2bac/pc/nationaux/pc-theme-physique-ondes-corriges.pdf'},
+  {domaine:'Ondes et nucléaire', titre:'Transformations nucléaires', pdf:'docs/2bac/pc/nationaux/pc-theme-physique-nucleaire-corriges.pdf'},
+  {domaine:'Électricité', titre:'Dipôles RC, RL et circuit RLC', pdf:'docs/2bac/pc/nationaux/pc-theme-electricite-rc-rl-rlc-corriges.pdf'},
+  {domaine:'Électricité', titre:'Modulation d\'amplitude', pdf:'docs/2bac/pc/nationaux/pc-theme-electricite-modulation-amplitude-corriges.pdf'},
+  {domaine:'Mécanique', titre:'Lois de Newton et applications', pdf:'docs/2bac/pc/nationaux/pc-theme-mecanique-newton-corriges.pdf'},
+  {domaine:'Mécanique', titre:'Satellites et planètes', pdf:'docs/2bac/pc/nationaux/pc-theme-mecanique-satellites-planetes-corriges.pdf'},
+  {domaine:'Mécanique', titre:'Systèmes mécaniques oscillants', pdf:'docs/2bac/pc/nationaux/pc-theme-mecanique-oscillateurs-corriges.pdf'}
+ ]
+};
+
 /* ---------- Examens nationaux (2ème Bac) ----------
    Clé : "niveau/filiere" ; valeur : liste d'examens (année, session, énoncé, correction). */
 const NATIONAUX = {

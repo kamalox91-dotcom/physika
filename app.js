@@ -1607,7 +1607,7 @@
         ${nat.length ? `<button data-subj="nationaux" class="ctl nat ${subj==='nationaux'?'on':''}">Nationaux</button>` : ''}
       </div>
       <div class="fade">
-        ${subj==='nationaux' ? `<div class="domain">Examens nationaux du baccalauréat</div><div class="grid">${nat.map((x,i) => `<button class="card course-card ctl filled natc" data-go="#/l/${lid}/${fid}/n/${i+1}"><span class="num">${String(x.annee).slice(2)}</span><div style="flex:1"><div class="t">Examen national ${x.annee}</div><div class="s">${esc(x.session)}</div></div>${arrow}</button>`).join('')}</div>` : subj==='controles' ? SEMESTRES.map(sm => `<div class="domain">${esc(sm.title)}</div>
+        ${subj==='nationaux' ? `${themesHtml(lid,fid)}<div class="domain">Examens nationaux du baccalauréat, année par année</div><div class="grid">${nat.map((x,i) => `<button class="card course-card ctl filled natc" data-go="#/l/${lid}/${fid}/n/${i+1}"><span class="num">${String(x.annee).slice(2)}</span><div style="flex:1"><div class="t">Examen national ${x.annee}</div><div class="s">${esc(x.session)}</div></div>${arrow}</button>`).join('')}</div>` : subj==='controles' ? SEMESTRES.map(sm => `<div class="domain">${esc(sm.title)}</div>
           <div class="grid">${sm.controls.map(n => { const k = ctlKey(lid, fid, sm.id, n), c = (CONTROLES[k]||[]).length;
             return `<button class="card course-card ctl ${c?'filled':''}" data-go="#/l/${lid}/${fid}/k/s${sm.id}c${n}">
               <span class="num">${n}</span>
@@ -1620,6 +1620,22 @@
             </button>`).join('')}</div>`).join('')}
       </div>`;
     app.querySelectorAll('[data-subj]').forEach(b => b.onclick = () => { store.set('subj', b.dataset.subj); pageFiliere(lid, fid); });
+  }
+
+  function themesHtml(lid, fid){
+    const th = (typeof NATIONAUX_LECONS !== 'undefined' && NATIONAUX_LECONS[`${lid}/${fid}`]) || [];
+    if(!th.length) return '';
+    const doms = [...new Set(th.map(x => x.domaine))];
+    return `<div class="domain">Par leçon · tous les nationaux 2008 → 2026</div>` + doms.map(dm => `<div class="s" style="margin:6px 2px 2px;font-weight:600">${esc(dm)}</div><div class="grid">${th.map((x,i) => x.domaine===dm ? `<button class="card course-card ctl filled natc" data-go="#/l/${lid}/${fid}/t/${i+1}"><span class="num">PDF</span><div style="flex:1"><div class="t">${esc(x.titre)}</div><div class="s">Corrigés 2008 → 2026</div></div>${arrow}</button>` : '').join('')}</div>`).join('');
+  }
+
+  function pageLecon(lid, fid, idx){
+    const lv = level(lid), fil = lv && lv.filieres.find(f => f.id === fid), it = fil && ((typeof NATIONAUX_LECONS !== 'undefined' && NATIONAUX_LECONS[`${lid}/${fid}`]) || [])[idx-1];
+    if(!it) return go('#/');
+    store.set('subj', 'nationaux');
+    setCrumbs([['Accueil','#/'],[lv.title,`#/l/${lid}`],[fil.tag,`#/l/${lid}/${fid}`],[it.titre,'']]);
+    app.innerHTML = `<article class="doc fade"><h1>${esc(it.titre)}</h1>
+      <div class="doc-sub">Nationaux ${esc(lv.title)} ${fil.tag} · corrigés 2008 → 2026</div>${renderBody(it.pdf)}</article>`;
   }
 
   function pageNational(lid, fid, idx, part){
@@ -1763,6 +1779,7 @@
     window.scrollTo(0,0);
     stopExam();
     if(p[0] !== 'l') return pageHome();
+    if(p[3] === 't') return pageLecon(p[1], p[2], +p[4]);
     if(p[3] === 'n') return pageNational(p[1], p[2], +p[4], p[5] === 'correction' ? 'correction' : p[5] ? 'enonce' : '');
     if(p[3] === 'k'){
       if(p[6]) return pageControleItem(p[1], p[2], p[4], +p[5], p[6] === 'correction' ? 'correction' : 'enonce');
