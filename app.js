@@ -1607,7 +1607,7 @@
         ${nat.length ? `<button data-subj="nationaux" class="ctl nat ${subj==='nationaux'?'on':''}">Nationaux</button>` : ''}
       </div>
       <div class="fade">
-        ${subj==='nationaux' ? `<div class="domain">Examens nationaux du baccalauréat</div><div class="grid">${nat.map((x,i) => `<button class="card course-card ctl filled" data-go="#/l/${lid}/${fid}/n/${i+1}"><span class="num">${String(x.annee).slice(2)}</span><div style="flex:1"><div class="t">Examen national ${x.annee}</div><div class="s">${esc(x.session)}</div></div>${arrow}</button>`).join('')}</div>` : subj==='controles' ? SEMESTRES.map(sm => `<div class="domain">${esc(sm.title)}</div>
+        ${subj==='nationaux' ? `<div class="domain">Examens nationaux du baccalauréat</div><div class="grid">${nat.map((x,i) => `<button class="card course-card ctl filled natc" data-go="#/l/${lid}/${fid}/n/${i+1}"><span class="num">${String(x.annee).slice(2)}</span><div style="flex:1"><div class="t">Examen national ${x.annee}</div><div class="s">${esc(x.session)}</div></div>${arrow}</button>`).join('')}</div>` : subj==='controles' ? SEMESTRES.map(sm => `<div class="domain">${esc(sm.title)}</div>
           <div class="grid">${sm.controls.map(n => { const k = ctlKey(lid, fid, sm.id, n), c = (CONTROLES[k]||[]).length;
             return `<button class="card course-card ctl ${c?'filled':''}" data-go="#/l/${lid}/${fid}/k/s${sm.id}c${n}">
               <span class="num">${n}</span>
