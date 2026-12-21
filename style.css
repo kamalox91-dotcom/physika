@@ -364,3 +364,5 @@ body.reading .topbar,body.reading .foot{visibility:hidden}
 .sim .vec.vb{stroke:#1f5eff}
 .sim text.bl{font-size:12px;font-weight:700;fill:var(--ink)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg-wide button.on{background:#e0457e;border-color:#e0457e}}
+.course-card.ctl.filled.natc.parl .num{background:#fbe4ee;color:#c02660;border-color:#eea0bd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .course-card.ctl.filled.natc.parl .num{background:#4a1a30;color:#ffc2d8;border-color:#e0457e}}

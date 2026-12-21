@@ -253,7 +253,7 @@ const NATIONAUX_LECONS = {
   {domaine:'Ondes et nucléaire', titre:'Ondes mécaniques et lumineuses', pdf:'docs/2bac/pc/nationaux/pc-theme-physique-ondes-corriges.pdf', enonces:'docs/2bac/pc/nationaux/pc-theme-physique-ondes-enonces.pdf'},
   {domaine:'Ondes et nucléaire', titre:'Transformations nucléaires', pdf:'docs/2bac/pc/nationaux/pc-theme-physique-nucleaire-corriges.pdf', enonces:'docs/2bac/pc/nationaux/pc-theme-physique-nucleaire-enonces.pdf'},
   {domaine:'Électricité', titre:'Dipôles RC, RL et circuit RLC', pdf:'docs/2bac/pc/nationaux/pc-theme-electricite-rc-rl-rlc-corriges.pdf', enonces:'docs/2bac/pc/nationaux/pc-theme-electricite-rc-rl-rlc-enonces.pdf'},
-  {domaine:'Électricité', titre:'Modulation d\'amplitude', pdf:'docs/2bac/pc/nationaux/pc-theme-electricite-modulation-amplitude-corriges.pdf'},
+  {domaine:'Électricité', titre:'Modulation d\'amplitude', pdf:'docs/2bac/pc/nationaux/pc-theme-electricite-modulation-amplitude-corriges.pdf', enonces:'docs/2bac/pc/nationaux/pc-theme-electricite-modulation-amplitude-enonces.pdf'},
   {domaine:'Mécanique', titre:'Lois de Newton et applications', pdf:'docs/2bac/pc/nationaux/pc-theme-mecanique-newton-corriges.pdf'},
   {domaine:'Mécanique', titre:'Satellites et planètes', pdf:'docs/2bac/pc/nationaux/pc-theme-mecanique-satellites-planetes-corriges.pdf'},
   {domaine:'Mécanique', titre:'Systèmes mécaniques oscillants', pdf:'docs/2bac/pc/nationaux/pc-theme-mecanique-oscillateurs-corriges.pdf'}
