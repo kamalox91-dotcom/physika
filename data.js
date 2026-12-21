@@ -250,10 +250,10 @@ const NATIONAUX_LECONS = {
   {domaine:'Chimie', titre:'Suivi temporel d\'une transformation', pdf:'docs/2bac/pc/nationaux/pc-theme-chimie-suivi-temporel-corriges.pdf'},
   {domaine:'Chimie', titre:'Estérification et hydrolyse', pdf:'docs/2bac/pc/nationaux/pc-theme-chimie-esterification-hydrolyse-corriges.pdf'},
   {domaine:'Chimie', titre:'Piles et électrolyse', pdf:'docs/2bac/pc/nationaux/pc-theme-chimie-piles-electrolyse-corriges.pdf'},
-  {domaine:'Ondes et nucléaire', titre:'Ondes mécaniques et lumineuses', pdf:'docs/2bac/pc/nationaux/pc-theme-physique-ondes-corriges.pdf', enonces:'docs/2bac/pc/nationaux/pc-theme-physique-ondes-enonces.pdf'},
-  {domaine:'Ondes et nucléaire', titre:'Transformations nucléaires', pdf:'docs/2bac/pc/nationaux/pc-theme-physique-nucleaire-corriges.pdf', enonces:'docs/2bac/pc/nationaux/pc-theme-physique-nucleaire-enonces.pdf'},
+  {domaine:'Ondes et nucléaire', titre:'Ondes mécaniques et lumineuses', pdf:'docs/2bac/pc/nationaux/pc-theme-physique-ondes-corriges.pdf', enonces:'docs/2bac/pc/nationaux/pc-theme-physique-ondes-enonces.pdf', enonces2:'docs/2bac/pc/nationaux/pc-theme-physique-ondes-enonces-v2.pdf'},
+  {domaine:'Ondes et nucléaire', titre:'Transformations nucléaires', pdf:'docs/2bac/pc/nationaux/pc-theme-physique-nucleaire-corriges.pdf', enonces:'docs/2bac/pc/nationaux/pc-theme-physique-nucleaire-enonces.pdf', enonces2:'docs/2bac/pc/nationaux/pc-theme-physique-nucleaire-enonces-v2.pdf'},
   {domaine:'Électricité', titre:'Dipôles RC, RL et circuit RLC', pdf:'docs/2bac/pc/nationaux/pc-theme-electricite-rc-rl-rlc-corriges.pdf', enonces:'docs/2bac/pc/nationaux/pc-theme-electricite-rc-rl-rlc-enonces.pdf', enonces2:'docs/2bac/pc/nationaux/pc-theme-electricite-rc-rl-rlc-enonces-v2.pdf'},
-  {domaine:'Électricité', titre:'Modulation d\'amplitude', pdf:'docs/2bac/pc/nationaux/pc-theme-electricite-modulation-amplitude-corriges.pdf', enonces:'docs/2bac/pc/nationaux/pc-theme-electricite-modulation-amplitude-enonces.pdf'},
+  {domaine:'Électricité', titre:'Modulation d\'amplitude', pdf:'docs/2bac/pc/nationaux/pc-theme-electricite-modulation-amplitude-corriges.pdf', enonces:'docs/2bac/pc/nationaux/pc-theme-electricite-modulation-amplitude-enonces.pdf', enonces2:'docs/2bac/pc/nationaux/pc-theme-electricite-modulation-amplitude-enonces-v2.pdf'},
   {domaine:'Mécanique', titre:'Lois de Newton et applications', pdf:'docs/2bac/pc/nationaux/pc-theme-mecanique-newton-corriges.pdf'},
   {domaine:'Mécanique', titre:'Satellites et planètes', pdf:'docs/2bac/pc/nationaux/pc-theme-mecanique-satellites-planetes-corriges.pdf'},
   {domaine:'Mécanique', titre:'Systèmes mécaniques oscillants', pdf:'docs/2bac/pc/nationaux/pc-theme-mecanique-oscillateurs-corriges.pdf'}
