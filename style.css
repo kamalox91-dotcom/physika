@@ -91,7 +91,7 @@ h2.sec .dot{width:8px;height:8px;border-radius:50%;background:var(--brand)}
 .seg button.on.ctl{background:#0b1d3a}
 .seg button.on.ctr{background:#f59a23}
 .seg button.on.nat{background:#9b72f2}
-.seg-wide{margin:-8px 0 14px}.seg-wide button{display:block;width:100%;border:1px solid var(--line);background:var(--surface);padding:11px;border-radius:14px;font-weight:700;cursor:pointer;color:var(--muted)}.seg-wide button.on{background:#0e8f86;border-color:#0e8f86;color:#fff}
+.seg-wide{margin:-8px 0 14px}.seg-wide button{display:block;width:100%;border:1px solid var(--line);background:var(--surface);padding:11px;border-radius:14px;font-weight:700;cursor:pointer;color:var(--muted)}.seg-wide button.on{background:#d6336c;border-color:#d6336c;color:#fff}
 .course-card.ctl .num{background:color-mix(in srgb,#0b1d3a 14%,transparent);color:#0b1d3a}
 .course-card.ctl.filled .num{background:#ffe6c7;color:#c2610c;border-color:#f6b36b}
 .course-card.ctl.filled.natc .num{background:#ece4fd;color:#7a4fd8;border-color:#b79af5}
@@ -363,3 +363,4 @@ body.reading .topbar,body.reading .foot{visibility:hidden}
 .sim .pb{fill:#1f5eff;stroke:#fff;stroke-width:1.5}
 .sim .vec.vb{stroke:#1f5eff}
 .sim text.bl{font-size:12px;font-weight:700;fill:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg-wide button.on{background:#e0457e;border-color:#e0457e}}
