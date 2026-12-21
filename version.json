@@ -1,8 +1,8 @@
 {
-"v": "3942a20f",
+"v": "c38efa7a",
 "apk": "2.5",
 "apkUrl": "https://kamalox91-dotcom.github.io/physika/apk/PhysiKa.apk",
-"n": 452,
+"n": 453,
 "files": {
 "docs/1bac/rotation-resume.pdf": "fb40bca21e87",
 "docs/1bac/se/suivi/application-1-correction.pdf": "4f468a435592",
@@ -216,6 +216,7 @@
 "docs/2bac/pc/nationaux/pc-theme-electricite-modulation-amplitude-corriges.pdf": "581fe43a130c",
 "docs/2bac/pc/nationaux/pc-theme-electricite-modulation-amplitude-enonces.pdf": "7e50bc8f7e4a",
 "docs/2bac/pc/nationaux/pc-theme-electricite-rc-rl-rlc-corriges.pdf": "b1d01342008f",
+"docs/2bac/pc/nationaux/pc-theme-electricite-rc-rl-rlc-enonces-v2.pdf": "d16b4c60f107",
 "docs/2bac/pc/nationaux/pc-theme-electricite-rc-rl-rlc-enonces.pdf": "013f196a3920",
 "docs/2bac/pc/nationaux/pc-theme-mecanique-newton-corriges.pdf": "d3b1532c1a49",
 "docs/2bac/pc/nationaux/pc-theme-mecanique-oscillateurs-corriges.pdf": "0fac3cebd6db",

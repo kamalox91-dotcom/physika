@@ -1628,16 +1628,25 @@
     const th = (typeof NATIONAUX_LECONS !== 'undefined' && NATIONAUX_LECONS[`${lid}/${fid}`]) || [];
     if(!th.length) return '';
     const doms = [...new Set(th.map(x => x.domaine))];
-    return `<div class="domain">Par leçon · extraits de tous les nationaux 2008 → 2026</div>` + doms.map(dm => `<div class="s" style="margin:6px 2px 2px;font-weight:600">${esc(dm)}</div><div class="grid">${th.map((x,i) => x.domaine===dm ? `${x.enonces ? `<button class="card course-card ctl filled natc parl" data-go="#/l/${lid}/${fid}/t/${i+1}/e"><span class="num">PDF</span><div style="flex:1"><div class="t">${esc(x.titre)}</div><div class="s">Énoncés 2008 → 2026</div></div>${arrow}</button>` : ''}<button class="card course-card ctl filled natc parl" data-go="#/l/${lid}/${fid}/t/${i+1}"><span class="num">PDF</span><div style="flex:1"><div class="t">${esc(x.titre)}</div><div class="s">Corrigés 2008 → 2026</div></div>${arrow}</button>` : '').join('')}</div>`).join('');
+    return `<div class="domain">Par leçon · extraits de tous les nationaux 2008 → 2026</div>` + doms.map(dm => `<div class="s" style="margin:6px 2px 2px;font-weight:600">${esc(dm)}</div><div class="grid">${th.map((x,i) => x.domaine===dm ? `${x.enonces ? `<button class="card course-card ctl filled natc parl" data-go="#/l/${lid}/${fid}/t/${i+1}/e"><span class="num">PDF</span><div style="flex:1"><div class="t">${esc(x.titre)}</div><div class="s">Énoncés 2008 → 2026${x.enonces2 ? ' · 2 versions' : ''}</div></div>${arrow}</button>` : ''}<button class="card course-card ctl filled natc parl" data-go="#/l/${lid}/${fid}/t/${i+1}"><span class="num">PDF</span><div style="flex:1"><div class="t">${esc(x.titre)}</div><div class="s">Corrigés 2008 → 2026</div></div>${arrow}</button>` : '').join('')}</div>`).join('');
   }
 
-  function pageLecon(lid, fid, idx, ens){
+  function pageLecon(lid, fid, idx, ens, ver){
     const lv = level(lid), fil = lv && lv.filieres.find(f => f.id === fid), it = fil && ((typeof NATIONAUX_LECONS !== 'undefined' && NATIONAUX_LECONS[`${lid}/${fid}`]) || [])[idx-1];
     if(!it) return go('#/');
     store.set('subj', 'lecons');
     setCrumbs([['Accueil','#/'],[lv.title,`#/l/${lid}`],[fil.tag,`#/l/${lid}/${fid}`],[it.titre,'']]);
+    if(ens && it.enonces2 && !ver){
+      const base = `#/l/${lid}/${fid}/t/${idx}/e`;
+      app.innerHTML = `<article class="doc fade"><h1>${esc(it.titre)}</h1>
+        <div class="doc-sub">Nationaux ${esc(lv.title)} ${fil.tag} · énoncés 2008 → 2026 · choisis la version</div>
+        <div class="grid">${[['v1','Version 1','Présentation classique'],['v2','Version 2','Nouveau design, figures en couleurs']].map(([k,t,s],i) => `<button class="card course-card ctl filled natc parl" data-go="${base}/${k}"><span class="num">V${i+1}</span><div style="flex:1"><div class="t">${t}</div><div class="s">${s}</div></div>${arrow}</button>`).join('')}</div></article>`;
+      return;
+    }
+    const v2 = ens && ver === 'v2' && it.enonces2;
+    if(ens && it.enonces2) setCrumbs([['Accueil','#/'],[lv.title,`#/l/${lid}`],[fil.tag,`#/l/${lid}/${fid}`],[it.titre,`#/l/${lid}/${fid}/t/${idx}/e`],[v2 ? 'Version 2' : 'Version 1','']]);
     app.innerHTML = `<article class="doc fade"><h1>${esc(it.titre)}</h1>
-      <div class="doc-sub">Nationaux ${esc(lv.title)} ${fil.tag} · ${ens && it.enonces ? 'énoncés' : 'corrigés'} 2008 → 2026</div>${renderBody(ens && it.enonces ? it.enonces : it.pdf)}</article>`;
+      <div class="doc-sub">Nationaux ${esc(lv.title)} ${fil.tag} · ${ens && it.enonces ? 'énoncés' : 'corrigés'} 2008 → 2026${ens && it.enonces2 ? (v2 ? ' · version 2' : ' · version 1') : ''}</div>${renderBody(v2 ? it.enonces2 : ens && it.enonces ? it.enonces : it.pdf)}</article>`;
   }
 
   function pageNational(lid, fid, idx, part){
@@ -1781,7 +1790,7 @@
     window.scrollTo(0,0);
     stopExam();
     if(p[0] !== 'l') return pageHome();
-    if(p[3] === 't') return pageLecon(p[1], p[2], +p[4], p[5] === 'e');
+    if(p[3] === 't') return pageLecon(p[1], p[2], +p[4], p[5] === 'e', p[6]);
     if(p[3] === 'n') return pageNational(p[1], p[2], +p[4], p[5] === 'correction' ? 'correction' : p[5] ? 'enonce' : '');
     if(p[3] === 'k'){
       if(p[6]) return pageControleItem(p[1], p[2], p[4], +p[5], p[6] === 'correction' ? 'correction' : 'enonce');
