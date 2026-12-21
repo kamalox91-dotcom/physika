@@ -1595,7 +1595,8 @@
     if(!fil) return go('#/');
     const sv = store.get('subj');
     const nat = (typeof NATIONAUX !== 'undefined' && NATIONAUX[`${lid}/${fid}`]) || [];
-    const subj = sv === 'chimie' ? 'chimie' : sv === 'controles' ? 'controles' : (sv === 'nationaux' && nat.length) ? 'nationaux' : 'physique';
+    const hasTh = !!((typeof NATIONAUX_LECONS !== 'undefined' && NATIONAUX_LECONS[`${lid}/${fid}`]) || []).length;
+    const subj = sv === 'chimie' ? 'chimie' : sv === 'controles' ? 'controles' : (sv === 'nationaux' && nat.length) ? 'nationaux' : (sv === 'lecons' && hasTh) ? 'lecons' : 'physique';
     const all = coursesOf(lv, fil);
     setCrumbs([['Accueil','#/'],[lv.title,`#/l/${lid}`],[fil.tag,'']]);
     app.innerHTML = `
@@ -1606,8 +1607,9 @@
         <button data-subj="controles" class="ctl ctr ${subj==='controles'?'on':''}">Contrôles</button>
         ${nat.length ? `<button data-subj="nationaux" class="ctl nat ${subj==='nationaux'?'on':''}">Nationaux</button>` : ''}
       </div>
+      ${hasTh ? `<div class="seg-wide"><button data-subj="lecons" class="${subj==='lecons'?'on':''}">Nationaux par leçon · 2008 → 2026</button></div>` : ''}
       <div class="fade">
-        ${subj==='nationaux' ? `${themesHtml(lid,fid)}<div class="domain">Examens nationaux du baccalauréat, année par année</div><div class="grid">${nat.map((x,i) => `<button class="card course-card ctl filled natc" data-go="#/l/${lid}/${fid}/n/${i+1}"><span class="num">${String(x.annee).slice(2)}</span><div style="flex:1"><div class="t">Examen national ${x.annee}</div><div class="s">${esc(x.session)}</div></div>${arrow}</button>`).join('')}</div>` : subj==='controles' ? SEMESTRES.map(sm => `<div class="domain">${esc(sm.title)}</div>
+        ${subj==='lecons' ? themesHtml(lid,fid) : subj==='nationaux' ? `<div class="domain">Examens nationaux du baccalauréat, année par année</div><div class="grid">${nat.map((x,i) => `<button class="card course-card ctl filled natc" data-go="#/l/${lid}/${fid}/n/${i+1}"><span class="num">${String(x.annee).slice(2)}</span><div style="flex:1"><div class="t">Examen national ${x.annee}</div><div class="s">${esc(x.session)}</div></div>${arrow}</button>`).join('')}</div>` : subj==='controles' ? SEMESTRES.map(sm => `<div class="domain">${esc(sm.title)}</div>
           <div class="grid">${sm.controls.map(n => { const k = ctlKey(lid, fid, sm.id, n), c = (CONTROLES[k]||[]).length;
             return `<button class="card course-card ctl ${c?'filled':''}" data-go="#/l/${lid}/${fid}/k/s${sm.id}c${n}">
               <span class="num">${n}</span>
@@ -1626,13 +1628,13 @@
     const th = (typeof NATIONAUX_LECONS !== 'undefined' && NATIONAUX_LECONS[`${lid}/${fid}`]) || [];
     if(!th.length) return '';
     const doms = [...new Set(th.map(x => x.domaine))];
-    return `<div class="domain">Par leçon · tous les nationaux 2008 → 2026</div>` + doms.map(dm => `<div class="s" style="margin:6px 2px 2px;font-weight:600">${esc(dm)}</div><div class="grid">${th.map((x,i) => x.domaine===dm ? `${x.enonces ? `<button class="card course-card ctl filled natc" data-go="#/l/${lid}/${fid}/t/${i+1}/e"><span class="num">PDF</span><div style="flex:1"><div class="t">${esc(x.titre)}</div><div class="s">Énoncés 2008 → 2026</div></div>${arrow}</button>` : ''}<button class="card course-card ctl filled natc" data-go="#/l/${lid}/${fid}/t/${i+1}"><span class="num">PDF</span><div style="flex:1"><div class="t">${esc(x.titre)}</div><div class="s">Corrigés 2008 → 2026</div></div>${arrow}</button>` : '').join('')}</div>`).join('');
+    return `<div class="domain">Par leçon · extraits de tous les nationaux 2008 → 2026</div>` + doms.map(dm => `<div class="s" style="margin:6px 2px 2px;font-weight:600">${esc(dm)}</div><div class="grid">${th.map((x,i) => x.domaine===dm ? `${x.enonces ? `<button class="card course-card ctl filled natc" data-go="#/l/${lid}/${fid}/t/${i+1}/e"><span class="num">PDF</span><div style="flex:1"><div class="t">${esc(x.titre)}</div><div class="s">Énoncés 2008 → 2026</div></div>${arrow}</button>` : ''}<button class="card course-card ctl filled natc" data-go="#/l/${lid}/${fid}/t/${i+1}"><span class="num">PDF</span><div style="flex:1"><div class="t">${esc(x.titre)}</div><div class="s">Corrigés 2008 → 2026</div></div>${arrow}</button>` : '').join('')}</div>`).join('');
   }
 
   function pageLecon(lid, fid, idx, ens){
     const lv = level(lid), fil = lv && lv.filieres.find(f => f.id === fid), it = fil && ((typeof NATIONAUX_LECONS !== 'undefined' && NATIONAUX_LECONS[`${lid}/${fid}`]) || [])[idx-1];
     if(!it) return go('#/');
-    store.set('subj', 'nationaux');
+    store.set('subj', 'lecons');
     setCrumbs([['Accueil','#/'],[lv.title,`#/l/${lid}`],[fil.tag,`#/l/${lid}/${fid}`],[it.titre,'']]);
     app.innerHTML = `<article class="doc fade"><h1>${esc(it.titre)}</h1>
       <div class="doc-sub">Nationaux ${esc(lv.title)} ${fil.tag} · ${ens && it.enonces ? 'énoncés' : 'corrigés'} 2008 → 2026</div>${renderBody(ens && it.enonces ? it.enonces : it.pdf)}</article>`;
