@@ -1,8 +1,8 @@
 {
-"v": "8b72f6a2",
+"v": "55a8b5da",
 "apk": "2.5",
 "apkUrl": "https://kamalox91-dotcom.github.io/physika/apk/PhysiKa.apk",
-"n": 457,
+"n": 459,
 "files": {
 "docs/1bac/rotation-resume.pdf": "fb40bca21e87",
 "docs/1bac/se/suivi/application-1-correction.pdf": "4f468a435592",
@@ -210,7 +210,8 @@
 "docs/2bac/pc/nationaux/pc-2026-rattrapage-corrige.pdf": "fd6edd2bbd50",
 "docs/2bac/pc/nationaux/pc-2026-rattrapage-sujet.pdf": "28e1107004fe",
 "docs/2bac/pc/nationaux/pc-theme-chimie-acide-base-dosage-corriges.pdf": "a6ebe613270e",
-"docs/2bac/pc/nationaux/pc-theme-chimie-acide-base-dosage-enonces-v2.pdf": "4bbcb4ca48dd",
+"docs/2bac/pc/nationaux/pc-theme-chimie-acide-base-dosage-enonces-v2.pdf": "23ad185972a0",
+"docs/2bac/pc/nationaux/pc-theme-chimie-acide-base-dosage-enonces.pdf": "1211b11e036f",
 "docs/2bac/pc/nationaux/pc-theme-chimie-esterification-hydrolyse-corriges.pdf": "1fb4b4cd7995",
 "docs/2bac/pc/nationaux/pc-theme-chimie-piles-electrolyse-corriges.pdf": "36e5661a4707",
 "docs/2bac/pc/nationaux/pc-theme-chimie-suivi-temporel-corriges.pdf": "4d173e00a8fb",
@@ -221,6 +222,7 @@
 "docs/2bac/pc/nationaux/pc-theme-electricite-rc-rl-rlc-enonces-v2.pdf": "946629a764b7",
 "docs/2bac/pc/nationaux/pc-theme-electricite-rc-rl-rlc-enonces.pdf": "0ca38a508580",
 "docs/2bac/pc/nationaux/pc-theme-mecanique-newton-corriges.pdf": "d3b1532c1a49",
+"docs/2bac/pc/nationaux/pc-theme-mecanique-newton-enonces-v2.pdf": "d545cd6c6f1f",
 "docs/2bac/pc/nationaux/pc-theme-mecanique-oscillateurs-corriges.pdf": "0fac3cebd6db",
 "docs/2bac/pc/nationaux/pc-theme-mecanique-satellites-planetes-corriges.pdf": "ec9a67e0a891",
 "docs/2bac/pc/nationaux/pc-theme-physique-nucleaire-corriges.pdf": "b21d61a02632",
