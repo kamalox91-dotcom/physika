@@ -366,3 +366,14 @@ body.reading .topbar,body.reading .foot{visibility:hidden}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg-wide button.on{background:#e0457e;border-color:#e0457e}}
 .course-card.ctl.filled.natc.parl .num{background:#fbe4ee;color:#c02660;border-color:#eea0bd}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .course-card.ctl.filled.natc.parl .num{background:#4a1a30;color:#ffc2d8;border-color:#e0457e}}
+
+/* choix Version 1 / Version 2 / Correction : une couleur par carte */
+.course-card.ctl.filled.natc.pick-v1 .num{background:#e3edff;color:#1d5fd1;border-color:#9dbdf5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .course-card.ctl.filled.natc.pick-v1 .num{background:#16305e;color:#bcd4ff;border-color:#4a7fe0}}
+:root[data-theme="dark"] .course-card.ctl.filled.natc.pick-v1 .num{background:#16305e;color:#bcd4ff;border-color:#4a7fe0}
+.course-card.ctl.filled.natc.pick-v2 .num{background:#ece4fd;color:#7a4fd8;border-color:#b79af5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .course-card.ctl.filled.natc.pick-v2 .num{background:#3a2a66;color:#cdb9ff;border-color:#8660e0}}
+:root[data-theme="dark"] .course-card.ctl.filled.natc.pick-v2 .num{background:#3a2a66;color:#cdb9ff;border-color:#8660e0}
+.course-card.ctl.filled.natc.pick-cor .num{background:#ddf5e6;color:#12804a;border-color:#8fd6ae}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .course-card.ctl.filled.natc.pick-cor .num{background:#123d27;color:#b4f0cd;border-color:#2fa86b}}
+:root[data-theme="dark"] .course-card.ctl.filled.natc.pick-cor .num{background:#123d27;color:#b4f0cd;border-color:#2fa86b}

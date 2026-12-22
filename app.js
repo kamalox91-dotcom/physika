@@ -1628,7 +1628,7 @@
     const th = (typeof NATIONAUX_LECONS !== 'undefined' && NATIONAUX_LECONS[`${lid}/${fid}`]) || [];
     if(!th.length) return '';
     const doms = [...new Set(th.map(x => x.domaine))];
-    return `<div class="domain">Par leçon · extraits de tous les nationaux 2008 → 2026</div>` + doms.map(dm => `<div class="s" style="margin:6px 2px 2px;font-weight:600">${esc(dm)}</div><div class="grid">${th.map((x,i) => x.domaine===dm ? `${x.enonces ? `<button class="card course-card ctl filled natc parl" data-go="#/l/${lid}/${fid}/t/${i+1}/e"><span class="num">PDF</span><div style="flex:1"><div class="t">${esc(x.titre)}</div><div class="s">Énoncés 2008 → 2026${x.enonces2 ? ' · 2 versions' : ''}</div></div>${arrow}</button>` : ''}<button class="card course-card ctl filled natc parl" data-go="#/l/${lid}/${fid}/t/${i+1}"><span class="num">PDF</span><div style="flex:1"><div class="t">${esc(x.titre)}</div><div class="s">Corrigés 2008 → 2026</div></div>${arrow}</button>` : '').join('')}</div>`).join('');
+    return `<div class="domain">Par leçon · extraits de tous les nationaux 2008 → 2026</div>` + doms.map(dm => `<div class="s" style="margin:6px 2px 2px;font-weight:600">${esc(dm)}</div><div class="grid">${th.map((x,i) => x.domaine===dm ? `<button class="card course-card ctl filled natc parl" data-go="#/l/${lid}/${fid}/t/${i+1}${x.enonces ? '/e' : ''}"><span class="num">PDF</span><div style="flex:1"><div class="t">${esc(x.titre)}</div><div class="s">${x.enonces ? 'Énoncés &amp; Corrigé' : 'Corrigé'} · 2008 → 2026</div></div>${arrow}</button>` : '').join('')}</div>`).join('');
   }
 
   function pageLecon(lid, fid, idx, ens, ver){
@@ -1636,15 +1636,20 @@
     if(!it) return go('#/');
     store.set('subj', 'lecons');
     setCrumbs([['Accueil','#/'],[lv.title,`#/l/${lid}`],[fil.tag,`#/l/${lid}/${fid}`],[it.titre,'']]);
-    if(ens && it.enonces2 && !ver){
-      const base = `#/l/${lid}/${fid}/t/${idx}/e`;
+    const top = [['Accueil','#/'],[lv.title,`#/l/${lid}`],[fil.tag,`#/l/${lid}/${fid}`]], menu = `#/l/${lid}/${fid}/t/${idx}/e`;
+    if(ens && it.enonces && !ver){
+      const choix = (it.enonces2
+        ? [[menu+'/v1','v1','V1','Version 1','Énoncés · présentation classique'],[menu+'/v2','v2','V2','Version 2','Énoncés · nouveau design en couleurs']]
+        : [[menu+'/v1','v1','É','Énoncés','Sujets nationaux']])
+        .concat([[`#/l/${lid}/${fid}/t/${idx}`,'cor','C','Correction','Corrigés détaillés']]);
       app.innerHTML = `<article class="doc fade"><h1>${esc(it.titre)}</h1>
-        <div class="doc-sub">Nationaux ${esc(lv.title)} ${fil.tag} · énoncés 2008 → 2026 · choisis la version</div>
-        <div class="grid">${[['v1','Version 1','Présentation classique'],['v2','Version 2','Nouveau design, figures en couleurs']].map(([k,t,s],i) => `<button class="card course-card ctl filled natc parl" data-go="${base}/${k}"><span class="num">V${i+1}</span><div style="flex:1"><div class="t">${t}</div><div class="s">${s}</div></div>${arrow}</button>`).join('')}</div></article>`;
+        <div class="doc-sub">Nationaux ${esc(lv.title)} ${fil.tag} · 2008 → 2026</div>
+        <div class="grid">${choix.map(([go,k,n,t,d]) => `<button class="card course-card ctl filled natc pick-${k}" data-go="${go}"><span class="num">${n}</span><div style="flex:1"><div class="t">${t}</div><div class="s">${d}</div></div>${arrow}</button>`).join('')}</div></article>`;
       return;
     }
     const v2 = ens && ver === 'v2' && it.enonces2;
-    if(ens && it.enonces2) setCrumbs([['Accueil','#/'],[lv.title,`#/l/${lid}`],[fil.tag,`#/l/${lid}/${fid}`],[it.titre,`#/l/${lid}/${fid}/t/${idx}/e`],[v2 ? 'Version 2' : 'Version 1','']]);
+    const nom = !ens ? 'Correction' : it.enonces2 ? (v2 ? 'Version 2' : 'Version 1') : 'Énoncés';
+    if(it.enonces) setCrumbs(top.concat([[it.titre, menu],[nom,'']]));
     app.innerHTML = `<article class="doc fade"><h1>${esc(it.titre)}</h1>
       <div class="doc-sub">Nationaux ${esc(lv.title)} ${fil.tag} · ${ens && it.enonces ? 'énoncés' : 'corrigés'} 2008 → 2026${ens && it.enonces2 ? (v2 ? ' · version 2' : ' · version 1') : ''}</div>${renderBody(v2 ? it.enonces2 : ens && it.enonces ? it.enonces : it.pdf)}</article>`;
   }

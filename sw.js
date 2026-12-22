@@ -1,5 +1,5 @@
 // PhysiKa – hors ligne + mise à jour automatique du contenu.
-const APP = 'physika-app-v17';          // fichiers de l'application (réseau d'abord)
+const APP = 'physika-app-v18';          // fichiers de l'application (réseau d'abord)
 const DOCS = 'physika-docs';             // PDF (conservés d'une version à l'autre)
 const FILES = ['lib/pdf.min.js','lib/pdf.worker.min.js','./','index.html','style.css','data.js','qcm.js','extras.js','app.js','manifest.json','icons/logo.svg','icons/icon-192.png','icons/icon-512.png'];
 const isPdf = u => u.pathname.toLowerCase().endsWith('.pdf');
