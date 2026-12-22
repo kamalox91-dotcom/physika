@@ -1,8 +1,8 @@
 {
-"v": "1ecc2000",
+"v": "ee0a7e7c",
 "apk": "2.5",
 "apkUrl": "https://kamalox91-dotcom.github.io/physika/apk/PhysiKa.apk",
-"n": 494,
+"n": 496,
 "files": {
 "docs/1bac/rotation-resume.pdf": "fb40bca21e87",
 "docs/1bac/se/suivi/application-1-correction.pdf": "4f468a435592",
@@ -245,6 +245,8 @@
 "docs/2bac/pc/nationaux/pc-theme-chimie-acide-base-dosage-enonces-v2.pdf": "23ad185972a0",
 "docs/2bac/pc/nationaux/pc-theme-chimie-acide-base-dosage-enonces.pdf": "1211b11e036f",
 "docs/2bac/pc/nationaux/pc-theme-chimie-esterification-hydrolyse-corriges.pdf": "1fb4b4cd7995",
+"docs/2bac/pc/nationaux/pc-theme-chimie-esterification-hydrolyse-enonces-v2.pdf": "bed255207ffa",
+"docs/2bac/pc/nationaux/pc-theme-chimie-esterification-hydrolyse-enonces.pdf": "edc909765bed",
 "docs/2bac/pc/nationaux/pc-theme-chimie-piles-electrolyse-corriges.pdf": "36e5661a4707",
 "docs/2bac/pc/nationaux/pc-theme-chimie-suivi-temporel-corriges.pdf": "4d173e00a8fb",
 "docs/2bac/pc/nationaux/pc-theme-chimie-suivi-temporel-enonces-v2.pdf": "0d03ef44d439",
