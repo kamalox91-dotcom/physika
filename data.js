@@ -246,7 +246,7 @@ Période : <span class="f">T = 2π / ω</span> (s) &nbsp;·&nbsp; Fréquence : <
 /* ---------- Nationaux 2ème Bac PC regroupés par leçon (corrigés 2008 → 2026) ---------- */
 const NATIONAUX_LECONS = {
  '2bac/pc': [
-  {domaine:'Chimie', titre:'Acide-base et dosage', pdf:'docs/2bac/pc/nationaux/pc-theme-chimie-acide-base-dosage-corriges.pdf'},
+  {domaine:'Chimie', titre:'Acide-base et dosage', pdf:'docs/2bac/pc/nationaux/pc-theme-chimie-acide-base-dosage-corriges.pdf', enonces:'docs/2bac/pc/nationaux/pc-theme-chimie-acide-base-dosage-enonces-v2.pdf'},
   {domaine:'Chimie', titre:'Suivi temporel d\'une transformation', pdf:'docs/2bac/pc/nationaux/pc-theme-chimie-suivi-temporel-corriges.pdf'},
   {domaine:'Chimie', titre:'Estérification et hydrolyse', pdf:'docs/2bac/pc/nationaux/pc-theme-chimie-esterification-hydrolyse-corriges.pdf'},
   {domaine:'Chimie', titre:'Piles et électrolyse', pdf:'docs/2bac/pc/nationaux/pc-theme-chimie-piles-electrolyse-corriges.pdf'},
