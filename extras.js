@@ -441,26 +441,28 @@ AIDES['1bac/sm/epp'] = {
   ["Montée sur plan rugueux", "Entre le bas et l'arrêt : ΔE_m = −f·d, avec E_c finale nulle.", "d = {{m·v_0^{2}|2(m·g·sin α + f)}} ; il redescend si m·g·sin α > f ; aller-retour : Q = 2f·d et ½·m·v² = ½·m·v_0² − Q.", 'frott'],
   ["Graphes d'un skieur", "E_pp décroît jusqu'à 0, E_c croît, E_m est leur somme.", "f = {{E_m(0) − E_m(L)|L}} ; h = {{E_pp(0)|m·g}} ; sin α = {{h|L}}.", 'graphe'],
   ["Pendule arrêté par un clou", "v_B = √(2gℓ(1 − cos θ_0)).", "De l'autre côté, le rayon devient r = ℓ − 0,60 m mais la bille remonte à la même hauteur h : cos θ' = 1 − {{h|r}}. Condition : h ≤ r.", 'pendule'],
-  ["Toboggan aquatique", "Sans frottement : v_sortie = √(2g·3,0) et v_eau = √(2g·4,8).", "W(f) = ½·m·v_eau² − m·g·4,8 et Q = |W(f)| ; air négligé → f = {{Q|12}} ; puis ½·m·v_s² = m·g·3,0 − Q.", 'frott'],
+  ["Le skatepark", "Quart de cercle : z_M = R(1 − cos θ), puis ½·m·v_M² = m·g·R·cos θ (piste lisse).", "BC : Q = f·BC ; sur le tremplin lisse E_m se conserve ; après le saut E_c(E) = E_c(D) + m·g·(z_D − z_E) ; arrêt : f'·d = E_c(E) ; bilan : chaleur totale = E_m(A) − E_m(final).", 'conserv'],
   ["Exploiter v² = f(d)", "Théorème : ½·m·v² = (m·g·sin α − f)·d.", "Pente k = 2(g·sin α − {{f|m}}) → f = m·(g·sin α − {{k|2}}) ; fraction perdue = {{f|m·g·sin α}}.", 'graphe'],
-  ["Va-et-vient sur une piste", "E_c(C) = m·g·h − f·BC.", "À l'arrêt E_m = 0 : Q = m·g·h = f·d_tot → d_tot = {{m·g·h|f}} ; compare d_tot à BC pour trouver le point d'arrêt.", 'frott'],
-  ["Coût énergétique de la remontée", "E_pp = m·g·z : au fond z = −120 m (référence : la surface).", "W(P) = +m·g·120 à la descente, −m·g·120 à la montée ; à vitesse constante W(spéléo) = −W(P) ; E_chim = {{W|0,25}} puis ÷ 4184.", 'bilan'],
-  ["Le parcours d'un skieur", "Une partie à la fois : Q_AB = f·AB, puis E_c(B) = E_m(A) − Q_AB ; sur BC, Q_BC = E_c(B) − E_c(C).", "Arc lisse : z_M = R(1 − cos θ) et v_M² = v_C² − 2gR(1 − cos θ) ; saut : seul le poids travaille, v_E² = v_D² + 2g(z_D − z_E).", 'frott'],
   ["Piste à trois zones", "Dénivellation A→C : AB·sin α + R_{1}(1 − cos α) ; E_m se conserve sauf sur CD (Q = f·CD).", "Sur l'arc : z = R_{2}(1 − cos φ) → v² = v_D² − 2g·R_{2}(1 − cos φ). Après E : z' = {{v_E^{2}|2g}} ; au retour on enlève Q à chaque traversée de CD.", 'conserv'],
-  ["La roue de Maxwell", "v = ω·r ; mgh = ½·m·v²·(1 + {{J_{Δ}|m·r^{2}}}).", "Rotation : fraction {{J_{Δ}/(m·r²)|1 + J_{Δ}/(m·r²)}} de l'énergie ; h_n = h_0·0,90^{n} (suite géométrique) ; n > {{ln 0,25|ln 0,90}}.", 'rot']
+  ["Le traceur", "A → B : dénivellation AB·sin 30° ; E_c(B) = m·g·h − f·AB.", "Saut : seul le poids travaille, ½·m·v_C² = E_c(B) + m·g·Δz ; roulade : f' = {{E_c(C)|CD}} ; bilan : Q_total = f·AB + f'·CD = m·g·(h_AB + Δz).", 'frott'],
+  ["Va-et-vient sur une piste", "E_c(C) = m·g·h − f·BC.", "À l'arrêt E_m = 0 : Q = m·g·h = f·d_tot → d_tot = {{m·g·h|f}} ; compare d_tot à BC pour trouver le point d'arrêt.", 'frott'],
+  ["Le plongeur", "Vers le haut : ½·m·v_0² = m·g·z ; en retombant E_m se conserve (air négligé).", "À la surface : ½·m·v² = ½·m·v_0² + m·g·10. Dans l'eau : 0 − E_c = (m·g − F)·d, donc F = m·g + {{E_c|d}}.", 'frott'],
+  ["La roue de Maxwell", "v = ω·r ; mgh = ½·m·v²·(1 + {{J_{Δ}|m·r^{2}}}).", "Fraction de rotation = {{J_{Δ}/(m·r²)|1 + J_{Δ}/(m·r²)}} ; l'énergie dissipée sur l'aller-retour = m·g·(perte d'altitude).", 'rot'],
+  ["Parcours d'un skieur : problème type contrôle", "Une zone à la fois : A→B (sin α = {{20|40}}), puis B→C avec Q = f'·BC.", "Arc lisse CD : z_D = R(1 − cos 60°) ; en vol v_S = v_D·cos 60° ; sommet : m·g·Δz = E_c(D) − E_c(S) ; à l'arrivée E_c(E) = E_c(D) + m·g·(5,0 + 3,0) ; arrêt : d = {{E_c(E)|350}}.", 'conserv']
  ],
  'entrainement-2': [
-  ["Chute depuis une tour", "Sans air : v = √(2gh).", "Q = E_m(départ) − E_m(arrivée) = F·h → F ; perte = {{Q|E_m(départ)}}.", 'frott'],
-  ["Conservation avec un pendule", "z = ℓ·(1 − cos θ).", "Calcule E_c, E_pp et E_m pour chaque angle : E_m reste ≈ constante. La tension est perpendiculaire à la vitesse : W(T) = 0.", 'pendule'],
-  ["Sur la Terre et sur la Lune", "E_m = ½·m·v_0² : même valeur sur la Terre et sur la Lune.", "h = {{v_0^{2}|2g}} avec g ou g_L ; au sommet E_pp = E_m dans les deux cas ; v_0 = √(2gh).", 'conserv'],
-  ["Comparer deux corps", "Pente de chaque droite = m·g.", "v = √(2gh) est la même ; E_c = m·g·h : le plus lourd arrive avec la plus grande E_c.", 'graphe'],
-  ["Luge puis arrêt", "Référence : le tronçon horizontal ; E_m(départ) = m·g·12.", "À l'arrêt E_m = 0 : Q = m·g·12 = f·(60 + BC) → BC.", 'frott'],
-  ["Skateur dans un demi-cylindre", "Perte sur une traversée = m·g·(R − 2,4).", "En O : E_c = m·g·R − {{perte|2}} ; chaque traversée enlève la même hauteur : h_n = R − n·Δh.", 'frott'],
-  ["Le marteau-pilon", "Avant le choc : v = √(2gh).", "Entre le départ et l'arrêt : Q = m·g·(h + d) = F·d → F = {{m·g·(h + d)|d}}.", 'frott'],
-  ["Le jouet et sa rampe", "Sur AB : Q_AB = f·AB ; sur BC : E_c(C) = E_c(B) − m·g·BC·sin α − f·BC ; dans l'air E_m se conserve.", "Atteindre C : E_c(C) ≥ 0. Second lancer : d = {{E_c(B)|m·g·sin α + f}} ; retour : E_c(B) = (m·g·sin α − f)·d.", 'frott'],
-  ["Seau et tambour d'un puits", "W(M_f) = −M_f·θ avec θ = {{h|r}} (moment constant).", "m·g·h − M_f·θ = ½(m·r² + J_{Δ})·ω². Vitesse constante à la remontée : M = m'·g·r + M_f ; P = M·ω.", 'rot'],
-  ["Tige pesante portant une bille", "ΔE_pp = −(m/2 + M)·g·ℓ·sin θ (G de la tige au milieu).", "½·J·ω² = (m/2 + M)·g·ℓ·sin θ ; J = J_tige + M·ℓ² ; v_bille = ω·ℓ.", 'rot'],
-  ["Volant d'inertie d'autobus", "E_c = ½·J_{Δ}·ω² avec ω = {{2π·N|60}} : E_c ∝ ω².", "½·J_{Δ}·ω_2² = ½·J_{Δ}·ω_1² + E_reçue ; h = {{0,70·ΔE_c|m·g}} ; P = {{E|Δt}}.", 'rot']
+  ["Sur la Terre et sur la Lune", "E_m = ½·m·v_0² : même valeur sur la Terre et sur la Lune.", "h = {{v_0^{2}|2g}} avec g ou g_L ; ½·m·v² = ½·m·v_0² − m·g·z ; E_c = E_pp ⇒ m·g·z = {{E_m|2}}.", 'conserv'],
+  ["Vérifier la conservation avec un pendule", "z = ℓ·(1 − cos θ).", "Calcule E_c, E_pp et E_m pour chaque angle : E_m reste ≈ constante. La tension est perpendiculaire à la vitesse : W(T) = 0.", 'pendule'],
+  ["Graphes sur un plan incliné", "E_pp = m·g·x·sin α est une droite passant par l'origine.", "E_pp(x) fournit sin α ; E_c(0) = ½·m·v_0² ; E_m = E_c + E_pp décroît si f ≠ 0 et f = {{E_m(0) − E_m(x)|x}}.", 'graphe'],
+  ["Skateur dans un demi-cylindre", "Sans frottement E_m se conserve : v = √(2g·h).", "M : z = 2,4 m, cos de l'angle = {{R − z|R}} ; perte A→O' : Q = m·g·R − ½·m·v_{mesurée}² ; de l'autre côté la hauteur atteinte vérifie m·g·h' = ½·m·v².", 'conserv'],
+  ["Le marteau-pilon", "Avant le choc : v = √(2gh).", "Entre le départ et l'arrêt : Q = m·g·(h + d) = F·d → F = {{m·g·(h + d)|d}} ; nombre de coups = {{3,0|d}}.", 'frott'],
+  ["Le halfpipe", "Zone par zone : A→B (poids et f), B→C (f'), puis arc lisse CD.", "W(P) = m·g·AB·sin α ; en D la vitesse est verticale : h' = {{E_c(D)|m·g}} ; au retour, retranche les chaleurs perdues sur BC et AB.", 'frott'],
+  ["Jouet et rampe", "Sur AB : Q_AB = f·AB ; sur BC : E_c(C) = E_c(B) − m·g·BC·sin α − f·BC.", "Atteindre C : E_c(C) ≥ 0 ⇒ v_A minimale ; en vol v_x = v_C·cos 30° et m·g·Δz = ½·m·v_C² − ½·m·v_x².", 'frott'],
+  ["Seau et tambour d'un puits", "E_c = ½(m + {{J_{Δ}|r^{2}}})·v² car ω = {{v|r}}.", "Sans frottement : m·g·h = E_c. Avec M_f : m·g·h − M_f·Δθ = E_c et Δθ = {{h|r}}.", 'rot'],
+  ["Saut à ski", "AB : E_c(B) = m·g·AB·sin 35° − f·AB ; arc lisse : dénivellation R(1 − cos 35°).", "Tremplin CD lisse : E_c(D) = E_c(C) − m·g·CD·sin 10° ; vitesse en km/h = ×3,6 ; vol : v_x = v_D·cos 10° ; E_c(E) = E_c(D) + m·g·12.", 'conserv'],
+  ["Circuit de la bille : bosses et zone rugueuse", "E_m(A) = m·g·1,20 ; une bosse est franchie si E_m ≥ m·g·h_bosse.", "Chaque traversée de EF dissipe Q = f·EF = 0,080 J ; compare E_m restante à m·g·1,10 (bosse G) puis à m·g·0,80 (bosse C) ; arrêt : d_tot = {{E_m|f}}.", 'frott'],
+  ["Tige pesante portant une bille", "J_{Δ} = {{M·ℓ^{2}|3}} + m·ℓ^{2}.", "ΔE_pp = −(M·{{ℓ|2}} + m·ℓ)·g·sin θ ; ½·J_{Δ}·ω² = (M·{{ℓ|2}} + m·ℓ)·g·sin θ ; v_bille = ω·ℓ.", 'rot'],
+  ["Volant d'inertie d'autobus", "J_{Δ} = {{m·R^{2}|2}} ; E_c = ½·J_{Δ}·ω².", "E_c(bus) = ½·M·v² (v en m/s : 36 km/h = 10 m/s) ; ½·J_{Δ}·ω_2² = ½·J_{Δ}·ω_1² + 0,80·E_c(bus) ; N = {{60·ω|2π}}.", 'rot']
  ]
 };
 SIMS['1bac/sm/epp'] = 'epp';
