@@ -1,8 +1,8 @@
 {
-"v": "c72101b4",
+"v": "780bf6f2",
 "apk": "2.5",
 "apkUrl": "https://kamalox91-dotcom.github.io/physika/apk/PhysiKa.apk",
-"n": 599,
+"n": 605,
 "files": {
 "docs/1bac/rotation-resume.pdf": "fb40bca21e87",
 "docs/1bac/se/suivi/application-1-correction.pdf": "4f468a435592",
@@ -495,6 +495,12 @@
 "docs/2bac/sm/nationaux/sm-theme-electricite-rc-rl-rlc-corriges.pdf": "03e3accfa48b",
 "docs/2bac/sm/nationaux/sm-theme-electricite-rc-rl-rlc-enonces-v2.pdf": "5b178ef184aa",
 "docs/2bac/sm/nationaux/sm-theme-electricite-rc-rl-rlc-enonces.pdf": "4e5fc1a773fe",
+"docs/2bac/sm/nationaux/sm-theme-physique-nucleaire-corriges.pdf": "aa69dbd700fe",
+"docs/2bac/sm/nationaux/sm-theme-physique-nucleaire-enonces-v2.pdf": "88c1647af878",
+"docs/2bac/sm/nationaux/sm-theme-physique-nucleaire-enonces.pdf": "9b28f6a3381d",
+"docs/2bac/sm/nationaux/sm-theme-physique-ondes-corriges.pdf": "f73e8916caa5",
+"docs/2bac/sm/nationaux/sm-theme-physique-ondes-enonces-v2.pdf": "01a3235e4522",
+"docs/2bac/sm/nationaux/sm-theme-physique-ondes-enonces.pdf": "c79bbe823073",
 "docs/2bac/sm/radioactivite/application-1-correction.pdf": "74fc28a7d8fb",
 "docs/2bac/sm/radioactivite/application-1.pdf": "199c61cc2d0c",
 "docs/2bac/sm/radioactivite/application-2-correction.pdf": "a666a5a9347b",
