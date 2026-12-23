@@ -257,7 +257,12 @@ const NATIONAUX_LECONS = {
   {domaine:'Mécanique', titre:'Lois de Newton et applications', pdf:'docs/2bac/pc/nationaux/pc-theme-mecanique-newton-corriges.pdf', enonces:'docs/2bac/pc/nationaux/pc-theme-mecanique-newton-enonces.pdf', enonces2:'docs/2bac/pc/nationaux/pc-theme-mecanique-newton-enonces-v2.pdf'},
   {domaine:'Mécanique', titre:'Satellites et planètes', pdf:'docs/2bac/pc/nationaux/pc-theme-mecanique-satellites-planetes-corriges.pdf', enonces:'docs/2bac/pc/nationaux/pc-theme-mecanique-satellites-planetes-enonces.pdf', enonces2:'docs/2bac/pc/nationaux/pc-theme-mecanique-satellites-planetes-enonces-v2.pdf'},
   {domaine:'Mécanique', titre:'Systèmes mécaniques oscillants', pdf:'docs/2bac/pc/nationaux/pc-theme-mecanique-oscillateurs-corriges.pdf', enonces:'docs/2bac/pc/nationaux/pc-theme-mecanique-oscillateurs-enonces.pdf', enonces2:'docs/2bac/pc/nationaux/pc-theme-mecanique-oscillateurs-enonces-v2.pdf'}
- ]
+ ],
+  '2bac/sm': [
+    { domaine: 'Électricité', titre: 'Dipôles RC, RL et circuit RLC libre', pdf: 'docs/2bac/sm/nationaux/sm-theme-electricite-rc-rl-rlc-corriges.pdf', enonces: 'docs/2bac/sm/nationaux/sm-theme-electricite-rc-rl-rlc-enonces.pdf', enonces2: 'docs/2bac/sm/nationaux/sm-theme-electricite-rc-rl-rlc-enonces-v2.pdf' },
+    { domaine: 'Électricité', titre: 'Oscillations forcées dans un circuit RLC série', pdf: 'docs/2bac/sm/nationaux/sm-theme-electricite-oscillations-forcees-corriges.pdf', enonces: 'docs/2bac/sm/nationaux/sm-theme-electricite-oscillations-forcees-enonces.pdf', enonces2: 'docs/2bac/sm/nationaux/sm-theme-electricite-oscillations-forcees-enonces-v2.pdf' },
+    { domaine: 'Électricité', titre: "Modulation et démodulation d'amplitude", pdf: 'docs/2bac/sm/nationaux/sm-theme-electricite-modulation-amplitude-corriges.pdf', enonces: 'docs/2bac/sm/nationaux/sm-theme-electricite-modulation-amplitude-enonces.pdf', enonces2: 'docs/2bac/sm/nationaux/sm-theme-electricite-modulation-amplitude-enonces-v2.pdf' }
+  ]
 };
 
 /* ---------- Examens nationaux (2ème Bac) ----------
