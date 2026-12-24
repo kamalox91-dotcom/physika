@@ -20,7 +20,7 @@ self.addEventListener('fetch', e => {
     }));
     return;
   }
-  e.respondWith(fetch(r).then(n => { if (n.status === 200) { const copy = n.clone(); caches.open(APP).then(c => c.put(r, copy)); } return n; })
+  e.respondWith(fetch(r, {cache: 'no-cache'}).then(n => { if (n.status === 200) { const copy = n.clone(); caches.open(APP).then(c => c.put(r, copy)); } return n; })
     .catch(() => caches.match(r, {ignoreSearch: true})));
 });
 
