@@ -1171,6 +1171,140 @@ AIDES['2bac/pc/rl'] = {
 };
 SIMS['2bac/pc/rl'] = 'rl';
 
+FLASH['2bac/pc/rlc'] = [
+ {r:"Oscillations libres d'un circuit RLC : définition ?", v:"Décharge oscillante d'un condensateur chargé dans une bobine, sans générateur dans le circuit."},
+ {r:"Les régimes selon la résistance totale ?", v:"Nulle : périodique ; faible : pseudo-périodique ; R_c : critique ; grande : apériodique."},
+ {r:"Pseudo-période T ?", v:"Durée entre deux maximums successifs (ou deux minimums successifs) de u_C."},
+ {r:"Pourquoi les oscillations sont-elles amorties ?", v:"L'énergie est dissipée par effet Joule dans les résistances du circuit."},
+ {r:"Conditions initiales après la charge sous E ?", v:"u_C(0) = E et i(0) = 0 (u_C et i sont continues)."},
+ {r:"Équation différentielle du RLC série en u_C ?", v:"{{d^{2}u_C|dt^{2}}} + {{R + r|L}}·{{du_C|dt}} + {{1|LC}}·u_C = 0."},
+ {r:"Équation différentielle du RLC série en q ?", v:"{{d^{2}q|dt^{2}}} + {{R + r|L}}·{{dq|dt}} + {{1|LC}}·q = 0."},
+ {r:"Équation du circuit LC idéal ?", v:"{{d^{2}u_C|dt^{2}}} + {{1|LC}}·u_C = 0."},
+ {r:"Solution pour un circuit LC idéal ?", v:"u_C = U_m·cos({{2π|T_0}}·t + φ). Chargé sous E avec i(0) = 0 : U_m = E et φ = 0."},
+ {r:"Période propre T_0 ?", v:"T_0 = 2π√(LC), en secondes ; fréquence propre N_0 = {{1|T_0}}."},
+ {r:"Montrer que √(LC) est un temps ?", v:"[L] = {{[U][T]|[I]}} et [C] = {{[I][T]|[U]}} ⟹ [L][C] = [T]^{2}."},
+ {r:"Trouver L à partir de la pseudo-période ?", v:"Amortissement faible : T = T_0 ⟹ L = {{T^{2}|4π^{2}C}}."},
+ {r:"Expression de i(t) dans un circuit LC ?", v:"i = {{dq|dt}} = −I_m·sin({{2π|T_0}}·t) avec I_m = {{2π|T_0}}·Q_m."},
+ {r:"Que vaut i quand u_C est maximale ? Quand u_C = 0 ?", v:"u_C maximale : i = 0. Circuit LC et u_C = 0 : |i| est maximale."},
+ {r:"Énergie totale du circuit ?", v:"E_T = ½·C·u_C^{2} + ½·L·i^{2}."},
+ {r:"Énergie totale d'un circuit LC idéal ?", v:"Constante : E_T = ½·C·U_m^{2} = ½·L·I_m^{2}."},
+ {r:"Période de E_e et de E_m dans un circuit LC ?", v:"{{T_0|2}} : elles dépendent de u_C^{2} et de i^{2}."},
+ {r:"Variation de l'énergie totale d'un circuit RLC ?", v:"{{dE_T|dt}} = −(R + r)·i^{2} : l'énergie diminue."},
+ {r:"Énergie dissipée entre deux maximums de u_C ?", v:"i = 0 à ces dates : E_J = ½·C·(U_1^{2} − U_2^{2})."},
+ {r:"Condition d'entretien des oscillations ?", v:"Générateur en série avec u_G = k·i et k = R + r : oscillations sinusoïdales de période T_0."}
+];
+
+ESSENTIEL['2bac/pc/rlc'] = [
+ "u_L + u_R + u_C = 0 ; i = C·{{du_C|dt}} ; à t = 0 : u_C = E et i = 0.",
+ "RLC : {{d^{2}u_C|dt^{2}}} + {{R + r|L}}·{{du_C|dt}} + {{1|LC}}·u_C = 0.",
+ "Régimes : périodique, pseudo-périodique, critique, apériodique.",
+ "LC : u_C = U_m·cos({{2π|T_0}}·t + φ), T_0 = 2π√(LC), I_m = {{2π|T_0}}·Q_m.",
+ "E_T = ½·C·u_C^{2} + ½·L·i^{2} : constante pour LC ; {{dE_T|dt}} = −(R + r)·i^{2} pour RLC.",
+ "Entretien : u_G = k·i avec k = R + r."
+];
+
+METHODES['2bac/pc/rlc'] = [
+ {id:'eqdiff', titre:"Établir l'équation différentielle (u_C ou q)", quand:"« Établir l'équation différentielle vérifiée par … ».",
+  etapes:["Flécher i, puis u_C, u_R et u_L en convention récepteur.",
+   "Loi d'additivité : u_L + u_R + u_C = 0 (ou = k·i avec un générateur d'entretien).",
+   "Remplacer i = C·{{du_C|dt}} et u_L = r·i + L·{{di|dt}} ; pour q : u_C = {{q|C}} et i = {{dq|dt}}.",
+   "Diviser par LC (ou par L pour q) et ordonner les termes."],
+  exemple:"Avec u_G = k·i : {{d^{2}u_C|dt^{2}}} + {{R + r − k|L}}·{{du_C|dt}} + {{1|LC}}·u_C = 0.",
+  piege:"Laisser E dans l'équation après le basculement ; oublier la résistance r de la bobine.",
+  ex:"Application 1 : Ex 4, 6 · Application 2 : Ex 3 · Travail 1 : Ex 1, 2, 6 · Travail 2 : Ex 1, 2, 6, 8 · Entraînement 1 : Ex 1, 2, 3, 8 · Entraînement 2 : Ex 1 à 4, 7"},
+ {id:'solution', titre:"Trouver T_0, U_m et φ", quand:"La solution sinusoïdale d'un circuit LC est donnée.",
+  etapes:["Dériver deux fois : {{d^{2}u_C|dt^{2}}} = −({{2π|T_0}})^{2}·u_C.",
+   "Remplacer dans l'équation : ({{2π|T_0}})^{2} = {{1|LC}} ⟹ T_0 = 2π√(LC).",
+   "Lire U_m et T_0 sur la courbe.",
+   "Utiliser la valeur à t = 0, puis le sens de variation, pour trouver φ."],
+  exemple:"i(0) = 0 et i décroît : cos φ = 0 et sin φ > 0 ⟹ φ = {{π|2}}.",
+  piege:"Donner φ avec la seule valeur à t = 0, sans regarder le sens de variation ; garder les ms dans {{2π|T_0}}.",
+  ex:"Application 1 : Ex 4 · Application 2 : Ex 4 · Travail 1 : Ex 2 · Travail 2 : Ex 1, 3 · Entraînement 1 : Ex 3, 8 · Entraînement 2 : Ex 1, 2, 3"},
+ {id:'courbe', titre:"Exploiter une courbe : régime, T, L ou C", quand:"Une courbe u_C(t), q(t) ou i(t) est donnée.",
+  etapes:["Reconnaître le régime : amplitude constante, décroissante, ou pas d'oscillation.",
+   "Mesurer plusieurs pseudo-périodes, puis diviser.",
+   "Amortissement faible : T = T_0 = 2π√(LC).",
+   "Calculer L = {{T^{2}|4π^{2}C}} ou C = {{T^{2}|4π^{2}L}} en unités SI."],
+  exemple:"T = 4 ms et C = 2 µF : L = {{(4×10⁻³)²|40 × 2×10⁻⁶}} = 0,2 H.",
+  piege:"Prendre {{T|2}} pour T ; oublier le carré ou la conversion des ms et des µF.",
+  ex:"Application 1 : Ex 3, 5 · Application 2 : Ex 4 · Travail 1 : Ex 1, 2, 3, 7 · Travail 2 : Ex 1, 2, 3, 8 · Entraînement 1 : Ex 2, 3, 5, 6 · Entraînement 2 : Ex 1 à 4, 6"},
+ {id:'energie', titre:"Exploiter l'énergie du circuit", quand:"Énergie totale, énergie dissipée, courbes de E_e, E_m ou E_T.",
+  etapes:["E_T = ½·C·u_C^{2} + ½·L·i^{2}.",
+   "Aux extremums de u_C, i = 0 : E_T = ½·C·u_C^{2}. Quand u_C = 0 : E_T = ½·L·i^{2}.",
+   "Circuit LC : E_T constante ⟹ E_m = E_T − E_e.",
+   "Circuit RLC : énergie dissipée E_J = E_T(t_1) − E_T(t_2)."],
+  exemple:"C = 2 µF, maximums successifs 8 V et 6 V : E_J = 28 µJ.",
+  piege:"Oublier ½·L·i^{2} à un instant quelconque ; confondre la période des énergies ({{T_0|2}}) avec T_0.",
+  ex:"Application 1 : Ex 5 · Application 2 : Ex 5 · Travail 1 : Ex 1, 4, 5, 6 · Travail 2 : Ex 1, 2, 3, 6, 7, 8 · Entraînement 1 : Ex 1, 2, 4, 5, 6, 8 · Entraînement 2 : Ex 1 à 7"},
+ {id:'entretien', titre:"Étudier l'entretien des oscillations", quand:"Un générateur délivre u_G = k·i.",
+  etapes:["Écrire u_L + u_R + u_C = k·i.",
+   "Terme d'amortissement : {{R + r − k|L}}·{{du_C|dt}}.",
+   "Oscillations sinusoïdales : k = R + r ⟹ r = k − R.",
+   "L'énergie est alors constante : E_T = ½·C·U_m^{2} = ½·L·I_m^{2}."],
+  exemple:"R = 30 Ω et k = 42 Ω : r = 12 Ω.",
+  piege:"Écrire k = R en oubliant r ; dire que le générateur supprime la résistance (il compense les pertes).",
+  ex:"Application 1 : Ex 6 · Travail 1 : Ex 6 · Travail 2 : Ex 6, 8 · Entraînement 1 : Ex 2, 5, 6 · Entraînement 2 : Ex 1, 4, 7"}
+];
+
+AIDES['2bac/pc/rlc'] = {
+ 'application-1': [
+  ["Vrai ou faux", "Écris la relation : T_0 = 2π√(LC), i = C·{{du_C|dt}}.", "Quand u_C est maximale, sa dérivée est nulle.", 'courbe'],
+  ["Période propre", "T_0 = √(4π^{2}LC) avec 4π^{2} = 40.", "Période divisée par 2 ⟹ capacité divisée par 4.", 'courbe'],
+  ["Reconnaître les régimes", "Regarde l'amplitude : constante, décroissante ou aucune oscillation.", "Plus la résistance est grande, plus l'amortissement est fort.", 'courbe'],
+  ["Équation du circuit LC", "u_L + u_C = 0 et i = C·{{du_C|dt}}.", "Dérive deux fois la solution et remplace.", 'eqdiff'],
+  ["Courbe amortie", "T : durée entre deux maximums.", "Aux maximums i = 0 : E_T = ½·C·u_C^{2}.", 'energie'],
+  ["Entretien", "u_L + u_R + u_C = k·i.", "Le terme d'amortissement est nul si k = R + r.", 'entretien']
+ ],
+ 'application-2': [
+  ["QCM", "L'énergie dépend de u_C^{2}.", "Relis T_0 = 2π√(LC) et u_G = k·i.", 'courbe'],
+  ["Analyse dimensionnelle", "Isole L et C dans les deux relations.", "Fais le produit [L][C].", 'solution'],
+  ["Équation en q", "u_C = {{q|C}} et i = {{dq|dt}}.", "{{di|dt}} = {{d^{2}q|dt^{2}}} ; divise par L.", 'eqdiff'],
+  ["Oscillations sinusoïdales", "Lis U_m à t = 0 et T_0 entre deux maximums.", "Q_m = C·U_m, puis I_m = {{2π|T_0}}·Q_m.", 'solution'],
+  ["Courbe de l'énergie", "E_T est la valeur maximale de E_e.", "La période de E_e est {{T_0|2}}.", 'energie'],
+  ["Choisir un condensateur", "C = {{1|4π^{2}L·N_0^{2}}}.", "Capacité × 4 ⟹ fréquence ÷ 2.", 'courbe']
+ ],
+ 'travail-1': [
+  ["Décharge dans une bobine réelle", "u_L = r·i + L·{{di|dt}} dans la loi d'additivité.", "E_J = ½·C·(u_C^{2}(0) − u_C^{2}(T)).", 'courbe'],
+  ["Circuit LC en q", "Q_m et T_0 se lisent sur la courbe.", "i = {{dq|dt}} ; E_T = {{Q_m^{2}|2C}}.", 'solution'],
+  ["Influence de la résistance", "La courbe sans oscillation correspond à la plus grande résistance.", "Compare ensuite l'amortissement des deux autres.", 'courbe'],
+  ["Énergies d'un circuit LC", "À t = 0 : i = 0, donc E_m = 0.", "Partage égal : E_e = {{E_T|2}} aux intersections.", 'energie'],
+  ["Bilan énergétique", "Deux maximums de E_e sont séparés de {{T|2}}.", "Dérive E_T et utilise u_C + r·i + L·{{di|dt}} = 0.", 'energie'],
+  ["Entretien", "k = R + r.", "E_T = ½·L·I_m^{2} = ½·C·U_m^{2}.", 'entretien'],
+  ["Mesurer une inductance", "T_0^{2} = 4π^{2}L·C : droite passant par l'origine.", "Convertis : ms^{2} = 10⁻⁶ s^{2}, µF = 10⁻⁶ F.", 'courbe'],
+  ["Accorder un circuit LC", "N_0 diminue quand C augmente.", "Calcule T_0 pour les deux capacités extrêmes.", 'courbe']
+ ],
+ 'travail-2': [
+  ["u_C(t) et i(t)", "I_m = {{2π|T_0}}·C·U_m.", "u_C = 0 : toute l'énergie est dans la bobine.", 'solution'],
+  ["Énergie à un instant quelconque", "Remplace i par {{u_R|R}}.", "Lis u_C et u_R à la même date.", 'energie'],
+  ["Exploiter i(t)", "i(0) = 0 et i décroît ⟹ φ = {{π|2}}.", "E_e = E_T − ½·L·i^{2}.", 'solution'],
+  ["Vrai ou faux", "T_0 ne dépend que de L et C.", "E_T est proportionnelle à U_0^{2}.", 'energie'],
+  ["Capacité inconnue", "Fais le rapport T_2^{2} / T_1^{2}.", "En parallèle : C = C_1 + C_2.", 'courbe'],
+  ["Réglage du générateur", "Plus k est proche de R_T, moins il y a d'amortissement.", "Puissance fournie : P = u_G·i = k·i^{2}.", 'entretien'],
+  ["Courbe de l'énergie totale", "Tangente horizontale : {{dE_T|dt}} = 0.", "Aux paliers i = 0, donc E_T = ½·C·u_C^{2}.", 'energie'],
+  ["Courant constant puis décharge", "q = I_0·t et u_C = {{q|C}}.", "La pente de la droite vaut {{I_0|C}}.", 'courbe']
+ ],
+ 'entrainement-1': [
+  ["National 2012 (normale)", "Partie 1 : A = 120 mA et tangente à l'origine pour τ.", "Partie 2 : à 2 ms et à 3 ms, une seule des deux énergies n'est pas nulle.", 'energie'],
+  ["National 2013 (rattrapage)", "u_R finale = {{R·E|R + r}}.", "Entretien : k = R' + r.", 'entretien'],
+  ["De la charge aux oscillations", "τ avec la tangente (Δ), puis C = {{τ|R}}.", "Partage égal : cos({{2π|T_0}}·t) = {{1|√2}}.", 'solution'],
+  ["Une droite pour l'énergie", "E_m = E_T − ½·C·u_C^{2} : la pente vaut −{{C|2}}.", "E_m = 0 donne U_0^{2}.", 'energie'],
+  ["Trois circuits", "Commence par la période, puis compare l'amortissement.", "Part dissipée = 1 − ({{u_C(T)|u_C(0)}})^{2}.", 'courbe'],
+  ["Décroissance régulière", "U_n = a^{n}·U_0 avec a = {{2|3}}.", "Résous a^{2n} < 0,01 avec le logarithme.", 'energie'],
+  ["QCM à justifier", "Écris la relation avant de choisir.", "|dE_T/dt| = (R + r)·i^{2}.", 'energie'],
+  ["De l'énergie à l'équation", "E_T constante : sa dérivée est nulle.", "q = {{Q_m|2}} ⟹ cos = {{1|2}} ⟹ t = {{T_0|6}}.", 'energie']
+ ],
+ 'entrainement-2': [
+  ["National 2020 (normale)", "Régime permanent : u_L = r·I_0.", "k_0 = R + r ; à t_1 : E_el = E_t − ½·L·i^{2}.", 'entretien'],
+  ["National 2022 (normale)", "u_C(0) = 12 V permet de choisir la courbe.", "À 9 ms, lis u_C et i avant de calculer E_t.", 'energie'],
+  ["Détecteur de métaux", "Convertis : µs et nF.", "Compare L' à L pour trouver le métal.", 'solution'],
+  ["Tangente à l'origine de i(t)", "À t = 0 : i = 0 et u_C = E.", "L·{{di|dt}} = −E donne L.", 'eqdiff'],
+  ["Lire les énergies", "À t = 0, l'énergie de la bobine est nulle.", "Entre 0 et {{T|2}}, la polarité du condensateur s'inverse.", 'energie'],
+  ["Capacité inconnue", "En parallèle : C + C'.", "Même bobine : I_m^{2} est proportionnel à l'énergie.", 'courbe'],
+  ["Synthèse sans courbe", "E_T(T) = 0,64·E_T(0) et i(T) = 0.", "P_{max} = k_0·I_m^{2}.", 'entretien']
+ ]
+};
+SIMS['2bac/pc/rlc'] = 'rlc';
+
 /* ===== 2ème Bac SM – Physique – Dipôle RL ===== */
 FLASH['2bac/sm/rl'] = [
  {r:"Tension aux bornes d'une bobine (convention récepteur) ?", v:"u_L = r·i + L·{{di|dt}} ; i est continue, u_L peut sauter."},
@@ -1315,6 +1449,137 @@ AIDES['2bac/sm/rl'] = {
  ]
 };
 SIMS['2bac/sm/rl'] = 'rl';
+
+FLASH['2bac/sm/rlc'] = [
+ {r:"Oscillations libres d'un circuit RLC : définition ?", v:"Décharge d'un condensateur chargé dans une bobine, sans générateur dans le circuit."},
+ {r:"Les régimes selon la résistance totale ?", v:"Nulle : périodique ; faible : pseudo-périodique ; R_c : critique ; plus grande : apériodique."},
+ {r:"Équation différentielle en u_C ?", v:"{{d^{2}u_C|dt^{2}}} + {{R + r|L}}·{{du_C|dt}} + {{1|LC}}·u_C = 0."},
+ {r:"Équation différentielle en i ou en u_R ?", v:"On dérive L·{{di|dt}} + (R + r)·i + u_C = 0 : mêmes coefficients que pour u_C."},
+ {r:"Grandeurs continues à la fermeture du circuit ?", v:"u_C et i. Les tensions u_L et {{di|dt}} peuvent être discontinues."},
+ {r:"Pente de i(t) à l'origine (charge sous E) ?", v:"i(0) = 0 et u_C(0) = E ⟹ ({{di|dt}})(0) = −{{E|L}}, quelle que soit la résistance."},
+ {r:"Période propre T_0 ?", v:"T_0 = 2π√(LC) ; on la démontre en reportant la solution dans l'équation."},
+ {r:"Comment trouver φ ?", v:"cos φ avec la valeur à t = 0, puis le signe de sin φ avec le sens de variation à t = 0."},
+ {r:"u_C augmente à t = 0 : signe de sin φ ?", v:"{{du_C|dt}}(0) = −{{2π|T_0}}·U_m·sin φ > 0 ⟹ sin φ < 0."},
+ {r:"Relation entre I_m, Q_m et U_m (LC idéal) ?", v:"I_m = {{2π|T_0}}·Q_m = U_m·√(C/L)."},
+ {r:"Amplitude si u_C(0) = U_0 et i(0) = I_0 (LC idéal) ?", v:"C·U_m^{2} = C·U_0^{2} + L·I_0^{2}."},
+ {r:"Énergie totale et sa dérivée (RLC) ?", v:"E_T = ½·C·u_C^{2} + ½·L·i^{2} ; {{dE_T|dt}} = −(R + r)·i^{2}."},
+ {r:"Où sont les paliers de E_T(t) ?", v:"Aux instants où i = 0, donc aux extremums de u_C. Ils sont séparés de {{T|2}}."},
+ {r:"E_m en fonction du temps (LC, i(0) = 0) ?", v:"E_m = {{E_T|2}}·[1 − cos({{4π|T_0}}·t)], de période {{T_0|2}}."},
+ {r:"Première date où E_m = 3·E_e (i(0) = 0) ?", v:"E_m = {{3|4}}·E_T ⟹ sin({{2π|T_0}}·t) = {{√3|2}} ⟹ t = {{T_0|6}}."},
+ {r:"Droite i^{2} en fonction de u_C^{2} (LC) ?", v:"i^{2} = I_m^{2} − {{C|L}}·u_C^{2} : pente −{{C|L}}, ordonnée à l'origine I_m^{2}."},
+ {r:"Parabole E_m en fonction de u_C (LC) ?", v:"E_m = E_T − ½·C·u_C^{2} : sommet E_T, pente de la tangente −C·u_C."},
+ {r:"Dimension de R_c ?", v:"[L] = [R][T] et [C] = {{[T]|[R]}} ⟹ √(L/C) est homogène à une résistance."},
+ {r:"Bilan de puissance avec u_G = k·i ?", v:"{{dE_T|dt}} = (k − R − r)·i^{2} : constante si k = R + r, croissante si k > R + r."},
+ {r:"Capacité inconnue avec C' en parallèle ?", v:"T_2^{2} / T_1^{2} = {{C + C'|C}} ⟹ C = {{T_1^{2}|T_2^{2} − T_1^{2}}}·C'."}
+];
+
+ESSENTIEL['2bac/sm/rlc'] = [
+ "u_L + u_R + u_C = 0 ; u_C et i sont continues, u_L ne l'est pas forcément.",
+ "RLC : {{d^{2}u_C|dt^{2}}} + {{R + r|L}}·{{du_C|dt}} + {{1|LC}}·u_C = 0 ; mêmes coefficients pour q, i et u_R.",
+ "LC : u_C = U_m·cos({{2π|T_0}}·t + φ), T_0 = 2π√(LC), I_m = U_m·√(C/L) ; sin φ a le signe opposé à {{du_C|dt}}(0).",
+ "Énergie : constante pour LC ; {{dE_T|dt}} = −(R + r)·i^{2} pour RLC, nulle quand i = 0.",
+ "Courbe non usuelle : écrire la relation entre les deux grandeurs, puis identifier pente et ordonnée à l'origine.",
+ "Entretien : u_G = k·i avec k = R + r ; {{dE_T|dt}} = (k − R − r)·i^{2}."
+];
+
+METHODES['2bac/sm/rlc'] = [
+ {id:'eqdiff', titre:"Établir l'équation différentielle (u_C, q, i ou u_R)", quand:"« Établir l'équation différentielle vérifiée par … ».",
+  etapes:["Flécher i, puis les tensions en convention récepteur.",
+   "Loi d'additivité : u_L + u_R + u_C = 0 (ou = k·i avec un générateur d'entretien).",
+   "En u_C ou q : i = C·{{du_C|dt}} = {{dq|dt}}. En i ou u_R : dériver la loi d'additivité et utiliser {{du_C|dt}} = {{i|C}}.",
+   "Diviser pour que le coefficient de la dérivée seconde soit 1."],
+  exemple:"{{d^{2}u_R|dt^{2}}} + {{R + r|L}}·{{du_R|dt}} + {{1|LC}}·u_R = 0.",
+  piege:"Oublier r ; écrire i = {{u_L|L}} ; garder E après le basculement.",
+  ex:"Application 1 : Ex 4, 5 · Application 2 : Ex 2 · Travail 1 : Ex 1, 2 · Travail 2 : Ex 4 · Entraînement 1 : Ex 1, 3, 5 · Entraînement 2 : Ex 1, 2, 3, 6"},
+ {id:'phase', titre:"Trouver U_m, T_0 et φ, puis i(t)", quand:"La solution sinusoïdale est donnée avec des conditions initiales quelconques.",
+  etapes:["Lire U_m et T_0 sur la courbe, ou calculer U_m par la conservation de l'énergie.",
+   "cos φ = {{u_C(0)|U_m}} : deux valeurs possibles.",
+   "Signe de {{du_C|dt}}(0) ou de i(0) ⟹ signe de sin φ ⟹ une seule valeur.",
+   "Dériver : i = −I_m·sin({{2π|T_0}}·t + φ) avec I_m = {{2π|T_0}}·C·U_m."],
+  exemple:"u_C(0) = 4 V, U_m = 8 V, u_C croissante : φ = −{{π|3}}.",
+  piege:"Donner φ avec le cosinus seul ; confondre φ de u_C et φ de i.",
+  ex:"Application 1 : Ex 2 · Application 2 : Ex 2 · Travail 1 : Ex 2, 7 · Travail 2 : Ex 2 · Entraînement 1 : Ex 5 · Entraînement 2 : Ex 4, 5"},
+ {id:'graphe', titre:"Exploiter une courbe non usuelle", quand:"La courbe donnée n'est pas u_C(t) : i^{2} = f(u_C^{2}), E_m = f(u_C), ln, N_0^{2} = f({{1|C}}) …",
+  etapes:["Écrire la relation littérale entre les deux grandeurs des axes.",
+   "La mettre sous la forme y = a·x + b (ou reconnaître une parabole, une ellipse).",
+   "Identifier la pente, l'ordonnée à l'origine et les extrémités.",
+   "Convertir les unités des axes avant de calculer."],
+  exemple:"N_0^{2} = {{1|4π^{2}L}}·{{1|C}} : la pente donne L.",
+  piege:"Lire la pente en carreaux ; oublier les puissances de 10 écrites sur les axes.",
+  ex:"Application 1 : Ex 3 · Travail 1 : Ex 5, 6, 8 · Travail 2 : Ex 1 · Entraînement 1 : Ex 3, 4, 6 · Entraînement 2 : Ex 1, 2, 4, 7"},
+ {id:'energie', titre:"Faire un bilan d'énergie", quand:"Énergie dissipée, répartition E_e / E_m, tangente à E_T(t).",
+  etapes:["Écrire E_T = ½·C·u_C^{2} + ½·L·i^{2}.",
+   "Choisir des instants où l'un des deux termes est nul, sinon garder les deux.",
+   "Circuit LC : E_T constante. Circuit RLC : E_J = E_T(t_1) − E_T(t_2).",
+   "Puissance dissipée à un instant : (R + r)·i^{2} = −{{dE_T|dt}} (tangente)."],
+  exemple:"Maximums successifs dans un rapport 0,9 : énergie multipliée par 0,81, soit 19 % dissipés.",
+  piege:"Négliger ½·L·i^{2} quand u_C n'est pas extrémale ; oublier le carré dans le rapport des énergies.",
+  ex:"Application 1 : Ex 3 · Application 2 : Ex 3, 5 · Travail 1 : Ex 1, 3, 4, 6 · Travail 2 : Ex 1, 3, 4 · Entraînement 1 : Ex 2, 3, 4, 6, 7 · Entraînement 2 : Ex 1, 3, 7"},
+ {id:'regime', titre:"Régimes, R_c et entretien", quand:"Résistance variable, régime critique admis, générateur u_G = k·i.",
+  etapes:["Calculer la résistance totale R_T = R + r.",
+   "Comparer R_T à la valeur R_c = 2√(L/C) donnée par l'énoncé.",
+   "Valeur minimale de R sans oscillation : R = R_c − r.",
+   "Entretien : k = R + r annule le terme d'amortissement."],
+  exemple:"L = 0,1 H, C = 2,5 µF, r = 15 Ω : R_c = 400 Ω et R = 385 Ω.",
+  piege:"Comparer R au lieu de R + r ; utiliser R_c sans que l'énoncé la donne ou la fasse justifier.",
+  ex:"Application 1 : Ex 5 · Application 2 : Ex 4 · Travail 1 : Ex 3 · Travail 2 : Ex 6, 7 · Entraînement 1 : Ex 1, 3 · Entraînement 2 : Ex 1, 3, 6"}
+];
+
+AIDES['2bac/sm/rlc'] = {
+ 'application-1': [
+  ["Vrai ou faux justifié", "Écris chaque fois une relation : T_0, u_L + u_C = 0, {{dE_T|dt}}.", "i = 0 n'entraîne pas {{di|dt}} = 0.", 'energie'],
+  ["Phase à l'origine", "cos φ = {{u_C(0)|U_m}}.", "u_C augmente à t = 0 : quel est le signe de sin φ ?", 'phase'],
+  ["Énergie en fonction de i^{2}", "E_T est constante : E_e = E_T − E_m.", "La pente vaut −{{L|2}} ; attention au facteur 10⁻⁴.", 'graphe'],
+  ["Équation en u_R", "Dérive la loi d'additivité et remplace i par {{u_R|R}}.", "À t = 0 : u_L = −u_C − u_R avec i = 0.", 'eqdiff'],
+  ["Bilan de puissance", "u_G = k·i dans la loi d'additivité.", "Factorise i dans {{dE_T|dt}}.", 'regime']
+ ],
+ 'application-2': [
+  ["QCM justifié", "Deux condensateurs identiques en série : {{C|2}}.", "½·C·U_m^{2} = ½·L·I_m^{2}.", 'energie'],
+  ["De l'intensité à la charge", "Quand i est maximale, u_L = 0, donc u_C = 0.", "Dérive la fonction q(t) proposée et compare avec i(t).", 'phase'],
+  ["Pertes successives", "Aux maximums de u_C, i = 0.", "Compare les rapports {{9|12}} et {{6,75|9}}.", 'energie'],
+  ["Résistance critique", "[L] = [R][T] et [C] = {{[T]|[R]}}.", "Compare R + r à R_c, pas R seule.", 'regime'],
+  ["Période des énergies", "Remplace x par {{2π|T_0}}·t dans la formule donnée.", "{{E_m|E_e}} = tan^{2}({{2π|T_0}}·t).", 'energie']
+ ],
+ 'travail-1': [
+  ["Exploiter u_R(t)", "i = {{u_R|R}} : la pente de u_R donne {{di|dt}}.", "Au minimum de u_R, {{di|dt}} = 0.", 'eqdiff'],
+  ["Rupture du courant", "Avant l'ouverture : u_L = 0, donc u_C = 0.", "L'énergie de départ est ½·L·I_m^{2}.", 'phase'],
+  ["Trois régimes", "Compare chaque résistance à R_c.", "Pour la courbe (c), i n'est pas nulle à 1 ms.", 'regime'],
+  ["Énergie magnétique", "La période de E_m est {{T_0|2}}.", "E_m = 3·E_e ⟹ E_m = {{3|4}}·E_T.", 'energie'],
+  ["i^{2} et u_C^{2}", "Divise la conservation de l'énergie par {{L|2}}.", "La pente vaut −{{C|L}}.", 'graphe'],
+  ["Décroissance des maximums", "ln U_n = ln U_0 − n·δ.", "E_n est proportionnelle à U_n^{2}.", 'graphe'],
+  ["Charge et courant initiaux", "cos φ = {{q(0)|Q_m}} et q augmente à t = 0.", "i(0) = −I_m·sin φ.", 'phase'],
+  ["Fréquence propre", "N_0^{2} = {{1|4π^{2}L}}·{{1|C}}.", "Série : {{C|2}} ; parallèle : 2C.", 'graphe']
+ ],
+ 'travail-2': [
+  ["Intensité en fonction de la tension", "cos^{2} + sin^{2} = 1.", "Au départ i = 0 et u_C = U_m ; ensuite i est négative.", 'graphe'],
+  ["Conditions initiales", "½·C·U_m^{2} = ½·C·U_0^{2} + ½·L·I_0^{2}.", "i(0) > 0 ⟹ sin φ < 0.", 'phase'],
+  ["Tangente à E_T(t)", "En M, u_C = 0 : toute l'énergie est magnétique.", "Pente de (Δ) = −r·i^{2}.", 'energie'],
+  ["Deux décharges", "La courbe sans oscillation est celle du dipôle RC.", "Énergie divisée par 2 ⟹ tension divisée par √2.", 'energie'],
+  ["Deux capacités", "Parallèle : somme ; série : {{C_1·C_2|C_1 + C_2}}.", "Somme et produit connus ⟹ équation du second degré.", 'graphe'],
+  ["Régler k", "{{dE_T|dt}} = (k − R_T)·i^{2}.", "Énergie constante ⟹ k = R_T.", 'regime'],
+  ["Défibrillateur", "R = 2√(L/C) ⟹ C = {{4L|R^{2}}}.", "Au maximum de |i|, sa dérivée est nulle.", 'regime'],
+  ["Détecteur de métaux", "N est proportionnelle à {{1|√L}}.", "N a diminué, donc L a augmenté.", 'graphe']
+ ],
+ 'entrainement-1': [
+  ["National 2019 (rattrapage)", "Condensateurs en série : {{1|C_e}} = {{1|C_1}} + {{1|C_2}}.", "Entretien : k = R_2 + r.", 'eqdiff'],
+  ["National 2023 (rattrapage)", "À t = 0, i = 0 donc u = E_0 ; en régime permanent u = r·i.", "Lis E_e et i à la même date pour calculer E_t.", 'energie'],
+  ["Puissance dissipée", "P = (R + r)·i^{2} : droite passant par l'origine.", "P_{moy} = {{E_J|T}}.", 'graphe'],
+  ["Parabole d'énergie", "E_m = E_T − ½·C·u_C^{2}.", "La pente de la tangente au point M est −C·u_C.", 'graphe'],
+  ["Phase et courant initial", "u_C(0) = 5 V et u_C diminue.", "L·{{di|dt}} = −u_C à tout instant.", 'phase'],
+  ["Linéarisation de l'énergie", "ln({{E_T|E_0}}) = −{{r|L}}·t.", "À un multiple de T_0, u_C est maximale et i = 0.", 'graphe'],
+  ["Changer de condensateur", "La période de E_e est {{T_0|2}}.", "Capacité × 4 : énergie × 4, période × 2.", 'energie']
+ ],
+ 'entrainement-2': [
+  ["National 2020 (normale)", "i = {{E|R_0}} − {{q|R_0·C}}.", "A > 2√B donne la condition sur R + r.", 'regime'],
+  ["National 2025 (normale)", "Condensateurs en série : même charge, C_1·u_{C1} = C_2·u_{C2}.", "ln(u_R) = ln E − {{t|τ}} est une droite.", 'graphe'],
+  ["Du dipôle RL aux oscillations", "Régime permanent : I_0 = {{E|R + r}}.", "P = u_G·i = k·i^{2}.", 'regime'],
+  ["Charge puis décharge", "{{du_C|dt}} = 0 quand u_C = E.", "La période de E_m est {{T_0|2}}.", 'graphe'],
+  ["Changer de bobine", "De 0 à 2 ms : une demi-période du premier circuit.", "À t_1, i = 0 : l'énergie est toute dans le condensateur.", 'phase'],
+  ["Deux inconnues", "Fais le rapport T_2^{2} / T_1^{2}.", "λ > ω_0 donne R + r > 2√(L/C).", 'eqdiff'],
+  ["Dérivée seconde", "{{d^{2}u_C|dt^{2}}} = −{{1|LC}}·u_C.", "u_C reste entre −U_m et +U_m.", 'graphe']
+ ]
+};
+SIMS['2bac/sm/rlc'] = 'rlc';
 
 FLASH['1bac/se/suivi'] = [
  {r:"Qu'est-ce que l'avancement x d'une réaction ?", v:"Une grandeur en mol qui mesure le degré d'évolution : x = 0 à l'état initial ; il compte les « tours » de l'équation."},

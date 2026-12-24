@@ -439,12 +439,26 @@ const CONTENT = {
     travail:[ {enonce:'docs/2bac/pc/rl/travail-1.pdf', correction:'docs/2bac/pc/rl/travail-1-correction.pdf'}, {enonce:'docs/2bac/pc/rl/travail-2.pdf', correction:'docs/2bac/pc/rl/travail-2-correction.pdf'} ],
     entrainement:[ {enonce:'docs/2bac/pc/rl/entrainement-1.pdf', correction:'docs/2bac/pc/rl/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/pc/rl/entrainement-2.pdf', correction:'docs/2bac/pc/rl/entrainement-2-correction.pdf'} ]
   },
+  '2bac/pc/rlc': {
+    cours:[ {enonce:'docs/2bac/pc/rlc/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/pc/rlc/cours-2.pdf', titre:'version activités'} ],
+    resume:[ {enonce:'docs/2bac/pc/rlc/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/pc/rlc/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/2bac/pc/rlc/application-1.pdf', correction:'docs/2bac/pc/rlc/application-1-correction.pdf'}, {enonce:'docs/2bac/pc/rlc/application-2.pdf', correction:'docs/2bac/pc/rlc/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/2bac/pc/rlc/travail-1.pdf', correction:'docs/2bac/pc/rlc/travail-1-correction.pdf'}, {enonce:'docs/2bac/pc/rlc/travail-2.pdf', correction:'docs/2bac/pc/rlc/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/2bac/pc/rlc/entrainement-1.pdf', correction:'docs/2bac/pc/rlc/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/pc/rlc/entrainement-2.pdf', correction:'docs/2bac/pc/rlc/entrainement-2-correction.pdf'} ]
+  },
   '2bac/sm/rl': {
     cours:[ {enonce:'docs/2bac/sm/rl/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/sm/rl/cours-2.pdf', titre:'version activités'} ],
     resume:[ {enonce:'docs/2bac/sm/rl/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/sm/rl/resume-2.pdf', titre:'imprimé'} ],
     application:[ {enonce:'docs/2bac/sm/rl/application-1.pdf', correction:'docs/2bac/sm/rl/application-1-correction.pdf'}, {enonce:'docs/2bac/sm/rl/application-2.pdf', correction:'docs/2bac/sm/rl/application-2-correction.pdf'} ],
     travail:[ {enonce:'docs/2bac/sm/rl/travail-1.pdf', correction:'docs/2bac/sm/rl/travail-1-correction.pdf'}, {enonce:'docs/2bac/sm/rl/travail-2.pdf', correction:'docs/2bac/sm/rl/travail-2-correction.pdf'} ],
     entrainement:[ {enonce:'docs/2bac/sm/rl/entrainement-1.pdf', correction:'docs/2bac/sm/rl/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/sm/rl/entrainement-2.pdf', correction:'docs/2bac/sm/rl/entrainement-2-correction.pdf'} ]
+  },
+  '2bac/sm/rlc': {
+    cours:[ {enonce:'docs/2bac/sm/rlc/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/sm/rlc/cours-2.pdf', titre:'version activités'} ],
+    resume:[ {enonce:'docs/2bac/sm/rlc/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/sm/rlc/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/2bac/sm/rlc/application-1.pdf', correction:'docs/2bac/sm/rlc/application-1-correction.pdf'}, {enonce:'docs/2bac/sm/rlc/application-2.pdf', correction:'docs/2bac/sm/rlc/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/2bac/sm/rlc/travail-1.pdf', correction:'docs/2bac/sm/rlc/travail-1-correction.pdf'}, {enonce:'docs/2bac/sm/rlc/travail-2.pdf', correction:'docs/2bac/sm/rlc/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/2bac/sm/rlc/entrainement-1.pdf', correction:'docs/2bac/sm/rlc/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/sm/rlc/entrainement-2.pdf', correction:'docs/2bac/sm/rlc/entrainement-2-correction.pdf'} ]
   },
   '2bac/sm/radioactivite': {
     cours:[ {enonce:'docs/2bac/sm/radioactivite/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/sm/radioactivite/cours-2.pdf', titre:'version activités'} ],

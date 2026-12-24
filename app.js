@@ -258,7 +258,7 @@
      ico:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>'},
     {id:'flash', title:'Flashcards', sub:'Retourne la carte, vérifie ta mémoire', color:'#d946ef', has:k => FL(k),
      ico:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>'},
-    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, E_ℓ/A et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
+    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', rlc:'Change R, L, C et k : observe les régimes, la tension et les énergies', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, E_ℓ/A et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M3 20h18M4 18c3-12 6-12 8-6s5 6 8-6"/></svg>'},
     {id:'methodes', title:'Fiches méthode', sub:'Comment résoudre chaque type de question', color:'#f97316', has:k => MT(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>'}
@@ -278,7 +278,7 @@
     if(tid === 'flash') flashDeck(root, FL(k));
     else if(tid === 'revision') revision(root, k, base);
     else if(tid === 'methodes') methodes(root, MT(k));
-    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, eqx:simEq, rl:simRL, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz}[SM(k)] || simRC)(root);
+    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, eqx:simEq, rl:simRL, rlc:simRLC, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz}[SM(k)] || simRC)(root);
   }
 
   /* ----- Flashcards ----- */
@@ -547,6 +547,78 @@
     $('bTan').onclick = e => { st.tan = !st.tan; e.target.textContent = 'Tangente : ' + (st.tan ? 'oui' : 'non'); draw(); };
     root.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { st.mode = b.dataset.m; root.querySelectorAll('[data-m]').forEach(x => x.classList.toggle('on', x === b)); draw(); });
     draw();
+  }
+
+  /* ----- Simulation : circuit RLC série (oscillations libres, régimes, énergies, entretien) ----- */
+  function simRLC(root){
+    const RS = [0,5,10,20,30,50,80,120,200,300,500,800,1200,2000,3000], LS = [0.02,0.05,0.1,0.2,0.4,0.5,0.8,1], CS = [0.2,0.5,1,2,4,5,10].map(x => x*1e-6);
+    const st = {r:3, l:3, c:4, E:6, k:0, T:0.016, t:0};
+    const R = () => RS[st.r], Lh = () => LS[st.l], C = () => CS[st.c], T0 = () => 2*Math.PI*Math.sqrt(Lh()*C()), Rc = () => 2*Math.sqrt(Lh()/C());
+    const Ref = () => R()*(1 - st.k/100);   // résistance non compensée par le générateur d'entretien
+    const nice = x => { const p = Math.pow(10, Math.floor(Math.log10(x))), m = x/p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; };
+    const si = (v, u) => { const a = Math.abs(v); if(a < 1e-12) return '0 ' + u;
+      const P = [[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n']]; const [f, p] = P.find(x => a >= x[0]*0.9995) || P[P.length-1];
+      const n = v/f, s = Math.abs(n) >= 100 ? n.toFixed(0) : Math.abs(n) >= 10 ? n.toFixed(1) : n.toFixed(2);
+      return s.replace('.', ',').replace('-', '−') + ' ' + p + u; };
+    // solution exacte : u(0) = E, i(0) = 0
+    function sol(t){
+      const a = Ref()/(2*Lh()), w0 = 1/Math.sqrt(Lh()*C()), D = w0*w0 - a*a, E = st.E; let u, du;
+      if(D > w0*w0*1e-6){ const w = Math.sqrt(D), e = Math.exp(-a*t); u = E*e*(Math.cos(w*t) + a/w*Math.sin(w*t)); du = -E*e*(w + a*a/w)*Math.sin(w*t); }
+      else if(D < -w0*w0*1e-6){ const s = Math.sqrt(-D), p = -a + s, q = -a - s; u = E*(p*Math.exp(q*t) - q*Math.exp(p*t))/(p - q); du = E*p*q*(Math.exp(q*t) - Math.exp(p*t))/(p - q); }
+      else { const e = Math.exp(-a*t); u = E*(1 + a*t)*e; du = -E*a*a*t*e; }
+      const i = C()*du; return {u, i, ee:0.5*C()*u*u, em:0.5*Lh()*i*i};
+    }
+    const regime = () => { const x = Ref()/Rc(); return x < 1e-9 ? 'périodique' : x < 0.97 ? 'pseudo-périodique' : x <= 1.03 ? 'critique' : 'apériodique'; };
+    const DEF = [
+      {q:'Obtiens une période propre T_0 = 4 ms (à 2 % près).', ok:() => Math.abs(T0() - 0.004) < 0.00008},
+      {q:'Obtiens un régime apériodique.', ok:() => regime() === 'apériodique'},
+      {q:'Avec R > 0, entretiens les oscillations : régime périodique.', ok:() => R() > 0 && regime() === 'périodique'},
+      {q:'Place le curseur là où l\'énergie est presque toute dans la bobine (plus de 95 %).', ok:() => { const s = sol(st.t), e = s.ee + s.em; return e > 0.02*0.5*C()*st.E*st.E && s.em/e > 0.95; }}
+    ];
+    root.innerHTML = `<div class="sim fade">
+      <div class="sim-ctl">
+        <label>R totale = <b id="vR"></b><input type="range" id="sR" min="0" max="${RS.length-1}" step="1" value="${st.r}"></label>
+        <label>L = <b id="vL"></b><input type="range" id="sL" min="0" max="${LS.length-1}" step="1" value="${st.l}"></label>
+        <label>C = <b id="vC"></b><input type="range" id="sC" min="0" max="${CS.length-1}" step="1" value="${st.c}"></label>
+        <label>E = <b id="vE"></b><input type="range" id="sE" min="1" max="12" step="0.5" value="${st.E}"></label>
+        <label>Entretien (tension k·i) : k = <b id="vk"></b><input type="range" id="sk" min="0" max="100" step="5" value="0"></label>
+      </div>
+      <div class="sim-out"><div>T<sub>0</sub> = 2π√(LC)<br><b id="oT"></b></div><div>Régime<br><b id="oR"></b></div><div>Résistance critique<br><b id="oC"></b></div></div>
+      <div class="sim-g"><div class="sim-gt">u<sub>C</sub>(t)</div><svg id="gU" viewBox="0 0 600 230"></svg></div>
+      <div class="sim-g"><div class="sim-gt"><span style="color:#2563eb">E<sub>e</sub></span> · <span style="color:#dc2626">E<sub>m</sub></span> · <span style="color:#16a34a">E<sub>T</sub></span></div><svg id="gE" viewBox="0 0 600 190"></svg></div>
+      <label class="sim-cur">Curseur : t = <b id="vt"></b><input type="range" id="st" min="0" max="1000" step="1" value="0"></label>
+      <div class="sim-read" id="rd"></div>
+      <div class="sim-btns"><button class="btn alt" id="bFit">Ajuster l'échelle</button></div>
+      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
+      <p class="sim-note">Observe : si R<sub>T</sub> augmente, l'amortissement augmente. La période dépend de L et de C, pas de E. Avec k = R<sub>T</sub>, le générateur compense les pertes : l'énergie totale reste constante.</p></div>`;
+    const $ = id => root.querySelector('#' + id);
+    function plot(svg, H, ymin, ymax, curves, ylab, fc){
+      const W = 600, L = 56, B = H - 26, Tp = 10, Rr = 590, sx = t => L + t/st.T*(Rr - L), sy = y => B - (y - ymin)/(ymax - ymin)*(B - Tp);
+      let g = '';
+      for(let i = 0; i <= 10; i++){ const x = L + i*(Rr-L)/10; g += `<line x1="${x}" y1="${Tp}" x2="${x}" y2="${B}" class="gl${i%5?'':' gm'}"/>`; }
+      for(let i = 0; i <= 8; i++){ const y = Tp + i*(B-Tp)/8; g += `<line x1="${L}" y1="${y}" x2="${Rr}" y2="${y}" class="gl${i%4?'':' gm'}"/>`; }
+      g += `<line x1="${L}" y1="${sy(0)}" x2="${Rr}" y2="${sy(0)}" class="ax"/><line x1="${L}" y1="${Tp}" x2="${L}" y2="${B}" class="ax"/>`;
+      for(let i = 0; i <= 10; i += 2) g += `<text x="${L + i*(Rr-L)/10}" y="${H-8}" class="tk" text-anchor="${i === 10 ? 'end' : i ? 'middle' : 'start'}">${si(st.T*i/10, 's')}</text>`;
+      g += `<text x="${L-6}" y="${Tp+8}" class="tk" text-anchor="end">${si(ymax, ylab)}</text><text x="${L-6}" y="${sy(ymin)+4}" class="tk" text-anchor="end">${si(ymin, ylab)}</text>`;
+      curves.forEach(([f, col]) => { let d = ''; for(let k = 0; k <= 900; k++){ const t = st.T*k/900; d += (k ? 'L' : 'M') + sx(t).toFixed(1) + ' ' + sy(f(t)).toFixed(1); }
+        g += `<path d="${d}" class="cv"${col ? ` style="stroke:${col}"` : ''}/>`; });
+      const xc = sx(st.t); g += `<line x1="${xc}" y1="${Tp}" x2="${xc}" y2="${B}" class="cur"/><circle cx="${xc}" cy="${sy(fc(st.t))}" r="5" class="dot"/>`;
+      svg.innerHTML = g;
+    }
+    function draw(){
+      const e0 = 0.5*C()*st.E*st.E, s = sol(st.t), k = R()*st.k/100;
+      $('vR').textContent = R() + ' Ω'; $('vL').textContent = si(Lh(), 'H'); $('vC').textContent = si(C(), 'F'); $('vE').textContent = String(st.E).replace('.', ',') + ' V'; $('vk').textContent = String(+k.toFixed(1)).replace('.', ',') + ' Ω';
+      $('oT').textContent = si(T0(), 's'); $('oR').textContent = regime(); $('oC').textContent = si(Rc(), 'Ω'); $('vt').textContent = si(st.t, 's');
+      plot($('gU'), 230, -st.E*1.1, st.E*1.1, [[t => sol(t).u]], 'V', t => sol(t).u);
+      plot($('gE'), 190, 0, e0*1.1, [[t => sol(t).ee, '#2563eb'], [t => sol(t).em, '#dc2626'], [t => { const x = sol(t); return x.ee + x.em; }, '#16a34a']], 'J', t => { const x = sol(t); return x.ee + x.em; });
+      $('rd').innerHTML = `<span>u<sub>C</sub> = <b>${si(s.u, 'V')}</b></span><span>i = <b>${si(s.i, 'A')}</b></span><span>E<sub>e</sub> = <b>${si(s.ee, 'J')}</b></span><span>E<sub>m</sub> = <b>${si(s.em, 'J')}</b></span><span>E<sub>T</sub> = <b>${si(s.ee + s.em, 'J')}</b></span>`;
+      DEF.forEach((d, j) => root.querySelector('#d' + j).classList.toggle('ok', d.ok()));
+    }
+    const setT = () => { st.t = +$('st').value/1000*st.T; }, fit = () => { st.T = nice(3.2*T0()); setT(); };
+    [['sR','r'],['sL','l'],['sC','c'],['sE','E'],['sk','k']].forEach(([id, p]) => $(id).oninput = e => { st[p] = +e.target.value; draw(); });
+    $('st').oninput = () => { setT(); draw(); };
+    $('bFit').onclick = () => { fit(); draw(); };
+    fit(); draw();
   }
 
   /* ----- Simulation : cellule conductimétrique (conductance, conductivité, loi de Kohlrausch) ----- */
