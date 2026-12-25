@@ -242,6 +242,28 @@ const QCM = {
  {q:"Dans un circuit RLC réel, dE_T/dt vaut :", c:["0","+(R + r)·i²","−(R + r)·i²"], r:2, e:"L'énergie totale diminue par effet Joule."},
  {q:"Pour entretenir les oscillations, on ajoute u_G = k·i avec :", c:["k = R","k = R + r","k = r"], r:1, e:"Le terme d'amortissement (R + r − k)/L doit être nul."}
 ],
+'2bac/pc/modulation': [
+ {q:"Les ondes électromagnétiques se propagent :", c:["seulement dans l'air","dans le vide et dans certains milieux matériels","seulement dans les métaux"], r:1, e:"La lumière en est un exemple : elle traverse le vide à c = 3×10⁸ m/s."},
+ {q:"L'onde émise par une antenne a, par rapport au signal électrique qui l'alimente :", c:["la même fréquence","une fréquence double","une fréquence plus faible"], r:0, e:"La fréquence se conserve à l'émission et à la réception."},
+ {q:"La longueur d'onde d'une onde radio de fréquence 600 kHz est :", c:["500 m","50 m","1800 m"], r:0, e:"λ = c/f = 3×10⁸/(6×10⁵) = 500 m."},
+ {q:"On n'émet pas directement un signal sonore par une antenne car :", c:["le son est trop rapide","sa fréquence est trop grande","l'antenne nécessaire serait beaucoup trop grande"], r:2, e:"L'antenne est de l'ordre de λ/2 : 150 km pour 1 kHz."},
+ {q:"La porteuse est :", c:["le signal qui contient l'information","une tension sinusoïdale de haute fréquence","une tension continue"], r:1, e:"L'information est contenue dans le signal modulant, de basse fréquence."},
+ {q:"En modulation d'amplitude, l'amplitude de la tension modulée est :", c:["constante","une fonction affine de la tension modulante","inversement proportionnelle à la tension modulante"], r:1, e:"Amplitude : k·P_m·s(t) + k·P_m·U₀."},
+ {q:"À la sortie du multiplieur, on a :", c:["u_S = k·[s(t) + U₀]·p(t)","u_S = k·[s(t) + p(t)]","u_S = s(t) + U₀ + p(t)"], r:0, e:"Le multiplieur donne une tension proportionnelle au produit des deux entrées."},
+ {q:"Le taux de modulation est :", c:["m = U₀/S_m","m = S_m·U₀","m = S_m/U₀"], r:2, e:"Il n'a pas d'unité."},
+ {q:"S_m = 2 V et U₀ = 5 V. Le taux m vaut :", c:["2,5","0,4","10"], r:1, e:"m = 2/5 = 0,4 < 1."},
+ {q:"On lit U_max = 6 V et U_min = 2 V. Le taux m vaut :", c:["0,5","3","0,33"], r:0, e:"m = (6 − 2)/(6 + 2) = 0,5."},
+ {q:"Vrai ou faux : si m > 1, l'enveloppe a la même forme que le signal modulant.", vf:true, c:["Vrai","Faux","Seulement si la porteuse est rapide"], r:1, e:"C'est la surmodulation : l'enveloppe est déformée."},
+ {q:"La modulation est de bonne qualité si :", c:["m > 1 et F_p ≫ f_s","m < 1 et F_p ≫ f_s","m < 1 et F_p = f_s"], r:1, e:"Les deux conditions sont nécessaires ; en pratique F_p ≥ 10·f_s."},
+ {q:"La période de l'enveloppe donne :", c:["la fréquence du signal modulant","la fréquence de la porteuse","la valeur de U₀"], r:0, e:"Les oscillations rapides donnent la fréquence de la porteuse."},
+ {q:"L'enveloppe a une période de 1 ms et contient 20 oscillations rapides. F_p vaut :", c:["1 kHz","2 kHz","20 kHz"], r:2, e:"F_p = 20 × f_s = 20 × 1 kHz."},
+ {q:"En mode XY, on observe un trapèze. On en déduit que :", c:["m < 1","m = 1","m > 1"], r:0, e:"m = 1 donne un triangle ; m > 1 donne deux triangles."},
+ {q:"F_p = 100 kHz et f_s = 2 kHz. Le spectre contient les fréquences :", c:["2 et 100 kHz","98, 100 et 102 kHz","100 et 200 kHz"], r:1, e:"Trois raies : F_p − f_s, F_p et F_p + f_s."},
+ {q:"Dans un récepteur, le circuit LC parallèle sert à :", c:["supprimer la composante continue","détecter l'enveloppe","sélectionner la station"], r:2, e:"Sa fréquence propre doit être égale à celle de la porteuse."},
+ {q:"L = 1 mH ; pour capter 500 kHz (π² = 10), il faut C égale à :", c:["100 pF","1 nF","10 pF"], r:0, e:"C = 1/(4π²L·F²) = 1/(40 × 10⁻³ × 2,5×10¹¹) = 10⁻¹⁰ F."},
+ {q:"La détection d'enveloppe est bonne si :", c:["RC < T_p","T_p ≪ RC < T_s","RC > T_s"], r:1, e:"Le condensateur suit l'enveloppe sans fortes ondulations."},
+ {q:"Le filtre passe-haut placé après le détecteur d'enveloppe :", c:["élimine la composante continue","élimine le signal modulant","amplifie la porteuse"], r:0, e:"On retrouve une tension proportionnelle à s(t)."}
+],
 '2bac/sm/rl': [
  {q:"Pendant l'établissement, la courbe di/dt = f(i) est :", c:["une droite croissante","une droite décroissante de pente −1/τ","une exponentielle"], r:1, e:"τ·di/dt + i = I_0 ⟹ di/dt = I_0/τ − i/τ : droite de pente −1/τ."},
  {q:"La droite di/dt = f(i) coupe l'axe des i en :", c:["I_0","E/L","τ"], r:0, e:"di/dt = 0 en régime permanent, pour i = I_0."},
@@ -264,6 +286,29 @@ const QCM = {
  {q:"ln(di/dt) en fonction de t (établissement) a pour ordonnée à l'origine :", c:["ln(E/L)","ln I_0","ln τ"], r:0, e:"di/dt = (E/L)·e^(−t/τ)."},
  {q:"On ferme K' qui court-circuite une partie de R : i passe de I_1 à I_2 selon :", c:["I_2·(1 − e^(−t/τ))","I_2 + (I_1 − I_2)·e^(−t/τ)","I_1·e^(−t/τ)"], r:1, e:"Même équation du premier ordre ; i continue impose i(0) = I_1."}
 ],
+'2bac/sm/modulation': [
+ {q:"L'unité de la constante k d'un multiplieur est :", c:["V⁻¹","V","sans unité"], r:0, e:"u_S = k·u₁·u₂ : [k] = V/V² = V⁻¹."},
+ {q:"La longueur d'onde d'une onde radio de fréquence 750 kHz est :", c:["225 m","400 m","2500 m"], r:1, e:"λ = c/f = 3×10⁸/(7,5×10⁵) = 400 m."},
+ {q:"L'amplitude de la tension modulée s'écrit α·s(t) + β avec :", c:["α = k·P_m·U₀ et β = k·P_m","α = k et β = U₀","α = k·P_m et β = k·P_m·U₀"], r:2, e:"u_S = k·P_m·[s(t) + U₀]·cos(2πF_p·t)."},
+ {q:"La droite U_m = f(s), prolongée, coupe l'axe des abscisses en :", c:["s = −U₀","s = S_m","s = U₀"], r:0, e:"k·P_m·(s + U₀) = 0 pour s = −U₀."},
+ {q:"Si l'on double U₀ sans rien changer d'autre :", c:["A et m doublent","A double et m est divisé par 2","A ne change pas et m double"], r:1, e:"A = k·P_m·U₀ et m = S_m/U₀."},
+ {q:"Pour m < 1, l'écart U_max − U_min est égal à :", c:["2·A","A·m","2·k·P_m·S_m"], r:2, e:"U_max − U_min = 2·A·m = 2·k·P_m·S_m : il ne dépend pas de U₀."},
+ {q:"On mesure U_max = 3·U_min. Le taux m vaut :", c:["0,5","0,33","3"], r:0, e:"m = (3 − 1)/(3 + 1) = 0,5."},
+ {q:"Pour que U_max/U_min ne dépasse pas 9, il faut m au plus égal à :", c:["0,9","0,8","0,5"], r:1, e:"(1 + m)/(1 − m) = 9 donne m = 0,8."},
+ {q:"L'enveloppe s'annule pour t = T_s/3. Le taux m vaut :", c:["1/2","1","2"], r:2, e:"cos(2π/3) = −1/2 = −1/m, donc m = 2."},
+ {q:"Pour m > 1, l'amplitude au centre du creux vaut :", c:["A·(m − 1)","A·(1 + m)","0"], r:0, e:"L'enveloppe est repliée : A·|1 − m| = A·(m − 1)."},
+ {q:"Vrai ou faux : l'amplitude des raies latérales dépend de U₀.", vf:true, c:["Vrai","Faux","Seulement si m > 1"], r:1, e:"A·m/2 = k·P_m·S_m/2."},
+ {q:"Raies : 1,5 V, 4 V, 1,5 V à 56, 60 et 64 kHz. On en déduit :", c:["m = 0,375 et f_s = 8 kHz","m = 0,75 et f_s = 4 kHz","m = 0,75 et f_s = 60 kHz"], r:1, e:"m = 2 × 1,5/4 = 0,75 ; f_s = écart entre deux raies."},
+ {q:"En mode XY (s sur X), les côtés obliques du trapèze ont pour pente :", c:["± k·P_m","± k·P_m·U₀","± m"], r:0, e:"Y = ± k·P_m·(s + U₀)."},
+ {q:"Les côtés verticaux du trapèze mesurent 8 V et 2 V. Le taux m vaut :", c:["0,25","0,75","0,6"], r:2, e:"m = (8 − 2)/(8 + 2) = 0,6."},
+ {q:"Pour des sons jusqu'à 4,5 kHz, une station occupe un domaine de largeur :", c:["4,5 kHz","9 kHz","2,25 kHz"], r:1, e:"De F_p − f_max à F_p + f_max : largeur 2·f_max."},
+ {q:"On ajoute un condensateur en série dans le circuit d'accord. La fréquence propre :", c:["diminue","ne change pas","augmente"], r:2, e:"La capacité équivalente diminue, donc f₀ augmente."},
+ {q:"C = 100 pF et il faut C_e = 25 pF. On ajoute :", c:["33 pF en série","75 pF en parallèle","125 pF en série"], r:0, e:"C' = C·C_e/(C − C_e) = 100 × 25/75 ≈ 33 pF."},
+ {q:"La courbe 1/f² = g(C) d'un circuit LC a pour pente :", c:["1/(4π²L)","4π²L","2π√L"], r:1, e:"1/f² = 4π²·L·C."},
+ {q:"Pour une musique de 100 Hz à 8 kHz, la condition T_p ≪ RC < T_s s'écrit avec :", c:["f_s = 100 Hz","n'importe quelle fréquence","f_s = 8 kHz"], r:2, e:"La plus grande fréquence donne la plus petite période T_s : c'est la condition la plus sévère."},
+ {q:"C = 10 nF, F_p = 250 kHz et f_s = 5 kHz. La résistance qui convient est :", c:["4 kΩ","400 Ω","40 kΩ"], r:0, e:"T_p/C ≪ R < T_s/C : 400 Ω ≪ R < 20 kΩ."}
+],
+
 '2bac/sm/rlc': [
  {q:"On double L et C à la fois dans un circuit LC. La période propre est multipliée par :", c:["√2","2","4"], r:1, e:"T₀ = 2π√(2L × 2C) = 2 × 2π√(LC)."},
  {q:"On place en série deux condensateurs identiques de capacité C. La période T₀ devient :", c:["T₀/√2","T₀·√2","T₀/2"], r:0, e:"La capacité équivalente est C/2, donc T₀ est divisée par √2."},

@@ -258,7 +258,7 @@
      ico:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>'},
     {id:'flash', title:'Flashcards', sub:'Retourne la carte, vérifie ta mémoire', color:'#d946ef', has:k => FL(k),
      ico:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>'},
-    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', rlc:'Change R, L, C et k : observe les régimes, la tension et les énergies', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, E_ℓ/A et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
+    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', am:'Change U₀, S_m, les fréquences et τ : observe la tension modulée, le trapèze et la détection', rlc:'Change R, L, C et k : observe les régimes, la tension et les énergies', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, E_ℓ/A et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M3 20h18M4 18c3-12 6-12 8-6s5 6 8-6"/></svg>'},
     {id:'methodes', title:'Fiches méthode', sub:'Comment résoudre chaque type de question', color:'#f97316', has:k => MT(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>'}
@@ -278,7 +278,7 @@
     if(tid === 'flash') flashDeck(root, FL(k));
     else if(tid === 'revision') revision(root, k, base);
     else if(tid === 'methodes') methodes(root, MT(k));
-    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, eqx:simEq, rl:simRL, rlc:simRLC, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz}[SM(k)] || simRC)(root);
+    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, eqx:simEq, rl:simRL, rlc:simRLC, am:simAM, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz}[SM(k)] || simRC)(root);
   }
 
   /* ----- Flashcards ----- */
@@ -619,6 +619,68 @@
     $('st').oninput = () => { setT(); draw(); };
     $('bFit').onclick = () => { fit(); draw(); };
     fit(); draw();
+  }
+
+  /* ----- Simulation : modulation d'amplitude, mode XY et détection d'enveloppe ----- */
+  function simAM(root){
+    const FS = [0.5,1,2], FP = [4,8,10,15,20,30,40], TAU = [5,10,20,50,100,150,200,300,500,1000,2000,5000];   // kHz, kHz, µs
+    const st = {U:3, S:1, k:1, f:1, F:4, tau:3, t:0};
+    const n = (v, d) => (+v.toFixed(d === undefined ? 2 : d)).toString().replace('.', ',').replace('-', '−');
+    const m = () => st.S/st.U, Ts = () => 1/FS[st.f], Tp = () => 1/FP[st.F], T = () => 2*Ts(), tau = () => TAU[st.tau]/1000;   // ms
+    const amp = t => st.k*(st.U + st.S*Math.cos(2*Math.PI*t/Ts())), us = t => amp(t)*Math.cos(2*Math.PI*t/Tp());
+    const okM = () => m() < 1, okF = () => FP[st.F] >= 10*FS[st.f], okD = () => tau() >= 2.99*Tp() && tau() <= 0.4*Ts();
+    const DEF = [
+      {q:'Obtiens m = 0,5 avec une modulation de bonne qualité.', ok:() => Math.abs(m() - 0.5) < 0.011 && okF()},
+      {q:'Provoque une surmodulation.', ok:() => m() > 1.001},
+      {q:'Obtiens un triangle en mode XY (m = 1).', ok:() => Math.abs(m() - 1) < 1e-6},
+      {q:'Règle τ pour une bonne détection, avec une bonne modulation.', ok:() => okM() && okF() && okD()}
+    ];
+    root.innerHTML = `<div class="sim fade">
+      <div class="sim-ctl">
+        <label><span>Décalage U<sub>0</sub> = <b id="vU"></b></span><input type="range" id="sU" min="0.5" max="5" step="0.5" value="${st.U}"></label>
+        <label><span>Amplitude S<sub>m</sub> = <b id="vS"></b></span><input type="range" id="sS" min="0" max="5" step="0.5" value="${st.S}"></label>
+        <label><span>Signal f<sub>s</sub> = <b id="vf"></b></span><input type="range" id="sf" min="0" max="${FS.length-1}" step="1" value="${st.f}"></label>
+        <label><span>Porteuse F<sub>p</sub> = <b id="vF"></b></span><input type="range" id="sF" min="0" max="${FP.length-1}" step="1" value="${st.F}"></label>
+        <label><span>Détecteur τ = RC = <b id="vt"></b></span><input type="range" id="sT" min="0" max="${TAU.length-1}" step="1" value="${st.tau}"></label>
+      </div>
+      <div class="sim-out"><div>m = S<sub>m</sub>/U<sub>0</sub><br><b id="oM"></b></div><div>F<sub>p</sub>/f<sub>s</sub><br><b id="oF"></b></div><div>Modulation<br><b id="oQ"></b></div></div>
+      <div class="sim-g"><div class="sim-gt"><span style="color:#7c3aed">u<sub>S</sub>(t)</span> · <span style="color:#dc2626">enveloppe</span></div><svg id="gA" viewBox="0 0 600 230"></svg></div>
+      <div class="sim-g"><div class="sim-gt">Mode XY : u<sub>S</sub> en fonction de s</div><svg id="gX" viewBox="0 0 600 210"></svg></div>
+      <div class="sim-g"><div class="sim-gt"><span style="color:#16a34a">Tension détectée</span> (u<sub>S</sub> en gris)</div><svg id="gD" viewBox="0 0 600 230"></svg></div>
+      <div class="sim-read" id="rd"></div>
+      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
+      <p class="sim-note">On prend k·P<sub>m</sub> = 1. Observe : si U<sub>0</sub> diminue, m augmente et l'enveloppe se déforme pour m > 1. Si τ est trop petite, la tension détectée ondule ; si τ est trop grande, elle ne suit plus l'enveloppe.</p></div>`;
+    const $ = id => root.querySelector('#' + id), W = 600, L = 46, Rr = 590, Tp0 = 10;
+    function base(H, Y, xl){
+      const B = H - 26, sy = y => (Tp0 + B)/2 - y/Y*(B - Tp0)/2; let g = '';
+      for(let i = 0; i <= 10; i++){ const x = L + i*(Rr-L)/10; g += `<line x1="${x}" y1="${Tp0}" x2="${x}" y2="${B}" class="gl${i%5?'':' gm'}"/>`; }
+      for(let i = 0; i <= 8; i++){ const y = Tp0 + i*(B-Tp0)/8; g += `<line x1="${L}" y1="${y}" x2="${Rr}" y2="${y}" class="gl${i%4?'':' gm'}"/>`; }
+      g += `<line x1="${L}" y1="${sy(0)}" x2="${Rr}" y2="${sy(0)}" class="ax"/>`;
+      xl.forEach((s, i) => { const x = L + i*(Rr-L)/(xl.length-1); g += `<text x="${x}" y="${H-8}" class="tk" text-anchor="${i === xl.length-1 ? 'end' : i ? 'middle' : 'start'}">${s}</text>`; });
+      g += `<text x="${L-6}" y="${Tp0+8}" class="tk" text-anchor="end">${n(Y)} V</text><text x="${L-6}" y="${B}" class="tk" text-anchor="end">−${n(Y)} V</text>`;
+      return {g, sy};
+    }
+    const path = (N, fx, fy, col, w, op) => { let d = ''; for(let i = 0; i <= N; i++) d += (i ? 'L' : 'M') + fx(i).toFixed(1) + ' ' + fy(i).toFixed(1); return `<path d="${d}" class="cv" style="stroke:${col};stroke-width:${w}${op ? ';opacity:' + op : ''}"/>`; };
+    function draw(){
+      const Y = Math.max(1, Math.ceil(st.U + st.S)), N = 4000, X = i => L + i/N*(Rr - L), t = i => i/N*T(), xl = [0,1,2,3,4].map(i => n(T()*i/4) + ' ms');
+      $('vU').textContent = n(st.U) + ' V'; $('vS').textContent = n(st.S) + ' V'; $('vf').textContent = n(FS[st.f]) + ' kHz'; $('vF').textContent = FP[st.F] + ' kHz';
+      $('vt').textContent = TAU[st.tau] >= 1000 ? n(TAU[st.tau]/1000) + ' ms' : TAU[st.tau] + ' µs';
+      $('oM').textContent = n(m()); $('oF').textContent = n(FP[st.F]/FS[st.f], 1);
+      $('oQ').textContent = m() > 1.001 ? 'surmodulation' : Math.abs(m() - 1) < 1e-6 ? 'critique' : !okF() ? 'Fp trop faible' : 'bonne';
+      let b = base(230, Y, xl);
+      $('gA').innerHTML = b.g + path(N, X, i => b.sy(us(t(i))), '#7c3aed', 1.3) + path(400, i => L + i/400*(Rr-L), i => b.sy(amp(i/400*T())), '#dc2626', 2) + path(400, i => L + i/400*(Rr-L), i => b.sy(-amp(i/400*T())), '#dc2626', 2);
+      const M = 5, sx = v => L + (v + M)/(2*M)*(Rr - L); b = base(210, Y, ['−5 V','0','5 V']);
+      const q = [[-st.S,1],[st.S,1],[st.S,-1],[-st.S,-1]].map(([s, e]) => sx(s).toFixed(1) + ' ' + b.sy(e*(s + st.U)).toFixed(1)).join('L');
+      $('gX').innerHTML = b.g + `<path d="M${q}Z" fill="#7c3aed" fill-opacity=".18" stroke="#7c3aed" stroke-width="2"/>` + path(2000, i => sx(st.S*Math.cos(i/2000*2*Math.PI)), i => b.sy((st.U + st.S*Math.cos(i/2000*2*Math.PI))*Math.cos(i/2000*2*Math.PI*37 + 0.7)), '#7c3aed', 0.8, 0.8);
+      b = base(230, Y, xl); const h = T()/N, e = Math.exp(-h/tau()), D = []; let u = 0;
+      for(let i = 0; i <= N; i++){ u = Math.max(u*e, us(t(i))); D.push(u); }
+      $('gD').innerHTML = b.g + path(N, X, i => b.sy(us(t(i))), '#94a3b8', 1, 0.7) + path(N, X, i => b.sy(D[i]), '#16a34a', 2.4);
+      const f = v => v >= 1 ? n(v) + ' ms' : n(v*1000, 1) + ' µs';
+      $('rd').innerHTML = `<span>U<sub>max</sub> = <b>${n(st.U + st.S)} V</b></span><span>U<sub>min</sub> = <b>${n(Math.abs(st.U - st.S))} V</b></span><span>T<sub>p</sub> = <b>${f(Tp())}</b></span><span>T<sub>s</sub> = <b>${f(Ts())}</b></span><span>Détection : <b>${okD() ? 'bonne' : tau() < 2.99*Tp() ? 'τ trop petite' : 'τ trop grande'}</b></span>`;
+      DEF.forEach((d, j) => root.querySelector('#d' + j).classList.toggle('ok', d.ok()));
+    }
+    [['sU','U'],['sS','S'],['sf','f'],['sF','F'],['sT','tau']].forEach(([id, p]) => $(id).oninput = e => { st[p] = +e.target.value; draw(); });
+    draw();
   }
 
   /* ----- Simulation : cellule conductimétrique (conductance, conductivité, loi de Kohlrausch) ----- */

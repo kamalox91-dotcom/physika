@@ -1305,6 +1305,133 @@ AIDES['2bac/pc/rlc'] = {
 };
 SIMS['2bac/pc/rlc'] = 'rlc';
 
+/* ===== 2ème Bac PC – Physique – Modulation d'amplitude ===== */
+FLASH['2bac/pc/modulation'] = [
+ {r:"Où se propagent les ondes électromagnétiques ?", v:"Dans le vide et dans certains milieux matériels ; dans le vide c = 3×10^{8} m/s."},
+ {r:"Relation entre longueur d'onde et fréquence ?", v:"λ = {{c|f}}."},
+ {r:"Pourquoi moduler ? (3 raisons)", v:"Antenne trop grande en basse fréquence, brouillage entre stations, amortissement des signaux BF."},
+ {r:"Signal modulant et porteuse ?", v:"Modulant : BF, contient l'information. Porteuse : HF, transporte l'information."},
+ {r:"Définition de la modulation d'amplitude ?", v:"L'amplitude de la porteuse varie au rythme du signal modulant : c'est une fonction affine de s(t)."},
+ {r:"Relation du multiplieur ?", v:"u_S = k·[s(t) + U_0]·p(t), k en V^{−1}."},
+ {r:"Expression de la tension modulée ?", v:"u_S = A·[1 + m·cos(2πf_s·t)]·cos(2πF_p·t)."},
+ {r:"Expressions de A et de m ?", v:"A = k·P_m·U_0 et m = {{S_m|U_0}}."},
+ {r:"m à partir de la courbe ?", v:"m = {{U_max − U_min|U_max + U_min}}."},
+ {r:"U_max et U_min en fonction de A et m ?", v:"U_max = A(1 + m) ; U_min = A(1 − m) pour m < 1."},
+ {r:"Conditions d'une bonne modulation ?", v:"m < 1 (U_0 > S_m) et F_p ≫ f_s (au moins 10 fois)."},
+ {r:"Qu'est-ce que la surmodulation ?", v:"m > 1 : l'enveloppe est déformée, l'information est perdue."},
+ {r:"Figures en mode XY ?", v:"m < 1 : trapèze ; m = 1 : triangle ; m > 1 : deux triangles."},
+ {r:"Lire f_s et F_p sur un oscillogramme ?", v:"f_s : période de l'enveloppe. F_p : nombre d'oscillations rapides dans T_s, F_p = n·f_s."},
+ {r:"Spectre d'une tension modulée ?", v:"Trois raies : F_p − f_s, F_p, F_p + f_s ; amplitudes {{A·m|2}}, A, {{A·m|2}}."},
+ {r:"Les trois parties d'un récepteur AM ?", v:"Sélection (circuit LC), détection d'enveloppe (diode + RC), élimination de la composante continue (filtre passe-haut)."},
+ {r:"Condition pour capter une station ?", v:"f_0 = {{1|2π√(LC)}} = F_p."},
+ {r:"Capacité du circuit d'accord ?", v:"C = {{1|4π^{2}L·F_p^{2}}}."},
+ {r:"Condition d'une bonne détection d'enveloppe ?", v:"T_p ≪ RC < T_s."},
+ {r:"RC trop petite ? RC trop grande ?", v:"Trop petite : fortes ondulations. Trop grande : la tension ne suit pas l'enveloppe."}
+];
+ESSENTIEL['2bac/pc/modulation'] = [
+ "λ = {{c|f}} ; une porteuse HF transporte l'information BF.",
+ "u_S = k·[s(t) + U_0]·p(t) = A·[1 + m·cos(2πf_s·t)]·cos(2πF_p·t).",
+ "m = {{S_m|U_0}} = {{U_max − U_min|U_max + U_min}} ; A = k·P_m·U_0.",
+ "Bonne modulation : m < 1 et F_p ≫ f_s.",
+ "Spectre : F_p − f_s, F_p, F_p + f_s.",
+ "Réception : F_p = {{1|2π√(LC)}}, puis T_p ≪ RC < T_s, puis filtre passe-haut."
+];
+
+METHODES['2bac/pc/modulation'] = [
+ {id:'expression', titre:"Établir l'expression de la tension modulée", quand:"« Montrer que u_S = A·[1 + m·cos(2πf_s·t)]·cos(2πF_p·t) ».",
+  etapes:["Écrire u_S = k·u_1·u_2.", "Remplacer s(t) + U_0 = U_0 + S_m·cos(2πf_s·t) et p(t) = P_m·cos(2πF_p·t).", "Mettre U_0 en facteur dans le crochet.", "Identifier A = k·P_m·U_0 et m = {{S_m|U_0}}."],
+  exemple:"k = 0,2 V^{−1}, P_m = 5 V, U_0 = 5 V, S_m = 2 V : A = 5 V et m = 0,4.",
+  piege:"Mettre S_m en facteur : on obtient alors {{1|m}} au lieu de m.",
+  ex:"Application 1 : Ex 3 · Application 2 : Ex 2 · Travail 1 : Ex 1 · Travail 2 : Ex 5 · Entraînement 1 : Ex 1, 4, 8 · Entraînement 2 : Ex 5"},
+ {id:'courbe', titre:"Exploiter l'oscillogramme : f_s, F_p et m", quand:"Une courbe u_S(t) est donnée.",
+  etapes:["Repérer l'enveloppe et mesurer T_s entre deux maximums : f_s = {{1|T_s}}.", "Compter n oscillations rapides dans T_s : F_p = n·f_s.", "Lire U_max et U_min sur l'enveloppe supérieure.", "Calculer m = {{U_max − U_min|U_max + U_min}} et A = {{U_max + U_min|2}}."],
+  exemple:"T_s = 1 ms, n = 20, U_max = 4,5 V, U_min = 1,5 V : f_s = 1 kHz, F_p = 20 kHz, m = 0,5.",
+  piege:"Lire f_s sur les oscillations rapides ; utiliser cette formule de m quand il y a surmodulation.",
+  ex:"Application 1 : Ex 4 · Application 2 : Ex 3 · Travail 1 : Ex 1, 7 · Travail 2 : Ex 1, 7 · Entraînement 1 : Ex 1, 2, 4 · Entraînement 2 : Ex 1, 2, 4, 8"},
+ {id:'qualite', titre:"Juger la qualité de la modulation", quand:"« La modulation est-elle de bonne qualité ? ».",
+  etapes:["Calculer m avec S_m et U_0, ou avec la courbe.", "Comparer m à 1.", "Calculer {{F_p|f_s}} et le comparer à 10.", "Conclure avec les deux conditions. En mode XY : trapèze si m < 1."],
+  exemple:"S_m = 3 V et U_0 = 2 V : m = 1,5 > 1, surmodulation.",
+  piege:"Oublier la deuxième condition F_p ≫ f_s.",
+  ex:"Application 1 : Ex 1, 4 · Application 2 : Ex 3, 5 · Travail 1 : Ex 3, 7 · Travail 2 : Ex 3, 7 · Entraînement 1 : Ex 2, 4, 6, 8 · Entraînement 2 : Ex 4, 5, 8"},
+ {id:'spectre', titre:"Établir et lire un spectre de fréquences", quand:"Le spectre est donné ou demandé.",
+  etapes:["Développer u_S avec cos a·cos b = ½·[cos(a + b) + cos(a − b)].", "Placer les trois raies F_p − f_s, F_p et F_p + f_s.", "Amplitudes : A au centre, {{A·m|2}} de chaque côté.", "Si le spectre est donné : m = 2 × {{raie latérale|raie centrale}}."],
+  exemple:"Raies 98, 100 et 102 kHz ; amplitudes 1, 4 et 1 V : f_s = 2 kHz et m = 0,5.",
+  piege:"Oublier le facteur 2 dans le calcul de m.",
+  ex:"Application 2 : Ex 4 · Travail 1 : Ex 8 · Travail 2 : Ex 2, 8 · Entraînement 1 : Ex 7 · Entraînement 2 : Ex 1, 4"},
+ {id:'accord', titre:"Régler le circuit d'accord LC", quand:"« Calculer C pour capter la station ».",
+  etapes:["Écrire la condition f_0 = F_p.", "Isoler C = {{1|4π^{2}L·F_p^{2}}} avec 4π^{2} = 40.", "Convertir L en H et F_p en Hz.", "Vérifier que C est dans l'intervalle de réglage."],
+  exemple:"L = 1 mH et F_p = 200 kHz : C = 6,25×10^{−10} F = 625 pF.",
+  piege:"Oublier le carré de F_p ou laisser la fréquence en kHz.",
+  ex:"Application 1 : Ex 5 · Application 2 : Ex 6 · Travail 1 : Ex 5 · Travail 2 : Ex 4, 6, 8 · Entraînement 1 : Ex 3, 5, 7, 9 · Entraînement 2 : Ex 2, 3, 7, 9"},
+ {id:'detection', titre:"Choisir R ou C du détecteur d'enveloppe", quand:"« La démodulation est-elle de bonne qualité ? » ou choix d'un composant.",
+  etapes:["Calculer T_p = {{1|F_p}} et T_s = {{1|f_s}}.", "Calculer τ = RC avec la même unité.", "Vérifier T_p ≪ τ < T_s.", "Pour choisir C : {{T_p|R}} ≪ C < {{T_s|R}}."],
+  exemple:"T_p = 5 µs, T_s = 400 µs, R = 20 kΩ : C = 8 nF donne τ = 160 µs, c'est bon.",
+  piege:"Comparer τ aux fréquences au lieu des périodes.",
+  ex:"Application 1 : Ex 6 · Travail 1 : Ex 2, 6 · Travail 2 : Ex 8 · Entraînement 1 : Ex 3, 5, 9 · Entraînement 2 : Ex 3, 6, 9"}
+];
+
+AIDES['2bac/pc/modulation'] = {
+ 'application-1': [
+  ["Vrai ou faux", "Porteuse : HF ; signal modulant : BF.", "Calcule m = {{S_m|U_0}} pour la question 4.", 'qualite'],
+  ["Longueur d'onde", "λ = {{c|f}} avec f en hertz.", "L'antenne mesure {{λ|2}}.", 'accord'],
+  ["Multiplieur", "Compare avec cos(2πf·t) pour trouver les fréquences.", "Mets U_0 en facteur ; U_max = A(1 + m).", 'expression'],
+  ["Tension modulée", "T_s se lit entre deux maximums de l'enveloppe.", "Compte les oscillations rapides entre 0 et 2 ms.", 'courbe'],
+  ["Capter une station", "f_0 doit être égale à F_p.", "Capacité divisée par 4 ⟹ fréquence multipliée par 2.", 'accord'],
+  ["Détecteur d'enveloppe", "τ = RC en secondes.", "Compare τ à T_p et à T_s.", 'detection']
+ ],
+ 'application-2': [
+  ["QCM", "Relis la relation du multiplieur.", "m = {{S_m|U_0}} doit être inférieur à 1.", 'expression'],
+  ["Identifier une expression", "Compare terme à terme avec la forme générale.", "S_m = m·U_0.", 'expression'],
+  ["Trois modulations", "Regarde si l'enveloppe s'annule.", "Compte les oscillations rapides pendant 1 ms.", 'courbe'],
+  ["Spectre", "La raie centrale est à F_p.", "{{A·m|2}} = 1 V avec A = 4 V.", 'spectre'],
+  ["Tension de décalage", "m < 1 ⟺ U_0 > S_m.", "U_0 = {{S_m|m}}.", 'qualite'],
+  ["Récepteur AM", "Sélection, détection, filtre.", "C = {{1|4π^{2}L·F_p^{2}}}.", 'accord']
+ ],
+ 'travail-1': [
+  ["Modulante et modulée", "U_0 est la valeur moyenne de u_1.", "A = {{U_max + U_min|2}}, puis P_m = {{A|k·U_0}}.", 'courbe'],
+  ["Points du récepteur", "En B, la tension est toujours positive.", "En E, la valeur moyenne est nulle.", 'detection'],
+  ["Trapèze", "Les valeurs extrêmes de X sont U_0 − S_m et U_0 + S_m.", "Si U_0 = S_m, alors m = 1.", 'qualite'],
+  ["Message sonore", "La fréquence ne change pas pendant la propagation.", "Δt = {{d|c}}.", 'accord'],
+  ["Domaine de réception", "f_0 diminue quand C augmente.", "Inductance × 4 ⟹ fréquence ÷ 2.", 'accord'],
+  ["Condensateur du détecteur", "Calcule les trois valeurs de τ = RC.", "Fortes ondulations : τ trop petite.", 'detection'],
+  ["Surmodulation", "U_max = A(1 + m) reste vraie.", "U_0 = {{S_m|m}}.", 'qualite'],
+  ["Construire un spectre", "Développe avec la formule donnée.", "Raies latérales : {{A·m|2}}.", 'spectre']
+ ],
+ 'travail-2': [
+  ["Oscillogramme", "Multiplie le nombre de divisions par la sensibilité.", "F_p = n·f_s avec n oscillations dans T_s.", 'courbe'],
+  ["Du spectre à l'expression", "f_s est l'écart entre deux raies.", "Compare les domaines occupés par les deux stations.", 'spectre'],
+  ["Trois réglages", "Calcule m puis {{F_p|f_s}}.", "Il faut les deux conditions.", 'qualite'],
+  ["Mesurer L", "Pars de f = {{1|2π√(LC)}} et élève au carré.", "La pente vaut 4π^{2}L ; convertis les pF en F.", 'accord'],
+  ["Fonction affine", "Amplitude = k·P_m·s + k·P_m·U_0.", "La pente est k·P_m ; l'ordonnée à l'origine est k·P_m·U_0.", 'expression'],
+  ["Sélectionner une station", "Le maximum de U donne f_0.", "Compare U à 200 kHz et à 240 kHz.", 'accord'],
+  ["Amplitude nulle", "À t = 0, l'amplitude vaut A(1 + m).", "cos x = −½ pour x = {{2π|3}} et {{4π|3}}.", 'courbe'],
+  ["Récepteur complet", "C = {{1|4π^{2}L·F_p^{2}}}.", "{{T_p|C_1}} ≪ R_1 < {{T_s|C_1}}.", 'detection']
+ ],
+ 'entrainement-1': [
+  ["National 2015 N", "Développe k·u_1·u_2 et mets U_0 en facteur.", "8 divisions entre deux maximums de l'enveloppe.", 'courbe'],
+  ["National 2021 N", "u_2 varie entre U_0 − S_m et U_0 + S_m.", "3 périodes de u_1 par division.", 'qualite'],
+  ["National 2025 N", "f_p = {{1|2π√(LC_1)}}.", "Compare τ = R_0·C_0 à T_s.", 'detection'],
+  ["Étude complète", "Lis U_max = 7 V et U_min = 3 V.", "P_m = {{A|k·U_0}}.", 'courbe'],
+  ["Réception", "La composante continue disparaît après le filtre.", "m se calcule avec les extrêmes de la courbe (1).", 'detection'],
+  ["Trapèze", "Y = k·P_m·X sur le côté supérieur.", "Si U_0 = S_m, la figure est un triangle.", 'qualite'],
+  ["Deux stations", "f_s est l'écart entre la raie centrale et une raie latérale.", "Vérifie si les deux domaines se recouvrent.", 'spectre'],
+  ["Tension de décalage", "m = {{3|U_0}}.", "Trapèze : m < 1 ; triangle : m = 1.", 'qualite'],
+  ["Petit récepteur", "F_p = {{c|λ}}.", "En parallèle, les capacités s'ajoutent.", 'accord']
+ ],
+ 'entrainement-2': [
+  ["National 2023 N", "Compte les oscillations rapides dans 1 ms.", "A = {{U_max + U_min|2}}.", 'courbe'],
+  ["National 2026 N", "u_AM est la tension encore modulée.", "La tension détectée est toujours positive.", 'accord'],
+  ["National 2026 R", "u_3 est obtenue après le filtre passe-haut.", "Calcule RC pour les trois condensateurs.", 'detection'],
+  ["Oscillogramme et spectre", "15 oscillations rapides dans T_s.", "Raies : F_p − f_s, F_p, F_p + f_s.", 'spectre'],
+  ["Exploiter une droite", "m = S_m × {{1|U_0}} : la pente est S_m.", "La limite correspond à m = 1.", 'qualite'],
+  ["Détecteur d'enveloppe", "La diode est bloquée quand u_d est supérieure à u_e.", "τ = {{t|ln(4/2,8)}}.", 'detection'],
+  ["Bouton de réglage", "C·f_0^{2} = {{1|4π^{2}L}}.", "Fréquences × 3 ⟹ inductance ÷ 9.", 'accord'],
+  ["Corriger une surmodulation", "A(m + 1) = 4 et A(m − 1) = 1.", "Additionne ou soustrais les deux relations.", 'qualite'],
+  ["Synthèse", "La valeur moyenne de u_BM est la composante continue.", "Pour 10 kHz, T_s = 100 µs.", 'detection']
+ ]
+};
+SIMS['2bac/pc/modulation'] = 'am';
+
 /* ===== 2ème Bac SM – Physique – Dipôle RL ===== */
 FLASH['2bac/sm/rl'] = [
  {r:"Tension aux bornes d'une bobine (convention récepteur) ?", v:"u_L = r·i + L·{{di|dt}} ; i est continue, u_L peut sauter."},
@@ -1580,6 +1707,133 @@ AIDES['2bac/sm/rlc'] = {
  ]
 };
 SIMS['2bac/sm/rlc'] = 'rlc';
+
+/* ===== 2ème Bac SM – Physique – Modulation d'amplitude ===== */
+FLASH['2bac/sm/modulation'] = [
+ {r:"Relation entre longueur d'onde et fréquence ? Taille d'une antenne ?", v:"λ = {{c|f}} ; antenne de l'ordre de {{λ|2}}."},
+ {r:"Pourquoi moduler ? (3 raisons)", v:"Antenne trop grande en basse fréquence, brouillage entre stations, amortissement des signaux BF."},
+ {r:"Dimension de k ?", v:"[k] = {{[U]|[U]^{2}}} = [U]^{−1} : k s'exprime en V^{−1}."},
+ {r:"Amplitude en fonction de s(t) ?", v:"U_m = α·s + β avec α = k·P_m et β = k·P_m·U_0 : fonction affine."},
+ {r:"Où la droite U_m = f(s) coupe-t-elle l'axe ?", v:"En s = −U_0."},
+ {r:"Expression de la tension modulée ?", v:"u_S = A·[1 + m·cos(2πf_s·t)]·cos(2πF_p·t)."},
+ {r:"Expressions de A et de m ?", v:"A = k·P_m·U_0 et m = {{S_m|U_0}}."},
+ {r:"Rapport {{U_max|U_min}} en fonction de m ?", v:"{{1 + m|1 − m}} pour m < 1."},
+ {r:"m et A à partir de la courbe ?", v:"m = {{U_max − U_min|U_max + U_min}} ; A = {{U_max + U_min|2}}."},
+ {r:"U_max − U_min dépend-il de U_0 ?", v:"Non : U_max − U_min = 2k·P_m·S_m (pour m < 1)."},
+ {r:"Conditions d'une bonne modulation ?", v:"m < 1 et F_p ≫ f_s (au moins 10 fois)."},
+ {r:"Quand l'enveloppe s'annule-t-elle ?", v:"Quand cos(2πf_s·t) = −{{1|m}} : possible seulement si m ≥ 1."},
+ {r:"Valeur au centre du creux si m > 1 ?", v:"A·(m − 1) ; la formule U_min = A(1 − m) n'est plus valable."},
+ {r:"Côtés obliques en mode XY ?", v:"Y = ± k·P_m·(s + U_0) : ils se coupent en s = −U_0."},
+ {r:"Amplitude des raies latérales ?", v:"{{A·m|2}} = {{k·P_m·S_m|2}} : indépendante de U_0."},
+ {r:"Domaine de fréquences occupé par une station ?", v:"De F_p − f_max à F_p + f_max : largeur 2f_max."},
+ {r:"Capacité du circuit d'accord ?", v:"C_e = {{1|4π^{2}L·F_p^{2}}}."},
+ {r:"Condensateur à ajouter : série ou parallèle ?", v:"C_e > C : parallèle, C′ = C_e − C. C_e < C : série, C′ = {{C·C_e|C − C_e}}."},
+ {r:"Encadrement de R dans le détecteur ?", v:"{{1|F_p·C}} ≪ R < {{1|f_s·C}}."},
+ {r:"Quelle fréquence f_s prendre pour un son complexe ?", v:"La plus grande : elle donne la condition la plus sévère."}
+];
+ESSENTIEL['2bac/sm/modulation'] = [
+ "u_S = k·[s(t) + U_0]·p(t) ; amplitude U_m = k·P_m·s + k·P_m·U_0 (fonction affine).",
+ "A = k·P_m·U_0 ; m = {{S_m|U_0}} = {{U_max − U_min|U_max + U_min}}.",
+ "Bonne modulation : m < 1 et F_p ≫ f_s ; si m > 1, l'enveloppe s'annule quand cos(2πf_s·t) = −{{1|m}}.",
+ "Spectre : F_p − f_s, F_p, F_p + f_s ; amplitudes {{A·m|2}}, A, {{A·m|2}}.",
+ "Accord : C_e = {{1|4π^{2}L·F_p^{2}}} ; en série f_0 augmente, en parallèle f_0 diminue.",
+ "Détection : {{1|F_p·C}} ≪ R < {{1|f_s·C}}, puis filtre passe-haut."
+];
+
+METHODES['2bac/sm/modulation'] = [
+ {id:'expression', titre:"Établir l'expression et exploiter la fonction affine", quand:"« Montrer que l'amplitude s'écrit α·s(t) + β » ou droite U_m = f(s).",
+  etapes:["Écrire u_S = k·P_m·[s(t) + U_0]·cos(2πF_p·t).", "Identifier α = k·P_m et β = k·P_m·U_0.", "Lire la pente (α) et l'ordonnée à l'origine (β).", "En déduire U_0 = {{β|α}}, puis m = {{S_m|U_0}}."],
+  exemple:"Pente 1,5 et ordonnée à l'origine 6 V : U_0 = 4 V.",
+  piege:"Confondre β, qui est égal à A, avec U_0.",
+  ex:"Application 1 : Ex 2, 3 · Application 2 : Ex 4 · Travail 1 : Ex 1 · Travail 2 : Ex 5, 7 · Entraînement 1 : Ex 1, 2, 4 · Entraînement 2 : Ex 1, 2, 3, 4"},
+ {id:'courbe', titre:"Exploiter un oscillogramme", quand:"Une courbe u_S(t) est donnée.",
+  etapes:["Mesurer T_s entre deux maximums de l'enveloppe.", "Compter n oscillations rapides dans T_s : F_p = n·f_s.", "Lire U_max et U_min, puis calculer m et A.", "Si l'enveloppe s'annule deux fois par période, utiliser cos(2πf_s·t) = −{{1|m}}."],
+  exemple:"Première annulation à t = {{T_s|3}} : m = 2.",
+  piege:"Utiliser la formule de m avec U_min quand il y a surmodulation.",
+  ex:"Application 1 : Ex 3 · Travail 1 : Ex 6, 7 · Travail 2 : Ex 1 · Entraînement 1 : Ex 1, 4 · Entraînement 2 : Ex 1, 5"},
+ {id:'xy', titre:"Exploiter la figure du mode XY", quand:"Trapèze, triangle ou deux triangles.",
+  etapes:["Écrire les droites Y = ± k·P_m·(s + U_0).", "Lire S_m (demi-largeur) et les côtés verticaux.", "Prolonger les côtés obliques : ils se coupent en s = −U_0.", "Conclure : trapèze si m < 1, triangle si m = 1, deux triangles si m > 1."],
+  exemple:"Côtés de 8 V et 2 V : m = {{8 − 2|8 + 2}} = 0,6.",
+  piege:"Si la voie X reçoit s + U_0, les côtés se coupent à l'origine et non en −U_0.",
+  ex:"Application 2 : Ex 3 · Travail 2 : Ex 3 · Entraînement 1 : Ex 2, 6 · Entraînement 2 : Ex 8"},
+ {id:'spectre', titre:"Établir et lire un spectre", quand:"Le spectre est donné ou demandé.",
+  etapes:["Développer avec cos a·cos b = ½·[cos(a + b) + cos(a − b)].", "Placer les raies F_p − f_s, F_p et F_p + f_s.", "Amplitudes : {{A·m|2}}, A, {{A·m|2}}.", "Comparer les domaines occupés pour savoir si deux stations se brouillent."],
+  exemple:"Raies 1,2 V, 4 V, 1,2 V : m = {{2 × 1,2|4}} = 0,6.",
+  piege:"Oublier le facteur 2 dans le calcul de m.",
+  ex:"Application 2 : Ex 1, 2, 4 · Travail 1 : Ex 2, 7 · Travail 2 : Ex 4, 5 · Entraînement 1 : Ex 2, 7 · Entraînement 2 : Ex 2, 5"},
+ {id:'accord', titre:"Régler le circuit d'accord", quand:"« Calculer la capacité à ajouter pour capter la station ».",
+  etapes:["Calculer C_e = {{1|4π^{2}L·F_p^{2}}}.", "Comparer C_e à la capacité C disponible.", "C_e > C : parallèle, C′ = C_e − C.", "C_e < C : série, C′ = {{C·C_e|C − C_e}}."],
+  exemple:"C = 150 pF et C_e = 118 pF : en série, C′ ≈ 556 pF.",
+  piege:"Oublier le carré de F_p ou laisser les kHz.",
+  ex:"Application 1 : Ex 5 · Application 2 : Ex 6 · Travail 1 : Ex 2, 4, 8 · Travail 2 : Ex 4, 8 · Entraînement 1 : Ex 3, 5, 9 · Entraînement 2 : Ex 1, 2, 3, 7, 9"},
+ {id:'detection', titre:"Dimensionner le détecteur d'enveloppe", quand:"Encadrer ou choisir R ou C.",
+  etapes:["Écrire T_p ≪ RC < T_s.", "Prendre la plus grande fréquence f_s à transmettre.", "Isoler l'inconnue : {{1|F_p·C}} ≪ R < {{1|f_s·C}}.", "Ondulation : la baisse relative ne dépasse pas 1 − e^{−T_p/τ}."],
+  exemple:"C = 20 nF, F_p = 460 kHz, f_s = 1 kHz : 109 Ω ≪ R < 50 kΩ.",
+  piege:"Comparer τ aux fréquences au lieu des périodes.",
+  ex:"Application 1 : Ex 6 · Application 2 : Ex 6 · Travail 1 : Ex 5, 8 · Travail 2 : Ex 6, 8 · Entraînement 1 : Ex 3, 8, 9 · Entraînement 2 : Ex 1, 6, 9"}
+];
+
+AIDES['2bac/sm/modulation'] = {
+ 'application-1': [
+  ["Vrai ou faux", "Écris A et m en fonction de U_0.", "U_max − U_min = A(1 + m) − A(1 − m).", 'courbe'],
+  ["Sortie d'un multiplieur", "Mets 3 en facteur dans u_1.", "Compare avec cos(2πf·t) pour trouver les fréquences.", 'expression'],
+  ["De la courbe aux réglages", "Compte les oscillations rapides dans 1 ms.", "U_0 = {{A|k·P_m}}.", 'courbe'],
+  ["Démontrer une relation", "Fais le quotient de A(1 + m) par A(1 − m).", "Le rapport augmente avec m.", 'courbe'],
+  ["Série ou parallèle ?", "Calcule d'abord C_e pour chaque station.", "Compare C_e à 100 pF.", 'accord'],
+  ["Encadrer une capacité", "{{1|F_p·R}} ≪ C < {{1|f_s·R}}.", "Pour 10 kHz, la limite supérieure diminue.", 'detection']
+ ],
+ 'application-2': [
+  ["Choisir la réponse", "Lis A = 3 V et m = 0,4.", "Une raie latérale a pour amplitude {{A·m|2}}.", 'spectre'],
+  ["Du spectre à l'expression", "f_s est l'écart entre deux raies.", "m = 2 × {{0,9|3}}.", 'spectre'],
+  ["Mode XY", "s varie entre −S_m et S_m.", "La pente du côté supérieur vaut k·P_m.", 'xy'],
+  ["Reconstituer un produit", "Utilise la formule cos(a + b) + cos(a − b).", "Une raie latérale vaut {{A·m|2}} = 0,7 V.", 'spectre'],
+  ["Cahier des charges", "m ≤ 0,75 donne une condition sur U_0.", "λ = {{c|F_p}} ; largeur 2f_max.", 'expression'],
+  ["Récepteur", "C = {{1|4π^{2}L·F_p^{2}}}.", "En série : {{1|C′}} = {{1|C_e}} − {{1|C}}.", 'accord']
+ ],
+ 'travail-1': [
+  ["Fonction affine", "L'amplitude est le facteur de cos(2πF_p·t).", "Pente : k·P_m ; ordonnée à l'origine : k·P_m·U_0.", 'expression'],
+  ["Bande de fréquences", "Le spectre va de F_p − f_max à F_p + f_max.", "C est maximale pour la plus petite fréquence.", 'accord'],
+  ["Décalage variable", "U_min s'annule quand U_0 = S_m.", "La pente de la droite (1) est k·P_m.", 'expression'],
+  ["Mesurer L", "Élève f = {{1|2π√(LC)}} au carré.", "La pente vaut {{1|4π^{2}L}}.", 'accord'],
+  ["Décharge", "ln(U·e^{−t/τ}) = ln U − {{t|τ}}.", "Compare τ à T_p = 20 µs.", 'detection'],
+  ["Dates d'annulation", "Écris 1 + m·cos(2πf_s·t) = 0.", "t_1 = 0,3 ms = {{3T_s|8}} ; cos({{3π|4}}) = −{{√2|2}}.", 'courbe'],
+  ["Oscillogramme et spectre", "Une période de l'enveloppe occupe 5 divisions.", "Raies latérales : {{A·m|2}}.", 'spectre'],
+  ["Améliorer un détecteur", "Remplace {{1|C}} par 4π^{2}L·F_p^{2}.", "En parallèle, les capacités s'ajoutent.", 'detection']
+ ],
+ 'travail-2': [
+  ["Modifier S_m", "S_m = m·U_0 et P_m = {{A|k·U_0}}.", "A ne dépend pas de S_m.", 'courbe'],
+  ["Propagation", "λ = {{c|f}} et Δt = {{d|c}}.", "Le retard dépend de d_2 − d_1.", 'accord'],
+  ["Trapèze", "La voie X reçoit u_1 = s + U_0.", "Pour U_0 = 2 V, u_1 varie de −1 V à 5 V.", 'xy'],
+  ["Deux émetteurs", "Traite chaque groupe de trois raies séparément.", "{{C_2|C_1}} = ({{F_1|F_2}})^{2}.", 'spectre'],
+  ["Porteuse LC", "u_L + p = 0.", "F_p est la fréquence propre du circuit LC.", 'expression'],
+  ["Musique", "La plus grande fréquence donne la plus petite T_s.", "Baisse relative : 1 − e^{−T_p/τ}.", 'detection'],
+  ["Faire varier S_m", "Pour S_m = 0, U_max = U_min = A.", "U_min = 0 quand S_m = U_0.", 'expression'],
+  ["Récepteur", "C_e est-elle plus grande ou plus petite que les capacités disponibles ?", "m se calcule avec les extrêmes de u_BM.", 'detection']
+ ],
+ 'entrainement-1': [
+  ["National 2016 R", "Additionne puis soustrais U_max et U_min.", "Compte 16 oscillations rapides dans T_s.", 'courbe'],
+  ["National 2020 R", "N_1 = F − f_s et N_2 = F + f_s.", "S_m se lit sur l'axe horizontal.", 'xy'],
+  ["National 2023 N", "Accord, détection, filtre, amplification.", "En série : C_1 = {{C·C_e|C − C_e}}.", 'accord'],
+  ["Deux réglages", "Sur la courbe (b), l'enveloppe s'annule une fois : m = 1.", "U_max − U_min = 2k·P_m·S_m.", 'courbe'],
+  ["Rechercher les stations", "Au pic, f_0 est égale à la fréquence de la porteuse.", "Le produit C·F^{2} est constant.", 'accord'],
+  ["Prolonger les côtés", "Écris Y = ± k·P_m·(s + U_0).", "a = 2k·P_m(U_0 + S_m) et b = 2k·P_m(U_0 − S_m).", 'xy'],
+  ["Effet du décalage", "{{A·m|2}} = {{k·P_m·S_m|2}}.", "Avec U_0 = 2,5 V, m dépasse 1.", 'spectre'],
+  ["Détecteur mal réglé", "u_d est supérieure à la tension d'entrée : diode bloquée.", "τ = {{t|ln(U/u_d)}}.", 'detection'],
+  ["Adapter un récepteur", "Pour augmenter f_0, il faut diminuer C_e.", "{{1|C_x}} = {{1|C_e}} − {{1|C}}.", 'accord']
+ ],
+ 'entrainement-2': [
+  ["National 2013 R", "T_s = 10·T_p d'après la figure 5.", "{{1|C}} = {{4π^{2}L|T_p^{2}}}.", 'detection'],
+  ["National 2015 N", "Développe avec la formule rappelée.", "{{1|C_0}} = 4π^{2}L_0·F_P^{2} − {{1|C}}.", 'spectre'],
+  ["National 2026 R", "Pente : α = 6K.", "U_0 = {{β|α}}.", 'expression'],
+  ["Exploiter une droite", "{{1|m}} = {{U_0|S_m}} : la pente est {{1|S_m}}.", "Surmodulation : {{1|m}} < 1.", 'expression'],
+  ["Oscillogramme et dates", "Une période de l'enveloppe occupe 4 divisions.", "Amplitude 3 V : cos(2πf_s·t) = −½.", 'courbe'],
+  ["Limiter l'ondulation", "La diode est bloquée quand u_e < u_d.", "Écris 1 − e^{−T_p/τ} ≤ 0,05.", 'detection'],
+  ["Capacité parasite", "En parallèle : C_e = C + C_p.", "La droite prolongée coupe l'axe en C = −C_p.", 'accord'],
+  ["Deux triangles", "Le sommet commun est en s = −U_0.", "H = 2k·P_m(S_m + U_0) et h = 2k·P_m(S_m − U_0).", 'xy'],
+  ["Synthèse", "Compare C_e à 400 pF.", "Prends 15 kHz pour encadrer C_1.", 'accord']
+ ]
+};
+SIMS['2bac/sm/modulation'] = 'am';
 
 FLASH['1bac/se/suivi'] = [
  {r:"Qu'est-ce que l'avancement x d'une réaction ?", v:"Une grandeur en mol qui mesure le degré d'évolution : x = 0 à l'état initial ; il compte les « tours » de l'équation."},
