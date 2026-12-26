@@ -193,6 +193,14 @@ const CONTROLES = {
   {titre:'Chlorure d’aluminium (bilan de masse) · suivi de la formation du diiode · freinage : v² = f(d) · plan incliné et poulie', enonce:'docs/1bac/se/controles/s1c3-m5.pdf', correction:'docs/1bac/se/controles/s1c3-m5-corr.pdf'},
   {titre:'Éthylotest (ions dichromate) · pureté d’une craie par pesée · bobsleigh : poussée, descente, virage, freinage et treuil', enonce:'docs/1bac/se/controles/s1c3-m6.pdf', correction:'docs/1bac/se/controles/s1c3-m6-corr.pdf'}
  ],
+ '1bac/sm/s1c2': [
+  {titre:'Sel de Glauber (hydrate, mélange) · gaz à l’eau dans l’eudiomètre · rampe circulaire rugueuse et aller-retour · poulie à deux gorges', enonce:'docs/1bac/sm/controles/s1c2-m1.pdf', correction:'docs/1bac/sm/controles/s1c2-m1-corr.pdf'},
+  {titre:'Acide chlorhydrique commercial (densité, dilution, mélange) · procédé Claus : pression et avancement · chaîne de tri : tapis, tambour, toboggan et butée (un seul parcours)', enonce:'docs/1bac/sm/controles/s1c2-m2.pdf', correction:'docs/1bac/sm/controles/s1c2-m2-corr.pdf'},
+  {titre:'Eau minérale (ion manquant, dureté) · ions fer(II) et permanganate : n(Fe³⁺) = f(V₂) · mesurer g sur un banc incliné (graphe) · monte-charge en trois phases', enonce:'docs/1bac/sm/controles/s1c2-m3.pdf', correction:'docs/1bac/sm/controles/s1c2-m3-corr.pdf'},
+  {titre:'Sel de déneigement (mélange de deux chlorures) · cuivre et acide nitrique : trois réactifs · une étape à vélo électrique : puissance, côte, descente et freinage (un seul parcours)', enonce:'docs/1bac/sm/controles/s1c2-m4.pdf', correction:'docs/1bac/sm/controles/s1c2-m4-corr.pdf'},
+  {titre:'Dilution progressive : 1/[Cu²⁺] = f(V) · la lampe à carbure (deux réactions liées) · demi-cylindre : v² = f(cos θ) · barrière automatique à contrepoids', enonce:'docs/1bac/sm/controles/s1c2-m5.pdf', correction:'docs/1bac/sm/controles/s1c2-m5-corr.pdf'},
+  {titre:'L’alun de potassium (hydrate, mélange équivalent) · ammoniac et chlorure d’hydrogène : deux ballons reliés · parc aquatique : pompe, toboggan, freinage, saut et bassin (un seul parcours)', enonce:'docs/1bac/sm/controles/s1c2-m6.pdf', correction:'docs/1bac/sm/controles/s1c2-m6-corr.pdf'}
+ ],
  '1bac/sm/s1c3': [
   {titre:'Ampoule de KCl (étalonnage) · aluminium et acide · parcours à cinq pistes · poulie et deux charges', enonce:'docs/1bac/sm/controles/s1c3-m1.pdf', correction:'docs/1bac/sm/controles/s1c3-m1-corr.pdf'},
   {titre:'Cellule à immersion variable · mélanges acide-soude à volume constant · treuil, boucle et va-et-vient (un seul parcours)', enonce:'docs/1bac/sm/controles/s1c3-m2.pdf', correction:'docs/1bac/sm/controles/s1c3-m2-corr.pdf'},
