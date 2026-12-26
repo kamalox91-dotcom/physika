@@ -1,7 +1,7 @@
 # Contrôles 1ère Bac : six designs fixes
 
 Ces six designs sont réservés aux contrôles de 1ère Bac et se réutilisent pour chaque nouveau contrôle (ils diffèrent de ceux de la 2ème Bac) :
-1 Cahier Seyès · 2 Plan technique · 3 Ticket corail · 4 Barre verticale olive · 5 Géométrique · 6 Tableau noir.
+1 Cahier (page blanche).
 
 - `build.js` : thèmes `T[1..6]` et `META` (numéro, semestre, niveau, année, durée). `node build.js 1 2 …` donne `out/s1cX-mN.pdf`. Page 1 = chimie, page 2 = physique, remplissage automatique.
 - `corr.js` : corrections manuscrites (`node corr.js 1 2 …`), cadre ajouté par `frame.py`.

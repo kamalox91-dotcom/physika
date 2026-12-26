@@ -5,17 +5,14 @@ const META = { num: 3, sem: 1, niveau: '1ère Bac Sciences Mathématiques', cour
 const face = (fam, slug, ws) => ws.map(w => `@font-face{font-family:'${fam}';src:url(node_modules/@fontsource/${slug}/files/${slug}-latin-${w}-normal.woff2);font-weight:${w}}`).join('');
 const dots = n => '.'.repeat(n);
 const T = {
-  // 1. Cahier : page Seyès, marge rouge, titre manuscrit
-  1: { font: face('CR', 'comic-relief', [400, 700]) + face('NU', 'nunito', [400, 700, 800]), body: 'NU', pad: '9mm 10mm 8mm 23mm',
-    head: m => `<div class="hd"><div class="h1">Contrôle n°${m.num} <span>de Physique-Chimie</span></div><div class="h2">${m.niveau} · Semestre ${m.sem} · ${m.annee} · Durée : ${m.duree}</div><div class="lab"><div>Nom et prénom : <i></i></div><div>Classe : <i style="min-width:22mm"></i></div><div>N° : <i style="min-width:10mm"></i></div><b>Note : ......... / 20</b></div></div><div class="mod">Modèle<b>${m.mod}</b></div>`,
+  // 1. Cahier : page blanche (sans marge ni lignes décoratives), titre manuscrit
+  1: { font: face('CR', 'comic-relief', [400, 700]) + face('NU', 'nunito', [400, 700, 800]), body: 'NU', pad: '9mm 12mm 8mm 12mm',
+    head: m => `<div class="hd"><div class="h1">Contrôle n°${m.num} <span>de Physique-Chimie</span></div><div class="h2">${m.niveau} · Semestre ${m.sem} · ${m.annee} · Durée : ${m.duree}</div><div class="lab"><div>Nom et prénom : <i></i></div><div>Classe : <i style="min-width:22mm"></i></div><div>N° : <i style="min-width:10mm"></i></div><b>Note : ......... / 20</b></div><div class="mod">Modèle<b>${m.mod}</b></div></div>`,
     ex: (e, i) => `<div class="eh"><span class="en">Exercice ${i}</span><span class="et">${tx(e.t)}</span><span class="ep">${e.pts} pts</span></div>`, q: (k, p) => `<b class="k">${k})</b>`, pt: p => `<span class="pt">${p} pt</span>`,
-    css: `.page{background:linear-gradient(90deg,transparent 18mm,#e2574c 18mm,#e2574c 18.45mm,transparent 18.45mm)}
-.page:before{content:"";position:absolute;left:0;top:0;bottom:0;width:18mm;background-image:repeating-linear-gradient(#c9d6ee 0 .25mm,transparent .25mm 2mm),repeating-linear-gradient(90deg,#b9a6d9 0 .25mm,transparent .25mm 8mm);background-size:100% 2mm,8mm 100%}
-.page:after{content:"";position:absolute;left:4mm;top:30mm;width:6mm;height:6mm;border-radius:50%;background:#fff;border:.3mm solid #9aa7c2;box-shadow:0 115mm 0 #fff,0 115mm 0 .3mm #9aa7c2,0 230mm 0 #fff,0 230mm 0 .3mm #9aa7c2}
-.hd{border:.35mm solid #b9c8e8;border-radius:1.5mm;padding:2.6mm 4mm 2mm;background-image:repeating-linear-gradient(#d9e3f5 0 .2mm,transparent .2mm 2mm);margin-bottom:2.2mm}
+    css: `.hd{border:.35mm solid #b9c8e8;border-radius:1.5mm;padding:2.6mm 4mm 2mm;position:relative;margin-bottom:2.2mm}
 .h1{font:700 19pt/1.05 CR;color:#1d4fa3}.h1 span{color:#e2574c;font-size:14pt}.h1:after{content:"";display:block;width:92mm;height:.7mm;background:#e2574c;border-radius:2mm;margin:.6mm 0 1mm}
 .h2{font:700 8.4pt CR;color:#334}.lab{display:flex;gap:4mm;align-items:end;margin-top:1.8mm;font:400 8.6pt CR;background:#fff;border-radius:1mm;padding:1mm 1.5mm}.lab i{display:inline-block;min-width:44mm;border-bottom:.3mm dotted #667}.lab b{margin-left:auto;color:#e2574c}
-.mod{position:absolute;left:1.5mm;top:9mm;width:15mm;text-align:center;font:700 7.5pt CR;color:#e2574c;background:#fff;border:.4mm solid #e2574c;border-radius:50%;height:15mm;padding-top:1.6mm;transform:rotate(-8deg)}.mod b{display:block;font-size:17pt;line-height:.95}
+.mod{position:absolute;right:4mm;top:1.6mm;width:15mm;text-align:center;font:700 7.5pt CR;color:#e2574c;background:#fff;border:.4mm solid #e2574c;border-radius:50%;height:15mm;padding-top:1.6mm;transform:rotate(-8deg)}.mod b{display:block;font-size:17pt;line-height:.95}
 .eh{display:flex;align-items:baseline;gap:2.5mm;font-family:CR;border-bottom:.35mm solid #1d4fa3;padding-bottom:.4mm}.en{color:#e2574c;font-weight:700;font-size:1.18em;text-decoration:underline;text-underline-offset:.8mm}.et{color:#1d4fa3;font-weight:700;font-size:1.12em}.ep{margin-left:auto;color:#e2574c;font-weight:700;border:.35mm solid #e2574c;border-radius:4mm;padding:0 2mm;margin-bottom:.4mm}
 .k{color:#1d4fa3;font-family:CR}.pt{color:#e2574c;font-family:CR}.part{font-family:CR;color:#1d4fa3;background:#fff6b8;border-radius:1mm;padding:0 1.2mm}.data{border-left:.8mm solid #ffd84d;background:#fffbe3}` },
   // 2. Plan technique : papier quadrillé cyan, cartouche
