@@ -1931,7 +1931,7 @@
     const nom = !ens ? 'Correction' : it.enonces2 ? (v2 ? 'Version 2' : 'Version 1') : 'Énoncés';
     if(it.enonces) setCrumbs(top.concat([[it.titre, menu],[nom,'']]));
     app.innerHTML = `<article class="doc fade"><h1>${esc(it.titre)}</h1>
-      <div class="doc-sub">Nationaux ${esc(lv.title)} ${fil.tag} · ${ens && it.enonces ? 'énoncés' : 'corrigés'} 2008 → 2026${ens && it.enonces2 ? (v2 ? ' · version 2' : ' · version 1') : ''}</div>${renderBody(v2 ? it.enonces2 : ens && it.enonces ? it.enonces : it.pdf)}</article>`;
+      <div class="doc-sub">Nationaux ${esc(lv.title)} ${fil.tag} · ${ens && it.enonces ? 'énoncés' : 'corrigés'} 2008 → 2026${ens && it.enonces2 ? (v2 ? '' : ' · version 1') : ''}</div>${renderBody(v2 ? it.enonces2 : ens && it.enonces ? it.enonces : it.pdf)}</article>`;
   }
 
   function pageNational(lid, fid, idx, part){
