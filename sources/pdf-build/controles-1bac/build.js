@@ -87,15 +87,15 @@ const FIT = () => { document.querySelectorAll('.fig svg').forEach(s => { let x0 
   return [...document.querySelectorAll('.page')].map(p => {
   const F = p.querySelector('.flow'), I = p.querySelector('.in'), H = F.clientHeight, ok = () => I.getBoundingClientRect().height <= H;
   const bis = (v, a, b, u) => { for (let i = 0; i < 16; i++) { const c = (a + b) / 2; p.style.setProperty(v, c + u); ok() ? a = c : b = c; } p.style.setProperty(v, a + u); return +a.toFixed(3); };
-  const fs = bis('--fs', 6.5, 11, 'pt'); const k = bis('--k', 1, 1.45, ''); const g = bis('--g', .6, 4.6, 'mm');
+  const fs = bis('--fs', 6.5, 11, 'pt'); const k = bis('--k', 1, 1.45, ''); const g = bis('--g', .6, 6.5, 'mm');
   return { fs, k, g, fill: +(I.getBoundingClientRect().height / H).toFixed(3) };
 }); };
 module.exports = { T, META, html, FIT };
 if (require.main === module) (async () => {
   const b = await chromium.launch(); fs.mkdirSync('out', { recursive: true });
-  for (const a of process.argv.slice(2)) { const M = require('./m' + a + '.js'), m = { ...META, mod: M.n }; const h0 = html(M, m), gr = T[M.n].grid || ['#f3dcc0', '#dfb88a'];
+  for (const a of process.argv.slice(2)) { const M = require('./' + (/^\d/.test(a) ? 'm' : '') + a + '.js'), m = { ...META, ...(M.meta || {}), mod: M.n }; const h0 = html(M, m), gr = T[M.n].grid || ['#f3dcc0', '#dfb88a'];
     const sum = M.ex.map(e => [e.pts, e.qs.reduce((s, q) => s + +q[0].replace(',', '.'), 0)]); const f = path.resolve(`tmp_${a}.html`); fs.writeFileSync(f, h0.replace(/#f3dcc0/g, gr[0]).replace(/#dfb88a/g, gr[1]));
-    const p = await b.newPage(); await p.goto('file://' + f); await p.evaluate(async () => { await Promise.all([...document.fonts].map(f => f.load().catch(() => 0))); await document.fonts.ready; }); const r = await p.evaluate(FIT); await p.pdf({ path: `out/s1c${META.num}-m${a}.pdf`, preferCSSPageSize: true, printBackground: true }); await p.close();
+    const p = await b.newPage(); await p.goto('file://' + f); await p.evaluate(async () => { await Promise.all([...document.fonts].map(f => f.load().catch(() => 0))); await document.fonts.ready; }); const r = await p.evaluate(FIT); await p.pdf({ path: `out/${M.meta?.dir || ''}s1c${m.num}-m${M.n}.pdf`, preferCSSPageSize: true, printBackground: true }); await p.close();
     console.log(a, JSON.stringify(sum), JSON.stringify(r)); }
   await b.close();
 })();

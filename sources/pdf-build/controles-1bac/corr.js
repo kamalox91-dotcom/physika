@@ -29,15 +29,15 @@ const PAG = M => {
 (async () => {
   const br = await chromium.launch();
   for (const a of process.argv.slice(2)) {
-    const M = require('./m' + a);
-    let h = `<div class="b"><div class="hd"><b>Correction – Contrôle n°${META.num} – Modèle ${M.n}</b><span>Contrôle n°${META.num} – Semestre ${META.sem} · ${META.niveau} · ${META.annee}</span></div></div>`;
+    const M = require('./' + (/^\d/.test(a) ? 'm' : '') + a), m = { ...META, ...(M.meta || {}) };
+    let h = `<div class="b"><div class="hd"><b>Correction – Contrôle n°${m.num} – Modèle ${M.n}</b><span>Contrôle n°${m.num} – Semestre ${m.sem} · ${m.niveau} · ${m.annee}</span></div></div>`;
     M.ex.forEach((e, i) => { if (e.sol.length !== e.qs.length) throw Error('sol ' + a + '.' + (i + 1)); h += `<div class="b" data-keep="1"><div class="et"><span>Exercice ${i + 1} : ${tx(e.t)}</span><i>${e.pts} pts</i></div></div>`;
       e.sol.forEach((s, j) => { if (e.qs[j][2]) h += `<div class="part" data-keep="1">${tx(e.qs[j][2])}</div>`; h += `<div class="b q"><span class="k">${j + 1})</span><div>${sol(s)}</div></div>`; }); });
-    const f = path.join(__dirname, `c${a}.html`), pdf = `out/s1c3-m${a}-corr.pdf`;
+    const f = path.join(__dirname, `c${a}.html`), pdf = `out/${m.dir || ''}s1c${m.num}-m${M.n}-corr.pdf`;
     fs.writeFileSync(f, `<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="node_modules/katex/dist/katex.min.css"><style>${css}#src{width:180mm}#src>*{display:flow-root}#src>.q{display:grid}</style><div id="src">${h}</div><div id="out"></div>`);
     const p = await br.newPage(); await p.goto('file://' + f); await p.evaluate(async () => { await Promise.all([...document.fonts].map(f => f.load().catch(() => 0))); await document.fonts.ready; });
     await p.evaluate(() => document.querySelectorAll('.nw').forEach(e => e.textContent.length < 48 && e.classList.add('s')));
-    const res = await p.evaluate(PAG, { n: M.n, num: META.num });
+    const res = await p.evaluate(PAG, { n: M.n, num: m.num });
     const ov = await p.evaluate(() => [...document.querySelectorAll('.l')].filter(l => l.scrollWidth > l.clientWidth + 2).map(l => l.textContent.slice(0, 50)));
     await p.pdf({ path: pdf, preferCSSPageSize: true, printBackground: true }); await p.close();
     execSync(`python3 frame.py ${pdf}`); console.log(a, JSON.stringify(res), ov);

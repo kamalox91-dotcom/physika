@@ -185,6 +185,14 @@ const SEMESTRES = [
   {id:2, title:'Semestre 2', controls:[1,2,3]}
 ];
 const CONTROLES = {
+ '1bac/se/s1c3': [
+  {titre:'Combustion du butane · précipité de Cu(OH)₂ (graphe) · parcours à cinq pistes · volant et patin de frein', enonce:'docs/1bac/se/controles/s1c3-m1.pdf', correction:'docs/1bac/se/controles/s1c3-m1-corr.pdf'},
+  {titre:'Moteur-fusée (gaz parfait) · magnésium et pression · station de ski : téléski, pistes, tremplin et réception', enonce:'docs/1bac/se/controles/s1c3-m2.pdf', correction:'docs/1bac/se/controles/s1c3-m2-corr.pdf'},
+  {titre:'Phosphate de calcium (ions) · eau oxygénée et volume de O₂ · chariot : lecture de Ec = f(d) · le puits', enonce:'docs/1bac/se/controles/s1c3-m3.pdf', correction:'docs/1bac/se/controles/s1c3-m3-corr.pdf'},
+  {titre:'Fer et dioxygène (pression) · zinc et acide : deux courbes · lanceur tournant, bosse et chute (un seul parcours)', enonce:'docs/1bac/se/controles/s1c3-m4.pdf', correction:'docs/1bac/se/controles/s1c3-m4-corr.pdf'},
+  {titre:'Chlorure d’aluminium (bilan de masse) · suivi de la formation du diiode · freinage : v² = f(d) · plan incliné et poulie', enonce:'docs/1bac/se/controles/s1c3-m5.pdf', correction:'docs/1bac/se/controles/s1c3-m5-corr.pdf'},
+  {titre:'Éthylotest (ions dichromate) · pureté d’une craie par pesée · bobsleigh : poussée, descente, virage, freinage et treuil', enonce:'docs/1bac/se/controles/s1c3-m6.pdf', correction:'docs/1bac/se/controles/s1c3-m6-corr.pdf'}
+ ],
  '1bac/sm/s1c3': [
   {titre:'Ampoule de KCl (étalonnage) · aluminium et acide · parcours à cinq pistes · poulie et deux charges', enonce:'docs/1bac/sm/controles/s1c3-m1.pdf', correction:'docs/1bac/sm/controles/s1c3-m1-corr.pdf'},
   {titre:'Cellule à immersion variable · mélanges acide-soude à volume constant · treuil, boucle et va-et-vient (un seul parcours)', enonce:'docs/1bac/sm/controles/s1c3-m2.pdf', correction:'docs/1bac/sm/controles/s1c3-m2-corr.pdf'},
