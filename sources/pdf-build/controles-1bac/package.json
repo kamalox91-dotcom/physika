@@ -1,0 +1,23 @@
+{
+  "name": "ctl",
+  "version": "1.0.0",
+  "description": "",
+  "main": "svglib.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/comic-relief": "^6.0.0",
+    "@fontsource/ibm-plex-sans": "^6.0.0",
+    "@fontsource/lora": "^6.0.0",
+    "@fontsource/montserrat": "^6.0.0",
+    "@fontsource/nunito": "^6.0.0",
+    "@fontsource/oswald": "^6.0.0",
+    "@fontsource/poppins": "^6.0.0",
+    "@fontsource/source-serif-4": "^6.0.0",
+    "katex": "^0.16.47"
+  }
+}
