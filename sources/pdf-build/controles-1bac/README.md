@@ -10,6 +10,7 @@ Ces six designs sont réservés aux contrôles de 1ère Bac et se réutilisent p
 - `sm.js` + `f1.js` … `f6.js` : contrôle n°2 de 1ère Bac SM (`node build.js f1 …`, `node corr.js f1 …` ; PDF dans `out/sm2/`, à créer).
 - `se2.js` + `h1.js` … `h6.js` : contrôle n°2 de 1ère Bac SE (`node build.js h1 …`, `node corr.js h1 …` ; PDF dans `out/se2/`, à créer).
 - `sm1.js` + `i1.js` … `i6.js` : contrôle n°1 de 1ère Bac SM (`node build.js i1 …`, `node corr.js i1 …` ; PDF dans `out/sm1/`, à créer).
+- `se1.js` + `j1.js` … `j6.js` : contrôle n°1 de 1ère Bac SE (`node build.js j1 …`, `node corr.js j1 …` ; PDF dans `out/se1/`, à créer).
 - `lib.js` : nombres, graphes, pistes, tableau d'avancement.
 
 Avant de lancer : créer `out/` et `out/se/`, installer katex et les polices @fontsource citées dans `build.js` et `corr.js`.
