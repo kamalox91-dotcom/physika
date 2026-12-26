@@ -185,6 +185,14 @@ const SEMESTRES = [
   {id:2, title:'Semestre 2', controls:[1,2,3]}
 ];
 const CONTROLES = {
+ '1bac/se/s1c2': [
+  {titre:'Sérum physiologique · chlorure de fer(III) et mélange · caisse tirée sur trois pistes · treuil et moteur', enonce:'docs/1bac/se/controles/s1c2-m1.pdf', correction:'docs/1bac/se/controles/s1c2-m1-corr.pdf'},
+  {titre:'Déboucheur à la soude (densité, dilution) · sulfate d’aluminium · au port : grue, tambour et camion en côte (un seul parcours)', enonce:'docs/1bac/se/controles/s1c2-m2.pdf', correction:'docs/1bac/se/controles/s1c2-m2-corr.pdf'},
+  {titre:'Sachet de réhydratation · échelle de teintes (Cu²⁺) · luge : lecture de W = f(d) · la noria (couple et puissance)', enonce:'docs/1bac/se/controles/s1c2-m3.pdf', correction:'docs/1bac/se/controles/s1c2-m3-corr.pdf'},
+  {titre:'Engrais (deux nitrates) · chlorure d’hydrogène : polarité et dissolution d’un gaz · le déménagement : chariot, monte-meuble, poulie (un seul parcours)', enonce:'docs/1bac/se/controles/s1c2-m4.pdf', correction:'docs/1bac/se/controles/s1c2-m4-corr.pdf'},
+  {titre:'Concentrations des ions en fonction de C (graphe) · acide sulfurique de batterie · train à grande vitesse : f = f(v) · vélo d’appartement : P = f(ω)', enonce:'docs/1bac/se/controles/s1c2-m5.pdf', correction:'docs/1bac/se/controles/s1c2-m5-corr.pdf'},
+  {titre:'Eau de mer pour aquarium (trois sels) · sulfate de fer hydraté : l’antimousse · du barrage au château d’eau : turbine, vanne, manivelle, pompe (un seul parcours)', enonce:'docs/1bac/se/controles/s1c2-m6.pdf', correction:'docs/1bac/se/controles/s1c2-m6-corr.pdf'}
+ ],
  '1bac/se/s1c3': [
   {titre:'Combustion du butane · précipité de Cu(OH)₂ (graphe) · parcours à cinq pistes · volant et patin de frein', enonce:'docs/1bac/se/controles/s1c3-m1.pdf', correction:'docs/1bac/se/controles/s1c3-m1-corr.pdf'},
   {titre:'Moteur-fusée (gaz parfait) · magnésium et pression · station de ski : téléski, pistes, tremplin et réception', enonce:'docs/1bac/se/controles/s1c3-m2.pdf', correction:'docs/1bac/se/controles/s1c3-m2-corr.pdf'},
