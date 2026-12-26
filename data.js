@@ -474,6 +474,13 @@ const CONTENT = {
     travail:[ {enonce:'docs/2bac/sm/modulation/travail-1.pdf', correction:'docs/2bac/sm/modulation/travail-1-correction.pdf'}, {enonce:'docs/2bac/sm/modulation/travail-2.pdf', correction:'docs/2bac/sm/modulation/travail-2-correction.pdf'} ],
     entrainement:[ {enonce:'docs/2bac/sm/modulation/entrainement-1.pdf', correction:'docs/2bac/sm/modulation/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/sm/modulation/entrainement-2.pdf', correction:'docs/2bac/sm/modulation/entrainement-2-correction.pdf'} ]
   },
+  '2bac/sm/rlc-force': {
+    cours:[ {enonce:'docs/2bac/sm/rlc-force/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/sm/rlc-force/cours-2.pdf', titre:'version activités'} ],
+    resume:[ {enonce:'docs/2bac/sm/rlc-force/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/sm/rlc-force/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/2bac/sm/rlc-force/application-1.pdf', correction:'docs/2bac/sm/rlc-force/application-1-correction.pdf'}, {enonce:'docs/2bac/sm/rlc-force/application-2.pdf', correction:'docs/2bac/sm/rlc-force/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/2bac/sm/rlc-force/travail-1.pdf', correction:'docs/2bac/sm/rlc-force/travail-1-correction.pdf'}, {enonce:'docs/2bac/sm/rlc-force/travail-2.pdf', correction:'docs/2bac/sm/rlc-force/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/2bac/sm/rlc-force/entrainement-1.pdf', correction:'docs/2bac/sm/rlc-force/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/sm/rlc-force/entrainement-2.pdf', correction:'docs/2bac/sm/rlc-force/entrainement-2-correction.pdf'} ]
+  },
   '2bac/sm/radioactivite': {
     cours:[ {enonce:'docs/2bac/sm/radioactivite/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/sm/radioactivite/cours-2.pdf', titre:'version activités'} ],
     resume:[ {enonce:'docs/2bac/sm/radioactivite/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/sm/radioactivite/resume-2.pdf', titre:'imprimé'} ],

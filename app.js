@@ -43,6 +43,9 @@
   }
   const FULL = ['cours','resume','application','travail','entrainement'];
   const isFilled = (lid, fid, cid) => { const o = CONTENT[`${lid}/${fid}/${cid}`]; return !!o && FULL.every(k => Array.isArray(o[k]) && o[k].length); };
+  // QCM : S_m, U_Rm… affichés avec un vrai indice
+  if(typeof QCM !== 'undefined'){ const sb = x => x.replace(/_\{([^}]*)\}/g, '<sub>$1</sub>').replace(/([A-Za-zτλαβΔσρθεμωνφ])_([A-Za-z0-9éèÉ]+)/g, '$1<sub>$2</sub>');
+    Object.values(QCM).forEach(l => (l || []).forEach(q => { q.q = sb(q.q); q.c = q.c.map(sb); q.e = sb(q.e || ''); })); }
   const contentOf = (lid, fid, cid) => { const k = `${lid}/${fid}/${cid}`, o = {...(CONTENT[k] || {})}; if(typeof QCM !== 'undefined' && QCM[k]) o.qcm = QCM[k]; return o; };
   function countOf(content, sec){
     const v = content[sec.id];
@@ -258,7 +261,7 @@
      ico:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>'},
     {id:'flash', title:'Flashcards', sub:'Retourne la carte, vérifie ta mémoire', color:'#d946ef', has:k => FL(k),
      ico:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>'},
-    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', am:'Change U₀, S_m, les fréquences et τ : observe la tension modulée, le trapèze et la détection', rlc:'Change R, L, C et k : observe les régimes, la tension et les énergies', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, E_ℓ/A et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
+    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', am:'Change U₀, S_m, les fréquences et τ : observe la tension modulée, le trapèze et la détection', rlc:'Change R, L, C et k : observe les régimes, la tension et les énergies', rlcf:'Change la fréquence du GBF : observe la résonance, la phase et la bande passante', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, E_ℓ/A et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M3 20h18M4 18c3-12 6-12 8-6s5 6 8-6"/></svg>'},
     {id:'methodes', title:'Fiches méthode', sub:'Comment résoudre chaque type de question', color:'#f97316', has:k => MT(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>'}
@@ -278,7 +281,7 @@
     if(tid === 'flash') flashDeck(root, FL(k));
     else if(tid === 'revision') revision(root, k, base);
     else if(tid === 'methodes') methodes(root, MT(k));
-    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, eqx:simEq, rl:simRL, rlc:simRLC, am:simAM, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz}[SM(k)] || simRC)(root);
+    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, eqx:simEq, rl:simRL, rlc:simRLC, rlcf:simRLCF, am:simAM, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz}[SM(k)] || simRC)(root);
   }
 
   /* ----- Flashcards ----- */
@@ -619,6 +622,74 @@
     $('st').oninput = () => { setT(); draw(); };
     $('bFit').onclick = () => { fit(); draw(); };
     fit(); draw();
+  }
+
+  /* ----- Simulation : circuit RLC série en régime sinusoïdal forcé (résonance, phase, bande passante, puissance) ----- */
+  function simRLCF(root){
+    const RS = [20,30,40,50,60,80,100,150,200], LS = [0.05,0.1,0.2,0.4], CS = [0.5,1,2,4].map(x => x*1e-6), R0 = 20;
+    const st = {r:3, l:1, c:1, U:5, N:400};
+    const R = () => RS[st.r], Lh = () => LS[st.l], C = () => CS[st.c], N0 = () => 1/(2*Math.PI*Math.sqrt(Lh()*C()));
+    const X = N => 2*Math.PI*N*Lh() - 1/(2*Math.PI*N*C()), Z = N => Math.hypot(R(), X(N)), I = N => st.U/Z(N), phi = N => Math.atan2(X(N), R());
+    const lim = () => { const a = R()/(4*Math.PI*Lh()), b = Math.hypot(a, N0()); return [b - a, b + a]; };
+    const NMAX = 1200, Q = () => { const [a, b] = lim(); return N0()/(b - a); };
+    const nice = x => { const p = Math.pow(10, Math.floor(Math.log10(x))), m = x/p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; };
+    const fr = (v, d) => v.toFixed(d).replace('.', ',').replace('-', '−'), f3 = v => fr(v, v >= 100 ? 0 : v >= 10 ? 1 : 2);
+    const DEF = [
+      {q:'Règle N pour obtenir la résonance (à 1 % près).', ok:() => Math.abs(st.N/N0() - 1) < 0.01},
+      {q:'Place N sur la limite supérieure de la bande passante.', ok:() => Math.abs(st.N/lim()[1] - 1) < 0.01},
+      {q:'Mets u en retard sur i de plus de 60°.', ok:() => phi(st.N) < -Math.PI/3},
+      {q:'Obtiens une résonance aiguë : Q supérieur à 10.', ok:() => Q() > 10}
+    ];
+    root.innerHTML = `<div class="sim fade">
+      <div class="sim-ctl">
+        <label>Résistance totale R + r = <b id="vR"></b><input type="range" id="sR" min="0" max="${RS.length-1}" step="1" value="${st.r}"></label>
+        <label>L = <b id="vL"></b><input type="range" id="sL" min="0" max="${LS.length-1}" step="1" value="${st.l}"></label>
+        <label>C = <b id="vC"></b><input type="range" id="sC" min="0" max="${CS.length-1}" step="1" value="${st.c}"></label>
+        <label>Tension efficace U = <b id="vU"></b><input type="range" id="sU" min="1" max="10" step="0.5" value="${st.U}"></label>
+        <label>Fréquence du GBF N = <b id="vN"></b><input type="range" id="sN" min="60" max="${NMAX}" step="1" value="${st.N}"></label>
+      </div>
+      <div class="sim-out"><div>Z = {{U|I}}<br><b id="oZ"></b></div><div>I<br><b id="oI"></b></div><div>φ<br><b id="oP"></b></div></div>
+      <div class="sim-g"><div class="sim-gt">I = f(N) · bande passante en vert</div><svg id="gI" viewBox="0 0 600 230"></svg></div>
+      <div class="sim-g"><div class="sim-gt">Oscilloscope : <span style="color:#2563eb">u(t)</span> · <span style="color:#dc2626">u<sub>R</sub>(t)</span> avec R = ${R0} Ω</div><svg id="gO" viewBox="0 0 600 230"></svg></div>
+      <div class="sim-read" id="rd"></div>
+      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
+      <p class="sim-note">Observe : N<sub>0</sub> ne dépend pas de la résistance. Si R + r augmente, I<sub>0</sub> diminue et la bande passante s'élargit. Avant N<sub>0</sub>, u est en retard ; après N<sub>0</sub>, u est en avance.</p></div>`.replace('{{U|I}}', 'U / I');
+    const $ = id => root.querySelector('#' + id);
+    const L = 56, Rr = 590, Tp = 10, B = 204;
+    const grid = (nx, ny) => { let g = '';
+      for(let i = 0; i <= nx; i++){ const x = L + i*(Rr-L)/nx; g += `<line x1="${x}" y1="${Tp}" x2="${x}" y2="${B}" class="gl${i%2?'':' gm'}"/>`; }
+      for(let i = 0; i <= ny; i++){ const y = Tp + i*(B-Tp)/ny; g += `<line x1="${L}" y1="${y}" x2="${Rr}" y2="${y}" class="gl${i%2?'':' gm'}"/>`; }
+      return g; };
+    const path = (f, a, b, sx, sy, col) => { let d = ''; for(let k = 0; k <= 700; k++){ const x = a + (b-a)*k/700; d += (k ? 'L' : 'M') + sx(x).toFixed(1) + ' ' + sy(f(x)).toFixed(1); } return `<path d="${d}" class="cv" style="stroke:${col}"/>`; };
+    function gI(){
+      const i0 = 1000*st.U/R(), ym = nice(i0*1.05), sx = n => L + n/NMAX*(Rr-L), sy = i => B - i/ym*(B-Tp), [a, b] = lim();
+      let g = `<rect x="${sx(a)}" y="${Tp}" width="${sx(Math.min(b, NMAX)) - sx(a)}" height="${B-Tp}" fill="#16a34a" opacity=".16"/>` + grid(12, 10);
+      g += `<line x1="${L}" y1="${B}" x2="${Rr}" y2="${B}" class="ax"/><line x1="${L}" y1="${Tp}" x2="${L}" y2="${B}" class="ax"/>`;
+      for(let i = 0; i <= 12; i += 2) g += `<text x="${L + i*(Rr-L)/12}" y="222" class="tk" text-anchor="${i === 12 ? 'end' : i ? 'middle' : 'start'}">${i*NMAX/12}${i === 12 ? ' Hz' : ''}</text>`;
+      g += `<text x="${L-6}" y="${Tp+8}" class="tk" text-anchor="end">${fr(ym, 0)}</text><text x="${L-6}" y="${Tp+22}" class="tk" text-anchor="end">mA</text><text x="${L-6}" y="${sy(ym/2)+4}" class="tk" text-anchor="end">${fr(ym/2, ym < 10 ? 1 : 0)}</text>`;
+      g += `<line x1="${L}" y1="${sy(i0/Math.SQRT2)}" x2="${Rr}" y2="${sy(i0/Math.SQRT2)}" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="6 4"/>`;
+      g += path(n => 1000*I(Math.max(n, 1)), 0, NMAX, sx, sy, '#dc2626');
+      const xc = sx(st.N); g += `<line x1="${xc}" y1="${Tp}" x2="${xc}" y2="${B}" class="cur"/><circle cx="${xc}" cy="${sy(1000*I(st.N))}" r="5" class="dot"/>`;
+      $('gI').innerHTML = g;
+    }
+    function gO(){
+      // l'écran montre toujours deux périodes ; chaque voie a sa propre sensibilité
+      const Um = st.U*Math.SQRT2, Urm = R0*I(st.N)*Math.SQRT2, su = nice(Um/3.9), sr = nice(Urm/3.9), sx = x => L + x*(Rr-L), sy = y => (Tp+B)/2 - y*(B-Tp)/8, p = phi(st.N);
+      let g = grid(16, 8) + `<line x1="${L}" y1="${sy(0)}" x2="${Rr}" y2="${sy(0)}" class="ax"/>`;
+      g += path(x => Um/su*Math.cos(4*Math.PI*x + p), 0, 1, sx, sy, '#2563eb') + path(x => Urm/sr*Math.cos(4*Math.PI*x), 0, 1, sx, sy, '#dc2626');
+      g += `<text x="${L}" y="222" class="tk">T = 8 div = ${f3(1000/st.N)} ms</text><text x="${Rr}" y="222" class="tk" text-anchor="end">u : ${fr(su, su < 1 ? 1 : 0)} V/div ; u_R : ${sr < 1 ? fr(1000*sr, 0) + ' mV' : fr(sr, 0) + ' V'}/div</text>`;
+      $('gO').innerHTML = g;
+    }
+    function draw(){
+      const [a, b] = lim(), i = I(st.N), p = phi(st.N), deg = Math.round(p*180/Math.PI);
+      $('vR').textContent = R() + ' Ω'; $('vL').textContent = fr(Lh(), 2) + ' H'; $('vC').textContent = fr(C()*1e6, 1) + ' µF'; $('vU').textContent = fr(st.U, 1) + ' V'; $('vN').textContent = st.N + ' Hz';
+      $('oZ').textContent = f3(Z(st.N)) + ' Ω'; $('oI').textContent = f3(1000*i) + ' mA'; $('oP').textContent = deg === 0 ? '0° (en phase)' : (deg > 0 ? '+' : '−') + Math.abs(deg) + '°' + (deg > 0 ? ' (avance)' : ' (retard)');
+      gI(); gO();
+      $('rd').innerHTML = `<span>N<sub>0</sub> = <b>${f3(N0())} Hz</b></span><span>I<sub>0</sub> = <b>${f3(1000*st.U/R())} mA</b></span><span>N<sub>1</sub> = <b>${f3(a)} Hz</b></span><span>N<sub>2</sub> = <b>${f3(b)} Hz</b></span><span>Q = <b>${fr(Q(), 1)}</b></span><span>cos φ = <b>${fr(Math.cos(p), 2)}</b></span><span>P = <b>${fr(R()*i*i, 3)} W</b></span>`;
+      DEF.forEach((d, j) => $('d' + j).classList.toggle('ok', d.ok()));
+    }
+    [['sR','r'],['sL','l'],['sC','c'],['sU','U'],['sN','N']].forEach(([id, k]) => $(id).oninput = e => { st[k] = +e.target.value; draw(); });
+    draw();
   }
 
   /* ----- Simulation : modulation d'amplitude, mode XY et détection d'enveloppe ----- */

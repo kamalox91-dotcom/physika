@@ -308,6 +308,28 @@ const QCM = {
  {q:"Pour une musique de 100 Hz à 8 kHz, la condition T_p ≪ RC < T_s s'écrit avec :", c:["f_s = 100 Hz","n'importe quelle fréquence","f_s = 8 kHz"], r:2, e:"La plus grande fréquence donne la plus petite période T_s : c'est la condition la plus sévère."},
  {q:"C = 10 nF, F_p = 250 kHz et f_s = 5 kHz. La résistance qui convient est :", c:["4 kΩ","400 Ω","40 kΩ"], r:0, e:"T_p/C ≪ R < T_s/C : 400 Ω ≪ R < 20 kΩ."}
 ],
+'2bac/sm/rlc-force': [
+ {q:"Dans un circuit RLC série alimenté par un GBF, le GBF est :", c:["l'excitateur","le résonateur","l'amortisseur"], r:0, e:"Il impose sa fréquence au circuit RLC, qui est le résonateur."},
+ {q:"La fréquence des oscillations forcées est :", c:["la fréquence propre du circuit","la fréquence du GBF","la moyenne des deux"], r:1, e:"Les oscillations sont forcées : l'excitateur impose sa fréquence."},
+ {q:"L'impédance d'un dipôle est :", c:["Z = U·I","Z = I/U","Z = U/I = U_m/I_m"], r:2, e:"Elle s'exprime en ohms."},
+ {q:"Un ampèremètre en mode alternatif indique 0,20 A. L'amplitude I_m vaut environ :", c:["0,28 A","0,20 A","0,14 A"], r:0, e:"I_m = I·√2 = 0,28 A."},
+ {q:"T = 8 div et u est en avance de 1 div sur u_R. La phase φ de u par rapport à i vaut :", c:["−π/4","+π/4","+π/8"], r:1, e:"|φ| = 2π × 1/8 = π/4 et u est en avance : φ > 0."},
+ {q:"Avec R = 50 Ω, on lit U_Rm = 5 V et U_m = 12 V. L'impédance du circuit vaut :", c:["50 Ω","60 Ω","120 Ω"], r:2, e:"I_m = 5/50 = 0,1 A et Z = 12/0,1 = 120 Ω."},
+ {q:"Vrai ou faux : à la résonance, l'impédance est nulle.", vf:true, c:["Vrai","Faux","Seulement si R est grande"], r:1, e:"Elle est minimale et égale à R + r."},
+ {q:"Pour N < N₀, on observe que la tension u est :", c:["en retard sur i","en avance sur i","en phase avec i"], r:0, e:"φ < 0 pour N < N₀ et φ > 0 pour N > N₀."},
+ {q:"On double la résistance totale. La fréquence de résonance :", c:["double","est divisée par 2","ne change pas"], r:2, e:"N₀ = 1/(2π√(LC)) ne dépend que de L et de C."},
+ {q:"On double la résistance totale. L'intensité efficace à la résonance :", c:["est divisée par 2","ne change pas","est divisée par √2"], r:0, e:"I₀ = U/(R + r)."},
+ {q:"I₀ = 100 mA. On lit les limites de la bande passante à :", c:["50 mA","71 mA","141 mA"], r:1, e:"I₀/√2 ≈ 71 mA."},
+ {q:"N₀ = 500 Hz, N₁ = 480 Hz et N₂ = 520 Hz. Le facteur de qualité vaut :", c:["0,08","25","12,5"], r:2, e:"Q = N₀/(N₂ − N₁) = 500/40."},
+ {q:"Aux limites de la bande passante, l'impédance vaut :", c:["√2·(R + r)","2·(R + r)","(R + r)/√2"], r:0, e:"I = I₀/√2, donc Z = √2·(R + r)."},
+ {q:"Aux limites de la bande passante, la puissance moyenne vaut :", c:["P₀","P₀/2","P₀/√2"], r:1, e:"P = (R + r)·I² et I² = I₀²/2."},
+ {q:"La puissance moyenne reçue par le circuit est :", c:["P = U_m·I_m·cos φ","P = U·I","P = U·I·cos φ"], r:2, e:"U et I sont les valeurs efficaces."},
+ {q:"Un circuit reçoit 1,5 W sous 0,25 A (valeur efficace). Sa résistance totale vaut :", c:["24 Ω","6 Ω","48 Ω"], r:0, e:"R + r = P/I² = 1,5/0,0625 = 24 Ω."},
+ {q:"Le facteur de puissance d'un circuit RLC série est :", c:["Z/(R + r)","(R + r)/Z","R/(R + r)"], r:1, e:"P = U·I·cos φ = (R + r)·I² donne cos φ = (R + r)/Z."},
+ {q:"Une résonance est aiguë quand :", c:["la résistance totale est grande","la tension U est grande","la résistance totale est petite"], r:2, e:"La bande passante est étroite et Q est grand."},
+ {q:"Pour la résonance, il faut C_e = 20 µF. On possède C = 10 µF. On ajoute :", c:["10 µF en parallèle","10 µF en série","20 µF en série"], r:0, e:"C_e > C : montage en parallèle, C′ = C_e − C."},
+ {q:"Sur la courbe U = f(I) à fréquence fixée, la pente représente :", c:["la puissance","l'impédance Z","l'inductance"], r:1, e:"U = Z·I : c'est une droite qui passe par l'origine."}
+],
 
 '2bac/sm/rlc': [
  {q:"On double L et C à la fois dans un circuit LC. La période propre est multipliée par :", c:["√2","2","4"], r:1, e:"T₀ = 2π√(2L × 2C) = 2 × 2π√(LC)."},

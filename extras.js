@@ -1835,6 +1835,131 @@ AIDES['2bac/sm/modulation'] = {
 };
 SIMS['2bac/sm/modulation'] = 'am';
 
+FLASH['2bac/sm/rlc-force'] = [
+ {r:"Rôle du GBF et du circuit RLC ?", v:"Le GBF est l'excitateur ; le circuit RLC est le résonateur."},
+ {r:"Que signifie « oscillations forcées » ?", v:"Le circuit oscille à la fréquence N imposée par le GBF, et non à sa fréquence propre."},
+ {r:"Valeurs efficaces et amplitudes ?", v:"I = {{I_m|√2}} et U = {{U_m|√2}}. Les appareils de mesure affichent les valeurs efficaces."},
+ {r:"Définition de l'impédance ?", v:"Z = {{U|I}} = {{U_m|I_m}}, en ohms. Elle dépend de la fréquence."},
+ {r:"Comment obtenir I_m avec l'oscilloscope ?", v:"On lit U_Rm sur la courbe de u_R : I_m = {{U_Rm|R}}."},
+ {r:"Comment mesurer |φ| ?", v:"|φ| = {{2π|T}}·τ, où τ est le décalage horaire entre u et u_R."},
+ {r:"Comment trouver le signe de φ ?", v:"u atteint son maximum avant u_R : φ > 0. Après u_R : φ < 0."},
+ {r:"Fréquence de résonance ?", v:"N_0 = {{1|2π√(LC)}} : égale à la fréquence propre du circuit."},
+ {r:"Que vaut Z à la résonance ?", v:"Z est minimale : Z_0 = R + r."},
+ {r:"Que vaut I_0 ?", v:"I_0 = {{U|R + r}} : c'est l'intensité efficace maximale."},
+ {r:"Trois signes de la résonance ?", v:"u et u_R en phase, I maximale, Z minimale."},
+ {r:"Phase de u avant et après N_0 ?", v:"N < N_0 : φ < 0 (retard). N > N_0 : φ > 0 (avance)."},
+ {r:"Définition de la bande passante à −3 dB ?", v:"Intervalle [N_1 ; N_2] des fréquences pour lesquelles I ≥ {{I_0|√2}}."},
+ {r:"Facteur de qualité ?", v:"Q = {{N_0|N_2 − N_1}}, sans unité. Q grand : résonance aiguë."},
+ {r:"Que valent Z et φ aux limites de la bande passante ?", v:"Z = √2·(R + r) et φ = ± {{π|4}}."},
+ {r:"Puissance moyenne ?", v:"P = U·I·cos φ = (R + r)·I^{2}."},
+ {r:"Facteur de puissance ?", v:"cos φ = {{R + r|Z}}. Il vaut 1 à la résonance."},
+ {r:"Puissance aux limites de la bande passante ?", v:"P = {{P_0|2}}, avec P_0 = U·I_0."},
+ {r:"Effet d'une résistance plus grande ?", v:"I_0 diminue, la bande passante s'élargit, Q diminue, N_0 ne change pas."},
+ {r:"Comment obtenir la résonance sans changer N ?", v:"Calculer C_e = {{1|4π^{2}N^{2}L}} : parallèle si C_e > C, série si C_e < C."}
+];
+
+ESSENTIEL['2bac/sm/rlc-force'] = [
+ "Le GBF impose sa fréquence N ; Z = {{U|I}} = {{U_m|I_m}} dépend de N.",
+ "|φ| = {{2π|T}}·τ ; φ > 0 si u est en avance sur u_R.",
+ "Résonance : N_0 = {{1|2π√(LC)}}, Z = R + r, I_0 = {{U|R + r}}, φ = 0.",
+ "Bande passante : I ≥ {{I_0|√2}} ; ΔN = N_2 − N_1 ; Q = {{N_0|ΔN}}.",
+ "P = U·I·cos φ = (R + r)·I^{2} ; cos φ = {{R + r|Z}}.",
+ "Aux limites N_1 et N_2 : Z = √2·(R + r), φ = ± {{π|4}}, P = {{P_0|2}}."
+];
+
+METHODES['2bac/sm/rlc-force'] = [
+ {id:'oscillo', titre:"Exploiter un oscillogramme", quand:"Les courbes u(t) et u_R(t) sont données.",
+  etapes:["Identifier u_R : à sensibilité égale, c'est la plus petite amplitude.", "Lire T et τ : N = {{1|T}} et |φ| = {{2π|T}}·τ.", "Calculer I_m = {{U_Rm|R}}, puis Z = {{U_m|I_m}}.", "Donner le signe de φ : u en avance ou en retard ?"],
+  exemple:"T = 8 div, τ = 1 div, u en avance : φ = +{{π|4}}.",
+  piege:"Oublier que les deux voies peuvent avoir des sensibilités différentes.",
+  ex:"Application 1 : Ex 2 · Application 2 : Ex 1, 2 · Travail 1 : Ex 1 · Travail 2 : Ex 5, 7 · Entraînement 1 : Ex 3 · Entraînement 2 : Ex 2, 4"},
+ {id:'resonance', titre:"Exploiter la résonance d'intensité", quand:"« Déterminer N_0, r, L ou C ».",
+  etapes:["Repérer N_0 au maximum de I (ou au minimum de Z).", "Calculer R + r = {{U|I_0}}, puis r.", "Écrire 4π^{2}N_0^{2}LC = 1.", "Isoler l'inconnue : L ou C."],
+  exemple:"U = 4 V et I_0 = 80 mA : R + r = 50 Ω.",
+  piege:"Oublier la résistance r de la bobine dans la résistance totale.",
+  ex:"Application 1 : Ex 4 · Application 2 : Ex 3, 5 · Travail 1 : Ex 2, 3, 7 · Travail 2 : Ex 6, 8 · Entraînement 1 : Ex 1, 2, 4, 6 · Entraînement 2 : Ex 1, 3, 8"},
+ {id:'bande', titre:"Déterminer la bande passante et Q", quand:"« Déterminer ΔN » ou « calculer le facteur de qualité ».",
+  etapes:["Calculer {{I_0|√2}}.", "Tracer la droite horizontale à cette valeur : lire N_1 et N_2.", "ΔN = N_2 − N_1.", "Q = {{N_0|ΔN}}."],
+  exemple:"N_0 = 250 Hz et ΔN = 40 Hz : Q ≈ 6,3.",
+  piege:"Lire la largeur à la moitié de I_0. La moitié, c'est pour la puissance P.",
+  ex:"Application 1 : Ex 4 · Application 2 : Ex 5 · Travail 1 : Ex 4, 6, 8 · Travail 2 : Ex 1, 2, 3 · Entraînement 1 : Ex 2, 4, 8 · Entraînement 2 : Ex 3, 5, 9"},
+ {id:'puissance', titre:"Calculer une puissance et en déduire r", quand:"Wattmètre, facteur de puissance ou « en déduire r ».",
+  etapes:["P = U·I·cos φ = {{U_m·I_m|2}}·cos φ.", "R + r = {{P|I^{2}}} = {{2P|I_m^{2}}}.", "Vérifier avec R + r = Z·cos φ.", "r = (R + r) − R."],
+  exemple:"P = 1,5 W et I = 0,25 A : R + r = 24 Ω.",
+  piege:"Écrire P = U_m·I_m·cos φ sans diviser par 2.",
+  ex:"Application 1 : Ex 2, 3, 5 · Application 2 : Ex 1, 3 · Travail 1 : Ex 1, 4, 5 · Travail 2 : Ex 2, 5, 7 · Entraînement 1 : Ex 1, 3, 5, 6 · Entraînement 2 : Ex 2, 4, 6, 7"},
+ {id:'capacite', titre:"Obtenir la résonance avec un condensateur ajouté", quand:"« Quelle capacité faut-il ajouter ? Comment la monter ? ».",
+  etapes:["Calculer C_e = {{1|4π^{2}N^{2}L}}.", "Comparer C_e à la capacité C du circuit.", "C_e > C : parallèle, C′ = C_e − C.", "C_e < C : série, C′ = {{C·C_e|C − C_e}}."],
+  exemple:"C = 10 µF et C_e = 5 µF : série, C′ = 10 µF.",
+  piege:"Confondre les règles d'association en série et en parallèle.",
+  ex:"Application 2 : Ex 4 · Travail 2 : Ex 4, 8 · Entraînement 1 : Ex 8, 9 · Entraînement 2 : Ex 2, 4, 6, 8"},
+ {id:'graphe', titre:"Exploiter une courbe non usuelle", quand:"Droite {{1|I_0}} = f(R), N_0^{2} = f({{1|C}}), U = f(I), courbe Z(N), P(N) ou φ(N).",
+  etapes:["Écrire la relation théorique entre les deux grandeurs.", "L'arranger pour faire apparaître la pente et l'ordonnée à l'origine.", "Lire deux points éloignés et calculer la pente avec son unité.", "Identifier, puis isoler l'inconnue."],
+  exemple:"{{1|I_0}} = {{1|U}}·R + {{r|U}} : pente 0,2 V^{−1}, donc U = 5 V.",
+  piege:"Oublier les puissances de 10 écrites sur les axes.",
+  ex:"Application 2 : Ex 5 · Travail 1 : Ex 2, 3, 4 · Travail 2 : Ex 1 · Entraînement 1 : Ex 7 · Entraînement 2 : Ex 1, 7, 8, 9"}
+];
+
+AIDES['2bac/sm/rlc-force'] = {
+ 'application-1': [
+  ["Vrai ou faux", "Qui impose la fréquence : le GBF ou le circuit ?", "N_0 contient √C : multiplier C par 4 multiplie √C par 2.", "resonance"],
+  ["Oscillogramme", "T occupe 8 divisions.", "I_m = {{U_Rm|R}} puis Z = {{U_m|I_m}}.", "oscillo"],
+  ["Trois appareils", "cos φ = {{P|U·I}}.", "R + r = {{P|I^{2}}}.", "puissance"],
+  ["Courbe de résonance", "R + r = {{U|I_0}}.", "Lis N_1 et N_2 à {{80|√2}} ≈ 57 mA.", "bande"],
+  ["Moteur", "I = {{P|U·cos φ}}.", "Les pertes dans la ligne sont proportionnelles à I^{2}.", "puissance"]
+ ],
+ 'application-2': [
+  ["Choisir la réponse", "Dans u et i, le facteur devant √2 est la valeur efficace.", "cos({{π|3}}) = 0,5.", "oscillo"],
+  ["Expressions numériques", "U_m = U√2 et I_m = I√2.", "φ = {{2π|T}} × {{T|12}}.", "oscillo"],
+  ["Deux voltmètres", "À la résonance U = (R + r)·I_0.", "I_0 = {{U_R|R}}.", "puissance"],
+  ["Changer la capacité", "C_e = {{1|4π^{2}N^{2}L}}.", "Compare C_e à 10 µF.", "capacite"],
+  ["Courbe d'impédance", "Z est minimale à la résonance.", "Lis N_1 et N_2 à Z = 50√2 ≈ 71 Ω.", "graphe"]
+ ],
+ 'travail-1': [
+  ["Deux oscillogrammes", "À sensibilité égale, u_R a la plus petite amplitude.", "Sur (b), u et u_R sont en phase.", "oscillo"],
+  ["Droite 1/I_0", "Pars de U = (R + r)·I_0.", "La pente vaut {{1|U}}.", "graphe"],
+  ["Mesurer L", "Élève N_0 au carré.", "La pente vaut {{1|4π^{2}L}} ; attention aux puissances de 10.", "graphe"],
+  ["Courbe de puissance", "P_0 = {{U^{2}|R + r}}.", "Les limites se lisent à {{P_0|2}} = 1,25 W.", "bande"],
+  ["Tout avec cos φ", "Égalise U·I·cos φ et R_T·I^{2}.", "{{I|I_0}} = {{R_T|Z}}.", "puissance"],
+  ["Protocole", "L'excitateur impose la fréquence.", "Cherche les deux fréquences où I ≈ 71 mA.", "bande"],
+  ["Capteur d'humidité", "C est inversement proportionnelle à N_0^{2}.", "a = {{C(60) − C_0|60}}.", "resonance"],
+  ["Circuit d'accord", "La plus grande capacité correspond à la plus petite fréquence.", "Q = {{N_0|ΔN}} avec ΔN = 10 kHz.", "bande"]
+ ],
+ 'travail-2': [
+  ["Courbe de phase", "À la résonance φ = 0.", "Z = {{R + r|cos φ}}.", "bande"],
+  ["Trois mesures", "cos φ = {{P|U·I}}.", "Compare 0,424 A à {{0,60|√2}}.", "puissance"],
+  ["Deux courbes", "I_0 = {{U|R + r}}.", "Change U : les deux limites bougent-elles ?", "bande"],
+  ["Deux condensateurs", "Écris {{1|N^{2}}} = 4π^{2}L·C.", "En série, ce sont les inverses des capacités qui s'ajoutent.", "capacite"],
+  ["Boîte noire", "Les deux voies n'ont pas la même sensibilité.", "R_0 + r = Z·cos φ.", "oscillo"],
+  ["Du libre au forcé", "La résonance a lieu à la fréquence propre.", "E_J = P_0·T_0 et E_m = ½·L·I_m^{2}.", "resonance"],
+  ["Corriger une copie", "Distingue valeurs efficaces et amplitudes.", "R + r = Z·cos φ, et non Z.", "oscillo"],
+  ["Prévoir l'effet", "N_0 dépend de L et C seulement.", "Deux condensateurs identiques en série : {{C|2}}.", "capacite"]
+ ],
+ 'entrainement-1': [
+  ["National 2014 R", "À la résonance Z = R.", "P est proportionnelle à I^{2}.", "resonance"],
+  ["National 2021 R", "La plus petite résistance donne le plus grand maximum.", "Lis N_1 et N_2 à {{I_0|√2}}.", "bande"],
+  ["National 2022 N", "I_m = {{U_R2m|R_2}}.", "Δφ = φ_2 − φ_1 est la phase de i par rapport à u.", "oscillo"],
+  ["De la courbe aux expressions", "En N_2, I = {{I_0|√2}}, donc I_m = I_0.", "φ = +{{π|4}} en N_2.", "bande"],
+  ["Libre puis forcé", "T_0 = 2π√(LC).", "Compare 400 Hz à N_0 pour trouver le signe de φ.", "puissance"],
+  ["Puissance reçue par R", "P_R = R·I_0^{2}.", "Écris P_R(4) = P_R(16), puis prends la racine carrée.", "puissance"],
+  ["Trois droites", "La pente est l'impédance Z.", "Compare Z_2 à √2·Z_1.", "graphe"],
+  ["Trois circuits", "R_T = {{U|I_0}}.", "Pour augmenter N_0, il faut diminuer C.", "bande"],
+  ["Détecteur de métaux", "N_0′ = {{N_0|√1,04}}.", "Le générateur garde la fréquence 20,0 kHz.", "capacite"]
+ ],
+ 'entrainement-2': [
+  ["National 2017 R", "Lis N_0 et Z_0 au minimum de la courbe Z(N).", "U_m = Z_0·I_m0 et Z_0 = R_0 + r_0.", "graphe"],
+  ["National 2024 N", "I_m = {{U_Rm|R}}.", "Compare C_e à C_0 = 10 µF.", "capacite"],
+  ["National 2026 N", "Vérifie que I_eff = {{I_0|√2}}.", "N_2 = N_1 + {{N_0|Q}}.", "bande"],
+  ["Oscillogramme", "T occupe 12 divisions.", "C_e = {{T^{2}|4π^{2}L}}.", "oscillo"],
+  ["Deux bobines", "À N_0 égale, L·C est constant.", "Lis I à 450 Hz sur les deux courbes.", "bande"],
+  ["Appareil", "R = {{P|I^{2}}}.", "Un facteur de puissance égal à 1 : résonance.", "puissance"],
+  ["P et cos²φ", "I = {{U|Z}} et Z = {{R_T|cos φ}}.", "La pente vaut {{U^{2}|R_T}}.", "graphe"],
+  ["Condensateur caché", "En parallèle C_e = C + C′.", "Pente : 4π^{2}L.", "graphe"],
+  ["Synthèse", "ΔN = k·R + k·r : pente et ordonnée à l'origine.", "Q = {{N_0|ΔN}}.", "bande"]
+ ]
+};
+SIMS['2bac/sm/rlc-force'] = 'rlcf';
+
 FLASH['1bac/se/suivi'] = [
  {r:"Qu'est-ce que l'avancement x d'une réaction ?", v:"Une grandeur en mol qui mesure le degré d'évolution : x = 0 à l'état initial ; il compte les « tours » de l'équation."},
  {r:"Que donnent les coefficients stœchiométriques ?", v:"Les proportions dans lesquelles les réactifs sont consommés et les produits formés."},
