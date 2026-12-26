@@ -201,6 +201,14 @@ const CONTROLES = {
   {titre:'Chlorure d’aluminium (bilan de masse) · suivi de la formation du diiode · freinage : v² = f(d) · plan incliné et poulie', enonce:'docs/1bac/se/controles/s1c3-m5.pdf', correction:'docs/1bac/se/controles/s1c3-m5-corr.pdf'},
   {titre:'Éthylotest (ions dichromate) · pureté d’une craie par pesée · bobsleigh : poussée, descente, virage, freinage et treuil', enonce:'docs/1bac/se/controles/s1c3-m6.pdf', correction:'docs/1bac/se/controles/s1c3-m6-corr.pdf'}
  ],
+ '1bac/sm/s1c1': [
+  {titre:'Ballon-sonde (gaz parfait, altitude) · vraie et fausse pièce (alliage, densité) · deux patineurs sur deux cercles : θ(t) et rencontres · traîneau : quel angle choisir ?', enonce:'docs/1bac/sm/controles/s1c1-m1.pdf', correction:'docs/1bac/sm/controles/s1c1-m1-corr.pdf'},
+  {titre:'Loi de Boyle-Mariotte et volume du tuyau : 1/P = f(V) · la vapeur d’éther dans un flacon · le télésiège : poulie, engrenages, travail et puissance (un seul problème)', enonce:'docs/1bac/sm/controles/s1c1-m2.pdf', correction:'docs/1bac/sm/controles/s1c1-m2-corr.pdf'},
+  {titre:'Plongée : autonomie d’une bouteille d’air · identifier un alcane par pesées · disque tournant et stroboscope · ascenseur à contrepoids', enonce:'docs/1bac/sm/controles/s1c1-m3.pdf', correction:'docs/1bac/sm/controles/s1c1-m3-corr.pdf'},
+  {titre:'La montgolfière (gaz parfait, masse volumique) · mesurer la constante d’Avogadro avec une goutte d’huile · l’éolienne : rotation des pales, multiplicateur, puissance (un seul problème)', enonce:'docs/1bac/sm/controles/s1c1-m4.pdf', correction:'docs/1bac/sm/controles/s1c1-m4-corr.pdf'},
+  {titre:'Le zéro absolu : P = f(θ) pour deux gaz · pression et fuite d’un pneu · deux poulies et une courroie : θ(t) et puissance · la balançoire : travail d’une force variable', enonce:'docs/1bac/sm/controles/s1c1-m5.pdf', correction:'docs/1bac/sm/controles/s1c1-m5-corr.pdf'},
+  {titre:'Deux gaz et un piston mobile · la neige carbonique (sublimation, pression, danger) · la grande roue : équations horaires, altitude, travail du poids et couple moteur (un seul problème)', enonce:'docs/1bac/sm/controles/s1c1-m6.pdf', correction:'docs/1bac/sm/controles/s1c1-m6-corr.pdf'}
+ ],
  '1bac/sm/s1c2': [
   {titre:'Sel de Glauber (hydrate, mélange) · gaz à l’eau dans l’eudiomètre · rampe circulaire rugueuse et aller-retour · poulie à deux gorges', enonce:'docs/1bac/sm/controles/s1c2-m1.pdf', correction:'docs/1bac/sm/controles/s1c2-m1-corr.pdf'},
   {titre:'Acide chlorhydrique commercial (densité, dilution, mélange) · procédé Claus : pression et avancement · chaîne de tri : tapis, tambour, toboggan et butée (un seul parcours)', enonce:'docs/1bac/sm/controles/s1c2-m2.pdf', correction:'docs/1bac/sm/controles/s1c2-m2-corr.pdf'},
