@@ -1,16 +1,12 @@
 {
-<<<<<<< HEAD
-"v": "fe76922f",
-=======
-"v": "6da81587",
->>>>>>> origin/main
+"v": "63ce40cb",
 "apk": "2.5",
 "apkUrl": "https://kamalox91-dotcom.github.io/physika/apk/PhysiKa.apk",
 "n": 721,
 "files": {
 "docs/1bac/rotation-resume.pdf": "fb40bca21e87",
 "docs/1bac/se/controles/s1c3-m1-corr.pdf": "74cf6c1ee758",
-"docs/1bac/se/controles/s1c3-m1.pdf": "7f00133cb0bb",
+"docs/1bac/se/controles/s1c3-m1.pdf": "5aba7e8fe79e",
 "docs/1bac/se/controles/s1c3-m2-corr.pdf": "84458d300fc6",
 "docs/1bac/se/controles/s1c3-m2.pdf": "7b183ce67961",
 "docs/1bac/se/controles/s1c3-m3-corr.pdf": "2a258100098c",
@@ -166,7 +162,7 @@
 "docs/1bac/sm/epp/travail-2-correction.pdf": "17bbf8abadbe",
 "docs/1bac/sm/epp/travail-2.pdf": "f862ec7cc897",
 "docs/1bac/sm/controles/s1c3-m1-corr.pdf": "7933861b5162",
-"docs/1bac/sm/controles/s1c3-m1.pdf": "f619512471a9",
+"docs/1bac/sm/controles/s1c3-m1.pdf": "e9fe03646b20",
 "docs/1bac/sm/controles/s1c3-m2-corr.pdf": "33a0342ccd60",
 "docs/1bac/sm/controles/s1c3-m2.pdf": "3f8b93ad68c2",
 "docs/1bac/sm/controles/s1c3-m3-corr.pdf": "909b96ccfa24",
