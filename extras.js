@@ -3145,6 +3145,130 @@ AIDES['2bac/pc/radioactivite'] = {
  ]
 };
 SIMS['2bac/pc/radioactivite'] = 'dec';
+// 2ème Bac PC – Noyaux, masse et énergie
+FLASH['2bac/pc/noyaux'] = [
+ {r:"Relation d'Einstein ?", v:"E = m·c² ; m en kg, E en J."},
+ {r:"Que vaut 1 u en MeV/c² ?", v:"931,5 MeV/c²."},
+ {r:"Que vaut 1 MeV en joules ?", v:"1,6×10⁻¹³ J."},
+ {r:"Qu'est-ce que le défaut de masse ?", v:"La masse des nucléons isolés moins la masse du noyau ; il est toujours positif."},
+ {r:"Expression de Δm pour {{A||Z}}X ?", v:"Δm = Z·m_p + (A − Z)·m_n − m(X)."},
+ {r:"Définition de l'énergie de liaison ?", v:"L'énergie à fournir au noyau au repos pour le séparer en nucléons isolés et au repos."},
+ {r:"Expression de E_ℓ ?", v:"E_ℓ = Δm·c²."},
+ {r:"Énergie de liaison par nucléon ?", v:"{{E_ℓ|A}}, en MeV/nucléon."},
+ {r:"Comment comparer la stabilité de deux noyaux ?", v:"Le plus stable a la plus grande valeur de {{E_ℓ|A}}."},
+ {r:"Que représente la courbe d'Aston ?", v:"−{{E_ℓ|A}} en fonction de A."},
+ {r:"Où sont les noyaux les plus stables ?", v:"Au minimum de la courbe d'Aston, près du fer 56."},
+ {r:"Qu'est-ce que la fission ?", v:"Sous l'impact d'un neutron, un noyau lourd se partage en deux noyaux plus légers."},
+ {r:"Qu'est-ce que la fusion ?", v:"Deux noyaux légers s'unissent pour former un noyau plus lourd."},
+ {r:"Pourquoi une réaction en chaîne ?", v:"Les neutrons émis par une fission peuvent provoquer d'autres fissions."},
+ {r:"Pourquoi chauffer pour la fusion ?", v:"Les noyaux positifs se repoussent : il faut environ 10⁸ K pour les rapprocher."},
+ {r:"ΔE avec les masses ?", v:"ΔE = [m(produits) − m(réactifs)]·c²."},
+ {r:"ΔE avec les énergies de liaison ?", v:"ΔE = E_ℓ(réactifs) − E_ℓ(produits)."},
+ {r:"Que signifie ΔE < 0 ?", v:"La réaction libère l'énergie |ΔE| ; la masse du système diminue."},
+ {r:"Énergie de liaison d'un proton ou d'un neutron seul ?", v:"Elle est nulle."},
+ {r:"Énergie libérée par une masse m ?", v:"E = {{m|M}}·N_A·|ΔE|."}
+];
+ESSENTIEL['2bac/pc/noyaux'] = [
+ "E = m·c² ; ΔE = Δm·c² ; 1 u = 931,5 MeV/c² ; 1 MeV = 1,6×10⁻¹³ J.",
+ "Δm = Z·m_p + (A − Z)·m_n − m(noyau) ; E_ℓ = Δm·c².",
+ "Stabilité : comparer {{E_ℓ|A}} ; les noyaux les plus stables sont au minimum de la courbe d'Aston.",
+ "Fission : un noyau lourd se partage ; fusion : deux noyaux légers s'unissent ; les deux libèrent de l'énergie.",
+ "ΔE = [m(produits) − m(réactifs)]·c² = E_ℓ(réactifs) − E_ℓ(produits) ; énergie libérée : |ΔE|.",
+ "Pour une masse m : E = {{m|M}}·N_A·|ΔE|."
+];
+METHODES['2bac/pc/noyaux'] = [
+ {id:'liaison', titre:"Calculer une énergie de liaison", quand:"On donne la masse du noyau, du proton et du neutron.",
+  etapes:["Compter Z protons et A − Z neutrons.", "Calculer Δm = Z·m_p + (A − Z)·m_n − m(noyau) en u.", "Multiplier par 931,5 : E_ℓ est en MeV.", "Diviser par A si on demande la valeur par nucléon."],
+  exemple:"{{7||3}}Li : Δm = 0,04212 u, E_ℓ = 39,2 MeV et {{E_ℓ|A}} = 5,6 MeV/nucléon.",
+  piege:"Arrondir les masses : le défaut de masse devient faux.",
+  ex:"Application 1 : Ex 3 · Travail 1 : Ex 1, 2 · Entraînement 2 : Ex 5, 7"},
+ {id:'stable', titre:"Comparer la stabilité de deux noyaux", quand:"On donne E_ℓ, {{E_ℓ|A}} ou la courbe d'Aston.",
+  etapes:["Calculer {{E_ℓ|A}} pour chaque noyau.", "Comparer les deux valeurs.", "Conclure : la plus grande valeur donne le noyau le plus stable."],
+  exemple:"{{56||26}}Fe : 8,8 ; {{235||92}}U : 7,6 MeV/nucléon. Le fer 56 est le plus stable.",
+  piege:"Comparer E_ℓ sans diviser par A.",
+  ex:"Application 1 : Ex 4, 6 · Travail 2 : Ex 3 · Entraînement 1 : Ex 3, 9"},
+ {id:'masses', titre:"Calculer l'énergie libérée avec les masses", quand:"On donne les masses des noyaux et des particules.",
+  etapes:["Écrire l'équation et vérifier A et Z.", "Calculer Δm = m(produits) − m(réactifs) en u.", "Calculer ΔE = Δm × 931,5 en MeV.", "Conclure : si ΔE < 0, l'énergie libérée est |ΔE|."],
+  exemple:"{{226||88}}Ra → {{222||86}}Rn + {{4||2}}He : Δm = −5,22×10⁻³ u et |ΔE| = 4,86 MeV.",
+  piege:"Oublier l'électron, le positon ou les neutrons émis.",
+  ex:"Application 2 : Ex 3, 6 · Travail 1 : Ex 4, 6 · Entraînement 1 : Ex 5, 6, 8"},
+ {id:'energies', titre:"Calculer l'énergie libérée avec les énergies de liaison", quand:"On donne E_ℓ ou {{E_ℓ|A}} des noyaux.",
+  etapes:["Si on donne {{E_ℓ|A}}, multiplier par A.", "Additionner les énergies de liaison des produits, puis des réactifs.", "Calculer |ΔE| = E_ℓ(produits) − E_ℓ(réactifs).", "Pour un neutron ou un proton seul, prendre 0."],
+  exemple:"Deutérium + tritium : |ΔE| = 28,29 − 2,23 − 8,48 = 17,6 MeV.",
+  piege:"Oublier de multiplier la valeur par nucléon par A.",
+  ex:"Application 2 : Ex 4 · Entraînement 1 : Ex 1, 3 · Entraînement 2 : Ex 1, 8"},
+ {id:'diagramme', titre:"Exploiter un diagramme énergétique", quand:"On donne les niveaux : nucléons isolés, réactifs et produits.",
+  etapes:["Repérer le niveau le plus haut : les nucléons isolés.", "E_ℓ est l'écart entre ce niveau et celui du noyau.", "|ΔE| est l'écart entre le niveau des réactifs et celui des produits.", "Une flèche vers le bas signifie que l'énergie est libérée."],
+  exemple:"Fission de {{235||92}}U : 219 836 − 219 651 = 185 MeV.",
+  piege:"Prendre le niveau des nucléons isolés pour calculer |ΔE|.",
+  ex:"Application 2 : Ex 2 · Travail 1 : Ex 5 · Travail 2 : Ex 5 · Entraînement 2 : Ex 3"},
+ {id:'combustible', titre:"Passer d'un noyau à une masse de combustible", quand:"On demande l'énergie d'une masse m, une puissance ou une consommation.",
+  etapes:["Calculer N = {{m|M}}·N_A.", "Convertir |ΔE| en joules : multiplier par 1,6×10⁻¹³.", "Calculer E = N·|ΔE|.", "Avec une puissance : E = P·Δt ; avec un rendement r : E_{utile} = r·E."],
+  exemple:"1 g d'uranium 235, 185 MeV par noyau : N = 2,56×10²¹ et E = 7,6×10¹⁰ J.",
+  piege:"Garder l'énergie en MeV dans E = P·Δt.",
+  ex:"Application 2 : Ex 5 · Travail 2 : Ex 2, 6 · Entraînement 1 : Ex 2 · Entraînement 2 : Ex 2, 6"}
+];
+AIDES['2bac/pc/noyaux'] = {
+ 'application-1': [
+  ["Vrai ou faux justifié", "Écris la définition du défaut de masse.", "La stabilité dépend de {{E_ℓ|A}}.", "stable"],
+  ["Masse et énergie", "1 mg = 10⁻⁶ kg.", "Divise par 1,6×10⁻¹³, puis par 931,5.", "masses"],
+  ["Le noyau de lithium 7", "3 protons et 4 neutrons.", "E_ℓ = Δm × 931,5.", "liaison"],
+  ["Classer des noyaux selon leur stabilité", "Divise E_ℓ par A.", "Le plus stable a la plus grande valeur.", "stable"],
+  ["Fission ou fusion ?", "Conserve A, puis Z.", "Regarde si le noyau de départ est lourd ou léger.", "masses"],
+  ["Lire la courbe d'Aston", "Un petit carreau vaut 0,25 MeV/nucléon.", "E_ℓ = A × valeur lue.", "stable"],
+  ["National 2018 – rattrapage", "Conserve A et Z pour trouver X.", "E_{lib} = [m(Pu) − m(Am) − m(X)]·c².", "masses"]
+ ],
+ 'application-2': [
+  ["QCM justifié", "Écris la relation avant de choisir.", "1 u correspond à 931,5 MeV.", "stable"],
+  ["Un diagramme énergétique", "L'écart entre les deux niveaux est E_ℓ.", "Δm = {{E_ℓ|931,5}} en u.", "diagramme"],
+  ["La désintégration du radium 226", "Δm = m(produits) − m(réactifs).", "Multiplie les MeV par 1,6×10⁻¹³.", "masses"],
+  ["Deux méthodes pour un même résultat", "Il y a deux noyaux de deutérium.", "L'énergie de liaison du neutron est nulle.", "energies"],
+  ["Un gramme d'uranium 235", "N = {{m|M}}·N_A.", "E = N·|ΔE| avec |ΔE| en joules.", "combustible"],
+  ["National 2011 – normale", "A ne change pas et Z augmente de 1.", "N'oublie pas la masse de l'électron.", "masses"]
+ ],
+ 'travail-1': [
+  ["Le fer 56 et l'uranium 235", "Calcule Δm pour chaque noyau.", "Compare {{E_ℓ|A}}, pas E_ℓ.", "liaison"],
+  ["National 2010 – normale", "N = A − Z.", "α : A diminue de 4 ; β⁻ : Z augmente de 1.", "liaison"],
+  ["L'américium 241 d'un détecteur de fumée", "37 kBq : 37 000 désintégrations par seconde.", "N = {{a|λ}} avec λ en s⁻¹.", "masses"],
+  ["National 2016 – rattrapage", "Conserve A et Z pour trouver X.", "h·ν est l'écart entre les deux niveaux.", "masses"],
+  ["La fission sur un diagramme énergétique", "E_ℓ(U) : écart entre le niveau du haut et celui de U + n.", "|ΔE| = E_ℓ(Sr) + E_ℓ(Xe) − E_ℓ(U).", "diagramme"],
+  ["La fusion, une énergie d'avenir", "Calcule la quantité de matière de chaque noyau.", "E = N_A·|ΔE| pour 5 g de mélange.", "combustible"],
+  ["Le fluor 18", "λ = {{ln2|t_{1/2}}} en s⁻¹, puis N_0 = {{a_0|λ}}.", "Activité divisée par 100 : e^{λt} = 100.", "masses"]
+ ],
+ 'travail-2': [
+  ["National 2016 – normale", "Conserve A, puis Z.", "λ = {{h·c|E_{lib}}} avec E_{lib} en joules.", "masses"],
+  ["Une journée dans une centrale nucléaire", "W = P·Δt.", "E = {{W|0,33}}, puis divise E par l'énergie d'une fission en joules.", "combustible"],
+  ["National 2017 – rattrapage", "A ne change pas : la particule est légère.", "Calcule {{E_ℓ|A}} et compare à 8,64.", "stable"],
+  ["La réaction en chaîne", "Compte 2 des 3 neutrons du côté des produits.", "À chaque étape, le nombre de fissions double.", "masses"],
+  ["Lire un diagramme : le carbone 14", "Le niveau le plus haut est celui des nucléons isolés.", "Les niveaux sont arrondis à 0,1 MeV.", "diagramme"],
+  ["L'énergie du Soleil", "En 1 s, l'énergie rayonnée est 3,85×10²⁶ J.", "Δm = {{E|c²}}.", "combustible"],
+  ["Trouver la masse d'un noyau", "|Δm| = {{1,17|931,5}} en u.", "m(Ba) = m(Cs) − m(e) − |Δm|.", "masses"],
+  ["Raisonner sans calculatrice", "18,63 = 2 × 9,315.", "2 g = 2×10⁻³ kg.", "energies"]
+ ],
+ 'entrainement-1': [
+  ["National 2023 – normale", "90 % désintégrés : il reste 10 %.", "E_{lib} = E_ℓ(He) − E_ℓ(deutérium) − E_ℓ(tritium).", "energies"],
+  ["La pile d'une sonde spatiale", "La puissance est proportionnelle à l'activité.", "P(t_{1/2}) = {{P_0|2}} = 60 W.", "combustible"],
+  ["National 2019 – normale", "E_ℓ = A × énergie par nucléon.", "4 = 2² : deux demi-vies.", "energies"],
+  ["Soigner avec le bore 10", "Conserve A et Z.", "Divise 0,030 J par l'énergie d'une réaction en joules.", "masses"],
+  ["National 2014 – rattrapage", "N_K + N_{Ar} = N_0.", "Les masses molaires sont égales : {{N_{Ar}|N_K}} = {{m_{Ar}|m_K}}.", "masses"],
+  ["Fabriquer du tritium", "Additionne les deux équations.", "Le tritium et le neutron se simplifient.", "masses"],
+  ["National 2024 – rattrapage", "Lis A et Z sur les axes du diagramme.", "Garde toutes les décimales des masses.", "masses"],
+  ["Quelle désintégration est possible ?", "Écris les trois équations avec A et Z.", "Il faut Δm < 0.", "masses"],
+  ["National 2012 – normale", "A donne y, puis Z donne x.", "{{E_ℓ|A}} de l'uranium se compare à 7,87.", "stable"]
+ ],
+ 'entrainement-2': [
+  ["National 2026 – rattrapage", "236 = 95 + 138 + x.", "|ΔE| = E_ℓ(Zr) + E_ℓ(Te) − E_ℓ(U) pour un noyau.", "energies"],
+  ["Fission ou fusion : comparer deux combustibles", "La pente est une énergie par gramme.", "5 g de mélange correspondent à N_A réactions.", "combustible"],
+  ["National 2020 – normale", "E_{lib} est l'écart entre les deux niveaux du bas.", "E_ℓ : écart entre le niveau du haut et celui du polonium.", "diagramme"],
+  ["Les étapes de la fusion dans le Soleil", "L'étape (3) utilise deux noyaux {{3||2}}He.", "Bilan : 2 × (1) + 2 × (2) + (3).", "masses"],
+  ["National 2022 – rattrapage", "6 protons et 8 neutrons.", "t = {{t_{1/2}|ln2}}·ln({{a_0|a}}).", "liaison"],
+  ["Un sous-marin nucléaire", "150 MW : 150×10⁶ J par seconde.", "Masse : m = {{N|N_A}}·M.", "combustible"],
+  ["National 2020 – rattrapage", "N = A − Z.", "A diminue de 4 et Z de 2.", "liaison"],
+  ["Estimer une énergie avec la courbe d'Aston", "E_ℓ = A × valeur lue.", "Compare le noyau lourd et les deux noyaux formés.", "energies"],
+  ["National 2025 – normale", "Une ligne perpendiculaire à l'axe des Z : même Z.", "N_d = {{a_1 − a_2|λ}}.", "masses"]
+ ]
+};
+SIMS['2bac/pc/noyaux'] = 'nuc';
 SIMS['2bac/sm/noyaux'] = 'nuc';
 SIMS['2bac/sm/equilibre'] = 'eqx';
 

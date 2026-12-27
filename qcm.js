@@ -463,6 +463,28 @@ const QCM = {
  {q:"Pour une durée de comptage Δt ≪ τ, le nombre de désintégrations est :", c:["ΔN ≈ a·Δt","ΔN ≈ N·e^{−λΔt}","ΔN ≈ {{a|Δt}}"], r:0, e:"L'activité est quasi constante pendant Δt : ΔN = a·Δt."},
  {q:"Une source a pour activité 8 000 Bq et pour demi-vie 6,0 h. Son activité après 18 h est :", c:["1 000 Bq","2 000 Bq","4 000 Bq"], r:0, e:"18 h = 3 t_{1/2} ⟹ a = {{8000|8}} = 1 000 Bq."}
 ],
+'2bac/pc/noyaux': [
+ {q:"La relation d'Einstein entre la masse et l'énergie est :", c:["E = m·c", "E = m·c²", "E = {{1|2}}·m·c²"], r:1, e:"m en kg, c en m/s et E en J."},
+ {q:"1 MeV vaut :", c:["1,6×10⁻¹³ J", "1,6×10⁻¹⁹ J", "1,6×10¹³ J"], r:0, e:"1 MeV = 10⁶ eV et 1 eV = 1,6×10⁻¹⁹ J."},
+ {q:"L'énergie équivalente à une masse de 1 u est :", c:["1 MeV", "1,66 MeV", "931,5 MeV"], r:2, e:"C'est la conversion à utiliser dans tous les bilans."},
+ {q:"La masse d'un noyau est :", c:["égale à celle de ses nucléons isolés", "inférieure à celle de ses nucléons isolés", "supérieure à celle de ses nucléons isolés"], r:1, e:"La différence est le défaut de masse."},
+ {q:"Le défaut de masse du noyau {{A||Z}}X est :", c:["Z·m_p + (A − Z)·m_n − m(X)", "A·m_p + Z·m_n − m(X)", "m(X) − Z·m_p − (A − Z)·m_n"], r:0, e:"Z protons et A − Z neutrons ; Δm est positif."},
+ {q:"L'énergie de liaison est l'énergie :", c:["libérée quand on sépare les nucléons", "des électrons de l'atome", "à fournir au noyau au repos pour séparer ses nucléons"], r:2, e:"E_ℓ = Δm·c² est positive."},
+ {q:"Le défaut de masse d'un noyau est 0,1 u. Son énergie de liaison est environ :", c:["9,3 MeV", "93 MeV", "931 MeV"], r:1, e:"0,1 × 931,5 ≈ 93 MeV."},
+ {q:"Pour comparer la stabilité de deux noyaux, on compare :", c:["E_ℓ", "{{E_ℓ|A}}", "Δm"], r:1, e:"Le plus stable a la plus grande énergie de liaison par nucléon."},
+ {q:"L'énergie de liaison par nucléon s'exprime en :", c:["MeV/nucléon", "MeV·nucléon", "MeV/c²"], r:0, e:"On divise une énergie par un nombre de nucléons."},
+ {q:"Pour {{56||26}}Fe, E_ℓ = 492 MeV. L'énergie de liaison par nucléon est environ :", c:["18,9 MeV", "16,4 MeV", "8,8 MeV"], r:2, e:"{{492|56}} ≈ 8,8 : on divise par A, pas par Z."},
+ {q:"Sur la courbe d'Aston (−{{E_ℓ|A}} en fonction de A), les noyaux les plus stables sont :", c:["au début de la courbe", "au minimum de la courbe", "à la fin de la courbe"], r:1, e:"Ils sont proches du fer 56."},
+ {q:"La fission est :", c:["l'union de deux noyaux légers", "une désintégration spontanée", "le partage d'un noyau lourd après l'impact d'un neutron"], r:2, e:"C'est une réaction nucléaire provoquée."},
+ {q:"{{2||1}}H + {{3||1}}H → {{4||2}}He + … La particule manquante est :", c:["{{1||0}}n", "{{1||1}}H", "{{0||+1}}e"], r:0, e:"A : 5 − 4 = 1 et Z : 2 − 2 = 0."},
+ {q:"{{235||92}}U + {{1||0}}n → {{94||38}}Sr + {{140||54}}Xe + x {{1||0}}n. La valeur de x est :", c:["1", "2", "3"], r:1, e:"236 = 94 + 140 + x."},
+ {q:"Vrai ou faux : la fusion demande une température très élevée.", vf:true, c:["Vrai", "Faux", "Seulement dans les étoiles"], r:0, e:"Les noyaux, positifs, se repoussent : il faut une grande agitation thermique."},
+ {q:"L'énergie d'une réaction nucléaire est :", c:["ΔE = [m(réactifs) − m(produits)]·c²", "ΔE = [m(produits) + m(réactifs)]·c²", "ΔE = [m(produits) − m(réactifs)]·c²"], r:2, e:"Une variation est toujours : état final − état initial."},
+ {q:"Si ΔE < 0, la réaction :", c:["reçoit de l'énergie", "libère de l'énergie", "ne change pas la masse"], r:1, e:"La masse diminue et l'énergie libérée est |ΔE|."},
+ {q:"Avec les énergies de liaison, l'énergie libérée est :", c:["E_ℓ(produits) − E_ℓ(réactifs)", "E_ℓ(réactifs) − E_ℓ(produits)", "E_ℓ(réactifs) + E_ℓ(produits)"], r:0, e:"Les produits sont plus liés que les réactifs."},
+ {q:"L'énergie de liaison d'un neutron seul est :", c:["939 MeV", "8,8 MeV", "0"], r:2, e:"Un seul nucléon : il n'y a rien à séparer."},
+ {q:"L'énergie libérée par une masse m de combustible est :", c:["m·|ΔE|", "{{m|M}}·N_A·|ΔE|", "{{M|m}}·N_A·|ΔE|"], r:1, e:"On calcule d'abord le nombre de noyaux N = {{m|M}}·N_A."}
+],
 '2bac/sm/noyaux': [
  {q:"La relation d'équivalence masse-énergie est :", c:["E = m·c²","E = {{1|2}}m·c","E = m·c"], r:0, e:"Une masse m au repos a une énergie E = m·c² ; une variation de masse Δm correspond à ΔE = Δm·c²."},
  {q:"1 u correspond à :", c:["931,494 MeV·c^{−2}","1,6022×10^{−13} J","3,00×10^{8} kg"], r:0, e:"1 u = 1,66054×10^{−27} kg = 931,494 MeV·c^{−2}."},
