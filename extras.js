@@ -2614,13 +2614,13 @@ AIDES['2bac/sm/dosage'] = {
 SIMS['2bac/sm/dosage'] = 'dosage';
 
 FLASH['2bac/sm/radioactivite'] = [
- {r:"Composition de {{A|Z}}X ?", v:"Z protons, N = A − Z neutrons, A nucléons."},
- {r:"Équation d'une désintégration α ?", v:"{{A|Z}}X → {{A−4|Z−2}}Y + {{4|2}}He (noyau lourd)."},
- {r:"Équation d'une désintégration β⁻ ?", v:"{{A|Z}}X → {{A|Z+1}}Y + {{0|−1}}e : un neutron devient un proton (excès de neutrons)."},
- {r:"Équation d'une désintégration β⁺ ?", v:"{{A|Z}}X → {{A|Z−1}}Y + {{0|+1}}e : un proton devient un neutron (excès de protons)."},
- {r:"Que représente l'émission γ ?", v:"La désexcitation du noyau fils {{A|Z}}Y* → {{A|Z}}Y + γ : A et Z ne changent pas."},
+ {r:"Composition de {{A||Z}}X ?", v:"Z protons, N = A − Z neutrons, A nucléons."},
+ {r:"Équation d'une désintégration α ?", v:"{{A||Z}}X → {{A−4||Z−2}}Y + {{4||2}}He (noyau lourd)."},
+ {r:"Équation d'une désintégration β⁻ ?", v:"{{A||Z}}X → {{A||Z+1}}Y + {{0||−1}}e : un neutron devient un proton (excès de neutrons)."},
+ {r:"Équation d'une désintégration β⁺ ?", v:"{{A||Z}}X → {{A||Z−1}}Y + {{0||+1}}e : un proton devient un neutron (excès de protons)."},
+ {r:"Que représente l'émission γ ?", v:"La désexcitation du noyau fils {{A||Z}}Y* → {{A||Z}}Y + γ : A et Z ne changent pas."},
  {r:"Lois de conservation de Soddy ?", v:"Conservation du nombre de nucléons A et de la charge (nombre Z)."},
- {r:"De {{A|Z}}X à {{A'|Z'}}Y : x désintégrations α et y désintégrations β⁻ ?", v:"A − A' = 4x ; Z − Z' = 2x − y."},
+ {r:"De {{A||Z}}X à {{A'||Z'}}Y : x désintégrations α et y désintégrations β⁻ ?", v:"A − A' = 4x ; Z − Z' = 2x − y."},
  {r:"Loi de décroissance radioactive ?", v:"{{dN|dt}} = −λ·N ⟹ N = N_0·e^{−λt}."},
  {r:"Constante de temps et demi-vie ?", v:"τ = {{1|λ}} ; t_{1/2} = {{ln2|λ}} = 0,69·τ."},
  {r:"Nombre de noyaux après n demi-vies ?", v:"N = {{N_0|2^{n}}} ; après un temps τ : N = 0,37·N_0."},
@@ -2637,7 +2637,7 @@ FLASH['2bac/sm/radioactivite'] = [
 ];
 
 ESSENTIEL['2bac/sm/radioactivite'] = [
- "α : {{A|Z}}X → {{A−4|Z−2}}Y + {{4|2}}He ; β⁻ : Z + 1 ; β⁺ : Z − 1 ; γ : désexcitation ; conservation de A et Z.",
+ "α : {{A||Z}}X → {{A−4||Z−2}}Y + {{4||2}}He ; β⁻ : Z + 1 ; β⁺ : Z − 1 ; γ : désexcitation ; conservation de A et Z.",
  "Filiation : A − A' = 4x ; Z − Z' = 2x − y (x désintégrations α, y désintégrations β⁻).",
  "N = N_0·e^{−λt} ; τ = {{1|λ}} ; t_{1/2} = {{ln2|λ}} ; N(n·t_{1/2}) = {{N_0|2^{n}}}.",
  "a = λ·N = a_0·e^{−λt} (Bq) ; masse : a = λ·{{m·N_A|M}} ; ΔN ≈ a·Δt si Δt ≪ τ.",
@@ -2647,13 +2647,13 @@ ESSENTIEL['2bac/sm/radioactivite'] = [
 
 METHODES['2bac/sm/radioactivite'] = [
  {id:'eqnuc', titre:"Écrire une équation de désintégration", quand:"On donne le noyau père et le type de rayonnement ou le noyau fils.",
-  etapes:["Repérer le type : noyau lourd ⟹ α ; excès de neutrons ⟹ β⁻ ; excès de protons ⟹ β⁺.","Écrire l'équation avec la particule émise : {{4|2}}He, {{0|−1}}e ou {{0|+1}}e.","Appliquer la conservation de A puis de Z.","Identifier le noyau fils avec le tableau périodique."],
-  exemple:"{{210|84}}Po → {{206|82}}Pb + {{4|2}}He : 210 = 206 + 4 et 84 = 82 + 2.",
+  etapes:["Repérer le type : noyau lourd ⟹ α ; excès de neutrons ⟹ β⁻ ; excès de protons ⟹ β⁺.","Écrire l'équation avec la particule émise : {{4||2}}He, {{0||−1}}e ou {{0||+1}}e.","Appliquer la conservation de A puis de Z.","Identifier le noyau fils avec le tableau périodique."],
+  exemple:"{{210||84}}Po → {{206||82}}Pb + {{4||2}}He : 210 = 206 + 4 et 84 = 82 + 2.",
   piege:"Oublier la particule émise ; inverser les signes de Z pour β⁻ et β⁺.",
   ex:"Application 1 : Ex 2, 3 · Application 2 : Ex 2 · Travail 1 : Ex 1 · Entraînement 2 : Pb 5"},
  {id:'soddy', titre:"Famille radioactive : nombre de désintégrations", quand:"On passe d'un noyau père à un noyau stable en plusieurs étapes.",
   etapes:["x = {{A − A'|4}} (désintégrations α).","y = 2x − (Z − Z') (désintégrations β⁻).","Vérifier que x et y sont des entiers positifs.","Lire la chaîne dans le diagramme (N, Z) : α = 2 cases vers la gauche et vers le bas, β⁻ = une diagonale."],
-  exemple:"{{238|92}}U → {{206|82}}Pb : x = {{32|4}} = 8 ; y = 16 − 10 = 6.",
+  exemple:"{{238||92}}U → {{206||82}}Pb : x = {{32|4}} = 8 ; y = 16 − 10 = 6.",
   piege:"Utiliser Z − Z' au lieu de 2x − y ; ne pas vérifier que x est entier.",
   ex:"Application 2 : Ex 2 · Travail 1 : Ex 1 · Entraînement 1 : Pb 7 · Entraînement 2 : Pb 5"},
  {id:'decay', titre:"Utiliser N = N_0·e^{−λt}", quand:"On demande un nombre de noyaux, une durée, une demi-vie ou une fraction restante.",
@@ -2673,7 +2673,7 @@ METHODES['2bac/sm/radioactivite'] = [
   ex:"Application 2 : Ex 6 · Travail 2 : Ex 1, 6 · Entraînement 1 : Pb 2, 3, 6 · Entraînement 2 : Pb 3"},
  {id:'count', titre:"Activité d'une source et comptage", quand:"On donne une masse, un détecteur, une durée courte ou un rendement.",
   etapes:["N = {{m·N_A|M}} ; a = λ·N en Bq.","Détecteur : comptage = ε·a·Δt − bruit de fond.","Δt ≪ τ : ΔN ≈ a·Δt ; sinon ΔN = N(t_1) − N(t_2).","Comparer deux sources : a = λ·N (même N ⟹ plus petit t_{1/2}, plus grande activité)."],
-  exemple:"1 g de {{226|88}}Ra : a ≈ 3,7×10^{10} Bq.",
+  exemple:"1 g de {{226||88}}Ra : a ≈ 3,7×10^{10} Bq.",
   piege:"Écrire a = N·e^{−λt} (oubli de λ) ; oublier le rendement du détecteur.",
   ex:"Application 1 : Ex 6 · Application 2 : Ex 4, 7 · Travail 1 : Ex 4, 5, 6 · Entraînement 1 : Pb 1, 8 · Entraînement 2 : Pb 1, 4, 7"}
 ];
@@ -2681,7 +2681,7 @@ METHODES['2bac/sm/radioactivite'] = [
 AIDES['2bac/sm/radioactivite'] = {
  'application-1': [
   ["Vrai ou faux justifié", "Écris la relation du cours qui justifie chaque affirmation.", "a = λ·N ; N(t_{1/2}) = {{N_0|2}}.", 'decay'],
-  ["Équations de désintégration", "Conserve A puis Z.", "β⁻ : Z + 1 ; β⁺ : Z − 1 ; α : {{4|2}}He.", 'eqnuc'],
+  ["Équations de désintégration", "Conserve A puis Z.", "β⁻ : Z + 1 ; β⁺ : Z − 1 ; α : {{4||2}}He.", 'eqnuc'],
   ["Diagramme (N, Z)", "α : −2 en N et −2 en Z ; β⁻ : N − 1, Z + 1.", "Vallée de stabilité : noyaux stables au centre.", 'eqnuc'],
   ["Demi-vie de l'iridium 192", "t_{1/2} = {{ln2|λ}} ; fraction restante = {{1|2^{n}}}.", "Vérifier avec N = N_0·e^{−λt}.", 'decay'],
   ["Démonstration", "Partir de {{dN|dt}} = −λ·N et séparer les variables.", "t_{1/2} : N = {{N_0|2}} ⟹ e^{−λt_{1/2}} = {{1|2}}.", 'decay'],
@@ -2730,7 +2730,7 @@ AIDES['2bac/sm/radioactivite'] = {
   ["QCM de synthèse justifié", "Écrire la relation puis comparer aux propositions.", "Vérifier les unités.", 'decay']
  ],
  'entrainement-2': [
-  ["Tomographie par émission de positons", "β⁺ : ¹⁸F → ¹⁸O + {{0|+1}}e.", "a décroît : l'activité injectée doit tenir compte du temps de transport.", 'decay'],
+  ["Tomographie par émission de positons", "β⁺ : ¹⁸F → ¹⁸O + {{0||+1}}e.", "a décroît : l'activité injectée doit tenir compte du temps de transport.", 'decay'],
   ["Histogramme de comptage : baryum 137", "Aires des classes : nombre de comptages.", "a moyenne ; ΔN ≈ a·Δt.", 'count'],
   ["Datation par le plomb 210", "Choisir t_{1/2} = 22,3 ans.", "t = {{1|λ}}·ln{{a_0|a}}.", 'dating'],
   ["Iode 131 : période effective", "λ_{eff} = λ_{phys} + λ_{bio}.", "t_{eff} = {{ln2|λ_{eff}}}.", 'decay'],
@@ -2744,43 +2744,43 @@ AIDES['2bac/sm/radioactivite'] = {
 FLASH['2bac/sm/noyaux'] = [
  {r:"Relation d'équivalence masse-énergie ?", v:"E = m·c² ; ΔE = Δm·c² ; c = 3,00×10^{8} m·s^{−1}."},
  {r:"Valeurs de conversion utiles ?", v:"1 u = 931,494 MeV·c^{−2} = 1,66054×10^{−27} kg ; 1 MeV = 1,6022×10^{−13} J."},
- {r:"Défaut de masse d'un noyau {{A|Z}}X ?", v:"Δm = Z·m_p + (A − Z)·m_n − m(noyau) > 0."},
+ {r:"Défaut de masse d'un noyau {{A||Z}}X ?", v:"Δm = Z·m_p + (A − Z)·m_n − m(noyau) > 0."},
  {r:"Énergie de liaison ?", v:"E_ℓ = Δm·c² : énergie minimale pour dissocier le noyau au repos en nucléons isolés au repos."},
  {r:"Énergie de liaison par nucléon ?", v:"{{E_ℓ|A}} en MeV/nucléon : plus elle est grande, plus le noyau est stable."},
- {r:"Où est le minimum de la courbe d'Aston ?", v:"Vers {{56|26}}Fe : −{{E_ℓ|A}} = −8,79 MeV/nucléon ; noyaux les plus stables."},
+ {r:"Où est le minimum de la courbe d'Aston ?", v:"Vers {{56||26}}Fe : −{{E_ℓ|A}} = −8,79 MeV/nucléon ; noyaux les plus stables."},
  {r:"Quels noyaux fusionnent ou fissionnent ?", v:"Fusion : A < 20 ; fission : A > 190 ; on passe à des noyaux plus liés."},
  {r:"Bilan énergétique d'une réaction nucléaire ?", v:"ΔE = [Σm(produits) − Σm(réactifs)]·c² ; libérée si ΔE < 0 : énergie libérée = |ΔE|."},
  {r:"Bilan avec les énergies de liaison ?", v:"|ΔE| = ΣE_ℓ(produits) − ΣE_ℓ(réactifs)."},
- {r:"Désintégration α : énergie libérée ?", v:"E = [m({{A|Z}}X) − m({{A−4|Z−2}}Y) − m({{4|2}}He)]·c² (masses des noyaux)."},
- {r:"Fission de l'uranium 235 ?", v:"{{1|0}}n + {{235|92}}U → {{94|38}}Sr + {{140|54}}Xe + 2 {{1|0}}n ; environ 185 MeV ; réaction en chaîne."},
- {r:"Fusion D + T ?", v:"{{2|1}}H + {{3|1}}H → {{4|2}}He + {{1|0}}n : |ΔE| = 17,6 MeV."},
- {r:"Fusion dans le Soleil ?", v:"4 {{1|1}}H → {{4|2}}He + 2 {{0|+1}}e : environ 24,7 MeV par noyau d'hélium formé."},
+ {r:"Désintégration α : énergie libérée ?", v:"E = [m({{A||Z}}X) − m({{A−4||Z−2}}Y) − m({{4||2}}He)]·c² (masses des noyaux)."},
+ {r:"Fission de l'uranium 235 ?", v:"{{1||0}}n + {{235||92}}U → {{94||38}}Sr + {{140||54}}Xe + 2 {{1||0}}n ; environ 185 MeV ; réaction en chaîne."},
+ {r:"Fusion D + T ?", v:"{{2||1}}H + {{3||1}}H → {{4||2}}He + {{1||0}}n : |ΔE| = 17,6 MeV."},
+ {r:"Fusion dans le Soleil ?", v:"4 {{1||1}}H → {{4||2}}He + 2 {{0||+1}}e : environ 24,7 MeV par noyau d'hélium formé."},
  {r:"Énergie libérée par une masse m ?", v:"E = {{m|M}}·N_A·|ΔE| : convertir |ΔE| en joules avant de multiplier."},
  {r:"Rendement d'une centrale ?", v:"r = {{W|E_{nuc}}} ; puissance électrique P = {{W|Δt}}."},
  {r:"Pourquoi fusion et fission libèrent-elles de l'énergie ?", v:"Les produits sont plus liés ({{E_ℓ|A}} plus grande) : leur masse totale est plus petite que celle des réactifs."},
  {r:"Diagramme énergétique : que représente un écart de niveaux ?", v:"En masse : Δm ; en énergie : Δm·c². Le niveau le plus bas est le plus stable."},
  {r:"Comparer la stabilité de deux noyaux ?", v:"Avec {{E_ℓ|A}}, non avec E_ℓ : un noyau plus gros a une énergie de liaison totale plus grande."},
- {r:"Combustible enrichi ?", v:"m({{235|92}}U) = p·m (p : pourcentage massique) ; N = {{m_{235}|M}}·N_A."}
+ {r:"Combustible enrichi ?", v:"m({{235||92}}U) = p·m (p : pourcentage massique) ; N = {{m_{235}|M}}·N_A."}
 ];
 
 ESSENTIEL['2bac/sm/noyaux'] = [
  "E = m·c² ; 1 u = 931,494 MeV·c^{−2} ; 1 MeV = 1,6022×10^{−13} J.",
  "Δm = Z·m_p + (A − Z)·m_n − m(noyau) ; E_ℓ = Δm·c² ; stabilité : {{E_ℓ|A}} la plus grande.",
- "Courbe d'Aston : −{{E_ℓ|A}} = f(A), minimum vers {{56|26}}Fe ; fusion (A < 20) et fission (A > 190).",
+ "Courbe d'Aston : −{{E_ℓ|A}} = f(A), minimum vers {{56||26}}Fe ; fusion (A < 20) et fission (A > 190).",
  "ΔE = [Σm(prod) − Σm(réact)]·c² ; libérée : |ΔE| = ΣE_ℓ(prod) − ΣE_ℓ(réact).",
- "Fission {{235|92}}U ≈ 185 MeV ; fusion D + T : 17,6 MeV ; Soleil : 24,7 MeV pour 4 protons.",
+ "Fission {{235||92}}U ≈ 185 MeV ; fusion D + T : 17,6 MeV ; Soleil : 24,7 MeV pour 4 protons.",
  "E_{tot} = {{m|M}}·N_A·|ΔE| ; r = {{W|E_{nuc}}} ; P = {{W|Δt}} ; convertir MeV en J."
 ];
 
 METHODES['2bac/sm/noyaux'] = [
  {id:'dm', titre:"Défaut de masse et énergie de liaison", quand:"On donne les masses d'un noyau, du proton et du neutron.",
   etapes:["Écrire Δm = Z·m_p + (A − Z)·m_n − m(noyau).","E_ℓ = Δm·c² = Δm × 931,494 MeV (Δm en u).","Calculer {{E_ℓ|A}} pour comparer la stabilité.","Convertir en joules si on demande E_ℓ en J."],
-  exemple:"{{4|2}}He : Δm = 0,03037 u ⟹ E_ℓ = 28,3 MeV ; {{E_ℓ|A}} = 7,07 MeV/nucléon.",
+  exemple:"{{4||2}}He : Δm = 0,03037 u ⟹ E_ℓ = 28,3 MeV ; {{E_ℓ|A}} = 7,07 MeV/nucléon.",
   piege:"Utiliser la masse de l'atome au lieu du noyau ; comparer E_ℓ et non {{E_ℓ|A}}.",
   ex:"Application 1 : Ex 2, 3, 4 · Application 2 : Ex 3, 9 · Travail 1 : Ex 1 · Entraînement 1 : Ex 5"},
  {id:'aston', titre:"Lire la courbe d'Aston", quand:"On fournit −E_ℓ/A en fonction de A.",
-  etapes:["Repérer le minimum ({{56|26}}Fe) : noyaux les plus stables.","Fusion : A petit vers A = 56 ; fission : A grand vers A = 56.","Lire {{E_ℓ|A}} pour chaque noyau, multiplier par A.","|ΔE| = ΣE_ℓ(produits) − ΣE_ℓ(réactifs)."],
-  exemple:"{{235|92}}U : 7,59 ; fragments : 8,5 ⟹ |ΔE| ≈ 235 × (8,5 − 7,59) ≈ 210 MeV.",
+  etapes:["Repérer le minimum ({{56||26}}Fe) : noyaux les plus stables.","Fusion : A petit vers A = 56 ; fission : A grand vers A = 56.","Lire {{E_ℓ|A}} pour chaque noyau, multiplier par A.","|ΔE| = ΣE_ℓ(produits) − ΣE_ℓ(réactifs)."],
+  exemple:"{{235||92}}U : 7,59 ; fragments : 8,5 ⟹ |ΔE| ≈ 235 × (8,5 − 7,59) ≈ 210 MeV.",
   piege:"Lire l'axe des ordonnées sans tenir compte du signe (−E_ℓ/A) ; oublier de multiplier par A.",
   ex:"Application 2 : Ex 5 · Travail 1 : Ex 2 · Entraînement 1 : Ex 8"},
  {id:'bilan', titre:"Bilan énergétique d'une réaction", quand:"Fission, fusion, désintégration : on demande l'énergie libérée.",
@@ -2795,12 +2795,12 @@ METHODES['2bac/sm/noyaux'] = [
   ex:"Application 1 : Ex 2 · Application 2 : Ex 6 · Entraînement 2 : Ex 5"},
  {id:'cent', titre:"Énergie d'une masse, centrale nucléaire", quand:"On passe d'une réaction à une masse de combustible, une puissance ou un rendement.",
   etapes:["N = {{m|M}}·N_A noyaux consommés.","E = N·|ΔE| ; convertir MeV en J : × 1,6022×10^{−13}.","r = {{W|E_{nuc}}} ; P = {{W|Δt}}.","Masse consommée : m = {{E·M|N_A·|ΔE|}}."],
-  exemple:"1 kg de {{235|92}}U : E ≈ 7,6×10^{13} J.",
+  exemple:"1 kg de {{235||92}}U : E ≈ 7,6×10^{13} J.",
   piege:"Oublier de convertir MeV en J ; mélanger puissance thermique et électrique.",
   ex:"Application 1 : Ex 7, 9 · Application 2 : Ex 7 · Travail 1 : Ex 3, 5, 7 · Travail 2 : Ex 3, 4, 6, 9 · Entraînement 1 : Ex 2, 6, 9 · Entraînement 2 : Ex 7, 8"},
  {id:'radio', titre:"Énergie d'une désintégration et conservation", quand:"On demande l'énergie libérée par α, β⁺ ou β⁻ et l'énergie de la particule émise.",
   etapes:["Écrire l'équation avec les noyaux et la particule.","Δm = m(fils) + m(particule) − m(père).","|ΔE| = |Δm|·c².","Cette énergie se répartit en énergie cinétique du fils et de la particule."],
-  exemple:"{{222|86}}Rn (α) : |ΔE| ≈ 5,6 MeV.",
+  exemple:"{{222||86}}Rn (α) : |ΔE| ≈ 5,6 MeV.",
   piege:"Utiliser les masses atomiques sans corriger les électrons pour β⁺.",
   ex:"Application 1 : Ex 5 · Application 2 : Ex 4 · Travail 1 : Ex 8 · Entraînement 2 : Ex 1, 3, 4"}
 ];
@@ -2809,7 +2809,7 @@ AIDES['2bac/sm/noyaux'] = {
  'application-1': [
   ["Vrai ou faux justifié", "Écris la définition ou la formule correspondante.", "E_ℓ est toujours positive.", 'dm'],
   ["Équivalence masse-énergie", "E = m·c² ; 1 u = 931,494 MeV·c^{−2}.", "Convertir les unités avec soin.", 'dm'],
-  ["Le carbone 12", "Δm = 6m_p + 6m_n − m({{12|6}}C).", "{{E_ℓ|A}} = {{E_ℓ|12}}.", 'dm'],
+  ["Le carbone 12", "Δm = 6m_p + 6m_n − m({{12||6}}C).", "{{E_ℓ|A}} = {{E_ℓ|12}}.", 'dm'],
   ["Stabilité comparée", "Calcule {{E_ℓ|A}} pour chaque noyau.", "Le plus grand rapport est le plus stable.", 'dm'],
   ["Désintégration α du radon 222", "Équation puis Δm = m(Po) + m(He) − m(Rn).", "|ΔE| = |Δm|·c².", 'bilan'],
   ["Fusion D–D", "Conservation de A et Z pour les produits.", "Δm = Σm(prod) − Σm(réact).", 'bilan'],
@@ -2821,15 +2821,15 @@ AIDES['2bac/sm/noyaux'] = {
   ["QCM justifié", "Justifie chaque réponse par une relation.", "Signe de ΔE et définition de E_ℓ.", 'bilan'],
   ["Démonstration", "Partir de Δm = Σm(prod) − Σm(réact).", "Exprimer à l'aide des énergies de liaison.", 'dm'],
   ["Le phosphore 32", "β⁻ : Z + 1 ; Δm avec masses nucléaires.", "|ΔE| = Δm·931,494.", 'radio'],
-  ["Radioactivité β⁺ du fluor 18", "Équation avec {{0|+1}}e.", "Attention aux masses : noyaux et non atomes.", 'radio'],
+  ["Radioactivité β⁺ du fluor 18", "Équation avec {{0||+1}}e.", "Attention aux masses : noyaux et non atomes.", 'radio'],
   ["Courbe d'Aston", "Lire {{E_ℓ|A}} pour chaque noyau et multiplier par A.", "Fission ou fusion : −{{E_ℓ|A}} diminue.", 'aston'],
   ["Conversions d'énergie", "1 MeV = 1,6022×10^{−13} J.", "kWh : 1 kWh = 3,6×10^{6} J.", 'cent'],
   ["Bilan de puissance d'une centrale", "P_{th} = {{P_{él}|r}}.", "E = P·Δt puis nombre de noyaux.", 'cent'],
-  ["Fusion dans le Soleil", "Équation : 4 {{1|1}}H → {{4|2}}He + 2 {{0|+1}}e.", "|ΔE| en MeV puis par kilogramme.", 'bilan'],
-  ["Le lithium 7", "Δm = 3m_p + 4m_n − m({{7|3}}Li).", "E_ℓ et {{E_ℓ|A}}.", 'dm']
+  ["Fusion dans le Soleil", "Équation : 4 {{1||1}}H → {{4||2}}He + 2 {{0||+1}}e.", "|ΔE| en MeV puis par kilogramme.", 'bilan'],
+  ["Le lithium 7", "Δm = 3m_p + 4m_n − m({{7||3}}Li).", "E_ℓ et {{E_ℓ|A}}.", 'dm']
  ],
  'travail-1': [
-  ["Isotopes de l'oxygène", "Énergie de séparation d'un neutron : S_n = [m({{A−1|8}}O) + m_n − m({{A|8}}O)]·c².", "Comparer pour les trois isotopes.", 'dm'],
+  ["Isotopes de l'oxygène", "Énergie de séparation d'un neutron : S_n = [m({{A−1||8}}O) + m_n − m({{A||8}}O)]·c².", "Comparer pour les trois isotopes.", 'dm'],
   ["Estimer l'énergie de fission", "Lire {{E_ℓ|A}} sur la courbe, multiplier par A.", "|ΔE| = ΣE_ℓ(frag) − E_ℓ(U).", 'aston'],
   ["Générateur au plutonium 238", "a = λ·N ; puissance = a × énergie par désintégration.", "t_{1/2} = 87,7 ans.", 'cent'],
   ["Fusion ou fission", "Énergie par nucléon : comparer |ΔE| ÷ nombre de nucléons.", "Énergie par kilogramme de combustible.", 'cent'],
@@ -2838,7 +2838,7 @@ AIDES['2bac/sm/noyaux'] = {
   ["Comparaison des sources d'énergie", "Énergie massique en J·kg^{−1}.", "Rapport entre deux combustibles.", 'cent'],
   ["Désintégration α et énergies de liaison", "|ΔE| = E_ℓ(Y) + E_ℓ(He) − E_ℓ(X).", "Comparer avec le calcul par les masses.", 'radio'],
   ["Questions flash", "Une relation par question.", "Signe de Δm et de ΔE.", 'bilan'],
-  ["Triple-α", "3 {{4|2}}He → {{12|6}}C : Δm puis |ΔE|.", "E libérée par kg.", 'bilan'],
+  ["Triple-α", "3 {{4||2}}He → {{12||6}}C : Δm puis |ΔE|.", "E libérée par kg.", 'bilan'],
   ["Énergie solaire reçue par la Terre", "E = P·Δt puis Δm = {{E|c^{2}}}.", "Surface éclairée de la Terre.", 'cent']
  ],
  'travail-2': [
@@ -2864,7 +2864,7 @@ AIDES['2bac/sm/noyaux'] = {
   ["Examen national 2021 : fission de l'U 235", "Équation puis |ΔE|.", "Énergie par noyau puis par masse.", 'bilan'],
   ["Énergie et énergie de liaison", "|ΔE| = ΣE_ℓ(prod) − ΣE_ℓ(réact).", "Comparer aux masses.", 'dm'],
   ["Puissance et énergie d'un réseau", "P = {{W|Δt}} ; rendement.", "Nombre de noyaux.", 'cent'],
-  ["Première transmutation artificielle", "α + {{14|7}}N → ... ; conservation.", "Énergie de la réaction.", 'bilan'],
+  ["Première transmutation artificielle", "α + {{14||7}}N → ... ; conservation.", "Énergie de la réaction.", 'bilan'],
   ["Construire la courbe d'Aston", "Calcule {{E_ℓ|A}} pour chaque noyau.", "Place les points et trace.", 'aston'],
   ["Réacteur de fusion expérimental", "D + T : |ΔE| et puissance.", "Masse de combustible par an.", 'cent'],
   ["Questions flash", "Une relation par question.", "Signes et unités.", 'bilan']
@@ -3018,6 +3018,133 @@ AIDES['2bac/sm/equilibre'] = {
  ]
 };
 SIMS['2bac/sm/radioactivite'] = 'dec';
+
+// 2ème Bac PC – Décroissance radioactive
+FLASH['2bac/pc/radioactivite'] = [
+ {r:"Composition du noyau {{A||Z}}X ?", v:"Z protons, N = A − Z neutrons, A nucléons."},
+ {r:"Que sont des isotopes ?", v:"Des noyaux qui ont le même Z et des nombres de neutrons différents, comme {{12||6}}C et {{14||6}}C."},
+ {r:"Que montre la vallée de stabilité ?", v:"La zone des noyaux stables dans le diagramme (N, Z)."},
+ {r:"Qu'est-ce que la radioactivité ?", v:"La transformation spontanée d'un noyau instable en un autre noyau, avec émission d'une particule."},
+ {r:"Lois de Soddy ?", v:"Conservation du nombre de nucléons A et du nombre de charge Z."},
+ {r:"Équation d'une désintégration α ?", v:"{{A||Z}}X → {{A−4||Z−2}}Y + {{4||2}}He ; noyaux lourds."},
+ {r:"Équation d'une désintégration β⁻ ?", v:"{{A||Z}}X → {{A||Z+1}}Y + {{0||−1}}e ; excès de neutrons."},
+ {r:"Équation d'une désintégration β⁺ ?", v:"{{A||Z}}X → {{A||Z−1}}Y + {{0||+1}}e ; excès de protons."},
+ {r:"D'où vient le rayonnement γ ?", v:"De la désexcitation du noyau fils ; A et Z ne changent pas."},
+ {r:"Qu'est-ce qu'une famille radioactive ?", v:"L'ensemble des noyaux obtenus par désintégrations successives jusqu'à un noyau stable."},
+ {r:"Équation différentielle de la décroissance ?", v:"{{dN|dt}} + λ·N = 0."},
+ {r:"Loi de décroissance radioactive ?", v:"N(t) = N_0·e^{−λt}."},
+ {r:"Constante de temps ?", v:"τ = {{1|λ}} ; à t = τ il reste 37 % des noyaux."},
+ {r:"Définition de la demi-vie ?", v:"La durée au bout de laquelle la moitié des noyaux initiaux se sont désintégrés : t_{1/2} = {{ln2|λ}}."},
+ {r:"Noyaux restants après n demi-vies ?", v:"N = {{N_0|2^{n}}}."},
+ {r:"Définition de l'activité ?", v:"Le nombre de désintégrations par seconde, en becquerel : a = λ·N = a_0·e^{−λt}."},
+ {r:"Nombre de noyaux dans une masse m ?", v:"N = {{m|M}}·N_A."},
+ {r:"Comment trouver λ avec ln(a) = f(t) ?", v:"ln(a) = ln(a_0) − λ·t : la pente de la droite vaut −λ."},
+ {r:"Âge d'un échantillon ?", v:"t = {{t_{1/2}|ln2}}·ln({{a_0|a}})."},
+ {r:"Comment choisir un radioélément pour dater ?", v:"Sa demi-vie doit être du même ordre de grandeur que l'âge cherché."}
+];
+ESSENTIEL['2bac/pc/radioactivite'] = [
+ "{{A||Z}}X : Z protons, A − Z neutrons ; isotopes : même Z.",
+ "Conservation de A et de Z ; α : {{4||2}}He ; β⁻ : {{0||−1}}e ; β⁺ : {{0||+1}}e ; γ : désexcitation.",
+ "{{dN|dt}} + λ·N = 0 ; N = N_0·e^{−λt}.",
+ "τ = {{1|λ}} ; t_{1/2} = {{ln2|λ}} ; après n demi-vies : N = {{N_0|2^{n}}}.",
+ "a = λ·N = a_0·e^{−λt} en becquerels, avec λ en s⁻¹ ; ln(a) = ln(a_0) − λ·t.",
+ "Datation : t = {{t_{1/2}|ln2}}·ln({{a_0|a}}) ; roches : {{N_{fils}|N_{père}}} = e^{λt} − 1."
+];
+METHODES['2bac/pc/radioactivite'] = [
+ {id:'eqnuc', titre:"Écrire une équation de désintégration", quand:"On donne le noyau père et le noyau fils, ou le type de radioactivité.",
+  etapes:["Écrire l'équation avec une particule inconnue de nombres A et Z.", "Appliquer la conservation de A, puis celle de Z.", "Reconnaître la particule : {{4||2}}He, {{0||−1}}e ou {{0||+1}}e.", "Conclure sur le type de radioactivité."],
+  exemple:"{{60||27}}Co → {{60||28}}Ni + {{0||−1}}e : 60 = 60 + 0 et 27 = 28 − 1.",
+  piege:"Pour β⁻, Z augmente de 1 ; il ne diminue pas.",
+  ex:"Application 1 : Ex 2, 3 · Application 2 : Ex 1, 2"},
+ {id:'famille', titre:"Compter les désintégrations α et β⁻", quand:"Un noyau se transforme en un noyau stable par étapes successives.",
+  etapes:["Écrire l'équation bilan avec x particules α et y particules β⁻.", "Conservation de A : trouver x.", "Conservation de Z : trouver y.", "Vérifier que x et y sont des entiers positifs."],
+  exemple:"{{238||92}}U → {{222||86}}Rn : 238 = 222 + 4x donne x = 4 ; 92 = 86 + 8 − y donne y = 2.",
+  piege:"Oublier le signe − de la charge de l'électron.",
+  ex:"Travail 2 : Ex 2 · Entraînement 1 : Ex 5, 7"},
+ {id:'loi', titre:"Utiliser la loi N = N_0·e^{−λt}", quand:"On demande un nombre de noyaux, un pourcentage ou une durée.",
+  etapes:["Calculer λ = {{ln2|t_{1/2}}}.", "Si t = n·t_{1/2}, écrire directement N = {{N_0|2^{n}}}.", "Sinon, utiliser l'exponentielle.", "Pour une durée : isoler e^{λt}, puis prendre le logarithme."],
+  exemple:"t_{1/2} = 28 jours, t = 84 jours : n = 3 et N = {{N_0|8}}.",
+  piege:"Confondre noyaux restants N et noyaux désintégrés N_0 − N.",
+  ex:"Application 1 : Ex 4 · Travail 1 : Ex 2, 6 · Entraînement 2 : Ex 1, 5"},
+ {id:'graphe', titre:"Exploiter une courbe de décroissance", quand:"On donne N(t), a(t), ln(N) ou ln(a).",
+  etapes:["Courbe N(t) ou a(t) : lire t_{1/2} à la moitié de la valeur initiale.", "Tangente à t = 0 : elle coupe l'axe des temps à τ.", "Droite ln(a) ou ln(N) : la pente vaut −λ.", "Calculer t_{1/2} = {{ln2|λ}} et vérifier l'unité."],
+  exemple:"ln(a) passe de 18 à 16,1 en 200 h : λ = {{1,9|200}} = 9,5×10⁻³ h⁻¹ et t_{1/2} = 73 h.",
+  piege:"Lire τ à la place de t_{1/2}.",
+  ex:"Application 1 : Ex 5 · Application 2 : Ex 5 · Travail 1 : Ex 1, 4"},
+ {id:'activite', titre:"Calculer une activité ou un nombre de noyaux", quand:"On relie a, N et la masse de l'échantillon.",
+  etapes:["Convertir t_{1/2} en secondes.", "Calculer λ en s⁻¹.", "Utiliser a = λ·N ; pour une masse, N = {{m|M}}·N_A.", "Pour une autre date : a = a_0·e^{−λt}."],
+  exemple:"a_0 = 6,4×10⁵ Bq et λ = 1,6×10⁻⁶ s⁻¹ : N_0 = 4,0×10¹¹ noyaux.",
+  piege:"Garder λ en jour⁻¹ dans le calcul de l'activité.",
+  ex:"Application 1 : Ex 6 · Travail 2 : Ex 4, 7 · Entraînement 1 : Ex 2"},
+ {id:'dater', titre:"Dater un échantillon", quand:"On compare l'activité actuelle à l'activité initiale, ou le noyau fils au noyau père.",
+  etapes:["Repérer a_0 (échantillon récent) et a (échantillon ancien).", "Écrire a = a_0·e^{−λt}.", "En déduire t = {{t_{1/2}|ln2}}·ln({{a_0|a}}).", "Pour une roche : N_{père} = N_0·e^{−λt} et N_{fils} = N_0 − N_{père}."],
+  exemple:"{{a|a_0}} = 0,35 et t_{1/2} = 5730 ans : t ≈ 8,7×10³ ans.",
+  piege:"Inverser a et a_0 : l'âge serait négatif.",
+  ex:"Travail 1 : Ex 3 · Travail 2 : Ex 6 · Entraînement 1 : Ex 6, 7, 10"}
+];
+AIDES['2bac/pc/radioactivite'] = {
+ 'application-1': [
+  ["Vrai ou faux justifié", "Écris la définition ou la relation qui justifie ta réponse.", "N = {{N_0|2^{n}}} ; t_{1/2} = {{ln2|λ}}.", "loi"],
+  ["Composition des noyaux", "N = A − Z.", "Isotopes : même nombre de protons.", "eqnuc"],
+  ["Compléter des équations", "Conserve A, puis Z.", "Même noyau mais excité : il émet un rayonnement γ.", "eqnuc"],
+  ["Le chrome 51", "Compare 84 jours à la demi-vie.", "84 = 3 × 28.", "loi"],
+  ["Lire une courbe de décroissance", "Cherche N = {{N_0|2}} sur l'axe vertical.", "(Δ) coupe l'axe des temps à τ.", "graphe"],
+  ["Activité du xénon 133", "N_0 = {{a_0|λ}} avec λ en s⁻¹.", "Question 4 : prends le logarithme de {{a_0|a}}.", "activite"],
+  ["National 2018 – rattrapage", "Applique les lois de Soddy.", "28,70 ans = 2 demi-vies.", "loi"]
+ ],
+ 'application-2': [
+  ["QCM justifié", "Écris la relation avant de choisir.", "16 = 2^{4}.", "loi"],
+  ["Extrait du diagramme (N, Z)", "Lis N et Z, puis A = N + Z.", "À droite des noyaux stables : excès de neutrons.", "eqnuc"],
+  ["Démontrer les relations du cours", "Dérive N_0·e^{−λt}.", "Pour t_{1/2} : N = {{N_0|2}}.", "loi"],
+  ["Une injection de fluor 18", "Calcule la durée en minutes.", "3 h 40 min = 220 min.", "activite"],
+  ["Exploiter la droite ln(a) = f(t)", "ln(a) = ln(a_0) − λ·t.", "Prends deux points éloignés pour la pente.", "graphe"],
+  ["National 2015 – normale", "α : A − 4 et Z − 2.", "λ = {{37,94 − 37,65|3}}.", "graphe"]
+ ],
+ 'travail-1': [
+  ["Une source de cobalt 60", "Lis t_{1/2} à la moitié de a_0.", "N_0 = {{a_0|λ}}, puis m = {{N_0|N_A}}·M.", "graphe"],
+  ["National 2008 – normale", "n_1 = n_0·e^{−λt_1} avec n_0 = C_0·V_0.", "La concentration est la même dans le prélèvement et dans le sang.", "loi"],
+  ["L'âge d'un charbon préhistorique", "Compare l'activité mesurée à l'activité initiale.", "t = {{t_{1/2}|ln2}}·ln({{a_0|a}}).", "dater"],
+  ["Exploiter un tableau de mesures", "Calcule ln(a) pour chaque date.", "La pente de la droite vaut −λ.", "graphe"],
+  ["National 2021 – rattrapage", "Prends le logarithme de N = N_0·e^{−λt}.", "28,58 jours = 2 demi-vies ; λ en s⁻¹ pour l'activité.", "graphe"],
+  ["Compter les noyaux formés", "Noyaux formés = noyaux désintégrés.", "La pente à t = 0 vaut λ·N_0.", "loi"],
+  ["Comparer deux échantillons", "Cherche la moitié de chaque valeur initiale.", "N_0 = {{a_0·t_{1/2}|ln2}}, avec t_{1/2} en secondes.", "graphe"]
+ ],
+ 'travail-2': [
+  ["Le carbone 11 en imagerie", "Compare le nombre de neutrons à celui de {{12||6}}C.", "Équation de (Δ) : y = a_0 − {{a_0|τ}}·t.", "graphe"],
+  ["National 2010 – normale", "Conserve A pour trouver le nombre de α.", "N_0 = {{a_0|λ}}, puis la masse.", "famille"],
+  ["Quel radioélément pour dater ?", "57 300 ans = 10 demi-vies.", "La demi-vie doit être voisine de l'âge.", "dater"],
+  ["Le lutétium 177", "N_0 = {{m_0|M}}·N_A.", "Activité divisée par 100 : e^{λt} = 100.", "activite"],
+  ["National 2024 – rattrapage", "Lis A et Z sur les axes du diagramme.", "Noyaux restants : N_0 − N_1.", "eqnuc"],
+  ["L'âge d'une roche lunaire", "N(Sr) = N_0 − N(Rb).", "e^{λt} = 1 + {{N(Sr)|N(Rb)}}.", "dater"],
+  ["Des grains d'iode 125", "N_0 = {{a_0|λ}}.", "95 % désintégrés : il reste 5 %.", "activite"],
+  ["Raisonner sans calculatrice", "a_0 = {{ln2|t_{1/2}}}·N_0.", "960 ÷ 30 = 32 = 2^{5}.", "loi"]
+ ],
+ 'entrainement-1': [
+  ["National 2022 – normale", "Conserve A et Z, puis cherche l'élément dans le tableau.", "95 % désintégrés : e^{−λt} = 0,05.", "graphe"],
+  ["Organiser une scintigraphie", "75 MBq est la moitié de a_0.", "Lundi 8 h → mercredi 8 h : 48 h.", "activite"],
+  ["National 2015 – rattrapage", "A diminue de 4 et Z de 2.", "{{a|a_0}} = {{1|2^{3}}}.", "loi"],
+  ["National 2024 – normale", "N_0 = {{a_0·t_{1/2}|ln2}}.", "Deux ans représentent presque 10 demi-vies.", "activite"],
+  ["Du radon 222 au plomb 206", "α : N − 2 et Z − 2 ; β⁻ : N − 1 et Z + 1.", "15,5 min = 5 demi-vies.", "famille"],
+  ["National 2009 – normale", "L'eau de surface donne l'activité initiale.", "t = {{t_{1/2}|ln2}}·ln({{a_1|a_2}}).", "dater"],
+  ["National 2012 – normale", "N_{Pb} = N_0 − N_{U}.", "Remplace N par {{m|M}}·N_A.", "dater"],
+  ["Mesurer la demi-vie de l'iode 128", "a = λ·N : dérive cette relation.", "50 min = 2 demi-vies.", "graphe"],
+  ["Une banane est-elle radioactive ?", "Calcule d'abord le nombre total de noyaux de potassium.", "Multiplie ensuite par {{117|10^{6}}}.", "activite"],
+  ["Authentifier une vieille bouteille", "De 1960 à 2026 : 66 ans.", "Calcule l'âge avec ln({{0,95|0,24}}).", "dater"]
+ ],
+ 'entrainement-2': [
+  ["National 2021 – normale", "Conserve A et Z avec {{4||2}}He.", "30 % désintégrés : il reste 70 %.", "graphe"],
+  ["Deux chantiers sur un même site", "115 est la moitié de 230.", "Encadrement : une activité plus grande donne un âge plus petit.", "dater"],
+  ["National 2016 – normale", "Calcule λ avec {{a_1|a_0}} = 0,8.", "Puis a_2 = a_0·e^{−λt_2}.", "loi"],
+  ["National 2026 – normale", "Lis la date où l'activité est divisée par 2.", "e^{λt_d} = {{a_0|10^{8}}}.", "graphe"],
+  ["Contrôler l'épaisseur d'une feuille", "Pense au pouvoir de pénétration des particules α.", "Perte de 20 % : e^{−λt} = 0,8.", "loi"],
+  ["National 2025 – normale", "a_1 = {{a_0|4}} et a_2 = {{a_0|8}}.", "N_d = {{a_1 − a_2|λ}}.", "loi"],
+  ["Oxygène 15 ou fluor 18 ?", "La courbe presque horizontale a la plus grande demi-vie.", "Égalité : 8·e^{−λ_1t} = 4·e^{−λ_2t}.", "graphe"],
+  ["National 2013 – rattrapage", "N_0 = {{a_0|λ}} avec λ en s⁻¹.", "8000 ÷ 2000 = 4 = 2^{2}.", "activite"],
+  ["Identifier un radioélément", "Cherche entre quelles dates a est divisée par 2.", "λ = {{1|30}}·ln({{a(0)|a(30 h)}}).", "loi"],
+  ["National 2020 – rattrapage", "N(Th) = N_0 − N(U).", "r = {{N(Th)|N(U)}} ; divise par e^{−λt}.", "dater"]
+ ]
+};
+SIMS['2bac/pc/radioactivite'] = 'dec';
 SIMS['2bac/sm/noyaux'] = 'nuc';
 SIMS['2bac/sm/equilibre'] = 'eqx';
 

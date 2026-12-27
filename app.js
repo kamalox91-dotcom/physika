@@ -44,7 +44,10 @@
   const FULL = ['cours','resume','application','travail','entrainement'];
   const isFilled = (lid, fid, cid) => { const o = CONTENT[`${lid}/${fid}/${cid}`]; return !!o && FULL.every(k => Array.isArray(o[k]) && o[k].length); };
   // QCM : S_m, U_Rm… affichés avec un vrai indice
-  if(typeof QCM !== 'undefined'){ const sb = x => x.replace(/_\{([^}]*)\}/g, '<sub>$1</sub>').replace(/([A-Za-zτλαβΔσρθεμωνφ])_([A-Za-z0-9éèÉ]+)/g, '$1<sub>$2</sub>');
+  if(typeof QCM !== 'undefined'){ const sb = x => { x = x.replace(/\{\{([^{}|]+)\|\|([^{}|]+)\}\}/g, '<span class="nuc"><span>$1</span><span>$2</span></span>');
+    const fr = /\{\{((?:[^{}|]|\{[^{}]*\})+)\|((?:[^{}|]|\{[^{}]*\})+)\}\}/g;
+    for(let i = 0; i < 3; i++) x = x.replace(fr, '<span class="fr"><span>$1</span><span>$2</span></span>');
+    return x.replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>').replace(/_\{([^}]*)\}/g, '<sub>$1</sub>').replace(/([A-Za-zτλαβΔσρθεμωνφ])_([A-Za-z0-9éèÉℓ]+)/g, '$1<sub>$2</sub>'); };
     Object.values(QCM).forEach(l => (l || []).forEach(q => { q.q = sb(q.q); q.c = q.c.map(sb); q.e = sb(q.e || ''); })); }
   const contentOf = (lid, fid, cid) => { const k = `${lid}/${fid}/${cid}`, o = {...(CONTENT[k] || {})}; if(typeof QCM !== 'undefined' && QCM[k]) o.qcm = QCM[k]; return o; };
   function countOf(content, sec){
@@ -251,9 +254,10 @@
     let h = esc(s);
     const part = '((?:[^{}|]|\\{[^{}]*\\})+)';
     const fr = new RegExp('\\{\\{' + part + '\\|' + part + '\\}\\}', 'g');
+    h = h.replace(/\{\{([^{}|]+)\|\|([^{}|]+)\}\}/g, '<span class="nuc"><span>$1</span><span>$2</span></span>'); // {{A||Z}}X : symbole d'un noyau
     for(let i = 0; i < 3; i++) h = h.replace(fr, (m, a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`);
     h = h.replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>').replace(/_\{([^}]*)\}/g, '<sub>$1</sub>')
-         .replace(/([A-Za-zτλαβΔσρθεμωνφΛ])_([A-Za-z0-9éèÉ]+)/g, '$1<sub>$2</sub>');
+         .replace(/([A-Za-zτλαβΔσρθεμωνφΛ])_([A-Za-z0-9éèÉℓ]+)/g, '$1<sub>$2</sub>');
     return h;
   }
   const TOOLS = [

@@ -225,6 +225,7 @@ body.reading .topbar,body.reading .foot{visibility:hidden}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;font-size:.92em;line-height:1.15}
 .fr>span:first-child{border-bottom:1.3px solid currentColor;padding:0 3px 1px}
 .fr>span:last-child{padding:1px 3px 0}
+.nuc{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:right;margin:0 1px 0 2px;font-size:.7em;line-height:1.15}
 .card .badge.new{background:#0ea5e9;color:#fff}
 .tool-card .ico svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .qz-opt.good{border-color:var(--done);background:color-mix(in srgb,var(--done) 14%,transparent)}
