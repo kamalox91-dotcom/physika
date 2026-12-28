@@ -265,7 +265,7 @@
      ico:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>'},
     {id:'flash', title:'Flashcards', sub:'Retourne la carte, vérifie ta mémoire', color:'#d946ef', has:k => FL(k),
      ico:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>'},
-    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', am:'Change U₀, S_m, les fréquences et τ : observe la tension modulée, le trapèze et la détection', rlc:'Change R, L, C et k : observe les régimes, la tension et les énergies', rlcf:'Change la fréquence du GBF : observe la résonance, la phase et la bande passante', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', per:'Change N, v et la position de M : observe λ, la phase, puis la diffraction', onde:'Change la tension, la masse de la corde et la position de M : observe la corde, v et le retard τ', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, énergie de liaison et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU', calo:'Mélange dans un calorimètre ou chauffage de la glace : observe la température finale, les chaleurs et les paliers'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
+    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', am:'Change U₀, S_m, les fréquences et τ : observe la tension modulée, le trapèze et la détection', rlc:'Change R, L, C et k : observe les régimes, la tension et les énergies', rlcf:'Change la fréquence du GBF : observe la résonance, la phase et la bande passante', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', lum:'Change λ, a et D : observe la diffraction, puis le prisme', per:'Change N, v et la position de M : observe λ, la phase, puis la diffraction', onde:'Change la tension, la masse de la corde et la position de M : observe la corde, v et le retard τ', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, énergie de liaison et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU', calo:'Mélange dans un calorimètre ou chauffage de la glace : observe la température finale, les chaleurs et les paliers'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M3 20h18M4 18c3-12 6-12 8-6s5 6 8-6"/></svg>'},
     {id:'methodes', title:'Fiches méthode', sub:'Comment résoudre chaque type de question', color:'#f97316', has:k => MT(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>'}
@@ -285,7 +285,7 @@
     if(tid === 'flash') flashDeck(root, FL(k));
     else if(tid === 'revision') revision(root, k, base);
     else if(tid === 'methodes') methodes(root, MT(k));
-    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, onde:simOnde, per:simPer, eqx:simEq, rl:simRL, rlc:simRLC, rlcf:simRLCF, am:simAM, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz, calo:simCalo}[SM(k)] || simRC)(root);
+    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, onde:simOnde, per:simPer, lum:simLum, eqx:simEq, rl:simRL, rlc:simRLC, rlcf:simRLCF, am:simAM, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz, calo:simCalo}[SM(k)] || simRC)(root);
   }
 
   /* ----- Flashcards ----- */
@@ -1365,6 +1365,100 @@
     $('rS').onchange = e => { st.r = +e.target.value; draw(); };
     $('sG').oninput = e => { st.g = +e.target.value; draw(); };
     $('nS').value = st.i; draw();
+  }
+
+  /* ----- Simulation : lumière, diffraction par une fente et dispersion par un prisme ----- */
+  function simLum(root){
+    const st = {l:630, a:60, D:2, blanc:false, l2:630}, C = 3e8;
+    const num = (v, d = 2) => v.toFixed(d).replace('.', ',');
+    const theta = () => st.l*1e-9/(st.a*1e-6), Lc = () => 200*st.D*theta(); // cm
+    const ind = l => 1.6 + 1.2e4/(l*l); // verre fictif très dispersif, λ en nm
+    function rgb(l){ // couleur approchée d'une radiation visible
+      let r = 0, g = 0, b = 0;
+      if(l < 440) { r = (440 - l)/60; b = 1; } else if(l < 490) { g = Math.pow((l - 440)/50, 2); b = 1; } else if(l < 510) { g = 1; b = (510 - l)/20; }
+      else if(l < 580) { r = (l - 510)/70; g = 1; } else if(l < 632) { r = 1; g = (632 - l)/52; } else r = 1;
+      const f = l < 420 ? 0.55 + 0.45*(l - 400)/20 : l > 700 ? 1 - 0.5*(l - 700)/100 : 1;
+      return [r, g, b].map(x => Math.round(255*Math.pow(Math.max(0, x)*f, 0.8)));
+    }
+    const css = l => `rgb(${rgb(l).join(',')})`;
+    const nom = l => l < 440 ? 'violet' : l < 490 ? 'bleu' : l < 570 ? 'vert' : l < 590 ? 'jaune' : l < 625 ? 'orange' : 'rouge';
+    const DEF = [
+      {q:'Obtiens une tache centrale de 6,0 cm.', ok:() => Math.abs(Lc() - 6) < 0.05},
+      {q:'Avec une lumière bleue, obtiens une tache de plus de 5 cm.', ok:() => nom(st.l) === 'bleu' && Lc() > 5},
+      {q:'Trouve la radiation de fréquence 5,0×10¹⁴ Hz (première partie).', ok:() => st.l === 600},
+      {q:'Décompose la lumière blanche avec le prisme.', ok:() => st.blanc}
+    ];
+    root.innerHTML = `<div class="sim fade">
+      <h3 style="margin:0 0 6px">Laser et fente : la diffraction</h3>
+      <div class="sim-ctl">
+        <label>Longueur d'onde λ : <b id="vL"></b><input type="range" id="sL" min="400" max="750" step="10" value="${st.l}"></label>
+        <label>Largeur de la fente a : <b id="vA"></b><input type="range" id="sA" min="30" max="200" step="5" value="${st.a}"></label>
+        <label>Distance D : <b id="vD"></b><input type="range" id="sD" min="0.5" max="3" step="0.1" value="${st.D}"></label>
+      </div>
+      <div class="sim-out" id="out"></div>
+      <div class="sim-g"><div class="sim-gt">Montage vu de côté (angles agrandis)</div><svg id="g1" viewBox="0 0 600 150"></svg></div>
+      <div class="sim-g"><div class="sim-gt">Figure observée sur l'écran, avec une règle en cm</div><canvas id="cv" width="600" height="60" style="width:100%;display:block;border-radius:6px" role="img" aria-label="Figure de diffraction"></canvas><svg id="g2" viewBox="0 0 600 40"></svg></div>
+      <div class="sim-read" id="rd"></div>
+      <h3 style="margin:18px 0 6px">Prisme en verre : la dispersion</h3>
+      <div class="sim-btns"><button class="btn" id="bl"></button></div>
+      <div class="sim-ctl"><label>Longueur d'onde dans le vide λ₀ : <b id="vM"></b><input type="range" id="sM" min="400" max="750" step="10" value="${st.l2}"></label></div>
+      <div class="sim-g"><div class="sim-gt">Trajet de la lumière dans le prisme</div><svg id="g3" viewBox="0 0 600 300"></svg></div>
+      <div class="sim-read" id="rd2"></div>
+      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
+      <p class="sim-note">Relations utilisées : θ = λ/a, L = 2λD/a, n = c/v et λ = λ₀/n. Le verre du prisme est imaginaire et très dispersif : n = 1,60 + 1,2×10⁻¹⁴/λ₀² (λ₀ en m). Les couleurs de l'écran sont approchées. Ne regarde jamais directement un vrai laser.</p>
+    </div>`;
+    const $ = id => root.querySelector('#' + id);
+    const defis = () => DEF.forEach((d, i) => root.querySelector('#d' + i).classList.toggle('ok', d.ok()));
+    const X0 = 300, PC = 27; // 27 pixels par cm sur l'écran
+    function fente(){
+      const th = theta(), L = Lc(), col = css(st.l), c = $('cv').getContext('2d'), im = c.createImageData(600, 60), k = rgb(st.l);
+      $('vL').textContent = st.l + ' nm'; $('vA').textContent = st.a + ' µm'; $('vD').textContent = num(st.D, 1) + ' m';
+      $('out').innerHTML = `<div>Écart angulaire θ<br><b>${num(1000*th, 1)} mrad</b></div><div>Tache centrale L<br><b>${num(L)} cm</b></div><div>Fréquence ν<br><b>${num(C/(st.l*1e-9)/1e14)}×10¹⁴ Hz</b></div>`;
+      for(let x = 0; x < 600; x++){
+        const u = Math.PI*(x + 0.5 - X0)/PC/(L/2), I = Math.abs(u) < 1e-6 ? 1 : Math.pow(Math.sin(u)/u, 2), s = Math.pow(I, 0.45);
+        for(let y = 0; y < 60; y++){ const v = s*Math.exp(-Math.pow((y - 29.5)/17, 4)), p = 4*(600*y + x); for(let i = 0; i < 3; i++) im.data[p + i] = Math.round(8 + (k[i] - 8)*v); im.data[p + 3] = 255; }
+      }
+      c.putImageData(im, 0, 0);
+      let g = '<rect x="3" y="1" width="594" height="26" fill="#fde68a" stroke="#b45309"/>';
+      for(let i = -110; i <= 110; i++){ const x = X0 + i*PC/10; g += `<line x1="${x}" y1="1" x2="${x}" y2="${i % 10 ? i % 5 ? 6 : 9 : 13}" stroke="#1e293b" stroke-width="${i % 10 ? .7 : 1.4}"/>`; if(i % 20 === 0) g += `<text x="${x}" y="24" font-size="11" fill="#1e293b" text-anchor="middle">${i < 0 ? '−' + -i/10 : i/10}</text>`; }
+      $('g2').innerHTML = g;
+      const xe = 170 + 125*st.D, h = Math.min(62, 9*L/2), ye = 68;
+      $('g1').innerHTML = `<rect x="14" y="56" width="66" height="24" rx="4" fill="#334155"/><text x="47" y="72" font-size="12" fill="#fff" text-anchor="middle">laser</text><line x1="80" y1="${ye}" x2="170" y2="${ye}" stroke="${col}" stroke-width="3"/>`
+        + `<path d="M170 ${ye}L${xe} ${ye - h}L${xe} ${ye + h}Z" fill="${col}" fill-opacity=".28" stroke="${col}"/><line x1="170" y1="${ye}" x2="${xe}" y2="${ye}" class="cur"/>`
+        + `<rect x="167" y="8" width="6" height="${ye - 8 - st.a/25}" fill="#64748b"/><rect x="167" y="${ye + st.a/25}" width="6" height="${ye - 8 - st.a/25}" fill="#64748b"/><rect x="${xe}" y="4" width="7" height="128" fill="#94a3b8"/>`
+        + `<text x="170" y="146" class="tk" text-anchor="middle">fente</text><text x="${xe}" y="146" class="tk" text-anchor="middle">écran</text><text x="${(170 + xe)/2}" y="146" class="tk" text-anchor="middle">D = ${num(st.D, 1)} m</text><text x="${xe + 12}" y="${ye + 4}" class="tk">L</text>`;
+      $('rd').innerHTML = `<span>Couleur : <b>${nom(st.l)}</b></span><span>a / λ = <b>${Math.round(1/th)}</b></span><span>Première extinction à <b>${num(L/2)} cm</b> du centre</span>`;
+      defis();
+    }
+    function rayon(l){ // prisme équilatéral, angle d'incidence 55° ; vraies lois de la réfraction
+      const n = ind(l), rad = Math.PI/180, A = {x:270, y:30}, H = 190, dem = H*Math.tan(30*rad);
+      const I = {x:A.x - dem*0.52, y:A.y + H*0.52};
+      // normale entrante de la face gauche : 30° vers le bas (repère de l'écran)
+      const nx = Math.cos(30*rad), ny = Math.sin(30*rad), i1 = 55*rad, r1 = Math.asin(Math.sin(i1)/n);
+      const dir = a => ({x:Math.cos(a), y:Math.sin(a)}), a0 = 30*rad - i1, a1 = 30*rad - r1;
+      const d1 = dir(a1), t = (() => { const k = Math.tan(30*rad); return (A.x - I.x + k*(I.y - A.y))/(d1.x - k*d1.y); })();
+      const J = {x:I.x + t*d1.x, y:I.y + t*d1.y}, r2 = a1 + 30*rad, i2 = Math.asin(n*Math.sin(r2)), a2 = i2 - 30*rad, d2 = dir(a2), d0 = dir(a0), u = (530 - J.x)/d2.x;
+      return {S:{x:I.x - 130*d0.x, y:I.y - 130*d0.y}, I, J, E:{x:530, y:J.y + u*d2.y}};
+    }
+    function prisme(){
+      const b = st.blanc, H = 190, dem = H*Math.tan(Math.PI/6), p = q => q.x.toFixed(1) + ' ' + q.y.toFixed(1);
+      $('bl').textContent = b ? 'Revenir au laser' : 'Passer à la lumière blanche'; $('sM').disabled = b; $('vM').textContent = b ? 'toutes' : st.l2 + ' nm';
+      const liste = b ? Array.from({length:71}, (_, i) => 400 + 5*i) : [st.l2], R = liste.map(l => ({l, r:rayon(l)})), r0 = R[0].r;
+      let g = `<path d="M270 30L${270 - dem} ${30 + H}L${270 + dem} ${30 + H}Z" fill="#bae6fd" fill-opacity=".55" stroke="#0369a1" stroke-width="2"/><text x="270" y="${22 + H}" font-size="13" fill="#0369a1" text-anchor="middle">verre</text>`;
+      g += `<path d="M${p(r0.S)}L${p(r0.I)}" stroke="${b ? '#94a3b8' : css(st.l2)}" stroke-width="${b ? 6 : 3}"/>` + (b ? `<path d="M${p(r0.S)}L${p(r0.I)}" stroke="#fff" stroke-width="4"/>` : '');
+      R.forEach(({l, r}) => { g += `<path d="M${p(r.I)}L${p(r.J)}L${p(r.E)}" fill="none" stroke="${css(l)}" stroke-width="${b ? 1.6 : 3}"/>`; });
+      g += `<rect x="530" y="20" width="8" height="270" fill="#94a3b8"/><text x="534" y="14" class="tk" text-anchor="middle">écran</text><text x="${r0.S.x}" y="${r0.S.y + 20}" class="tk" text-anchor="middle">${b ? 'lumière blanche' : 'laser'}</text>`;
+      if(b) g += `<text x="544" y="${R[70].r.E.y + 2}" class="tk">rouge</text><text x="544" y="${R[0].r.E.y + 6}" class="tk">violet</text>`;
+      $('g3').innerHTML = g;
+      const f = l => num(C/ind(l)/1e8, 3) + '×10⁸ m/s';
+      $('rd2').innerHTML = b ? `<span>Violet 400 nm : n = <b>${num(ind(400), 3)}</b>, v = <b>${f(400)}</b></span><span>Rouge 750 nm : n = <b>${num(ind(750), 3)}</b>, v = <b>${f(750)}</b></span><span>Verre : <b>milieu dispersif</b></span>`
+        : `<span>n = <b>${num(ind(st.l2), 3)}</b></span><span>v = <b>${f(st.l2)}</b></span><span>λ dans le verre : <b>${Math.round(st.l2/ind(st.l2))} nm</b></span><span>Couleur : <b>${nom(st.l2)}</b>, une seule tache</span>`;
+      defis();
+    }
+    [['sL', 'l'], ['sA', 'a'], ['sD', 'D']].forEach(([i, k]) => { $(i).oninput = e => { st[k] = +e.target.value; fente(); }; });
+    $('sM').oninput = e => { st.l2 = +e.target.value; prisme(); };
+    $('bl').onclick = () => { st.blanc = !st.blanc; prisme(); };
+    fente(); prisme();
   }
 
   /* ----- Simulation : onde sinusoïdale, longueur d'onde, phase et diffraction ----- */

@@ -3393,6 +3393,128 @@ AIDES['2bac/pc/ondes-meca'] = {
  ]
 };
 SIMS['2bac/pc/ondes-meca'] = 'onde';
+// 2ème Bac SM – Ondes mécaniques progressives
+FLASH['2bac/sm/ondes-meca'] = [
+ {r:"Définition d'une onde mécanique progressive ?", v:"La propagation d'une perturbation dans un milieu matériel élastique, sans transport de matière."},
+ {r:"Onde transversale ?", v:"La perturbation est perpendiculaire à la direction de propagation."},
+ {r:"Onde longitudinale ?", v:"La perturbation est parallèle à la direction de propagation."},
+ {r:"Célérité sur une corde ?", v:"v = √({{F|μ}}) avec μ = {{m|L}} en kg/m."},
+ {r:"De quoi la célérité ne dépend-elle pas ?", v:"De la forme et de l'amplitude, si l'amplitude reste faible."},
+ {r:"Retard temporel de M sur S ?", v:"τ = {{SM|v}}."},
+ {r:"Relation entre y_M et y_S ?", v:"y_M(t) = y_S(t − τ), sans amortissement."},
+ {r:"Élongation du point x à la date t ?", v:"y(x, t) = y_S(t − {{x|v}})."},
+ {r:"Où se trouve, à la date t, ce que S a fait à la date t' ?", v:"À l'abscisse x = v·(t − t')."},
+ {r:"Longueur d'un ébranlement ?", v:"ℓ = v·θ, avec θ la durée du mouvement de S."},
+ {r:"Un ébranlement passe sur une autre corde : qu'est-ce qui ne change pas ?", v:"La durée θ du mouvement. La longueur, elle, change."},
+ {r:"Vitesse d'un point sur une partie rectiligne ?", v:"V = {{a|b}}·v, avec a la hauteur et b la longueur."},
+ {r:"Que dit la superposition ?", v:"Les élongations s'ajoutent, puis chaque onde continue sans être modifiée."},
+ {r:"Distance d'un obstacle avec un écho ?", v:"D = {{v·Δt|2}}."},
+ {r:"Épaisseur d'une couche avec deux échos ?", v:"e = {{v·(t_2 − t_1)|2}}."},
+ {r:"Décalage de deux ondes sur la même distance ?", v:"Δt = d·({{1|v_2}} − {{1|v_1}}), avec v_1 > v_2."},
+ {r:"Onde dans une eau qui coule à la vitesse w ?", v:"v + w dans le sens du courant, v − w dans l'autre sens."},
+ {r:"Différence de durée entre les deux sens ?", v:"τ = {{2·d·w|v² − w²}}, proche de {{2·d·w|v²}} si w est très petite devant v."},
+ {r:"Que lit-on sur une horizontale du diagramme x(t) ?", v:"L'histoire d'un point : la date d'arrivée et la date de fin."},
+ {r:"Comment éliminer un retard constant t_0 ?", v:"On fait la différence de deux mesures."}
+];
+ESSENTIEL['2bac/sm/ondes-meca'] = [
+ "Une onde mécanique transporte de l'énergie, sans transport de matière, dans un milieu matériel élastique.",
+ "v = {{d|Δt}} dépend du milieu ; pour une corde, v = √({{F|μ}}).",
+ "τ = {{SM|v}} et y_M(t) = y_S(t − τ).",
+ "Aspect du milieu : y(x, t) = y_S(t − {{x|v}}) ; longueur de l'ébranlement : ℓ = v·θ.",
+ "Écho : D = {{v·Δt|2}} ; deux célérités : Δt = d·({{1|v_2}} − {{1|v_1}}).",
+ "La célérité de l'onde et la vitesse d'un point sont différentes : V = {{a|b}}·v."
+];
+METHODES['2bac/sm/ondes-meca'] = [
+ {id:'retard', titre:"Travailler avec des dates et des retards", quand:"Plusieurs points, une date de départ inconnue, deux signaux.",
+  etapes:["Écrire la date d'arrivée en chaque point : t = t_0 + {{distance|v}}.", "Faire la différence de deux dates : t_0 s'élimine.", "Isoler v ou la distance.", "Revenir à une date pour trouver t_0."],
+  exemple:"AB = 1,5 m, dates 0,15 s et 0,40 s : v = {{1,5|0,25}} = 6,0 m/s.",
+  piege:"Prendre la date d'arrivée pour la durée du trajet.",
+  ex:"Application 1 : Ex 2 · Travail 1 : Ex 3 · Travail 2 : Ex 2 · Entraînement 1 : Ex 7 · Entraînement 2 : Ex 2, 5, 6, 9, 10"},
+ {id:'photo', titre:"Passer de y_S(t) à l'aspect de la corde", quand:"On donne une courbe et on demande l'autre.",
+  etapes:["Front : x_f = v·t.", "Chaque point important de y_S, fait à la date t', est à x = v·(t − t').", "Placer les points, les relier ; repos après le front.", "Vérifier : longueur = v·θ."],
+  exemple:"v = 5,0 m/s, t = 0,60 s, maximum à t' = 0,1 s : front à 3,0 m et maximum à 2,5 m.",
+  piege:"Recopier y_S(t) sans inverser la forme.",
+  ex:"Application 1 : Ex 5 · Application 2 : Ex 2 · Travail 1 : Ex 6 · Travail 2 : Ex 2, 5 · Entraînement 1 : Ex 8, 10 · Entraînement 2 : Ex 8, 10"},
+ {id:'echo', titre:"Exploiter un écho", quand:"Sonde, sonar, plaque, mur, couche rocheuse.",
+  etapes:["Faire le schéma du trajet complet.", "Écrire la durée dans chaque milieu, aller et retour.", "Entre deux échos, garder seulement la couche qui les sépare.", "Isoler la grandeur cherchée, puis calculer."],
+  exemple:"Échos à 20 µs et 28 µs, v = 2500 m/s : e = {{2500 × 8,0×10⁻⁶|2}} = 1,0 cm.",
+  piege:"Oublier le facteur 2.",
+  ex:"Application 1 : Ex 3 · Application 2 : Ex 3, 4 · Travail 2 : Ex 1, 3, 4, 6 · Entraînement 1 : Ex 1, 3, 5, 11 · Entraînement 2 : Ex 3"},
+ {id:'deux', titre:"Comparer deux célérités sur la même distance", quand:"Air et liquide, ondes P et S.",
+  etapes:["Écrire t_1 = {{d|v_1}} et t_2 = {{d|v_2}}.", "Décalage : Δt = d·({{1|v_2}} − {{1|v_1}}).", "Si on donne une droite, sa pente est {{1|v_2}} − {{1|v_1}}.", "Isoler l'inverse de la célérité inconnue."],
+  exemple:"Pente 2,0×10⁻³ s/m et v = 340 m/s dans l'air : v_h ≈ 1,06×10³ m/s.",
+  piege:"Soustraire les célérités au lieu des durées.",
+  ex:"Travail 1 : Ex 2, 5 · Entraînement 1 : Ex 4"},
+ {id:'mouvement', titre:"Onde dans un milieu en mouvement", quand:"Eau qui coule, vent, train.",
+  etapes:["Sens du mouvement : v + w ; sens contraire : v − w.", "Écrire les deux durées.", "Faire la différence et réduire au même dénominateur.", "Simplifier si w est très petite devant v."],
+  exemple:"τ = 2,0 µs, d = 1,0 m, v = 1500 m/s : w = {{τ·v²|2d}} = 2,25 m/s.",
+  piege:"Croire que l'aller et le retour se compensent.",
+  ex:"Travail 1 : Ex 3, 4 · Entraînement 1 : Ex 6 · Entraînement 2 : Ex 1"},
+ {id:'droite', titre:"Linéariser et vérifier une relation", quand:"On donne une relation ou une droite.",
+  etapes:["Vérifier les dimensions : [v] = L·T⁻¹.", "Élever au carré ou prendre l'inverse pour obtenir y = k·x + b.", "Calculer la pente avec son unité, puis l'ordonnée à l'origine.", "Identifier chaque terme avec la théorie."],
+  exemple:"{{1|τ²}} = {{g|μ·ℓ²}} × M : pente 500 et ℓ = 2,0 m donnent μ = 5,0 g/m.",
+  piege:"Oublier les puissances de 10 écrites sur les axes.",
+  ex:"Application 1 : Ex 4 · Travail 1 : Ex 1 · Travail 2 : Ex 4, 7 · Entraînement 1 : Ex 2, 9, 11 · Entraînement 2 : Ex 4, 7"}
+];
+AIDES['2bac/sm/ondes-meca'] = {
+ 'application-1': [
+  ["Vrai ou faux justifié", "La durée du geste est la même partout.", "Longueur de l'ébranlement : v·θ.", "photo"],
+  ["Une date de départ inconnue", "Le plus proche de S bouge le premier.", "t_0 = t_A − {{SA|v}}.", "retard"],
+  ["National 2018 – rattrapage", "Entre les deux échos, l'onde traverse seulement le fœtus.", "2·ℓ_2 = v_c·(t_2 − t_1).", "echo"],
+  ["Changer de fil", "Masse = ρ × volume.", "v est proportionnelle à {{1|D}} et à √F.", "droite"],
+  ["Qui monte ? Qui descend ?", "Regarde la corde juste à gauche de chaque point.", "θ = {{longueur|v}}.", "photo"]
+ ],
+ 'application-2': [
+  ["QCM justifié", "1 Pa = 1 N/m².", "μ = {{m|L}} : que deviennent m et L ?", "droite"],
+  ["De la photo au film", "Le front est ce que S a fait en premier.", "t' = t_1 − {{x|v}}.", "photo"],
+  ["National 2026 – normale", "Procède par élimination pour la question 1.", "Dans l'huile : 2h = v_h·(t_2 − t_1).", "echo"],
+  ["Entre deux immeubles", "2a = v·t_1 et 2b = v·t_2.", "Suis un son qui touche les deux murs.", "echo"]
+ ],
+ 'travail-1': [
+  ["Peser une corde avec un chronomètre", "{{1|τ²}} = {{v²|ℓ²}}.", "La pente est {{g|μ·ℓ²}}.", "droite"],
+  ["National 2021 – normale", "L'onde dans l'air arrive la dernière.", "{{1|V_h}} = {{1|V_a}} − pente.", "deux"],
+  ["Mesurer la vitesse d'un train avec deux signaux", "Le train s'approche : quelle ligne descend ?", "À la rencontre : v·(t − t_e) = x_0 − u·t.", "mouvement"],
+  ["National 2012 – rattrapage", "Dans le 2ème cas, l'eau ralentit l'onde.", "Néglige v_e² devant v_0².", "mouvement"],
+  ["Deux droites pour un séisme", "La pente est {{1|v}}.", "À d = 0, les deux ondes partent ensemble.", "deux"],
+  ["Écrire une onde avec des formules", "Sur la descente, y_S = 0 à 0,3 s.", "Remplace t par t − 0,4, puis par t − {{x|v}}.", "photo"]
+ ],
+ 'travail-2': [
+  ["National 2014 – rattrapage", "Compte les divisions : 20 µs chacune.", "t_B − t_A = {{2e|v'}}.", "echo"],
+  ["Un seul point raconte tout", "S_1 va vers le haut.", "S_1P + S_2P = L.", "photo"],
+  ["Le son direct et le son réfléchi", "Pythagore dans le triangle de côtés h et {{d|2}}.", "ℓ² − d² = (ℓ − d)(ℓ + d).", "echo"],
+  ["Une droite qui ne passe pas par l'origine", "Pour h = 0, il reste le plastique.", "Pente = {{2|v}}.", "echo"],
+  ["Célérité de l'onde ou vitesse d'un point ?", "Cherche quand chaque partie passe devant M.", "Durée du passage : {{b|v}}.", "photo"],
+  ["Reculer la plaque", "Le trajet augmente de 2 × 17 cm.", "Lis le décalage entre les deux échos.", "echo"],
+  ["Trois démonstrations courtes", "Célérité moyenne = distance totale ÷ durée totale.", "√1,21 = 1,1.", "droite"]
+ ],
+ 'entrainement-1': [
+  ["National 2009 – normale", "Entre P_1 et P_2, l'onde traverse le métal.", "2D = v_a·(t_3 − t_2).", "echo"],
+  ["Le ressort étonnant", "[k] = M·T⁻².", "τ = {{L|v}} : L s'élimine.", "droite"],
+  ["Le sonar d'un navire en mouvement", "Le trajet est un triangle isocèle.", "AI² = H² + ({{AB|2}})².", "echo"],
+  ["National 2016 – rattrapage", "L'onde dans l'eau de mer arrive la première.", "{{1|V_e}} = {{1|V_a}} − pente.", "deux"],
+  ["Surveiller le niveau d'un réservoir", "2(H − h) = v·Δt.", "Fais la différence entre 9 h et 8 h.", "echo"],
+  ["Le son et le vent", "Ajoute puis soustrais les deux inverses.", "Compare T avec {{2d|v}}.", "mouvement"],
+  ["Éliminer un retard parasite", "Δt = {{d|v}} + t_0.", "Fais la différence des deux mesures.", "retard"],
+  ["L'écho d'une corde fixée à un mur", "Le 2ème signal a parcouru L + (L − SM).", "Après le mur, l'ébranlement revient, vers le bas.", "photo"],
+  ["La célérité du son dans un gaz", "Élève la relation au carré.", "Pente = γ·R·T.", "droite"],
+  ["Une même source, deux cordes", "θ = {{longueur|v}}.", "μ = {{F|v²}} avec la même force.", "photo"],
+  ["Trouver une couche rocheuse", "v·t = 2·OI.", "Attention : km² et 10⁻² s² sur les axes.", "echo"]
+ ],
+ 'entrainement-2': [
+  ["National 2025 – normale", "v = v_0 + v_e dans le 2ème cas.", "τ·v_0 est très petit devant L.", "mouvement"],
+  ["Où se trouve la source ?", "B et C sont du même côté de S.", "t_A − t_B = {{2x − AB|v}}.", "retard"],
+  ["Mesurer sans connaître la célérité", "La célérité est la même dans la cale et la pièce.", "{{e|e_0}} = {{Δt|Δt_0}}.", "echo"],
+  ["Associer chaque droite à sa corde", "Pente = √({{μ|F}}).", "Une corde lente donne une pente plus grande.", "droite"],
+  ["Le son d'un grand concert", "Différence de trajet : 85 m.", "Le son de H_2 part avec le retard τ_0.", "retard"],
+  ["D'où vient le bruit ?", "H et D reçoivent le son en même temps.", "sin α = {{v·Δt|d}}.", "retard"],
+  ["Un thermomètre à ultrasons", "{{L|τ}} = 331 + 0,6·θ.", "Refais le calcul avec τ ± 0,05 ms.", "droite"],
+  ["Garder un point immobile", "Il faut y_1 + y_2 = 0 au point choisi.", "Compare les deux retards en P : 0,40 s et 0,80 s.", "photo"],
+  ["Un feu d'artifice", "La lumière arrive presque tout de suite.", "h = r_A·sin 30°.", "retard"],
+  ["Problème de synthèse : une corde filmée", "Entre les deux photos, le front avance de 2,0 m.", "Retard de M sur S : {{x_M|v}}.", "photo"],
+  ["Trouver l'erreur dans un raisonnement", "μ = {{m|L}}.", "Compare toujours le front avec le front.", "retard"]
+ ]
+};
+SIMS['2bac/sm/ondes-meca'] = 'onde';
 // 2ème Bac PC – Ondes mécaniques progressives périodiques
 FLASH['2bac/pc/ondes-perio'] = [
  {r:"Onde progressive périodique ?", v:"Le mouvement de la source se répète identique à lui-même à intervalles de temps égaux."},
@@ -3520,6 +3642,132 @@ AIDES['2bac/pc/ondes-perio'] = {
  ]
 };
 SIMS['2bac/pc/ondes-perio'] = 'per';
+// 2ème Bac PC – Propagation d'une onde lumineuse
+FLASH['2bac/pc/onde-lum'] = [
+ {r:"Que montre la diffraction de la lumière ?", v:"Son aspect ondulatoire."},
+ {r:"Quelle est la nature de l'onde lumineuse ?", v:"C'est une onde électromagnétique ; elle se propage aussi dans le vide."},
+ {r:"Célérité de la lumière dans le vide ?", v:"c ≈ 3,00×10⁸ m/s."},
+ {r:"Définition de l'écart angulaire θ ?", v:"L'angle entre le milieu de la tache centrale et la première extinction, vu depuis la fente."},
+ {r:"Relation entre θ, λ et a ?", v:"θ = {{λ|a}}, avec θ en radians."},
+ {r:"Relation entre θ, L et D ?", v:"θ ≈ {{L|2D}} pour un petit angle."},
+ {r:"Largeur de la tache centrale ?", v:"L = {{2λ·D|a}}."},
+ {r:"Que devient L si la fente est plus étroite ?", v:"L augmente."},
+ {r:"Diamètre d'un fil avec un laser ?", v:"d = {{2λ·D|L}}."},
+ {r:"Direction des taches de diffraction ?", v:"Elles sont alignées perpendiculairement à la fente."},
+ {r:"Figure de diffraction en lumière blanche ?", v:"Un centre blanc et des bords colorés."},
+ {r:"Lumière monochromatique ?", v:"Une lumière qui a une seule fréquence."},
+ {r:"Lumière polychromatique ?", v:"Une lumière formée de plusieurs radiations, comme la lumière blanche."},
+ {r:"Limites du spectre visible dans le vide ?", v:"400 nm (violet) et 800 nm (rouge)."},
+ {r:"Relation entre λ₀ et la fréquence ν ?", v:"λ₀ = {{c|ν}}."},
+ {r:"Définition de l'indice de réfraction ?", v:"n = {{c|v}} ; il n'a pas d'unité."},
+ {r:"Longueur d'onde dans un milieu d'indice n ?", v:"λ = {{λ₀|n}}."},
+ {r:"Que devient la couleur dans l'eau ?", v:"Elle ne change pas, car la fréquence ne change pas."},
+ {r:"Milieu dispersif ?", v:"Un milieu où la célérité de la lumière dépend de sa fréquence."},
+ {r:"Pourquoi le prisme sépare-t-il les couleurs ?", v:"L'indice du verre dépend de la fréquence : chaque couleur est déviée différemment."}
+];
+ESSENTIEL['2bac/pc/onde-lum'] = [
+ "La diffraction montre l'aspect ondulatoire de la lumière, une onde électromagnétique.",
+ "θ = {{λ|a}} et θ ≈ {{L|2D}}, donc L = {{2λ·D|a}}.",
+ "Dans le vide : λ₀ = {{c|ν}} ; spectre visible de 400 nm à 800 nm.",
+ "Indice : n = {{c|v}} ; dans le milieu, λ = {{λ₀|n}}.",
+ "La fréquence et la couleur ne changent pas quand la lumière change de milieu.",
+ "Le verre est dispersif : son indice dépend de la fréquence, et le violet est le plus dévié."
+];
+METHODES['2bac/pc/onde-lum'] = [
+ {id:'diff', titre:"Exploiter une figure de diffraction", quand:"On cherche λ, la largeur a d'une fente ou le diamètre d d'un fil.",
+  etapes:["Faire le schéma : a, D, L et θ.", "Écrire θ = {{λ|a}} et θ ≈ {{L|2D}}.", "Égaler les deux et isoler la grandeur cherchée.", "Tout convertir en mètres avant le calcul."],
+  exemple:"L = 5,2 cm, D = 2,0 m, a = 50 µm : λ = {{a·L|2D}} = 650 nm.",
+  piege:"Écrire θ = {{L|D}} : L est la largeur entière.",
+  ex:"Application 1 : Ex 3, 6 · Application 2 : Ex 2, 5 · Travail 1 : Ex 2, 5, 8 · Travail 2 : Ex 1, 4 · Entraînement 2 : Ex 1, 3"},
+ {id:'droite', titre:"Utiliser une droite L = f(…)", quand:"On donne L en fonction de {{1|a}}, de D ou de {{1|ν}}.",
+  etapes:["Écrire L = {{2λ·D|a}}.", "Repérer la variable en abscisse ; le reste est la pente.", "Calculer la pente avec deux points éloignés, en unités SI.", "Isoler la grandeur cherchée."],
+  exemple:"L = f({{1|a}}) : k = 2,0×10⁻⁶ m² et D = 1,60 m donnent λ = {{k|2D}} = 625 nm.",
+  piege:"Oublier de convertir les cm ou les puissances de 10 des axes.",
+  ex:"Travail 1 : Ex 1 · Travail 2 : Ex 2 · Entraînement 1 : Ex 1, 3, 4 · Entraînement 2 : Ex 2, 5"},
+ {id:'comparer', titre:"Comparer deux figures", quand:"On change une seule grandeur : laser, fente, distance ou milieu.",
+  etapes:["Écrire L = {{2λ·D|a}} dans les deux cas.", "Faire le rapport des deux largeurs.", "Simplifier les grandeurs qui ne changent pas.", "Calculer sans chercher les autres grandeurs."],
+  exemple:"Même fente : λ₂ = 650 × {{4,2|5,2}} = 525 nm.",
+  piege:"Oublier que L et a varient en sens inverse.",
+  ex:"Travail 2 : Ex 5 · Entraînement 1 : Ex 2, 6 · Entraînement 2 : Ex 1, 4"},
+ {id:'indice', titre:"Passer du vide à un milieu", quand:"On donne l'indice, la célérité ou la longueur d'onde.",
+  etapes:["Écrire n = {{c|v}}.", "Dire que la fréquence ne change pas.", "Utiliser λ = {{λ₀|n}}.", "Vérifier : v < c et λ < λ₀."],
+  exemple:"λ₀ = 600 nm et n = 1,5 : v = 2,0×10⁸ m/s et λ = 400 nm.",
+  piege:"Trouver la couleur avec la longueur d'onde dans le milieu.",
+  ex:"Application 1 : Ex 2, 4 · Application 2 : Ex 3, 4 · Travail 1 : Ex 3 · Travail 2 : Ex 3, 7 · Entraînement 1 : Ex 9"},
+ {id:'dispersion', titre:"Montrer qu'un milieu est dispersif", quand:"On donne les indices, une courbe n = f(λ₀) ou deux radiations.",
+  etapes:["Prendre deux radiations de fréquences différentes.", "Calculer v = {{c|n}} ou v = λ·ν pour chacune.", "Célérités différentes : le milieu est dispersif.", "Prisme : le violet a le plus grand indice, il est le plus dévié."],
+  exemple:"v_r = 1,85×10⁸ m/s et v_j = 1,81×10⁸ m/s : le prisme est dispersif.",
+  piege:"Confondre la dispersion et la diffraction.",
+  ex:"Application 1 : Ex 5 · Travail 1 : Ex 7 · Travail 2 : Ex 8 · Entraînement 1 : Ex 1, 5, 10 · Entraînement 2 : Ex 6"},
+ {id:'duree', titre:"Calculer une durée de trajet", quand:"Fibre optique, bloc de verre, aller et retour, oscillogramme.",
+  etapes:["Oscillogramme : retard = nombre de divisions × sensibilité.", "Dans un milieu : v = {{c|n}}.", "Durée : Δt = {{d|v}} = {{n·d|c}}.", "Écho ou miroir : compter l'aller et le retour."],
+  exemple:"200 m de fibre en 1,0 µs : v = 2,0×10⁸ m/s et n = 1,5.",
+  piege:"Utiliser c au lieu de v dans le verre.",
+  ex:"Application 2 : Ex 6 · Travail 1 : Ex 4, 6 · Travail 2 : Ex 6 · Entraînement 1 : Ex 8 · Entraînement 2 : Ex 6, 7, 9"}
+];
+AIDES['2bac/pc/onde-lum'] = {
+ 'application-1': [
+  ["Vrai ou faux justifié", "La lumière du Soleil traverse le vide.", "Pense à la relation L = {{2λ·D|a}}.", "comparer"],
+  ["Compléter un tableau", "λ₀ = {{c|ν}}.", "Convertis les nm en m avant de calculer.", "indice"],
+  ["Lire une figure de diffraction", "Cherche les deux bords sombres de la tache centrale.", "a = {{λ|θ}}.", "diff"],
+  ["De l'air au verre", "v = {{c|n}}.", "La fréquence est la même dans l'air et dans le verre.", "indice"],
+  ["La lumière blanche et le prisme", "Regarde quel rayon s'écarte le plus.", "Compare les deux célérités.", "dispersion"],
+  ["National 2017 – rattrapage", "θ = {{λ|d}} et θ ≈ {{L|2D}}.", "L est proportionnelle à λ.", "diff"]
+ ],
+ 'application-2': [
+  ["QCM justifié", "n = {{c|v}}.", "L est proportionnelle à D.", "indice"],
+  ["Deux fentes, un seul laser", "Lis les deux bords de chaque tache.", "a = {{2λ·D|L}}.", "diff"],
+  ["Trois milieux transparents", "Plus n est grand, plus v est petite.", "λ = {{λ₀|n}}.", "indice"],
+  ["Visible ou invisible ?", "Calcule λ₀ = {{c|ν}}.", "Compare avec 400 nm et 800 nm.", "indice"],
+  ["Un fil à la place de la fente", "Remplace a par d.", "Si D est divisée par 2, L aussi.", "diff"],
+  ["National 2015 – normale", "Compte les divisions entre les deux signaux.", "n = {{c|v}} ; énergie du photon : E = {{h·c|λ}}.", "duree"]
+ ],
+ 'travail-1': [
+  ["Mesurer la longueur d'onde d'un laser", "Égale {{λ|a}} et {{L|2D}}.", "La pente est 2λ·D.", "droite"],
+  ["National 2019 – rattrapage", "Quelle expression donne une longueur ?", "L est proportionnelle à λ.", "diff"],
+  ["Mesurer un indice avec un laser", "n = {{sin i₁|sin i₂}}.", "La fréquence se calcule avec la longueur d'onde dans l'air.", "indice"],
+  ["National 2010 – rattrapage", "Le retard se lit entre les débuts des deux signaux.", "τ' = {{n'·L|c}}.", "duree"],
+  ["De la lumière blanche sur une fente", "Calcule L pour chaque couleur.", "Au centre, toutes les couleurs sont présentes.", "diff"],
+  ["Un laser vers la Lune", "La lumière fait l'aller et le retour.", "Longueur de l'impulsion : c × durée.", "duree"],
+  ["Le verre et les couleurs", "Lis n sur la courbe pour 400 nm et 700 nm.", "Δt = {{e·(n₄₀₀ − n₇₀₀)|c}}.", "dispersion"],
+  ["Choisir la bonne fente", "La plus petite fente donne la plus grande tache.", "Isole a, puis calcule pour 10 cm et pour 3,0 cm.", "diff"]
+ ],
+ 'travail-2': [
+  ["National 2025 – rattrapage", "Dans le liquide, λ est divisée par n.", "n_L = {{L|L'}}.", "diff"],
+  ["Contrôler le diamètre d'un fil", "L = 2λ·D × {{1|d}}.", "d = {{k|L}}, avec k la pente.", "droite"],
+  ["Deux radiations dans le même verre", "ν = {{c|λ₀}}.", "La couleur dépend de la fréquence.", "indice"],
+  ["National 2012 – rattrapage", "λ = {{a·L₁|2D}}.", "Pour le fil, remplace a par d.", "diff"],
+  ["Prévoir sans calculatrice", "Écris L = {{2λ·D|a}}.", "Dans l'eau, λ est divisée par {{4|3}}.", "comparer"],
+  ["Fibre optique ou onde radio ?", "Dans la fibre, v = {{c|n}}.", "Dans l'air, la radio va à la célérité c.", "duree"],
+  ["Corriger la copie d'un élève", "Un indice est toujours supérieur ou égal à 1.", "θ part du centre de la tache, pas de son bord.", "indice"],
+  ["Séparer le rouge et le violet", "sin i' = n × 0,5.", "1° = {{π|180}} rad.", "dispersion"]
+ ],
+ 'entrainement-1': [
+  ["National 2021 – normale", "v = λ·ν dans le prisme.", "La pente de L = f(D) est {{2λ|a}}.", "dispersion"],
+  ["Deux lasers, une fente", "D et a sont les mêmes.", "λ₂ = λ₁ × {{L₂|L₁}}.", "comparer"],
+  ["National 2008 – rattrapage", "θ = λ × {{1|a}} : la pente est λ.", "d = {{2λ·D|L₂}}.", "droite"],
+  ["Le zéro de la règle est mal placé", "D = x + d₀.", "Pour x = 0, L = pente × d₀.", "droite"],
+  ["La loi de l'indice", "A se lit à l'origine de l'axe horizontal.", "La pente est B, en m².", "dispersion"],
+  ["On recule l'écran", "{{L₂|L₁}} = {{D + 0,80|D}}.", "a = {{λ|θ}}.", "comparer"],
+  ["Voir et entendre", "Compare λ à la largeur de la porte.", "L'éclair arrive presque tout de suite.", "diff"],
+  ["Le retard dû à un bloc transparent", "Dans le bloc : {{n·e|c}} ; dans l'air : {{e|c}}.", "n = 1 + pente × c.", "duree"],
+  ["Le spectre visible sous l'eau", "ν = {{c|λ₀}}.", "La couleur suit la fréquence, pas λ dans l'eau.", "indice"],
+  ["Un rayon de soleil dans un bassin", "sin i₂ = {{sin 60°|n}}.", "Garde plusieurs décimales pour les angles.", "dispersion"]
+ ],
+ 'entrainement-2': [
+  ["National 2023 – rattrapage", "{{λ|L}} garde la même valeur pour les deux radiations.", "λ = {{λ₀|n}} dans le milieu.", "comparer"],
+  ["National 2013 – normale", "La pente de la droite est 2λ·D.", "Énergie : E = {{h·c|λ}}, puis divise par 1,6×10⁻¹⁹ pour l'avoir en eV.", "droite"],
+  ["Le diamètre d'un cheveu et sa précision", "d diminue quand L augmente.", "À 4,00 m, L est deux fois plus grande.", "diff"],
+  ["Reconnaître un liquide", "Dans le liquide, λ = {{λ₀|n}}.", "n = {{L_air|L}}.", "comparer"],
+  ["Retrouver la célérité de la lumière", "Remplace λ₀ par {{c|ν}}.", "c = {{pente·a|2D}}.", "droite"],
+  ["Deux signaux dans une fibre", "Compte les divisions entre les deux pics.", "Δt = {{(n₂ − n₁)·ℓ|c}}.", "dispersion"],
+  ["L'expérience de Fizeau (1849)", "La roue a 1440 largeurs égales.", "La lumière parcourt 2d.", "duree"],
+  ["La courbe d'un filtre", "Cherche les deux points à 40 % sur la courbe.", "Regarde la courbe à 650 nm.", "diff"],
+  ["Un signal qui vient de l'espace", "λ = {{c|ν}} avec ν en Hz.", "Erreur sur la distance : c × erreur de temps.", "duree"],
+  ["Quand la diffraction devient invisible", "À la limite, L = a₀.", "a₀² = 2λ·D.", "diff"]
+ ]
+};
+SIMS['2bac/pc/onde-lum'] = 'lum';
 SIMS['2bac/sm/noyaux'] = 'nuc';
 SIMS['2bac/sm/equilibre'] = 'eqx';
 

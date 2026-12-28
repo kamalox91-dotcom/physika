@@ -480,6 +480,13 @@ const CONTENT = {
     travail:[ {enonce:'docs/2bac/pc/ondes-perio/travail-1.pdf', correction:'docs/2bac/pc/ondes-perio/travail-1-correction.pdf'}, {enonce:'docs/2bac/pc/ondes-perio/travail-2.pdf', correction:'docs/2bac/pc/ondes-perio/travail-2-correction.pdf'} ],
     entrainement:[ {enonce:'docs/2bac/pc/ondes-perio/entrainement-1.pdf', correction:'docs/2bac/pc/ondes-perio/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/pc/ondes-perio/entrainement-2.pdf', correction:'docs/2bac/pc/ondes-perio/entrainement-2-correction.pdf'} ]
   },
+  '2bac/pc/onde-lum': {
+    cours:[ {enonce:'docs/2bac/pc/onde-lum/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/pc/onde-lum/cours-2.pdf', titre:'version activités'} ],
+    resume:[ {enonce:'docs/2bac/pc/onde-lum/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/pc/onde-lum/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/2bac/pc/onde-lum/application-1.pdf', correction:'docs/2bac/pc/onde-lum/application-1-correction.pdf'}, {enonce:'docs/2bac/pc/onde-lum/application-2.pdf', correction:'docs/2bac/pc/onde-lum/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/2bac/pc/onde-lum/travail-1.pdf', correction:'docs/2bac/pc/onde-lum/travail-1-correction.pdf'}, {enonce:'docs/2bac/pc/onde-lum/travail-2.pdf', correction:'docs/2bac/pc/onde-lum/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/2bac/pc/onde-lum/entrainement-1.pdf', correction:'docs/2bac/pc/onde-lum/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/pc/onde-lum/entrainement-2.pdf', correction:'docs/2bac/pc/onde-lum/entrainement-2-correction.pdf'} ]
+  },
   '1bac/sm/ethermique': {
     cours:[ {enonce:'docs/1bac/sm/ethermique/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/1bac/sm/ethermique/cours-2.pdf', titre:'version cahier'} ],
     resume:[ {enonce:'docs/1bac/sm/ethermique/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/1bac/sm/ethermique/resume-2.pdf', titre:'imprimé'} ],
@@ -493,6 +500,13 @@ const CONTENT = {
     application:[ {enonce:'docs/2bac/pc/rc/application-1.pdf', correction:'docs/2bac/pc/rc/application-1-correction.pdf'}, {enonce:'docs/2bac/pc/rc/application-2.pdf', correction:'docs/2bac/pc/rc/application-2-correction.pdf'} ],
     travail:[ {enonce:'docs/2bac/pc/rc/travail-1.pdf', correction:'docs/2bac/pc/rc/travail-1-correction.pdf'}, {enonce:'docs/2bac/pc/rc/travail-2.pdf', correction:'docs/2bac/pc/rc/travail-2-correction.pdf'} ],
     entrainement:[ {enonce:'docs/2bac/pc/rc/entrainement-1.pdf', correction:'docs/2bac/pc/rc/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/pc/rc/entrainement-2.pdf', correction:'docs/2bac/pc/rc/entrainement-2-correction.pdf'} ]
+  },
+  '2bac/sm/ondes-meca': {
+    cours:[ {enonce:'docs/2bac/sm/ondes-meca/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/sm/ondes-meca/cours-2.pdf', titre:'version activités'} ],
+    resume:[ {enonce:'docs/2bac/sm/ondes-meca/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/sm/ondes-meca/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/2bac/sm/ondes-meca/application-1.pdf', correction:'docs/2bac/sm/ondes-meca/application-1-correction.pdf'}, {enonce:'docs/2bac/sm/ondes-meca/application-2.pdf', correction:'docs/2bac/sm/ondes-meca/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/2bac/sm/ondes-meca/travail-1.pdf', correction:'docs/2bac/sm/ondes-meca/travail-1-correction.pdf'}, {enonce:'docs/2bac/sm/ondes-meca/travail-2.pdf', correction:'docs/2bac/sm/ondes-meca/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/2bac/sm/ondes-meca/entrainement-1.pdf', correction:'docs/2bac/sm/ondes-meca/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/sm/ondes-meca/entrainement-2.pdf', correction:'docs/2bac/sm/ondes-meca/entrainement-2-correction.pdf'} ]
   },
   '2bac/sm/rc': {
     cours:[ {enonce:'docs/2bac/sm/rc/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/sm/rc/cours-2.pdf', titre:'version activités'} ],
