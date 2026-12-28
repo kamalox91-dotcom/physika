@@ -265,7 +265,7 @@
      ico:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>'},
     {id:'flash', title:'Flashcards', sub:'Retourne la carte, vérifie ta mémoire', color:'#d946ef', has:k => FL(k),
      ico:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>'},
-    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', am:'Change U₀, S_m, les fréquences et τ : observe la tension modulée, le trapèze et la détection', rlc:'Change R, L, C et k : observe les régimes, la tension et les énergies', rlcf:'Change la fréquence du GBF : observe la résonance, la phase et la bande passante', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', onde:'Change la tension, la masse de la corde et la position de M : observe la corde, v et le retard τ', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, énergie de liaison et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU', calo:'Mélange dans un calorimètre ou chauffage de la glace : observe la température finale, les chaleurs et les paliers'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
+    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', am:'Change U₀, S_m, les fréquences et τ : observe la tension modulée, le trapèze et la détection', rlc:'Change R, L, C et k : observe les régimes, la tension et les énergies', rlcf:'Change la fréquence du GBF : observe la résonance, la phase et la bande passante', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', per:'Change N, v et la position de M : observe λ, la phase, puis la diffraction', onde:'Change la tension, la masse de la corde et la position de M : observe la corde, v et le retard τ', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, énergie de liaison et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU', calo:'Mélange dans un calorimètre ou chauffage de la glace : observe la température finale, les chaleurs et les paliers'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M3 20h18M4 18c3-12 6-12 8-6s5 6 8-6"/></svg>'},
     {id:'methodes', title:'Fiches méthode', sub:'Comment résoudre chaque type de question', color:'#f97316', has:k => MT(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>'}
@@ -285,7 +285,7 @@
     if(tid === 'flash') flashDeck(root, FL(k));
     else if(tid === 'revision') revision(root, k, base);
     else if(tid === 'methodes') methodes(root, MT(k));
-    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, onde:simOnde, eqx:simEq, rl:simRL, rlc:simRLC, rlcf:simRLCF, am:simAM, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz, calo:simCalo}[SM(k)] || simRC)(root);
+    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, onde:simOnde, per:simPer, eqx:simEq, rl:simRL, rlc:simRLC, rlcf:simRLCF, am:simAM, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz, calo:simCalo}[SM(k)] || simRC)(root);
   }
 
   /* ----- Flashcards ----- */
@@ -1365,6 +1365,94 @@
     $('rS').onchange = e => { st.r = +e.target.value; draw(); };
     $('sG').oninput = e => { st.g = +e.target.value; draw(); };
     $('nS').value = st.i; draw();
+  }
+
+  /* ----- Simulation : onde sinusoïdale, longueur d'onde, phase et diffraction ----- */
+  function simPer(root){
+    const XM = 2, TM = 0.3, A0 = 2;
+    const st = {N:20, v:10, x:0.7, t:0.12, a:6, l:2}; let run = null;
+    const num = (v, d = 2) => (Math.abs(v) < 1e-9 ? 0 : v).toFixed(d).replace('.', ',');
+    const yS = t => t <= 0 ? 0 : A0*Math.sin(2*Math.PI*st.N*t);
+    const lam = () => st.v/st.N, near = (a, b) => Math.abs(a - b) < 0.012;
+    const etat = () => { const r = st.x/lam(), k = Math.round(r), h = Math.floor(r); return k >= 1 && near(r, k) ? 'phase' : near(r, h + 0.5) ? 'opp' : ''; };
+    const DEF = [
+      {q:'Obtiens une longueur d\'onde de 0,40 m.', ok:() => Math.abs(lam() - 0.4) < 0.002},
+      {q:'Place M en opposition de phase avec S.', ok:() => etat() === 'opp'},
+      {q:'Place M en phase avec S, à 3λ ou plus.', ok:() => etat() === 'phase' && st.x/lam() > 2.9},
+      {q:'Règle l\'ouverture pour une diffraction nette (a ≤ λ).', ok:() => st.a <= st.l}
+    ];
+    root.innerHTML = `<div class="sim fade">
+      <div class="sim-ctl">
+        <label>Fréquence N : <b id="vN"></b><input type="range" id="sN" min="10" max="50" step="1" value="${st.N}"></label>
+        <label>Célérité v : <b id="vV"></b><input type="range" id="sV" min="4" max="20" step="1" value="${st.v}"></label>
+        <label>Distance SM : <b id="vX"></b><input type="range" id="sX" min="0.1" max="1.9" step="0.05" value="${st.x}"></label>
+      </div>
+      <div class="sim-out" id="out"></div>
+      <div class="sim-cur"><span>Instant t : <b id="vT"></b></span><input type="range" id="sT" min="0" max="${TM}" step="0.001" value="${st.t}"></div>
+      <div class="sim-btns"><button class="btn" id="go">▶ Lancer l'onde (ralenti)</button></div>
+      <div class="sim-g"><div class="sim-gt">Aspect de la corde à l'instant t : y (cm) en fonction de x (m)</div><svg id="g1" viewBox="0 0 600 190"></svg></div>
+      <div class="sim-g"><div class="sim-gt">Élongations de S (orange) et de M (vert) : y (cm) en fonction de t (s)</div><svg id="g2" viewBox="0 0 600 190"></svg></div>
+      <div class="sim-read" id="rd"></div>
+      <h3 style="margin:18px 0 6px">Cuve à ondes : la diffraction</h3>
+      <div class="sim-ctl">
+        <label>Largeur de l'ouverture a : <b id="vA"></b><input type="range" id="sA" min="1" max="12" step="0.5" value="${st.a}"></label>
+        <label>Longueur d'onde λ : <b id="vL"></b><input type="range" id="sL" min="1" max="4" step="0.5" value="${st.l}"></label>
+      </div>
+      <div class="sim-g"><div class="sim-gt">Surface de l'eau vue de dessus : crêtes claires, creux foncés</div><canvas id="cv" width="300" height="160" style="width:100%;display:block;border-radius:8px" role="img" aria-label="Onde rectiligne qui traverse une ouverture"></canvas></div>
+      <div class="sim-read" id="rd2"></div>
+      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
+      <p class="sim-note">Relations utilisées : λ = v/N et y<sub>M</sub>(t) = y<sub>S</sub>(t − SM/v). L'amortissement et la réflexion sont négligés. Dans la cuve, l'onde après l'ouverture est la somme des ondes circulaires créées par chaque point de l'ouverture.</p>
+    </div>`;
+    const $ = id => root.querySelector('#' + id);
+    const L0 = 36, R0 = 585, T = 12, B = 164, Y = y => (T + B)/2 - y/3*(B - T)/2;
+    function grille(xm, pas, dec){
+      let g = '';
+      for(let i = -3; i <= 3; i++) g += `<line x1="${L0}" y1="${Y(i)}" x2="${R0}" y2="${Y(i)}" class="gl gm"/><text x="${L0 - 6}" y="${Y(i) + 4}" class="tk" text-anchor="end">${i < 0 ? '−' + -i : i}</text>`;
+      for(let i = 0; i*pas <= xm + 1e-9; i++){ const x = L0 + i*pas/xm*(R0 - L0); g += `<line x1="${x}" y1="${T}" x2="${x}" y2="${B}" class="gl gm"/><text x="${x}" y="${B + 16}" class="tk" text-anchor="middle">${num(i*pas, dec)}</text>`; }
+      return g + `<line x1="${L0}" y1="${Y(0)}" x2="${R0}" y2="${Y(0)}" class="ax"/>`;
+    }
+    const trace = (f, xm, c) => { let d = ''; for(let i = 0; i <= 800; i++) d += (i ? 'L' : 'M') + (L0 + i/800*(R0 - L0)).toFixed(1) + ' ' + Y(f(i/800*xm)).toFixed(1); return `<path d="${d}" class="cv" style="stroke:${c}"/>`; };
+    function draw(){
+      const v = st.v, l = lam(), tau = st.x/v, X = x => L0 + x/XM*(R0 - L0), X2 = t => L0 + t/TM*(R0 - L0), yM = yS(st.t - tau), xf = v*st.t, e = etat();
+      $('vN').textContent = st.N + ' Hz'; $('vV').textContent = st.v + ' m/s'; $('vX').textContent = num(st.x) + ' m'; $('vT').textContent = num(st.t, 3) + ' s'; $('sT').value = st.t;
+      $('out').innerHTML = `<div>Période T<br><b>${num(1000/st.N, 1)} ms</b></div><div>Longueur d'onde λ<br><b>${num(l)} m</b></div><div>SM / λ<br><b>${num(st.x/l)}</b></div>`;
+      const c1 = xf - 0.25*l, c0 = c1 - l; // deux crêtes voisines derrière le front
+      let k = 0; while(c1 - k*l > XM) k++;
+      const h1 = c1 - k*l, h0 = c0 - k*l;
+      $('g1').innerHTML = grille(XM, 0.2, 1) + trace(x => yS(st.t - x/v), XM, '#2563eb')
+        + (h0 >= 0 ? `<line x1="${X(h0)}" y1="${Y(2.5)}" x2="${X(h1)}" y2="${Y(2.5)}" class="mk"/><text x="${X((h0 + h1)/2)}" y="${Y(2.5) - 3}" class="mkt" text-anchor="middle">λ</text>` : '')
+        + `<line x1="${X(st.x)}" y1="${T}" x2="${X(st.x)}" y2="${B}" class="mk2"/><circle cx="${X(st.x)}" cy="${Y(yM)}" r="6" fill="#16a34a" stroke="#fff" stroke-width="1.5"/><text x="${X(st.x) + 9}" y="${B - 5}" class="tk" style="fill:#16a34a;font-weight:700">M</text>`
+        + `<circle cx="${X(0)}" cy="${Y(yS(st.t))}" r="6" fill="#f97316" stroke="#fff" stroke-width="1.5"/>`;
+      $('g2').innerHTML = grille(TM, 0.05, 2) + trace(yS, TM, '#f97316') + trace(t => yS(t - tau), TM, '#16a34a') + `<line x1="${X2(st.t)}" y1="${T}" x2="${X2(st.t)}" y2="${B}" class="cur"/>`;
+      $('rd').innerHTML = `<span>Front : <b>${xf <= XM ? num(xf) + ' m' : 'sorti de la corde'}</b></span><span>Retard de M : <b>${num(1000*tau, 1)} ms</b></span><span>M et S : <b>${e === 'phase' ? 'en phase' : e === 'opp' ? 'en opposition de phase' : 'ni en phase, ni en opposition'}</b></span>`;
+      DEF.forEach((d, i) => root.querySelector('#d' + i).classList.toggle('ok', d.ok()));
+    }
+    function cuve(){ // 1 cm = 10 pixels ; mur en x = 100
+      const c = $('cv').getContext('2d'), W = 300, H = 160, im = c.createImageData(W, H), k = 2*Math.PI/(10*st.l), a = 10*st.a, n = Math.ceil(a/2.5), ds = a/n, src = [];
+      for(let i = 0; i < n; i++) src.push(H/2 - a/2 + (i + 0.5)*ds);
+      for(let y = 0; y < H; y++) for(let x = 0; x < W; x++){
+        let u, m = false;
+        if(x < 97) u = Math.cos(k*(x - 100));
+        else if(x < 103) { m = Math.abs(y - H/2) > a/2; u = Math.cos(k*(x - 100)); }
+        else { let re = 0; for(const s of src){ const r = Math.hypot(x - 100, y - s); re += Math.cos(k*r - Math.PI/4)*(x - 100)/r/Math.sqrt(r); } u = re*ds/Math.sqrt(10*st.l); }
+        u = Math.max(-1, Math.min(1, u)); const p = 4*(y*W + x), g = (u + 1)/2;
+        im.data[p] = m ? 51 : 20 + 190*g; im.data[p + 1] = m ? 65 : 90 + 150*g; im.data[p + 2] = m ? 85 : 170 + 85*g; im.data[p + 3] = 255;
+      }
+      c.putImageData(im, 0, 0);
+      $('vA').textContent = num(st.a, 1) + ' cm'; $('vL').textContent = num(st.l, 1) + ' cm'; const q = st.a/st.l;
+      $('rd2').innerHTML = `<span>a / λ = <b>${num(q)}</b></span><span>Diffraction : <b>${q <= 1 ? 'nette, onde circulaire' : q <= 3 ? 'visible, onde étalée' : 'peu visible, onde presque rectiligne au centre'}</b></span>`;
+    }
+    const stop = () => { if(run){ cancelAnimationFrame(run); run = null; } $('go').textContent = "▶ Lancer l'onde (ralenti)"; };
+    [['sN', 'N'], ['sV', 'v'], ['sX', 'x']].forEach(([i, k]) => { $(i).oninput = e => { st[k] = +e.target.value; draw(); }; });
+    [['sA', 'a'], ['sL', 'l']].forEach(([i, k]) => { $(i).oninput = e => { st[k] = +e.target.value; cuve(); draw(); }; });
+    $('sT').oninput = e => { stop(); st.t = +e.target.value; draw(); };
+    $('go').onclick = () => {
+      if(run) return stop();
+      st.t = 0; $('go').textContent = '⏸ Arrêter'; let last = performance.now();
+      const pas = n => { if(!root.isConnected || !$('go')) { run = null; return; } st.t = Math.min(TM, st.t + (n - last)/40000); last = n; draw(); if(st.t >= TM) return stop(); run = requestAnimationFrame(pas); };
+      run = requestAnimationFrame(pas);
+    };
+    draw(); cuve();
   }
 
   /* ----- Simulation : ébranlement le long d'une corde, retard temporel ----- */

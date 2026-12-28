@@ -485,6 +485,28 @@ const QCM = {
  {q:"Sur une photo de la corde, le début du mouvement de la source est :", c:["le plus près de S", "le plus loin de S", "au milieu de l'ébranlement"], r:1, e:"Il est parti le premier : c'est le front."},
  {q:"Pour une corde, v = √({{F|μ}}). Si F est multipliée par 4, v est multipliée par :", c:["2", "4", "16"], r:0, e:"√4 = 2."}
 ],
+'2bac/pc/ondes-perio': [
+ {q:"Une onde progressive est périodique si :", c:["elle avance en ligne droite", "le mouvement de la source se répète à intervalles de temps égaux", "son amplitude est grande"], r:1, e:"Chaque point du milieu reprend alors le même mouvement périodique."},
+ {q:"La relation entre la période et la fréquence est :", c:["N = {{1|T}}", "N = T", "N = {{T|2}}"], r:0, e:"N en hertz et T en secondes."},
+ {q:"La longueur d'onde est la distance parcourue par l'onde pendant :", c:["une seconde", "une demi-période", "une période"], r:2, e:"λ = v·T."},
+ {q:"La relation correcte est :", c:["λ = v·N", "λ = {{v|N}}", "λ = {{N|v}}"], r:1, e:"λ = v·T et T = {{1|N}}."},
+ {q:"v = 12 m/s et N = 40 Hz. La longueur d'onde vaut :", c:["0,30 m", "480 m", "3,3 m"], r:0, e:"{{12|40}} = 0,30 m."},
+ {q:"Sur la photo d'une corde (y en fonction de x), on lit directement :", c:["la période", "la fréquence", "la longueur d'onde"], r:2, e:"L'axe horizontal est une distance."},
+ {q:"Un son passe de l'air à l'eau. La grandeur qui ne change pas est :", c:["la célérité", "la fréquence", "la longueur d'onde"], r:1, e:"La fréquence est imposée par la source."},
+ {q:"Deux points vibrent en phase si leur distance d est égale à :", c:["k·λ", "(2k+1)·{{λ|2}}", "k·{{λ|4}}"], r:0, e:"k est un entier."},
+ {q:"λ = 20 cm et d = 30 cm. Les deux points vibrent :", c:["en phase", "dans un état quelconque", "en opposition de phase"], r:2, e:"{{d|λ}} = 1,5 : entier et demi."},
+ {q:"La plus petite distance entre deux points en opposition de phase est :", c:["λ", "{{λ|2}}", "{{λ|4}}"], r:1, e:"C'est le cas k = 0."},
+ {q:"De la 1re à la 6e crête, il y a 7,5 cm. La longueur d'onde vaut :", c:["1,5 cm", "1,25 cm", "7,5 cm"], r:0, e:"Il y a 5 intervalles : {{7,5|5}} = 1,5 cm."},
+ {q:"Une période occupe 4 divisions à 0,5 ms/div. La fréquence vaut :", c:["2 Hz", "2000 Hz", "500 Hz"], r:2, e:"T = 2 ms, donc N = 500 Hz."},
+ {q:"La plus grande fréquence des éclairs qui immobilise une onde de fréquence N est :", c:["2N", "N", "{{N|2}}"], r:1, e:"Entre deux éclairs, l'onde avance alors exactement de λ."},
+ {q:"Une onde de 40 Hz est éclairée à 20 Hz. Elle paraît :", c:["immobile", "avancer lentement", "reculer lentement"], r:0, e:"N = 2·N_e : l'onde avance de 2λ entre deux éclairs."},
+ {q:"La diffraction est nette si la largeur a de l'ouverture est :", c:["très grande devant λ", "égale à 100·λ", "inférieure ou voisine de λ"], r:2, e:"Plus a est petite, plus l'onde s'étale."},
+ {q:"Après la diffraction, dans le même milieu, la longueur d'onde :", c:["augmente", "ne change pas", "diminue"], r:1, e:"N, v et λ sont conservées."},
+ {q:"Un milieu est dispersif si la célérité dépend :", c:["de la fréquence", "de l'amplitude", "de la distance à la source"], r:0, e:"C'est la définition."},
+ {q:"Vrai ou faux : l'air est un milieu dispersif pour le son.", vf:true, c:["Vrai", "Faux"], r:1, e:"Les sons graves et aigus ont la même célérité dans l'air."},
+ {q:"Dans un milieu non dispersif, si N double, la longueur d'onde :", c:["double", "ne change pas", "est divisée par 2"], r:2, e:"v est constante et λ = {{v|N}}."},
+ {q:"Un point M est en retard de τ = 3T sur la source. M et S vibrent :", c:["en phase", "en opposition de phase", "avec des périodes différentes"], r:0, e:"τ est un multiple entier de T."}
+],
 '2bac/pc/noyaux': [
  {q:"La relation d'Einstein entre la masse et l'énergie est :", c:["E = m·c", "E = m·c²", "E = {{1|2}}·m·c²"], r:1, e:"m en kg, c en m/s et E en J."},
  {q:"1 MeV vaut :", c:["1,6×10⁻¹³ J", "1,6×10⁻¹⁹ J", "1,6×10¹³ J"], r:0, e:"1 MeV = 10⁶ eV et 1 eV = 1,6×10⁻¹⁹ J."},
