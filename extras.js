@@ -3816,3 +3816,152 @@ AIDES['1bac/sm/einterne'] = {
  ]
 };
 SIMS['1bac/sm/einterne'] = 'gaz';
+
+/* ===== 1ère Bac SM – Physique – Énergie thermique et transfert thermique ===== */
+FLASH['1bac/sm/ethermique'] = [
+ {r:"Définition de la chaleur Q ?", v:"Énergie transférée d'un corps à un autre à cause d'une différence de température ; en joule (J)."},
+ {r:"Sens spontané du transfert thermique ?", v:"Du corps chaud vers le corps froid, jusqu'à l'égalité des températures."},
+ {r:"Qu'est-ce que l'équilibre thermique ?", v:"État où les corps en contact ont la même température ; le transfert de chaleur s'arrête."},
+ {r:"Différence entre température et chaleur ?", v:"La température décrit l'état d'un corps (agitation des particules) ; la chaleur est une énergie échangée."},
+ {r:"Convention de signe pour Q ?", v:"Q > 0 si le système reçoit de la chaleur ; Q < 0 s'il en cède."},
+ {r:"Les trois modes de transfert thermique ?", v:"Conduction, convection, rayonnement."},
+ {r:"Qu'est-ce que la conduction ?", v:"Transfert de proche en proche dans la matière, sans déplacement de matière ; surtout dans les solides."},
+ {r:"Qu'est-ce que la convection ?", v:"Transfert par le mouvement d'un fluide (liquide ou gaz)."},
+ {r:"Quel mode de transfert existe dans le vide ?", v:"Le rayonnement (ondes électromagnétiques)."},
+ {r:"Chaleur échangée sans changement d'état ?", v:"Q = m·c·(θ_{f} − θ_{i})."},
+ {r:"Définition et unité de c ?", v:"Chaleur à fournir à 1 kg du corps pour l'échauffer de 1 °C ; en J·kg^{−1}·K^{−1}."},
+ {r:"Capacité thermique d'un corps, d'un ensemble ?", v:"C = m·c en J·K^{−1} ; pour un ensemble, les capacités s'ajoutent."},
+ {r:"Faut-il ajouter 273 dans Q = m·c·Δθ ?", v:"Non : ΔT = Δθ, une variation a la même valeur en K et en °C."},
+ {r:"À quoi sert un calorimètre ?", v:"À limiter les échanges de chaleur avec l'extérieur, pour mesurer des chaleurs, c, C ou L."},
+ {r:"Équation calorimétrique ?", v:"Système isolé sans travail : Q_{1} + Q_{2} + … = 0."},
+ {r:"Température finale d'un mélange sans changement d'état ?", v:"θ_{f} = {{C_{1}·θ_{1} + C_{2}·θ_{2}|C_{1} + C_{2}}} avec C = m·c."},
+ {r:"Noms des changements d'état ?", v:"Fusion, solidification, vaporisation, liquéfaction."},
+ {r:"Chaleur échangée lors d'un changement d'état ?", v:"Q = +m·L (fusion, vaporisation) ; Q = −m·L (solidification, liquéfaction)."},
+ {r:"Unité de la chaleur latente massique L ?", v:"J·kg^{−1}."},
+ {r:"Que signifie un palier sur la courbe θ(t) ?", v:"Changement d'état d'un corps pur à pression constante : la température reste constante."},
+ {r:"Glace dans l'eau : que vérifier d'abord ?", v:"Si la chaleur que l'eau peut céder jusqu'à 0 °C suffit pour réchauffer puis fondre toute la glace."},
+ {r:"Puissance thermique et rendement ?", v:"Q = P·Δt ; η = {{Q_{utile}|E_{fournie}}} ; 1 kWh = 3,6×10^{6} J."}
+];
+ESSENTIEL['1bac/sm/ethermique'] = [
+ "Chaleur Q : énergie transférée du corps chaud vers le corps froid ; équilibre thermique = même température. Trois modes : conduction, convection, rayonnement.",
+ "Sans changement d'état : Q = m·c·(θ_{f} − θ_{i}) ; capacité d'un corps C = m·c (J·K^{−1}) ; les capacités s'ajoutent ; ΔT = Δθ.",
+ "Changement d'état d'un corps pur à pression constante : température constante (palier) et Q = ±m·L (+ fusion, vaporisation ; − solidification, liquéfaction).",
+ "Calorimétrie : système isolé → ΣQ_{i} = 0, sans oublier le calorimètre.",
+ "Glace dans l'eau : comparer la chaleur disponible (eau jusqu'à 0 °C) à la chaleur nécessaire ; si elle ne suffit pas, θ_{f} = 0 °C et il reste de la glace.",
+ "Q = P·Δt ; η = {{Q_{utile}|E_{fournie}}} ; avec des pertes p : (P − p)·Δt = m·c·Δθ ; les frottements transforment l'énergie mécanique en énergie thermique."
+];
+METHODES['1bac/sm/ethermique'] = [
+ {id:"modes", titre:"Reconnaître un mode de transfert", quand:"On demande d'expliquer un échauffement, un refroidissement ou une isolation.",
+  etapes:["Chercher le corps chaud et le corps froid.","Matière présente ? Si non : rayonnement.","Solide, sans déplacement : conduction.","Fluide en mouvement : convection."],
+  exemple:"Radiateur : conduction dans le métal, convection de l'air, rayonnement vers la pièce.",
+  piege:"Plusieurs modes agissent souvent en même temps : citer le principal, puis les autres.", ex:"Application 1 : Ex 1, 2 · Travail 1 : Ex 7 · Entraînement 2 : Ex 1"},
+ {id:"q", titre:"Utiliser Q = m·c·Δθ", quand:"Un corps s'échauffe ou se refroidit sans changer d'état.",
+  etapes:["Convertir m en kg.","Calculer Δθ = θ_{f} − θ_{i} avec son signe.","Appliquer Q = m·c·Δθ ou isoler l'inconnue : c = {{Q|m·Δθ}}.","Interpréter le signe de Q."],
+  exemple:"0,40 kg de fer de 20 à 95 °C : Q = 0,40 × 460 × 75 = 13 800 J.",
+  piege:"Ajouter 273 à une variation de température.", ex:"Application 1 : Ex 3, 4 · Application 2 : Ex 2"},
+ {id:"melange", titre:"Température finale d'un mélange", quand:"Plusieurs corps à des températures différentes, dans une enceinte isolée, sans changement d'état.",
+  etapes:["Calculer la capacité C_{i} = m_{i}·c_{i} de chaque corps.","Écrire ΣC_{i}·(θ_{f} − θ_{i}) = 0.","Isoler θ_{f} = {{ΣC_{i}·θ_{i}|ΣC_{i}}}.","Vérifier que θ_{f} est entre les températures extrêmes."],
+  exemple:"200 g d'eau à 70 °C et 300 g à 20 °C : θ_{f} = 40 °C.",
+  piege:"Prendre la simple moyenne des températures.", ex:"Application 1 : Ex 5 · Application 2 : Ex 4 · Travail 1 : Ex 9 · Travail 2 : Ex 4, 8, 9 · Entraînement 2 : Ex 2"},
+ {id:"calo", titre:"Mesurer C ou c avec un calorimètre", quand:"On cherche la capacité d'un calorimètre ou la capacité thermique massique d'un corps.",
+  etapes:["Regrouper l'eau et le calorimètre, qui ont la même température : (m·c_{eau} + C).","Écrire l'équation calorimétrique.","Isoler littéralement l'inconnue.","Calculer, puis comparer à un tableau de valeurs."],
+  exemple:"Q reçue par l'eau et le calorimètre : 5290 J ; métal de 180 g perdant 75,2 °C : c = 391 J·kg^{−1}·K^{−1} (cuivre).",
+  piege:"Oublier la capacité du calorimètre.", ex:"Travail 1 : Ex 1, 2 · Travail 2 : Ex 1 · Entraînement 1 : Ex 2"},
+ {id:"latent", titre:"Traiter un changement d'état", quand:"Un corps fond, se solidifie, se vaporise ou se liquéfie.",
+  etapes:["Découper la transformation en étapes.","Partie sans changement d'état : m·c·Δθ.","Palier : +m·L ou −m·L.","Additionner toutes les chaleurs."],
+  exemple:"100 g de glace à −10 °C → eau à 30 °C : 2100 + 33 500 + 12 540 ≈ 4,81×10^{4} J.",
+  piege:"Utiliser c_{eau} pour la glace, ou oublier de réchauffer l'eau de fusion.", ex:"Application 1 : Ex 6 · Application 2 : Ex 1, 5, 7 · Travail 1 : Ex 10 · Travail 2 : Ex 2, 3 · Entraînement 2 : Ex 5, 9, 10"},
+ {id:"etat", titre:"Déterminer un état final inconnu", quand:"On mélange de l'eau avec de la glace, de la vapeur ou un métal très chaud.",
+  etapes:["Faire une hypothèse sur l'état final.","Comparer la chaleur disponible et la chaleur nécessaire à chaque étape.","Hypothèse fausse : θ_{f} = 0 °C (ou 100 °C) et changement d'état partiel.","Calculer la masse transformée : m = {{chaleur restante|L}}."],
+  exemple:"200 g d'eau à 20 °C + 100 g de glace à 0 °C : 16 720 J disponibles, 33 500 J nécessaires → 49,9 g fondus, θ_{f} = 0 °C.",
+  piege:"Accepter une température finale impossible (eau liquide à −30 °C ou à 210 °C).", ex:"Travail 1 : Ex 3 · Travail 2 : Ex 5 · Entraînement 1 : Ex 4 · Entraînement 2 : Ex 3, 4"},
+ {id:"graphe", titre:"Exploiter une courbe θ(t) ou une droite", quand:"On donne une courbe de chauffage, de refroidissement ou une droite expérimentale.",
+  etapes:["Repérer les paliers et les parties inclinées.","Énergie reçue : P·Δt.","Partie inclinée : P·Δt = m·c·Δθ ; palier : P·Δt = m·L.","Pour une droite : écrire la relation littérale et identifier la pente."],
+  exemple:"0,50 kg, 100 W, palier de 300 s : L_{f} = {{100 × 300|0,50}} = 6,0×10^{4} J·kg^{−1}.",
+  piege:"Lire l'instant de fin du palier au lieu de sa durée.", ex:"Application 2 : Ex 6 · Travail 1 : Ex 5 · Travail 2 : Ex 6 · Entraînement 1 : Ex 3, 5, 12 · Entraînement 2 : Ex 6"},
+ {id:"puiss", titre:"Puissance, rendement et pertes", quand:"Un appareil chauffe un corps, ou un liquide s'écoule dans un échangeur.",
+  etapes:["Énergie consommée : E = P·Δt.","Chaleur utile : m·c·Δθ ou m·L.","Rendement : η = {{Q_{utile}|E}} ; avec pertes : (P − p)·Δt = Q.","Débit massique D : puissance = D·c·Δθ."],
+  exemple:"2000 W pendant 190 s pour 3,34×10^{5} J utiles : η ≈ 88 %.",
+  piege:"Mélanger W et J, ou minutes et secondes.", ex:"Application 1 : Ex 7 · Application 2 : Ex 3 · Travail 1 : Ex 4, 8 · Travail 2 : Ex 10 · Entraînement 1 : Ex 6, 10, 11 · Entraînement 2 : Ex 8"},
+ {id:"meca", titre:"Énergie mécanique transformée en chaleur", quand:"Freinage, choc, chute, glissement avec frottement.",
+  etapes:["Calculer l'énergie mécanique perdue (E_{c}, m·g·h).","Appliquer la fraction reçue par le corps.","Égaler à m·c·Δθ, ou à m·L pendant un palier.","Commenter l'ordre de grandeur."],
+  exemple:"Plomb tombant 50 fois de 1,0 m : Δθ = {{N·g·h|c}} ≈ 3,8 °C.",
+  piege:"Oublier de convertir la vitesse en m·s^{−1}.", ex:"Travail 1 : Ex 6 · Travail 2 : Ex 7 · Entraînement 1 : Ex 7, 8 · Entraînement 2 : Ex 11"},
+ {id:"premier", titre:"Relier ΔU, W et Q", quand:"Le système échange à la fois du travail et de la chaleur.",
+  etapes:["Repérer W et Q avec leurs signes.","Écrire ΔU = W + Q.","Volume constant : W = 0 ; transformation rapide : Q ≈ 0 ; pression constante : W = −P·ΔV.","Gaz parfait : ΔU = C·ΔT."],
+  exemple:"Compression rapide avec W = 42 J : ΔU = 42 J, la température augmente.",
+  piege:"Croire qu'une hausse de température prouve toujours un apport de chaleur.", ex:"Entraînement 1 : Ex 1, 9 · Entraînement 2 : Ex 7, 12"}
+];
+AIDES['1bac/sm/ethermique'] = {
+ 'application-1': [
+  ["Vrai ou faux","Sens spontané : du chaud vers le froid ; Q est une énergie, θ décrit un état.","Changement d'état d'un corps pur à P constante : palier ; rayonnement : possible dans le vide.","modes"],
+  ["Reconnaître le mode de transfert","Conduction : dans la matière sans déplacement ; convection : avec déplacement d'un fluide ; rayonnement : même dans le vide.","Demande-toi ce qui transporte l'énergie : le solide, le fluide en mouvement ou la lumière.","modes"],
+  ["Chauffer de l'eau dans une casserole","Q = m·c·(θ_{f} − θ_{i}) avec m en kg ; 1 L d'eau a une masse de 1 kg.","La casserole subit le même Δθ = 80 °C ; divise par 3,6×10⁶ pour passer en kWh.","q"],
+  ["Compléter un tableau","Isole l'inconnue dans Q = m·c·(θ_{f} − θ_{i}).","Garde le signe de Q : Q < 0 signifie que la température baisse.","q"],
+  ["Eau chaude et eau froide","Système isolé : la somme des chaleurs échangées est nulle.","c se simplifie : θ_{f} est la moyenne des températures, pondérée par les masses.","melange"],
+  ["Faire fondre de la glace","Fusion : Q = m·L_f, sans variation de température.","Ensuite l'eau liquide s'échauffe : Q = m·c_eau·Δθ ; additionne les deux.","latent"],
+  ["La bouilloire électrique","Énergie fournie par l'appareil : E = P·Δt.","Rendement = {{chaleur utile reçue par l'eau|énergie électrique consommée}}.","puiss"]
+ ],
+ 'application-2': [
+  ["Reçue ou cédée ?","Reçue : Q > 0 ; cédée : Q < 0.","Pendant un changement d'état d'un corps pur, la température ne varie pas.","latent"],
+  ["Même chaleur, trois corps","Δθ = {{Q|m·c}} : plus c est grande, plus Δθ est petite.","Grande capacité thermique = bon réservoir de chaleur.","q"],
+  ["Capacité thermique d'un ensemble","Les capacités thermiques s'ajoutent : C_t = m·c + C.","Q = P·Δt avec Δt en secondes ; puis Δθ = {{Q|C_{t}}}.","puiss"],
+  ["Un bloc de cuivre dans l'eau","Système isolé : Q_Cu + Q_eau = 0.","Calcule d'abord m₁c_Cu et m₂c_eau, puis la moyenne pondérée.","melange"],
+  ["Pourquoi la vapeur brûle-t-elle autant ?","Vaporisation : Q = m·L_v ; la liquéfaction restitue la même énergie.","Pour la vapeur, additionne la chaleur de liquéfaction et celle du refroidissement de l'eau.","latent"],
+  ["Lire une courbe de chauffage","Palier = changement d'état = deux états en même temps.","Pente de θ(Q) = {{1|m·c}}.","graphe"],
+  ["Fabriquer de la glace","Trois étapes : refroidir l'eau, la solidifier, refroidir la glace.","Toutes les chaleurs sont négatives ; solidification : Q = −m·L_f.","latent"]
+ ],
+ 'travail-1': [
+  ["Capacité thermique d'un calorimètre","Le calorimètre et l'eau froide ont la même température initiale : ils reçoivent ensemble (m₁c + C)(θ_{f} − θ₁).","Écris que la somme des chaleurs est nulle, puis isole C.","calo"],
+  ["Identifier un métal","Chaleur cédée par le métal = chaleur reçue par l'eau et le calorimètre.","c = {{Q|m'·(98,0 − 22,8)}} ; compare au tableau.","calo"],
+  ["Des glaçons dans le jus d'orange","Compare la chaleur nécessaire à la fusion et celle que le jus peut céder jusqu'à 0 °C.","Si toute la glace fond : m_g·L_f + m_g·c·θ_{f} + m·c·(θ_{f} − 25) = 0.","etat"],
+  ["Le chauffe-eau électrique","Q = m·c·Δθ puis E = {{Q|η}}.","Durée = {{E|P}} ; en kWh et kW on obtient des heures. L'énergie est proportionnelle à Δθ.","puiss"],
+  ["Courbe de chauffage d'un métal","Énergie reçue pendant Δt : P·Δt.","Partie inclinée : P·Δt = m·c·Δθ ; palier : P·Δt = m·L_f.","graphe"],
+  ["Le freinage d'une voiture","L'énergie cinétique perdue devient énergie thermique ; v en m·s^{−1}.","Vitesse constante en descente : l'énergie dissipée est M·g·h.","meca"],
+  ["La bouteille thermos","Sans matière, ni conduction ni convection ; une surface brillante réfléchit le rayonnement.","Puissance moyenne = {{chaleur cédée|Δt}} avec Δt en secondes.","modes"],
+  ["Le chauffe-eau solaire","Énergie reçue = puissance par m² × surface × durée (en s).","Chaleur utile = 50 % de cette énergie ; Δθ est proportionnelle à la surface.","puiss"],
+  ["Préparer un bain","Écris l'équation calorimétrique avec m_c et m − m_c.","Pour la baignoire, ajoute sa capacité thermique au bilan.","melange"],
+  ["Recycler l'aluminium","Deux étapes : échauffement jusqu'à 660 °C puis fusion.","Énergie utile du four = rendement × P × Δt ; divise par la chaleur pour 1 kg.","latent"]
+ ],
+ 'travail-2': [
+  ["Capacité massique d'une huile","La résistance chauffe l'huile ET le calorimètre.","Q = (m·c + C)·Δθ : isole c.","calo"],
+  ["Mesurer la chaleur latente de fusion","La glace fond (m_g·L_f) puis l'eau formée se réchauffe jusqu'à θ_{f}.","L'eau du calorimètre et le vase cèdent (m·c + C)(θ₁ − θ_{f}).","latent"],
+  ["Chauffer de l'eau avec de la vapeur","La vapeur se liquéfie (−m_v·L_v) puis l'eau formée refroidit de 100 °C à θ_{f}.","Somme des chaleurs nulle : regroupe les termes en θ_{f}.","latent"],
+  ["Un mélange de trois corps","Écris Σ m·c·(θ_{f} − θ_{i}) = 0 et mets θ_{f} en facteur.","Calcule d'abord les trois capacités m·c.","melange"],
+  ["Quel est l'état final ?","Compare la chaleur disponible (eau jusqu'à 0 °C) aux chaleurs nécessaires (réchauffer puis fondre).","Si elle est insuffisante pour tout fondre : θ_{f} = 0 °C et m_fondue = {{Q₃ − Q₁|L_{f}}}.","etat"],
+  ["Deux corps en contact","Les deux courbes se rejoignent à la température d'équilibre.","C₁·(80 − 40) = m₂·c_eau·(40 − 20).","graphe"],
+  ["Les grains de plomb","À chaque chute, l'énergie m·g·h devient énergie thermique.","N·m·g·h = m·c·Δθ : la masse se simplifie.","meca"],
+  ["La trempe d'une pièce d'acier","Équilibre : chaleur cédée par l'acier = chaleur reçue par l'huile.","Pour la limite, impose θ_{f} = 60 °C et cherche la masse.","melange"],
+  ["Le thé à la menthe","Premier mélange : eau + théière ; deuxième : thé + verre.","Chaque fois, θ_{f} est la moyenne des températures pondérée par les capacités thermiques.","melange"],
+  ["La sueur du coureur","75 % de la puissance devient thermique.","Température constante : évaporation = puissance produite − pertes par convection et rayonnement.","puiss"]
+ ],
+ 'entrainement-1': [
+  ["Raisonner sans calculer","Pense au rôle du récipient, à la conduction et au palier d'un changement d'état.","ΔU = W + Q : l'énergie interne varie aussi par un travail.","premier"],
+  ["Deux expériences pour deux inconnues","Écris la même équation calorimétrique pour les deux expériences.","Divise les deux équations pour éliminer c, puis trouve C.","calo"],
+  ["Exploiter une droite","Pars de P·τ = (m·c + C)·Δθ et divise par P·τ·Δθ.","c = pente × Pτ ; C = ordonnée à l'origine × Pτ.","graphe"],
+  ["Discuter selon la masse de glace","Fais l'hypothèse « toute la glace fond », puis écris la condition θ_{f} ≥ 0.","Sur le palier θ_{f} = 0 °C : chaleur cédée par l'eau = échauffement de la glace + fusion partielle.","etat"],
+  ["Mesurer les pertes thermiques","Raisonne en puissance : énergie reçue par seconde = (mc + C) × pente.","Additionne les deux relations : p disparaît.","graphe"],
+  ["La pasteurisation du lait","Raisonne sur une durée de 1 s : la masse est donnée par le débit.","Puissance cédée par l'eau = puissance reçue par le lait.","puiss"],
+  ["Une balle de plomb peut-elle fondre ?","Raisonne par unité de masse : {{v²|2}} est l'énergie disponible par kg.","Fusion : il faut d'abord c(θ_{fus} − θ_{i}), puis L_f.","meca"],
+  ["Le bloc de glace qui glisse","Vitesse constante : la somme des travaux est nulle.","La moitié de l'énergie perdue sert à la fusion : m_f = {{0,5 × énergie perdue|L_{f}}}.","meca"],
+  ["Chauffer un gaz : deux façons","Volume constant : W = 0. Pression constante : W = −P·ΔV = −nR·ΔT.","Remplace dans ΔU = W + Q avec ΔU = C·ΔT.","premier"],
+  ["Le poêle et le mur de briques","Puissance = {{énergie utile par heure|3600 s}}.","Excédent = puissance du poêle − pertes ; il chauffe les briques.","puiss"],
+  ["Deux résistances dans un chauffe-eau","La chaleur utile Q est la même dans tous les cas : P = {{Q|t}}.","Avec pertes : P₁ = {{Q|t₁}} + p ; additionne et retire p une seule fois.","puiss"],
+  ["Stocker la chaleur dans la paraffine","Trois termes : m·c_s·14 + m·L_f + m·c_l·6.","Pendant la solidification, la température reste à 54 °C : durée = {{m·L_{f}|P}}.","graphe"]
+ ],
+ 'entrainement-2': [
+  ["Affirmations à discuter","Cherche la relation qui relie les grandeurs, puis un contre-exemple.","Compare c·80 et L_v ; un isolant ralentit les transferts dans les deux sens.","modes"],
+  ["Refroidir en une ou deux fois","Fais apparaître l'écart à θ_{e} dans l'équation calorimétrique.","La même formule s'applique à la seconde étape avec {{C|2}}.","melange"],
+  ["Du fer rouge dans l'eau","Si θ_{f} calculée dépasse 100 °C, l'hypothèse « tout reste liquide » est fausse.","L'excédent de chaleur du fer vaporise l'eau : m_v = {{excédent|L_{v}}}.","etat"],
+  ["Vapeur contre glace","1 g de vapeur cède L_v puis c·100 si l'eau arrive à 0 °C.","Compare m à m₁ avant d'écrire l'équation calorimétrique.","etat"],
+  ["Éliminer les pertes","Écris (P − p)·Δt = m·L_v pour les deux expériences.","Soustrais les deux équations : p disparaît.","latent"],
+  ["Une courbe qui dit tout","La partie « eau liquide » donne P car c_eau est connue.","Ensuite P·Δt = m·c·Δθ (partie inclinée) ou m·L_f (palier).","graphe"],
+  ["Percer de l'aluminium","Travail fourni = P·Δt ; le bloc en reçoit 70 %.","Pour l'eau de refroidissement, raisonne en puissance : D·c·Δθ.","premier"],
+  ["Chauffer une pièce","En 1 s, la masse d'eau D cède D·c·15 joules.","Puissance utile = puissance du radiateur − pertes.","puiss"],
+  ["Le calorimètre à glace","Même masse, mais l'eau occupe moins de volume que la glace.","Métal : de 100 °C à 0 °C ; Q = m_f·L_f.","latent"],
+  ["La khabia, un réfrigérateur sans électricité","L'eau qui s'évapore prend m_v·L_v à l'eau restante.","Partie B : évaporation = refroidissement de l'eau + chaleur reçue de l'air.","latent"],
+  ["La descente d'un camion","Vitesse constante : toute l'énergie potentielle perdue est dissipée.","Puissance = {{M·g·h|Δt}} ; les freins gardent 40 % de l'énergie reçue.","meca"],
+  ["Le briquet à air","Transformation rapide : Q ≈ 0, donc ΔU = W.","Piston bloqué : W' = 0 et Q' = C·(T₁ − T₂).","premier"]
+ ]
+};
+SIMS['1bac/sm/ethermique'] = 'calo';

@@ -15,3 +15,10 @@ Corrections SM : `corr1.js` / `corr2.js` + `build_corr.js` (+ `frame.py` pour le
 - Cours : `cours_content.js`, `cours1.js` (version illustrée), `cours2.js` (version cahier), `build_cours.js`. Résumés : `build_resume.js`.
 - Réglage des pages : `make.js`/`make2.js` (énoncés), `corr_only.js` (corrections), `mkcours.js`, `mkres2.js`.
 - `gen_app.js` génère QCM, flashcards, essentiel, fiches méthode et aides de l'app à partir des séries.
+
+## Leçon « Énergie thermique et transfert thermique » (1ère Bac SM) : `ethermique/`
+- `lib.js` (constantes, formats, macros KaTeX), `engine.js` (pagination automatique : N pages exactes, remplies), `figs.js` (figures SVG).
+- Séries : `app1/app2.js`, `trav1/trav2.js`, `ent1/ent2.js` ; énoncés et corrections : `node series.js app1,app2,…`.
+- Cours : `cours_content.js` puis `node cours.js 1` (illustrée) ou `2` (cahier). Résumés : `node resume.js`.
+- `gen_app.js` génère QCM, flashcards, essentiel, méthodes et aides. Simulation de l'app : `simCalo` dans `app.js`.
+- Créer un dossier `out/` et un `node_modules` avec `katex`, `@fontsource/comic-relief` et `@fontsource/poppins`.
