@@ -463,6 +463,28 @@ const QCM = {
  {q:"Pour une durée de comptage Δt ≪ τ, le nombre de désintégrations est :", c:["ΔN ≈ a·Δt","ΔN ≈ N·e^{−λΔt}","ΔN ≈ {{a|Δt}}"], r:0, e:"L'activité est quasi constante pendant Δt : ΔN = a·Δt."},
  {q:"Une source a pour activité 8 000 Bq et pour demi-vie 6,0 h. Son activité après 18 h est :", c:["1 000 Bq","2 000 Bq","4 000 Bq"], r:0, e:"18 h = 3 t_{1/2} ⟹ a = {{8000|8}} = 1 000 Bq."}
 ],
+'2bac/pc/ondes-meca': [
+ {q:"Une onde mécanique transporte :", c:["de la matière", "de l'énergie, sans matière", "de la matière et de l'énergie"], r:1, e:"Chaque point du milieu revient à sa position après le passage de l'onde."},
+ {q:"Le son se propage dans :", c:["un milieu matériel seulement", "le vide seulement", "le vide et la matière"], r:0, e:"C'est une onde mécanique : il lui faut un milieu matériel."},
+ {q:"Une onde est transversale si la perturbation est :", c:["parallèle à la propagation", "opposée à la propagation", "perpendiculaire à la propagation"], r:2, e:"Exemple : l'onde le long d'une corde."},
+ {q:"Dans l'air, le son est une onde :", c:["transversale", "longitudinale", "électromagnétique"], r:1, e:"Les couches d'air vibrent dans la direction de propagation."},
+ {q:"Le long d'un ressort, une compression est une onde :", c:["longitudinale", "transversale", "sans énergie"], r:0, e:"Les spires se déplacent dans la direction du ressort."},
+ {q:"La célérité d'une onde est :", c:["v = d·Δt", "v = {{Δt|d}}", "v = {{d|Δt}}"], r:2, e:"d en mètres, Δt en secondes et v en m/s."},
+ {q:"Un front d'onde parcourt 3 m en 0,5 s. Sa célérité est :", c:["1,5 m/s", "6 m/s", "0,17 m/s"], r:1, e:"{{3|0,5}} = 6 m/s."},
+ {q:"Le retard du point M par rapport à la source S est :", c:["τ = {{SM|v}}", "τ = {{v|SM}}", "τ = SM·v"], r:0, e:"C'est la durée du trajet de S à M."},
+ {q:"SM = 1,2 m et v = 4 m/s. Le retard τ vaut :", c:["4,8 s", "3,3 s", "0,3 s"], r:2, e:"{{1,2|4}} = 0,3 s."},
+ {q:"Sans amortissement, l'élongation du point M est :", c:["y_M(t) = y_S(t + τ)", "y_M(t) = y_S(t − τ)", "y_M(t) = y_S(t) − τ"], r:1, e:"M répète ce que S a fait avant, à l'instant t − τ."},
+ {q:"La courbe y_M(t) s'obtient en décalant y_S(t) de τ :", c:["vers la droite", "vers la gauche", "vers le haut"], r:0, e:"M commence plus tard que S."},
+ {q:"Après leur croisement, deux ébranlements :", c:["s'arrêtent", "échangent leurs formes", "continuent sans être modifiés"], r:2, e:"C'est la superposition des ondes de faible amplitude."},
+ {q:"Au croisement, deux élongations de 2 cm et 1 cm donnent :", c:["1 cm", "3 cm", "2 cm"], r:1, e:"Les élongations s'ajoutent : 2 + 1 = 3 cm."},
+ {q:"Un écho revient après Δt. La distance de l'obstacle est :", c:["{{v·Δt|2}}", "v·Δt", "2·v·Δt"], r:0, e:"Le signal fait un aller et un retour."},
+ {q:"Un sonar reçoit un écho après 0,2 s (v = 1500 m/s). La profondeur est :", c:["300 m", "600 m", "150 m"], r:2, e:"{{1500 × 0,2|2}} = 150 m."},
+ {q:"Vrai ou faux : la célérité du son est la même dans l'air et dans l'eau.", vf:true, c:["Vrai", "Faux", "Seulement à 20 °C"], r:1, e:"Environ 340 m/s dans l'air et 1500 m/s dans l'eau."},
+ {q:"Oscilloscope : décalage de 4 divisions, 0,5 ms par division. Le retard est :", c:["2 ms", "8 ms", "0,125 ms"], r:0, e:"4 × 0,5 = 2 ms."},
+ {q:"La source vibre pendant θ. La longueur de l'ébranlement est :", c:["L = {{v|θ}}", "L = {{θ|v}}", "L = v·θ"], r:2, e:"Le front avance de v·θ pendant le mouvement de la source."},
+ {q:"Sur une photo de la corde, le début du mouvement de la source est :", c:["le plus près de S", "le plus loin de S", "au milieu de l'ébranlement"], r:1, e:"Il est parti le premier : c'est le front."},
+ {q:"Pour une corde, v = √({{F|μ}}). Si F est multipliée par 4, v est multipliée par :", c:["2", "4", "16"], r:0, e:"√4 = 2."}
+],
 '2bac/pc/noyaux': [
  {q:"La relation d'Einstein entre la masse et l'énergie est :", c:["E = m·c", "E = m·c²", "E = {{1|2}}·m·c²"], r:1, e:"m en kg, c en m/s et E en J."},
  {q:"1 MeV vaut :", c:["1,6×10⁻¹³ J", "1,6×10⁻¹⁹ J", "1,6×10¹³ J"], r:0, e:"1 MeV = 10⁶ eV et 1 eV = 1,6×10⁻¹⁹ J."},

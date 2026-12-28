@@ -3269,6 +3269,130 @@ AIDES['2bac/pc/noyaux'] = {
  ]
 };
 SIMS['2bac/pc/noyaux'] = 'nuc';
+// 2ème Bac PC – Ondes mécaniques progressives
+FLASH['2bac/pc/ondes-meca'] = [
+ {r:"Qu'est-ce qu'une onde mécanique ?", v:"La propagation d'une perturbation dans un milieu matériel élastique, sans transport de matière."},
+ {r:"Que transporte une onde ?", v:"De l'énergie, pas de matière."},
+ {r:"Onde transversale ?", v:"La perturbation est perpendiculaire à la direction de propagation."},
+ {r:"Onde longitudinale ?", v:"La perturbation est parallèle à la direction de propagation."},
+ {r:"Deux exemples d'ondes transversales ?", v:"L'onde le long d'une corde et l'onde à la surface de l'eau."},
+ {r:"Deux exemples d'ondes longitudinales ?", v:"Le son dans l'air et la compression d'un ressort."},
+ {r:"Pourquoi n'y a-t-il pas de son dans le vide ?", v:"Le son est une onde mécanique : il lui faut un milieu matériel."},
+ {r:"Qu'est-ce que le front d'onde ?", v:"La partie de l'ébranlement la plus éloignée de la source."},
+ {r:"Définition de la célérité ?", v:"v = {{d|Δt}}, en m/s."},
+ {r:"De quoi dépend la célérité ?", v:"De la nature et de l'état du milieu : tension, masse, température…"},
+ {r:"Retard temporel de M ?", v:"τ = {{SM|v}}."},
+ {r:"Relation entre y_M et y_S ?", v:"y_M(t) = y_S(t − τ), sans amortissement."},
+ {r:"Comment tracer y_M(t) ?", v:"On décale la courbe y_S(t) de τ vers la droite."},
+ {r:"Position du front à l'instant t ?", v:"x_f = v·t si la source commence à t = 0."},
+ {r:"Longueur d'un ébranlement ?", v:"L = v·θ, où θ est la durée du mouvement de la source."},
+ {r:"Que se passe-t-il au croisement de deux ondes ?", v:"Les élongations s'ajoutent ; après, chaque onde continue sans être modifiée."},
+ {r:"Distance d'un obstacle avec l'écho ?", v:"D = {{v·Δt|2}}."},
+ {r:"Célérité du son dans l'air ?", v:"Environ 340 m/s."},
+ {r:"Retard entre deux ondes de célérités v_1 > v_2 ?", v:"Δt = d·({{1|v_2}} − {{1|v_1}})."},
+ {r:"Dimension d'une célérité ?", v:"L·T⁻¹ : une longueur divisée par un temps."}
+];
+ESSENTIEL['2bac/pc/ondes-meca'] = [
+ "Une onde mécanique transporte de l'énergie, sans transport de matière ; elle a besoin d'un milieu matériel.",
+ "Transversale : perturbation perpendiculaire à la propagation (corde, eau). Longitudinale : parallèle (ressort, son).",
+ "Célérité : v = {{d|Δt}} ; elle dépend du milieu.",
+ "Retard : τ = {{SM|v}} et y_M(t) = y_S(t − τ).",
+ "Photo de la corde à l'instant t : front à x_f = v·t et longueur L = v·θ ; la forme est inversée par rapport à y_S(t).",
+ "Écho : D = {{v·Δt|2}} ; au croisement, les élongations s'ajoutent."
+];
+METHODES['2bac/pc/ondes-meca'] = [
+ {id:'celerite', titre:"Calculer une célérité", quand:"On donne deux photos, un tableau, une courbe ou un oscillogramme.",
+  etapes:["Repérer la distance d parcourue par le front.", "Lire la durée Δt : divisions × sensibilité, ou t_2 − t_1.", "Convertir d en mètres et Δt en secondes.", "Calculer v = {{d|Δt}}."],
+  exemple:"d = 0,68 m et Δt = 2,0 ms : v = {{0,68|0,002}} = 340 m/s.",
+  piege:"Garder les millisecondes ou les centimètres dans le calcul.",
+  ex:"Application 1 : Ex 4, 6 · Application 2 : Ex 6 · Travail 1 : Ex 2 · Travail 2 : Ex 2, 4"},
+ {id:'retard', titre:"Utiliser le retard temporel", quand:"On demande τ, y_M(t) ou l'instant où l'onde arrive en M.",
+  etapes:["Calculer τ = {{SM|v}}.", "Écrire y_M(t) = y_S(t − τ).", "Pour tracer y_M(t), décaler y_S(t) de τ vers la droite.", "Pour deux points M et N : τ = {{MN|v}}."],
+  exemple:"SM = 1,2 m et v = 2,0 m/s : τ = 0,6 s et y_M(0,7) = y_S(0,1).",
+  piege:"Écrire t + τ : M est en retard, donc c'est t − τ.",
+  ex:"Application 1 : Ex 5 · Application 2 : Ex 2 · Entraînement 1 : Ex 2, 5 · Entraînement 2 : Ex 5"},
+ {id:'photo', titre:"Représenter l'aspect de la corde à un instant t", quand:"On donne y_S(t) et la célérité.",
+  etapes:["Calculer la position du front : x_f = v·t.", "Pour chaque point important de y_S (instant t'), calculer x = v·(t − t').", "Placer ces points et les relier.", "Vérifier la longueur : L = v·θ."],
+  exemple:"v = 10 m/s, t = 0,20 s, maximum à t' = 0,02 s : front à 2,0 m et maximum à 1,8 m.",
+  piege:"Recopier y_S(t) : la forme de la corde est inversée.",
+  ex:"Travail 1 : Ex 1 · Travail 2 : Ex 3 · Entraînement 1 : Ex 5"},
+ {id:'echo', titre:"Exploiter un écho", quand:"Le signal se réfléchit : falaise, sonar, échographie, défaut.",
+  etapes:["Repérer l'aller et le retour : 2D = v·Δt.", "Lire la durée Δt entre l'émission et l'écho.", "Calculer D = {{v·Δt|2}}.", "Pour une épaisseur : utiliser la durée entre les deux échos."],
+  exemple:"Sonar : v = 1500 m/s et Δt = 0,30 s donnent D = 225 m.",
+  piege:"Oublier de diviser par 2.",
+  ex:"Application 2 : Ex 4 · Travail 1 : Ex 5, 7 · Entraînement 1 : Ex 1, 3, 8 · Entraînement 2 : Ex 1, 10"},
+ {id:'deux', titre:"Comparer deux trajets ou deux célérités", quand:"Deux ondes arrivent avec un décalage : séisme, rail, pétrole, fuite.",
+  etapes:["Écrire la durée de chaque trajet : t_1 = {{d_1|v_1}} et t_2 = {{d_2|v_2}}.", "Écrire le décalage : Δt = t_2 − t_1.", "Factoriser par la distance si elle est commune.", "Isoler la grandeur demandée, puis calculer."],
+  exemple:"Ondes P (6 km/s) et S (3,6 km/s), Δt = 20 s : d = 180 km.",
+  piege:"Soustraire les célérités au lieu des durées.",
+  ex:"Application 2 : Ex 5 · Travail 1 : Ex 4, 6 · Travail 2 : Ex 1 · Entraînement 1 : Ex 6 · Entraînement 2 : Ex 2, 8"},
+ {id:'dimensions', titre:"Utiliser une relation donnée", quand:"On donne v = √({{F|μ}}), v = √(g·h) ou v = √(k·T).",
+  etapes:["Vérifier les dimensions : [v] = L·T⁻¹.", "Élever au carré : v² = {{F|μ}}, v² = g·h…", "Si on donne une droite, relier sa pente à la constante cherchée.", "Calculer avec les unités du système international."],
+  exemple:"v² = {{F|μ}} : pente 100 donne μ = 0,010 kg/m.",
+  piege:"Oublier la racine carrée ou garder μ en g/m.",
+  ex:"Travail 1 : Ex 3 · Entraînement 1 : Ex 4, 7 · Entraînement 2 : Ex 4, 9, 10, 11"}
+];
+AIDES['2bac/pc/ondes-meca'] = {
+ 'application-1': [
+  ["Vrai ou faux justifié", "Pense à la feuille posée sur l'eau.", "Compare la direction du mouvement et celle de l'onde.", "retard"],
+  ["Transversale ou longitudinale ?", "Observe le déplacement d'un point de la corde, puis d'une spire.", "Compare-le à la flèche de propagation.", "celerite"],
+  ["À quelle distance est l'orage ?", "D = v·Δt : ici, un seul trajet.", "Vitesse : distance parcourue en 5 minutes.", "celerite"],
+  ["Deux photos d'une corde", "Le front est le point le plus avancé.", "θ = {{L|v}}.", "celerite"],
+  ["Le retard d'un point", "τ = {{SM|v}}.", "Pour N et M, utilise la distance MN.", "retard"],
+  ["National 2022 – normale", "Compte les divisions entre les débuts de (a) et de (b).", "v = {{L|Δt}} avec L en mètres.", "celerite"]
+ ],
+ 'application-2': [
+  ["QCM justifié", "τ = {{d|v}}.", "Pense à la rigidité du milieu.", "retard"],
+  ["Du mouvement de S au mouvement de M", "Lis les instants du début et de la fin.", "Décale la courbe de τ vers la droite.", "retard"],
+  ["Deux ébranlements se croisent", "Chaque front parcourt la moitié de la distance qui les sépare.", "Au croisement, les élongations s'ajoutent.", "photo"],
+  ["Le cri et son écho", "Le son fait un aller et un retour.", "Largeur de la vallée : somme des deux distances.", "echo"],
+  ["Un coup de marteau, deux sons", "Le son est plus rapide dans le rail.", "d = Δt divisé par ({{1|v_{air}}} − {{1|v_r}}).", "deux"],
+  ["National 2015 – rattrapage", "De la photo 8 à la photo 12, il y a 4 intervalles.", "Compare le déplacement à la longueur de la règle.", "celerite"]
+ ],
+ 'travail-1': [
+  ["De la source à la corde", "x_f = v·t.", "x = v·(t − t') pour le maximum et la fin.", "photo"],
+  ["National 2021 – rattrapage", "La courbe est une droite qui passe par l'origine.", "Attention aux unités : cm et ms.", "celerite"],
+  ["La tension de la corde", "v² = {{F|μ}} : la pente est {{1|μ}}.", "v est proportionnelle à √F.", "dimensions"],
+  ["Un séisme enregistré", "Δt = {{d|v_S}} − {{d|v_P}}.", "Le séisme a lieu avant l'arrivée des ondes P.", "deux"],
+  ["Dessiner le fond de la mer", "2h = v·Δt.", "Au sommet, Δt est minimale.", "echo"],
+  ["National 2024 – rattrapage", "Compte les divisions entre les deux débuts.", "Les distances sont ℓ et d − ℓ.", "deux"],
+  ["La chasse de la chauve-souris", "Divise par 2 : aller et retour.", "Vitesse : variation de distance divisée par 100 ms.", "echo"]
+ ],
+ 'travail-2': [
+  ["National 2018 – normale", "L'onde dans le pétrole arrive en premier.", "{{1|V_p}} = {{1|V_{air}}} − {{τ|L}}.", "deux"],
+  ["Une compression dans un ressort", "Lis la position du centre de la compression.", "v = {{x_2 − x_1|t_2 − t_1}}.", "celerite"],
+  ["Deux signaux successifs", "L'ébranlement le plus loin est parti le premier.", "Instant du départ : t − {{x|v}}.", "photo"],
+  ["Mesurer la célérité du son", "d = v·Δt : la pente est v.", "Convertis les millisecondes.", "celerite"],
+  ["National 2020 – normale", "Une onde transporte de l'énergie, pas de matière.", "M est en retard : t − τ.", "retard"],
+  ["Un caillou dans le lac", "Le rayon du cercle est r = v·t.", "Les deux fronts ont la même célérité.", "retard"],
+  ["Raisonner sans calculatrice", "Le son parcourt environ {{1|3}} km en 1 s.", "{{9|0,01}} = 900.", "dimensions"],
+  ["Corriger la copie d'un élève", "Pense à l'aller et au retour.", "Vérifie les unités de chaque calcul.", "echo"]
+ ],
+ 'entrainement-1': [
+  ["National 2011 – rattrapage", "Une grande division vaut 0,2 ms.", "Dans le pétrole, le signal parcourt 2L pendant t_2 − t_1.", "echo"],
+  ["Deux cordes attachées", "Additionne les durées sur les deux cordes.", "L = v·θ avec la célérité de chaque corde.", "retard"],
+  ["Le radar de recul", "Lis la date de l'écho sur le graphe.", "L'écho doit revenir après 1 ms et avant 30 ms.", "echo"],
+  ["National 2024 – normale", "Le front passe de r_1 à r_2 en 1,5 s.", "h = {{v²|g}}.", "dimensions"],
+  ["Du mouvement de M à l'aspect de la corde", "S est en avance sur M.", "Pour P, regarde le point situé juste à sa gauche.", "photo"],
+  ["Localiser l'épicentre d'un séisme", "{{1|3,6}} − {{1|6}} = {{1|9}}.", "Trace trois cercles : un carreau vaut 36 km.", "deux"],
+  ["La température et le son", "La pente de v² = f(T) est k.", "Convertis la température en kelvins.", "dimensions"],
+  ["Chercher un défaut dans une pièce", "Divise par 2 : aller et retour.", "Le défaut arrête les ultrasons.", "echo"]
+ ],
+ 'entrainement-2': [
+  ["National 2020 – rattrapage", "Le premier signal parcourt 2·d_1.", "2·d_2 = v·(t_2 − t_1).", "echo"],
+  ["Mesurer la célérité du son avec deux téléphones", "A reçoit le clap 2 à θ + {{D|v}}.", "Soustrais les deux durées : θ disparaît.", "deux"],
+  ["La « ola » dans un stade", "v = {{0,80|0,040}}.", "L = v·θ avec θ = 1,2 s.", "celerite"],
+  ["L'alerte au tsunami", "Calcule v pour chaque profondeur.", "Additionne les durées des deux parties.", "dimensions"],
+  ["National 2022 – rattrapage", "τ est l'instant où M commence à bouger.", "v = {{L|τ}} avec L en mètres.", "retard"],
+  ["La profondeur du puits", "Chute : t_1 = √({{2h|g}}).", "Ajoute la durée du trajet du son.", "deux"],
+  ["Une corde rectiligne… mais pas au repos", "Chaque front parcourt 2 m.", "Les élongations opposées s'annulent, mais pas les vitesses.", "photo"],
+  ["Trouver une fuite d'eau", "Le bruit arrive d'abord au capteur le plus proche.", "Les distances sont x et L − x.", "deux"],
+  ["L'aller et le retour d'un front d'onde", "La pente du graphe est la célérité.", "Retour sur la corde (1) : 4 m à 8 m/s.", "dimensions"],
+  ["Surveiller le câble d'un téléphérique", "L'ébranlement parcourt 2L.", "F = μ·v².", "echo"],
+  ["Trouver une loi avec les dimensions", "[F] = M·L·T⁻² et [μ] = M·L⁻¹.", "Diamètre doublé : section multipliée par 4.", "dimensions"]
+ ]
+};
+SIMS['2bac/pc/ondes-meca'] = 'onde';
 SIMS['2bac/sm/noyaux'] = 'nuc';
 SIMS['2bac/sm/equilibre'] = 'eqx';
 

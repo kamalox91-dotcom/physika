@@ -265,7 +265,7 @@
      ico:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>'},
     {id:'flash', title:'Flashcards', sub:'Retourne la carte, vérifie ta mémoire', color:'#d946ef', has:k => FL(k),
      ico:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>'},
-    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', am:'Change U₀, S_m, les fréquences et τ : observe la tension modulée, le trapèze et la détection', rlc:'Change R, L, C et k : observe les régimes, la tension et les énergies', rlcf:'Change la fréquence du GBF : observe la résonance, la phase et la bande passante', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, énergie de liaison et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU', calo:'Mélange dans un calorimètre ou chauffage de la glace : observe la température finale, les chaleurs et les paliers'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
+    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', am:'Change U₀, S_m, les fréquences et τ : observe la tension modulée, le trapèze et la détection', rlc:'Change R, L, C et k : observe les régimes, la tension et les énergies', rlcf:'Change la fréquence du GBF : observe la résonance, la phase et la bande passante', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', onde:'Change la tension, la masse de la corde et la position de M : observe la corde, v et le retard τ', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, énergie de liaison et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU', calo:'Mélange dans un calorimètre ou chauffage de la glace : observe la température finale, les chaleurs et les paliers'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M3 20h18M4 18c3-12 6-12 8-6s5 6 8-6"/></svg>'},
     {id:'methodes', title:'Fiches méthode', sub:'Comment résoudre chaque type de question', color:'#f97316', has:k => MT(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>'}
@@ -285,7 +285,7 @@
     if(tid === 'flash') flashDeck(root, FL(k));
     else if(tid === 'revision') revision(root, k, base);
     else if(tid === 'methodes') methodes(root, MT(k));
-    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, eqx:simEq, rl:simRL, rlc:simRLC, rlcf:simRLCF, am:simAM, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz, calo:simCalo}[SM(k)] || simRC)(root);
+    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, onde:simOnde, eqx:simEq, rl:simRL, rlc:simRLC, rlcf:simRLCF, am:simAM, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz, calo:simCalo}[SM(k)] || simRC)(root);
   }
 
   /* ----- Flashcards ----- */
@@ -1365,6 +1365,66 @@
     $('rS').onchange = e => { st.r = +e.target.value; draw(); };
     $('sG').oninput = e => { st.g = +e.target.value; draw(); };
     $('nS').value = st.i; draw();
+  }
+
+  /* ----- Simulation : ébranlement le long d'une corde, retard temporel ----- */
+  function simOnde(root){
+    const XM = 10, TM = 3, A0 = 3, T1 = 0.05, TH = 0.2;
+    const st = {F:4, mu:40, x:5, t:0.3}; let run = null;
+    const num = (v, d = 2) => (Math.abs(v) < 1e-9 ? 0 : v).toFixed(d).replace('.', ',');
+    const yS = t => t <= 0 || t >= TH ? 0 : (t <= T1 ? A0*t/T1 : A0*(TH - t)/(TH - T1));
+    const V = () => Math.sqrt(st.F/(st.mu/1000));
+    const DEF = [
+      {q:'Règle la corde pour obtenir une célérité de 20 m/s.', ok:() => Math.abs(V() - 20) < 0.05},
+      {q:'Obtiens un retard τ = 0,50 s au point M.', ok:() => Math.abs(st.x/V() - 0.5) < 0.004},
+      {q:'Choisis t pour que M soit à son élongation maximale.', ok:() => yS(st.t - st.x/V()) > 0.92*A0}
+    ];
+    root.innerHTML = `<div class="sim fade">
+      <div class="sim-ctl">
+        <label>Tension F : <b id="vF"></b><input type="range" id="sF" min="1" max="16" step="1" value="${st.F}"></label>
+        <label>Masse par mètre μ : <b id="vU"></b><input type="range" id="sU" min="20" max="100" step="5" value="${st.mu}"></label>
+        <label>Distance SM : <b id="vX"></b><input type="range" id="sX" min="1" max="9" step="0.5" value="${st.x}"></label>
+      </div>
+      <div class="sim-out" id="out"></div>
+      <div class="sim-cur"><span>Instant t : <b id="vT"></b></span><input type="range" id="sT" min="0" max="${TM}" step="0.01" value="${st.t}"></div>
+      <div class="sim-btns"><button class="btn" id="go">▶ Lancer l'onde</button></div>
+      <div class="sim-g"><div class="sim-gt">Aspect de la corde à l'instant t : y (cm) en fonction de x (m)</div><svg id="g1" viewBox="0 0 600 170"></svg></div>
+      <div class="sim-g"><div class="sim-gt">Élongations de S (orange) et de M (vert) : y (cm) en fonction de t (s)</div><svg id="g2" viewBox="0 0 600 170"></svg></div>
+      <div class="sim-read" id="rd"></div>
+      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
+      <p class="sim-note">Relation utilisée : v² = F/μ, avec μ en kg/m. Le point M répète le mouvement de S avec le retard τ : y<sub>M</sub>(t) = y<sub>S</sub>(t − τ). L'amortissement et la réflexion au bout de la corde sont négligés.</p>
+    </div>`;
+    const $ = id => root.querySelector('#' + id);
+    const L0 = 36, R0 = 585, T = 12, B = 144, Y = y => B - y/4*(B - T);
+    function grille(xm, pas, dec){
+      let g = '';
+      for(let i = 0; i <= 4; i++) g += `<line x1="${L0}" y1="${Y(i)}" x2="${R0}" y2="${Y(i)}" class="gl gm"/><text x="${L0 - 6}" y="${Y(i) + 4}" class="tk" text-anchor="end">${i}</text>`;
+      for(let i = 0; i*pas <= xm + 1e-9; i++){ const x = L0 + i*pas/xm*(R0 - L0); g += `<line x1="${x}" y1="${T}" x2="${x}" y2="${B}" class="gl gm"/><text x="${x}" y="${B + 16}" class="tk" text-anchor="middle">${num(i*pas, dec)}</text>`; }
+      return g + `<line x1="${L0}" y1="${B}" x2="${R0}" y2="${B}" class="ax"/>`;
+    }
+    const trace = (f, xm, c) => { let d = ''; for(let i = 0; i <= 600; i++){ const x = i/600*xm; d += (i ? 'L' : 'M') + (L0 + i/600*(R0 - L0)).toFixed(1) + ' ' + Y(f(x)).toFixed(1); } return `<path d="${d}" class="cv" style="stroke:${c}"/>`; };
+    function draw(){
+      const v = V(), tau = st.x/v, X = x => L0 + x/XM*(R0 - L0), X2 = t => L0 + t/TM*(R0 - L0), yM = yS(st.t - tau), xf = v*st.t;
+      $('vF').textContent = st.F + ' N'; $('vU').textContent = st.mu + ' g/m'; $('vX').textContent = num(st.x, 1) + ' m'; $('vT').textContent = num(st.t) + ' s'; $('sT').value = st.t;
+      $('out').innerHTML = `<div>Célérité v<br><b>${num(v, 1)} m/s</b></div><div>Retard τ<br><b>${num(tau)} s</b></div><div>Longueur de l'ébranlement<br><b>${num(v*TH, 1)} m</b></div>`;
+      $('g1').innerHTML = grille(XM, 1, 0) + trace(x => yS(st.t - x/v), XM, '#2563eb')
+        + `<line x1="${X(st.x)}" y1="${T}" x2="${X(st.x)}" y2="${B}" class="mk2"/><circle cx="${X(st.x)}" cy="${Y(yM)}" r="6" fill="#16a34a" stroke="#fff" stroke-width="1.5"/><text x="${X(st.x) + 9}" y="${T + 12}" class="tk" style="fill:#16a34a;font-weight:700">M</text>`
+        + `<circle cx="${X(0)}" cy="${Y(yS(st.t))}" r="6" fill="#f97316" stroke="#fff" stroke-width="1.5"/>` + (xf <= XM ? `<line x1="${X(xf)}" y1="${Y(1)}" x2="${X(xf)}" y2="${B}" class="mk"/><text x="${X(xf) + (xf > 9 ? -5 : 5)}" y="${Y(1) + 2}" class="mkt" text-anchor="${xf > 9 ? 'end' : 'start'}">front</text>` : '');
+      $('g2').innerHTML = grille(TM, 0.5, 1) + trace(yS, TM, '#f97316') + trace(t => yS(t - tau), TM, '#16a34a')
+        + `<line x1="${X2(st.t)}" y1="${T}" x2="${X2(st.t)}" y2="${B}" class="cur"/>` + (tau <= TM ? `<line x1="${X2(0)}" y1="${Y(3.5)}" x2="${X2(tau)}" y2="${Y(3.5)}" class="mk"/><text x="${X2(tau/2)}" y="${Y(3.5) - 4}" class="mkt" text-anchor="middle">τ</text>` : '');
+      $('rd').innerHTML = `<span>Front : <b>${xf <= XM ? num(xf, 1) + ' m' : 'sorti de la corde'}</b></span><span>y<sub>S</sub> = <b>${num(yS(st.t), 1)} cm</b></span><span>y<sub>M</sub> = <b>${num(yM, 1)} cm</b></span>`;
+      DEF.forEach((d, i) => root.querySelector('#d' + i).classList.toggle('ok', d.ok()));
+    }
+    const stop = () => { if(run){ cancelAnimationFrame(run); run = null; } $('go').textContent = "▶ Lancer l'onde"; };
+    [['sF', 'F'], ['sU', 'mu'], ['sX', 'x']].forEach(([i, k]) => { $(i).oninput = e => { st[k] = +e.target.value; draw(); }; });
+    $('sT').oninput = e => { stop(); st.t = +e.target.value; draw(); };
+    $('go').onclick = () => {
+      if(run) return stop();
+      st.t = 0; $('go').textContent = '⏸ Arrêter'; let last = performance.now();
+      const pas = n => { if(!root.isConnected || !$('go')) { run = null; return; } st.t = Math.min(TM, st.t + (n - last)/4000); last = n; draw(); if(st.t >= TM || V()*(st.t - TH) > XM) return stop(); run = requestAnimationFrame(pas); };
+      run = requestAnimationFrame(pas);
+    };
+    draw();
   }
 
   /* ----- Simulation : équilibre A + B ⇌ C + D, Q_r, sens d'évolution et taux d'avancement ----- */
