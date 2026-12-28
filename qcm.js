@@ -198,6 +198,28 @@ const QCM = {
  {q:"Vrai ou faux : si la tension double, la célérité double.", vf:true, c:["Vrai", "Faux"], r:1, e:"Elle est multipliée par √2."},
  {q:"Deux ébranlements de +3 cm et −2 cm se superposent exactement. L'élongation au sommet est :", c:["+1 cm", "+5 cm", "−1 cm"], r:0, e:"Les élongations s'ajoutent : 3 − 2 = 1 cm."}
 ],
+'2bac/sm/ondes-perio': [
+ {q:"La longueur d'onde est :", c:["la distance parcourue pendant une seconde", "la distance parcourue pendant une période", "la durée entre deux crêtes"], r:1, e:"λ = v·T."},
+ {q:"Une onde passe de l'eau à l'air. Ce qui ne change pas est :", c:["la fréquence", "la longueur d'onde", "la célérité"], r:0, e:"La source impose la fréquence."},
+ {q:"À la date t, le front est à x_f. Le nombre {{x_f|λ}} est égal à :", c:["{{T|t}}", "t·T", "{{t|T}}"], r:2, e:"x_f = v·t et λ = v·T."},
+ {q:"{{d|λ}} = 2,5. Les deux points vibrent :", c:["en phase", "en opposition de phase", "avec un quart de période de décalage"], r:1, e:"C'est un entier et demi."},
+ {q:"{{d|λ}} = 3,75 et M passe par son maximum. Le point P, plus loin, est :", c:["à zéro, en descendant", "à zéro, en montant", "à son maximum"], r:0, e:"P a l'état que M aura un quart de période plus tard."},
+ {q:"T = 20 ms et on lit un décalage de 5 ms. Le retard réel peut être :", c:["40 ms", "50 ms", "45 ms"], r:2, e:"τ = 5 + 20·k, en ms : 45 ms pour k = 2."},
+ {q:"S est placée entre E et F. Les points E et F sont en phase si :", c:["EF = k·λ", "|SF − SE| = k·λ", "SE + SF = k·λ"], r:1, e:"Il faut comparer les distances à la source."},
+ {q:"Sur une corde, on multiplie la tension par 4 et la fréquence par 2. La longueur d'onde :", c:["ne change pas", "double", "est divisée par 2"], r:0, e:"v double et N double."},
+ {q:"A et B sont en phase avec k longueurs d'onde. On diminue lentement la tension. La fois suivante, on a :", c:["k − 1 longueurs d'onde", "2k longueurs d'onde", "k + 1 longueurs d'onde"], r:2, e:"λ diminue et AB est fixe."},
+ {q:"Une corde vibrante émet un son. La corde et le son ont la même :", c:["longueur d'onde", "fréquence", "célérité"], r:1, e:"La corde est la source du son."},
+ {q:"Un stroboscope est réglé à N_e, voisine de N. La vitesse apparente est :", c:["λ·(N − N_e)", "λ·(N + N_e)", "λ·N_e"], r:0, e:"Avance visible entre deux éclairs : {{λ·(N − N_e)|N_e}}."},
+ {q:"N = 25 Hz et N_e = 27 Hz. L'onde semble :", c:["immobile", "avancer lentement", "reculer lentement"], r:2, e:"N − N_e est négatif."},
+ {q:"Une corde paraît immobile à 40 Hz, puis, en diminuant, à 30 Hz pour la première fois. Sa fréquence est :", c:["70 Hz", "120 Hz", "60 Hz"], r:1, e:"40·k = 30·(k + 1) donne k = 3."},
+ {q:"Pour N_e = 2N, on voit :", c:["deux fois plus de crêtes", "une onde immobile normale", "deux fois moins de crêtes"], r:0, e:"Entre deux éclairs, l'onde avance de {{λ|2}}."},
+ {q:"Le graphe de θ en fonction de {{1|a}} est une droite de pente :", c:["{{1|λ}}", "a", "λ"], r:2, e:"θ = {{λ|a}} = λ × {{1|a}}."},
+ {q:"λ = 0,85 cm et a = 5,0 cm. L'angle θ vaut :", c:["0,17°", "0,17 rad", "5,9 rad"], r:1, e:"{{0,85|5,0}} = 0,17 rad, soit environ 9,7°."},
+ {q:"La courbe λ = f(T) est une droite qui passe par l'origine. Le milieu est :", c:["non dispersif", "dispersif", "on ne peut pas savoir"], r:0, e:"{{λ|T}} = v est constante."},
+ {q:"Pour la houle, v² = {{g·λ|2π}}. Si la période double, la longueur d'onde est :", c:["multipliée par 2", "inchangée", "multipliée par 4"], r:2, e:"λ = {{g·T²|2π}}."},
+ {q:"Vrai ou faux : une corde est dispersive, car λ dépend de N.", vf:true, c:["Vrai", "Faux"], r:1, e:"Il faut regarder v : elle ne dépend pas de N."},
+ {q:"On mesure d = n·λ + d_0, car la règle est mal placée. Pour trouver λ, on utilise :", c:["la pente de la droite", "l'ordonnée à l'origine", "un seul point"], r:0, e:"La pente ne dépend pas de la position de la règle."}
+],
 '2bac/sm/rc': [
  {q:"Pendant la charge d'un dipôle RC, l'intensité i vérifie l'équation :", c:["RC·di/dt + i = E/R","RC·di/dt + i = 0","di/dt = RC·i"], r:1, e:"On dérive RC·du_C/dt + u_C = E et on multiplie par C : RC·di/dt + i = 0."},
  {q:"Pendant la charge, la tension u_R à t = 0⁺ vaut :", c:["0","E","E/2"], r:1, e:"u_C(0⁺) = 0 (continuité) donc u_R(0⁺) = E − u_C = E."},

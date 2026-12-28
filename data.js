@@ -508,6 +508,13 @@ const CONTENT = {
     travail:[ {enonce:'docs/2bac/sm/ondes-meca/travail-1.pdf', correction:'docs/2bac/sm/ondes-meca/travail-1-correction.pdf'}, {enonce:'docs/2bac/sm/ondes-meca/travail-2.pdf', correction:'docs/2bac/sm/ondes-meca/travail-2-correction.pdf'} ],
     entrainement:[ {enonce:'docs/2bac/sm/ondes-meca/entrainement-1.pdf', correction:'docs/2bac/sm/ondes-meca/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/sm/ondes-meca/entrainement-2.pdf', correction:'docs/2bac/sm/ondes-meca/entrainement-2-correction.pdf'} ]
   },
+  '2bac/sm/ondes-perio': {
+    cours:[ {enonce:'docs/2bac/sm/ondes-perio/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/sm/ondes-perio/cours-2.pdf', titre:'version activités'} ],
+    resume:[ {enonce:'docs/2bac/sm/ondes-perio/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/sm/ondes-perio/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/2bac/sm/ondes-perio/application-1.pdf', correction:'docs/2bac/sm/ondes-perio/application-1-correction.pdf'}, {enonce:'docs/2bac/sm/ondes-perio/application-2.pdf', correction:'docs/2bac/sm/ondes-perio/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/2bac/sm/ondes-perio/travail-1.pdf', correction:'docs/2bac/sm/ondes-perio/travail-1-correction.pdf'}, {enonce:'docs/2bac/sm/ondes-perio/travail-2.pdf', correction:'docs/2bac/sm/ondes-perio/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/2bac/sm/ondes-perio/entrainement-1.pdf', correction:'docs/2bac/sm/ondes-perio/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/sm/ondes-perio/entrainement-2.pdf', correction:'docs/2bac/sm/ondes-perio/entrainement-2-correction.pdf'} ]
+  },
   '2bac/sm/rc': {
     cours:[ {enonce:'docs/2bac/sm/rc/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/sm/rc/cours-2.pdf', titre:'version activités'} ],
     resume:[ {enonce:'docs/2bac/sm/rc/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/sm/rc/resume-2.pdf', titre:'imprimé'} ],

@@ -3515,6 +3515,128 @@ AIDES['2bac/sm/ondes-meca'] = {
  ]
 };
 SIMS['2bac/sm/ondes-meca'] = 'onde';
+// 2ème Bac SM – Ondes mécaniques progressives périodiques
+FLASH['2bac/sm/ondes-perio'] = [
+ {r:"Définition de la longueur d'onde ?", v:"La distance parcourue par l'onde pendant une période T."},
+ {r:"Relation entre λ, v et N ?", v:"λ = v·T = {{v|N}}."},
+ {r:"Qu'est-ce qui impose N ? et v ?", v:"La source impose N ; le milieu impose v."},
+ {r:"Pourquoi tous les points ont-ils la période T ?", v:"Parce que y_M(t + T) = y_S(t − τ + T) = y_S(t − τ) = y_M(t)."},
+ {r:"Relation entre distance et retard ?", v:"{{d|λ}} = {{τ|T}}."},
+ {r:"Condition pour vibrer en phase ?", v:"d = k·λ, ou τ = k·T."},
+ {r:"Condition pour vibrer en opposition de phase ?", v:"d = (2k+1)·{{λ|2}}, ou τ = (2k+1)·{{T|2}}."},
+ {r:"Que veut dire « en opposition » pour les élongations ?", v:"y_P(t) = −y_M(t) à chaque instant."},
+ {r:"Retard réel et retard lu sur l'écran ?", v:"τ = τ_lu + k·T, avec k entier naturel."},
+ {r:"Comment trouver l'entier k ?", v:"On teste k = 0, 1, 2… avec l'encadrement donné, ou on écrit deux relations."},
+ {r:"Deux points de part et d'autre de la source ?", v:"On compare leurs distances à S : |SP − SM|."},
+ {r:"Avance de l'onde entre deux éclairs ?", v:"{{v|N_e}} = λ·{{N|N_e}}."},
+ {r:"Condition d'immobilité apparente ?", v:"N = k·N_e, avec k entier non nul."},
+ {r:"Vitesse apparente au ralenti ?", v:"V' = λ·(N − N_e), si N_e est voisine de N."},
+ {r:"Condition d'une diffraction nette ?", v:"La largeur a est inférieure ou voisine de λ."},
+ {r:"Que change la diffraction ?", v:"La forme et la direction. N, v et λ ne changent pas dans le même milieu."},
+ {r:"Angle de la première annulation ?", v:"θ = {{λ|a}}, en radians, si l'angle est petit."},
+ {r:"Milieu dispersif ?", v:"La célérité de l'onde dépend de sa fréquence."},
+ {r:"Comment lire v sur la courbe λ = f(T) ?", v:"C'est la pente de la droite qui joint l'origine au point."},
+ {r:"Pourquoi compter dix longueurs d'onde ?", v:"Pour diviser par dix l'erreur sur λ."}
+];
+ESSENTIEL['2bac/sm/ondes-perio'] = [
+ "λ = v·T = {{v|N}} : la source impose N, le milieu impose v.",
+ "{{d|λ}} = {{τ|T}} : entier, en phase ; entier et demi, en opposition de phase.",
+ "Signaux périodiques : le retard réel est τ = τ_lu + k·T.",
+ "Stroboscope : immobilité si N = k·N_e ; mouvement ralenti V' = λ·(N − N_e).",
+ "Diffraction nette si a est inférieure ou voisine de λ ; N, v et λ ne changent pas ; θ = {{λ|a}}.",
+ "Milieu dispersif : v dépend de N. Sur λ = f(T), v est la pente de la droite issue de l'origine."
+];
+METHODES['2bac/sm/ondes-perio'] = [
+ {id:'lire', titre:"Lire T et λ, puis calculer", quand:"Une courbe, une photo de la corde ou un oscillogramme.",
+  etapes:["Regarder l'axe : temps → T ; distance → λ.", "Compter les intervalles, pas les crêtes.", "Utiliser v = {{λ|T}} = λ·N et x_f = v·t.", "Si le milieu change : garder N, recalculer v et λ."],
+  exemple:"T = 20 ms et λ = 0,30 m : v = 15 m/s. À 50 ms, le front est à 0,75 m.",
+  piege:"Lire une période sur une photo.",
+  ex:"Application 1 : Ex 2, 3 · Application 2 : Ex 4 · Travail 1 : Ex 2, 5 · Travail 2 : Ex 2, 5 · Entraînement 1 : Ex 1, 5 · Entraînement 2 : Ex 4, 7"},
+ {id:'phase', titre:"Comparer les mouvements de deux points", quand:"On demande : en phase, en opposition, ou l'état d'un point.",
+  etapes:["Calculer {{d|λ}} ou {{τ|T}}.", "Entier : en phase. Entier et demi : en opposition.", "Sinon, garder la partie décimale : c'est la fraction de période de retard.", "Si S est entre les points, comparer les distances à S."],
+  exemple:"{{d|λ}} = 1,25 et M au maximum : P est à zéro, en montant.",
+  piege:"Utiliser une distance que l'onde n'a pas parcourue.",
+  ex:"Application 1 : Ex 1, 4 · Travail 2 : Ex 1 · Entraînement 1 : Ex 2, 9, 11 · Entraînement 2 : Ex 1, 5, 6, 9, 10, 11"},
+ {id:'entier', titre:"Trouver un nombre entier inconnu", quand:"Plusieurs périodes ou longueurs d'onde sont cachées.",
+  etapes:["Écrire d = k·λ ou τ = τ_lu + k·T.", "Avec un encadrement : tester k = 0, 1, 2…", "Avec deux réglages successifs : k devient k + 1.", "Écrire les deux relations, trouver k, puis la grandeur."],
+  exemple:"T = 1,0 ms, décalage 0,25 ms, d = 1,105 m : k = 3 donne 340 m/s.",
+  piege:"Prendre le décalage lu pour le retard réel.",
+  ex:"Application 2 : Ex 2 · Travail 1 : Ex 3 · Travail 2 : Ex 6 · Entraînement 1 : Ex 7, 10"},
+ {id:'strobo', titre:"Exploiter un stroboscope ou un film", quand:"L'onde paraît immobile, avance ou recule.",
+  etapes:["Avance entre deux éclairs : λ·{{N|N_e}}.", "Entier : immobilité, N = k·N_e.", "Enlever le nombre entier de λ : il reste l'avance visible.", "Diviser par {{1|N_e}} pour la vitesse apparente."],
+  exemple:"λ = 1,2 cm, N = 25 Hz, N_e = 27 Hz : V' = −2,4 cm/s.",
+  piege:"Oublier que l'œil ne voit pas une avance de λ.",
+  ex:"Travail 1 : Ex 4 · Entraînement 1 : Ex 8 · Entraînement 2 : Ex 8"},
+ {id:'diffraction', titre:"Exploiter une diffraction", quand:"Une ouverture, un obstacle ou un angle θ.",
+  etapes:["Calculer λ = {{v|N}} et comparer à a.", "Écrire que N, v et λ ne changent pas.", "Si l'angle est petit : θ = {{λ|a}} en radians.", "Longueur sur un arc : s = r·θ."],
+  exemple:"λ = 0,85 cm, a = 2,6 cm, r = 40 cm : s ≈ 13 cm.",
+  piege:"Laisser θ en degrés dans la relation.",
+  ex:"Application 1 : Ex 5 · Application 2 : Ex 3 · Travail 1 : Ex 6 · Travail 2 : Ex 3, 7 · Entraînement 1 : Ex 3"},
+ {id:'dispersion', titre:"Étudier un milieu et linéariser", quand:"Une relation v(λ), un tableau ou une courbe.",
+  etapes:["Remplacer λ par v·T pour exprimer v avec T ou N seulement.", "v dépend de N : milieu dispersif.", "Sur λ = f(T) : v est la pente depuis l'origine.", "Choisir les axes qui donnent une droite et identifier la pente."],
+  exemple:"v² = {{g·λ|2π}} donne v = {{g·T|2π}} : dispersif.",
+  piege:"Conclure avec λ au lieu de v.",
+  ex:"Application 2 : Ex 1 · Travail 1 : Ex 1 · Travail 2 : Ex 4 · Entraînement 1 : Ex 4, 6 · Entraînement 2 : Ex 2, 3"}
+];
+AIDES['2bac/sm/ondes-perio'] = {
+ 'application-1': [
+  ["Vrai ou faux justifié", "En phase : distance k·λ.", "Pour chaque phrase, demande-toi si N, v ou λ change.", "phase"],
+  ["Une photo, une fréquence", "Mesure la distance entre deux maximums voisins.", "t_1 = {{x_f|v}}. Regarde la forme juste derrière le front.", "lire"],
+  ["National 2012 – rattrapage", "λ = {{v_0|N}}.", "La fréquence reste la même dans l'air.", "lire"],
+  ["De la distance au retard", "Divise d = v·τ par λ = v·T.", "3,75·T de retard : même état qu'à 0,25·T plus tard.", "phase"],
+  ["Un seul schéma est correct", "Compare λ avant et après l'ouverture.", "v = λ·N pour les deux fréquences.", "diffraction"]
+ ],
+ 'application-2': [
+  ["QCM justifié", "v est proportionnelle à √F.", "Pour la dispersion, compare v = λ·N.", "dispersion"],
+  ["Un retard caché", "Un retard τ et un retard τ + T donnent la même image.", "Teste k avec l'encadrement de v.", "entier"],
+  ["National 2020 – rattrapage", "Le son a besoin d'un milieu matériel.", "La diffraction ne change pas la fréquence.", "diffraction"],
+  ["La source s'arrête", "La fin de l'onde est partie à 30 ms.", "Longueur = nombre de périodes × λ.", "lire"]
+ ],
+ 'travail-1': [
+  ["La houle vue du ciel", "La pente est {{g|2π}}.", "Pour la tempête : Δt = {{d|v_2}} − {{d|v_1}}.", "dispersion"],
+  ["National 2016 – rattrapage", "Lis T sur la figure 2.", "Quatrième fois en phase : d = 4·λ.", "lire"],
+  ["Deux tensions, une même phase", "AB est fixe et λ diminue.", "{{k+1|k}} = √({{F_1|F_2}}).", "entier"],
+  ["Une droite qui change de signe", "Enlève λ à l'avance entre deux éclairs.", "La pente est −λ ; V' = 0 pour N_e = N.", "strobo"],
+  ["National 2022 – rattrapage", "M commence à bouger à l'instant τ.", "S a une avance τ sur M.", "lire"],
+  ["Régler une fente", "La pente de θ en fonction de {{1|a}} est λ.", "Sur l'arc : s = r·θ.", "diffraction"]
+ ],
+ 'travail-2': [
+  ["National 2009 – normale", "En phase pour la première fois : d = λ.", "Dans l'air, cherche le multiple de λ_a juste au-dessus de 3 cm.", "phase"],
+  ["Une onde sur deux cordes", "La durée du passage est la même sur les deux cordes.", "Place le début et la fin de l'onde à 0,20 s.", "lire"],
+  ["National 2018 – rattrapage", "d = 12·λ.", "θ = {{λ|a}} puis s = r·θ.", "diffraction"],
+  ["Trois milieux, trois courbes", "{{λ|T}} est la célérité.", "Trace la droite qui joint l'origine au point.", "dispersion"],
+  ["Un bateau rencontre la houle", "Vitesse de rapprochement : v + u.", "Soustrais {{λ|T_2}} de {{λ|T_1}}.", "lire"],
+  ["De l'opposition à la phase", "{{d|λ}} augmente de {{1|2}}.", "Égale les deux expressions de d.", "entier"],
+  ["Voir un petit poisson", "λ doit être au plus égale à la taille du poisson.", "240 m = 6 × 40 m.", "diffraction"]
+ ],
+ 'entrainement-1': [
+  ["National 2019 – rattrapage", "Aspect de la corde : l'axe est une distance.", "λ' = √2·λ.", "lire"],
+  ["Une source au milieu de la corde", "L'onde part de S dans les deux sens.", "Compare SE et SF.", "phase"],
+  ["National 2023 – normale", "Une division vaut 1,25 s.", "V² = g·H dans chaque milieu.", "diffraction"],
+  ["Trois tensions, trois droites", "La pente est v.", "F = μ·v².", "dispersion"],
+  ["De la corde à l'oreille", "La fréquence est commune.", "√1,21 = 1,1.", "lire"],
+  ["Le chant d'un lac gelé", "Remplace v par √(b·N) dans λ = {{v|N}}.", "Les ondes rapides arrivent d'abord.", "dispersion"],
+  ["Mesurer avec deux longueurs d'onde", "d = (k + 0,40)·λ_1.", "Écris les deux listes et cherche la valeur commune.", "entier"],
+  ["Deux réglages du stroboscope", "N = 40·k = 30·(k + 1).", "Pour 2N : avance de {{λ|2}}.", "strobo"],
+  ["Compter les vagues dans un chenal", "La période est la même dans les trois zones.", "Durée dans une zone : n_i·T.", "phase"],
+  ["Dans quel sens l'onde se propage-t-elle ?", "Dans chaque sens, le retard contient k·T.", "Garde la célérité entre 12 et 20 m/s.", "entier"],
+  ["Démontrer la double périodicité", "Remplace t par t + T.", "{{v·T|v}} = T.", "phase"]
+ ],
+ 'entrainement-2': [
+  ["National 2022 – normale", "Deux vagues successives : d = λ.", "τ = {{MN|v}} = {{T|2}}.", "phase"],
+  ["National 2024 – rattrapage", "Corrige l'agrandissement : × {{ℓ|L}}.", "Avec l'encadrement de V_2, trouve 2k + 1.", "dispersion"],
+  ["La plus petite célérité des rides", "[σ] = M·T⁻².", "Trace la droite horizontale v = 0,30 m/s.", "dispersion"],
+  ["Une source qui change de rythme", "La partie proche du front est partie la première.", "Date du changement : t_1 − {{0,20|v}}.", "lire"],
+  ["Un débitmètre qui compare deux signaux", "Célérités : v + w et v − w.", "De nouveau en phase pour τ = T.", "phase"],
+  ["La houle arrive de travers", "Projette AB sur la direction de propagation.", "En T, le point de rencontre avance de {{λ|cos α}}.", "phase"],
+  ["La règle mal placée", "d = n·λ + d_0.", "Utilise la pente, pas un seul point.", "lire"],
+  ["Filmer une corde", "Entre deux images : {{1|50}} s.", "{{N|50}} vaut 2 + 0,20 ou 2 − 0,20.", "strobo"],
+  ["Un vibreur pour deux cordes", "A_2 est en retard de τ_2 − τ_1 sur A_1.", "N·(τ_2 − τ_1) entier : en phase.", "phase"],
+  ["Problème de synthèse : deux capteurs sur une corde", "Lis le début de chaque mouvement.", "{{AB|λ}} = 1,25, puis 1 pour F'.", "phase"],
+  ["Trouver l'erreur dans un raisonnement", "Quatre crêtes : trois intervalles.", "2,5·T n'est pas un nombre entier de périodes.", "phase"]
+ ]
+};
+SIMS['2bac/sm/ondes-perio'] = 'per';
 // 2ème Bac PC – Ondes mécaniques progressives périodiques
 FLASH['2bac/pc/ondes-perio'] = [
  {r:"Onde progressive périodique ?", v:"Le mouvement de la source se répète identique à lui-même à intervalles de temps égaux."},
