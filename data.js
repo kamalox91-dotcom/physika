@@ -466,6 +466,13 @@ const CONTENT = {
     travail:[ {enonce:'docs/1bac/sm/einterne/travail-1.pdf', correction:'docs/1bac/sm/einterne/travail-1-correction.pdf'}, {enonce:'docs/1bac/sm/einterne/travail-2.pdf', correction:'docs/1bac/sm/einterne/travail-2-correction.pdf'} ],
     entrainement:[ {enonce:'docs/1bac/sm/einterne/entrainement-1.pdf', correction:'docs/1bac/sm/einterne/entrainement-1-correction.pdf'}, {enonce:'docs/1bac/sm/einterne/entrainement-2.pdf', correction:'docs/1bac/sm/einterne/entrainement-2-correction.pdf'} ]
   },
+  '1bac/sm/ethermique': {
+    cours:[ {enonce:'docs/1bac/sm/ethermique/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/1bac/sm/ethermique/cours-2.pdf', titre:'version cahier'} ],
+    resume:[ {enonce:'docs/1bac/sm/ethermique/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/1bac/sm/ethermique/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/1bac/sm/ethermique/application-1.pdf', correction:'docs/1bac/sm/ethermique/application-1-correction.pdf'}, {enonce:'docs/1bac/sm/ethermique/application-2.pdf', correction:'docs/1bac/sm/ethermique/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/1bac/sm/ethermique/travail-1.pdf', correction:'docs/1bac/sm/ethermique/travail-1-correction.pdf'}, {enonce:'docs/1bac/sm/ethermique/travail-2.pdf', correction:'docs/1bac/sm/ethermique/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/1bac/sm/ethermique/entrainement-1.pdf', correction:'docs/1bac/sm/ethermique/entrainement-1-correction.pdf'}, {enonce:'docs/1bac/sm/ethermique/entrainement-2.pdf', correction:'docs/1bac/sm/ethermique/entrainement-2-correction.pdf'} ]
+  },
   '2bac/pc/rc': {
     cours:[ {enonce:'docs/2bac/pc/rc/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/pc/rc/cours-2.pdf', titre:'version cahier'} ],
     resume:[ {enonce:'docs/2bac/pc/rc/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/pc/rc/resume-2.pdf', titre:'imprimé'} ],

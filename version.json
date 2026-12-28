@@ -1,8 +1,8 @@
 {
-"v": "1193a1e4",
+"v": "01e63077",
 "apk": "2.5",
 "apkUrl": "https://kamalox91-dotcom.github.io/physika/apk/PhysiKa.apk",
-"n": 801,
+"n": 817,
 "files": {
 "docs/1bac/rotation-resume.pdf": "fb40bca21e87",
 "docs/1bac/se/suivi/application-1-correction.pdf": "4f468a435592",
@@ -804,6 +804,22 @@
 "docs/2bac/sm/dosage/travail-1-correction.pdf": "b124e5ab480e",
 "docs/2bac/sm/dosage/travail-1.pdf": "e1088f7df95d",
 "docs/2bac/sm/dosage/travail-2-correction.pdf": "3e53111e7680",
-"docs/2bac/sm/dosage/travail-2.pdf": "664253ee229a"
+"docs/2bac/sm/dosage/travail-2.pdf": "664253ee229a",
+"docs/1bac/sm/ethermique/application-1-correction.pdf": "cc1baa018ffe",
+"docs/1bac/sm/ethermique/application-1.pdf": "7e84f19b0c1b",
+"docs/1bac/sm/ethermique/application-2-correction.pdf": "ad3ad6021fd5",
+"docs/1bac/sm/ethermique/application-2.pdf": "e8a2302f7316",
+"docs/1bac/sm/ethermique/cours-1.pdf": "2552a843d499",
+"docs/1bac/sm/ethermique/cours-2.pdf": "6ea573e8d241",
+"docs/1bac/sm/ethermique/entrainement-1-correction.pdf": "b874601cdbb6",
+"docs/1bac/sm/ethermique/entrainement-1.pdf": "4bb10756bc95",
+"docs/1bac/sm/ethermique/entrainement-2-correction.pdf": "2c16921ba1c8",
+"docs/1bac/sm/ethermique/entrainement-2.pdf": "47d1cb22d689",
+"docs/1bac/sm/ethermique/resume-1.pdf": "5b4fb0f1f5e7",
+"docs/1bac/sm/ethermique/resume-2.pdf": "583101f11c1a",
+"docs/1bac/sm/ethermique/travail-1-correction.pdf": "cb2f4494051a",
+"docs/1bac/sm/ethermique/travail-1.pdf": "7fff44be401a",
+"docs/1bac/sm/ethermique/travail-2-correction.pdf": "2e91d061ea2d",
+"docs/1bac/sm/ethermique/travail-2.pdf": "eb9b35c7837d"
 }
 }

@@ -265,7 +265,7 @@
      ico:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>'},
     {id:'flash', title:'Flashcards', sub:'Retourne la carte, vérifie ta mémoire', color:'#d946ef', has:k => FL(k),
      ico:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>'},
-    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', am:'Change U₀, S_m, les fréquences et τ : observe la tension modulée, le trapèze et la détection', rlc:'Change R, L, C et k : observe les régimes, la tension et les énergies', rlcf:'Change la fréquence du GBF : observe la résonance, la phase et la bande passante', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, énergie de liaison et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
+    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', am:'Change U₀, S_m, les fréquences et τ : observe la tension modulée, le trapèze et la détection', rlc:'Change R, L, C et k : observe les régimes, la tension et les énergies', rlcf:'Change la fréquence du GBF : observe la résonance, la phase et la bande passante', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, énergie de liaison et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU', calo:'Mélange dans un calorimètre ou chauffage de la glace : observe la température finale, les chaleurs et les paliers'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M3 20h18M4 18c3-12 6-12 8-6s5 6 8-6"/></svg>'},
     {id:'methodes', title:'Fiches méthode', sub:'Comment résoudre chaque type de question', color:'#f97316', has:k => MT(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>'}
@@ -285,7 +285,7 @@
     if(tid === 'flash') flashDeck(root, FL(k));
     else if(tid === 'revision') revision(root, k, base);
     else if(tid === 'methodes') methodes(root, MT(k));
-    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, eqx:simEq, rl:simRL, rlc:simRLC, rlcf:simRLCF, am:simAM, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz}[SM(k)] || simRC)(root);
+    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, eqx:simEq, rl:simRL, rlc:simRLC, rlcf:simRLCF, am:simAM, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz, calo:simCalo}[SM(k)] || simRC)(root);
   }
 
   /* ----- Flashcards ----- */
@@ -988,6 +988,88 @@
     }
     $('sMode').onchange = e => { st.mode = e.target.value; draw(); };
     [['sn','n'],['sT','T1'],['sV','V1'],['sVf','Vf'],['sTf','Tf'],['sW','W']].forEach(([id, k]) => { $(id).oninput = e => { st[k] = +e.target.value; draw(); }; });
+    draw();
+  }
+  /* ----- Simulation : calorimétrie (mélange dans un calorimètre) et courbe de chauffage de l'eau ----- */
+  function simCalo(root){
+    const CE = 4180, CG = 2100, LF = 3.35e5, LV = 2.26e6;
+    const BODY = [{n:'Cuivre', c:390, f:'#c2773a'}, {n:'Fer', c:460, f:'#64748b'}, {n:'Aluminium', c:900, f:'#a8b4c4'}, {n:'Plomb', c:130, f:'#475569'}, {n:'Eau chaude', c:4180, f:'#38bdf8'}, {n:'Glace', c:2100, f:'#e0f2fe', ice:true}];
+    const st = {mode:'mix', b:0, me:250, te:20, m:200, tb:90, ti:-10, C:60, P:500, mg:200, t0:-20, t:120};
+    const num = (v, d = 1) => (Math.abs(v) < 1e-9 ? 0 : v).toFixed(d).replace('.', ',');
+    const col = t => { const k = Math.max(0, Math.min(1, t/100)); return `rgb(${Math.round(80 + 160*k)},${Math.round(165 - 70*k)},${Math.round(235 - 165*k)})`; };
+    function mix(){
+      const B = BODY[st.b], me = st.me/1000, m = st.m/1000, Ce = me*CE + st.C;
+      if(!B.ice){ const Cb = m*B.c, tf = (Ce*st.te + Cb*st.tb)/(Ce + Cb); return {tf, Qe:Ce*(tf - st.te), Qb:Cb*(tf - st.tb), tb:st.tb, fond:0, txt:'Pas de changement d\'état : température finale entre les deux températures initiales.'}; }
+      const Qd = Ce*st.te, Q1 = m*CG*-st.ti, Q2 = m*LF;
+      if(Qd >= Q1 + Q2){ const tf = (Qd - Q1 - Q2)/(Ce + m*CE); return {tf, Qe:Ce*(tf - st.te), Qb:-Ce*(tf - st.te), tb:st.ti, fond:st.m, txt:'Toute la glace fond, puis l\'eau de fusion se réchauffe.'}; }
+      if(Qd >= Q1){ const f = (Qd - Q1)/LF*1000; return {tf:0, Qe:-Qd, Qb:Qd, tb:st.ti, fond:f, txt:`Fusion partielle : il reste ${num(st.m - f, 0)} g de glace.`}; }
+      const g = (Q1 - Qd)/LF*1000; return {tf:0, Qe:-Q1, Qb:Q1, tb:st.ti, fond:-g, txt:`La glace est très froide : ${num(g)} g d'eau se solidifient.`};
+    }
+    function heat(){
+      const m = st.mg/1000, d1 = m*CG*-st.t0/st.P, d2 = m*LF/st.P, d3 = m*CE*100/st.P, d4 = m*LV/st.P, T = [0, d1, d1 + d2, d1 + d2 + d3, d1 + d2 + d3 + d4];
+      const tm = Math.min(T[4], T[3]*1.35), t = tm*st.t/300; let th, et;
+      if(t < T[1]){ th = st.t0 + (0 - st.t0)*t/d1; et = 'glace'; } else if(t < T[2]){ th = 0; et = `glace + eau (${num((t - T[1])/d2*st.mg, 0)} g fondus)`; }
+      else if(t < T[3]){ th = (t - T[2])/d3*100; et = 'eau liquide'; } else { th = 100; et = `eau + vapeur (${num((t - T[3])/d4*st.mg, 0)} g vaporisés)`; }
+      return {T, tm, t, th, et};
+    }
+    const DEF = [
+      {q:'Mélange : avec un métal, obtiens une température finale supérieure à 35 °C.', ok:() => st.mode === 'mix' && st.b < 4 && mix().tf > 35},
+      {q:'Mélange : ajoute de la glace qui ne fond que partiellement (θ_{f} = 0 °C).', ok:() => { const c = mix(); return st.mode === 'mix' && !!BODY[st.b].ice && c.tf === 0 && c.fond > 0 && c.fond < st.m; }},
+      {q:'Mélange : avec de la glace, obtiens une température finale entre 9 et 11 °C.', ok:() => { const c = mix(); return st.mode === 'mix' && !!BODY[st.b].ice && c.tf >= 9 && c.tf <= 11; }},
+      {q:'Chauffage : place le curseur au moment où la moitié de la glace est fondue (à 5 % près).', ok:() => { const h = heat(); return st.mode === 'heat' && h.t > h.T[1] && h.t < h.T[2] && Math.abs((h.t - h.T[1])/(h.T[2] - h.T[1]) - 0.5) < 0.05; }}
+    ];
+    const sl = (id, lab, k, a, b, s) => `<label id="l${id}">${lab} = <b id="v${id}"></b><input type="range" id="s${id}" data-k="${k}" min="${a}" max="${b}" step="${s}" value="${st[k]}"></label>`;
+    root.innerHTML = `<div class="sim fade">
+      <div class="sim-ctl">
+        <label>Expérience<select id="sM"><option value="mix">Mélange dans un calorimètre</option><option value="heat">Chauffage de la glace à puissance constante</option></select></label>
+        <label id="lB">Corps ajouté<select id="sB">${BODY.map((b, i) => `<option value="${i}">${b.n}</option>`).join('')}</select></label>
+        ${sl('me', 'Masse d\'eau', 'me', 100, 500, 10)}${sl('te', 'Température de l\'eau', 'te', 5, 60, 1)}${sl('m', 'Masse du corps ajouté', 'm', 20, 400, 10)}${sl('tb', 'Température du corps', 'tb', 60, 100, 1)}${sl('ti', 'Température de la glace', 'ti', -20, 0, 1)}${sl('C', 'Capacité du calorimètre', 'C', 0, 200, 10)}
+        ${sl('P', 'Puissance de chauffage', 'P', 100, 1000, 50)}${sl('mg', 'Masse de glace', 'mg', 50, 500, 10)}${sl('t0', 'Température initiale', 't0', -30, -5, 1)}${sl('t', 'Temps', 't', 0, 300, 1)}
+      </div>
+      <div class="sim-out"><div><span id="n1"></span><br><b id="o1"></b></div><div><span id="n2"></span><br><b id="o2"></b></div><div><span id="n3"></span><br><b id="o3"></b></div></div>
+      <div class="sim-g" id="gC"><div class="sim-gt">Le calorimètre à l'équilibre</div><svg id="sv" viewBox="0 0 600 210"></svg></div>
+      <div class="sim-g"><div class="sim-gt" id="gt"></div><svg id="gT" viewBox="0 0 600 250"></svg></div>
+      <div class="sim-read" id="rd"></div>
+      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
+      <p class="sim-note">${fmt('Système isolé : la somme des chaleurs échangées est nulle. Sans changement d\'état : Q = m·c·Δθ ; pendant un palier : Q = ±m·L. Données : c_{eau} = 4180, c_{glace} = 2100 J·kg^{−1}·K^{−1}, L_{f} = 3,35×10^{5} et L_{v} = 2,26×10^{6} J·kg^{−1}. L\'allure des courbes de mélange en fonction du temps est schématique ; seules les températures initiales et finale sont calculées.')}</p>
+    </div>`;
+    const $ = id => root.querySelector('#' + id);
+    function axes(xm, y0, y1, xs, xl, yl, ys){
+      const H = 250, L0 = 52, B = H - 30, T = 18, R0 = 570, sx = v => L0 + v/xm*(R0 - L0), sy = v => B - (v - y0)/(y1 - y0)*(B - T); let g = '';
+      for(let v = Math.ceil(y0/ys)*ys; v <= y1 + 1e-9; v += ys) g += `<line x1="${L0}" y1="${sy(v)}" x2="${R0}" y2="${sy(v)}" class="gl gm"/><text x="${L0 - 6}" y="${sy(v) + 4}" class="tk" text-anchor="end">${String(v).replace('-', '−')}</text>`;
+      if(xs) for(let i = 0; i <= 5; i++) g += `<line x1="${sx(xm*i/5)}" y1="${T}" x2="${sx(xm*i/5)}" y2="${B}" class="gl gm"/><text x="${sx(xm*i/5)}" y="${H - 14}" class="tk" text-anchor="middle">${num(xm*i/5, 0)}</text>`;
+      return {sx, sy, g:g + `<line x1="${L0}" y1="${B}" x2="${R0}" y2="${B}" class="ax"/><line x1="${L0}" y1="${T}" x2="${L0}" y2="${B}" class="ax"/><text x="${R0}" y="${B - 6}" class="tk" text-anchor="end">${xl}</text><text x="${L0 + 6}" y="${T + 8}" class="tk">${yl}</text>`};
+    }
+    const line = (p, c, d = '') => `<polyline fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" ${d} points="${p.map(q => q.map(v => v.toFixed(1)).join(',')).join(' ')}"/>`;
+    function draw(){
+      const X = st.mode === 'mix', ice = !!BODY[st.b].ice, show = {B:X, me:X, te:X, m:X, tb:X && !ice, ti:X && ice, C:X, P:!X, mg:!X, t0:!X, t:!X};
+      Object.entries(show).forEach(([k, v]) => { $('l' + k).style.display = v ? '' : 'none'; }); $('gC').style.display = X ? '' : 'none';
+      const u = {me:' g', te:' °C', m:' g', tb:' °C', ti:' °C', C:' J/K', P:' W', mg:' g', t0:' °C'}; Object.entries(u).forEach(([k, s]) => { $('v' + k).textContent = String(st[k]).replace('-', '−') + (k === 'C' ? ' J·K⁻¹' : s); });
+      if(X){
+        const c = mix(), b = BODY[st.b];
+        $('n1').textContent = 'θ finale'; $('o1').textContent = num(c.tf) + ' °C'; $('n2').textContent = 'Q eau + calorimètre'; $('o2').textContent = num(c.Qe, 0).replace('-', '−') + ' J'; $('n3').textContent = 'Q corps ajouté'; $('o3').textContent = num(c.Qb, 0).replace('-', '−') + ' J';
+        const h = 40 + st.me/500*70, y = 180 - h, reste = ice ? Math.max(0, st.m - Math.max(0, c.fond)) : st.m, w = 18 + Math.sqrt(reste)*2; let s = `<rect x="170" y="34" width="260" height="160" rx="16" fill="#94a3b8" opacity=".45"/><rect x="186" y="42" width="228" height="142" rx="10" fill="#fde68a" opacity=".5"/><rect x="202" y="44" width="196" height="136" rx="8" fill="var(--surface)" stroke="#64748b" stroke-width="2"/><rect x="204" y="${y}" width="192" height="${h - 2}" rx="6" fill="${col(c.tf)}" opacity=".62"/><rect x="160" y="26" width="280" height="14" rx="5" fill="#64748b"/>`;
+        if(ice){ for(let i = 0, k = Math.ceil(reste/40); i < k; i++) s += `<rect x="${262 + (i % 5)*25}" y="${y - 5 + Math.floor(i/5)*23}" width="20" height="20" rx="4" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.5" transform="rotate(${(i*23) % 40 - 18} ${272 + (i % 5)*25} ${y + 5 + Math.floor(i/5)*23})"/>`; }
+        else if(st.b < 4) s += `<rect x="${320 - w/2}" y="${178 - w*0.7}" width="${w}" height="${w*0.7}" rx="3" fill="${b.f}" stroke="#1f2937" stroke-width="1.5"/>`;
+        const lv = Math.max(4, Math.min(100, c.tf + 4)); s += `<rect x="228" y="6" width="12" height="132" rx="6" fill="#fff" stroke="#475569" stroke-width="1.6"/><rect x="231.500" y="${136 - lv*1.2}" width="5" height="${lv*1.2 + 6}" fill="#e5484d"/><circle cx="234" cy="146" r="10" fill="#e5484d" stroke="#475569" stroke-width="1.6"/><text x="452" y="90" class="tk">θ = ${num(c.tf)} °C</text><text x="452" y="112" class="tk">${ice ? (reste > 0.5 ? num(reste, 0) + ' g de glace' : 'plus de glace') : b.n}</text>`;
+        $('sv').innerHTML = s;
+        const lo = Math.min(0, c.tb), hi = Math.max(st.te, c.tb, c.tf) > 60 ? 100 : 60, a = axes(10, lo < 0 ? -20 : 0, hi, false, 'temps', 'θ (°C)', 20), P = (t0) => Array.from({length:61}, (_, i) => [a.sx(i/6), a.sy(c.tf + (t0 - c.tf)*Math.exp(-i/11))]);
+        $('gt').textContent = 'Évolution des températures : eau (bleu) et corps ajouté (rouge)';
+        $('gT').innerHTML = a.g + `<line x1="52" x2="570" y1="${a.sy(c.tf)}" y2="${a.sy(c.tf)}" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="6 5"/><text x="${c.tf > 12 ? 560 : 500}" y="${a.sy(c.tf) + (c.tf > 12 ? 16 : -8)}" class="tk" text-anchor="end">θ finale = ${num(c.tf)} °C</text>` + line(P(st.te), '#2563eb') + line(P(c.tb), '#e5484d');
+        $('rd').innerHTML = `<span>${c.txt}</span><span>Bilan : <b>Q₁ + Q₂ = 0</b></span>`;
+      } else {
+        const h = heat(), a = axes(h.tm, -40, 120, true, 't (s)', 'θ (°C)', 20), th = i => [st.t0, 0, 0, 100, 100][i], C = ['#2563eb', '#7c3aed', '#0891b2', '#e5484d'];
+        $('vt').textContent = num(h.t, 0) + ' s'; $('n1').textContent = 'θ'; $('o1').textContent = num(h.th).replace('-', '−') + ' °C'; $('n2').textContent = 'Énergie reçue'; $('o2').textContent = num(st.P*h.t/1000) + ' kJ'; $('n3').textContent = 'État'; $('o3').textContent = h.et.split(' (')[0];
+        $('gt').textContent = 'Courbe de chauffage θ(t) : glace, fusion, eau liquide, vaporisation'; let g = a.g;
+        for(let i = 0; i < 4; i++){ const e = Math.min(h.T[i + 1], h.tm); g += line([[a.sx(h.T[i]), a.sy(th(i))], [a.sx(e), a.sy(th(i + 1))]], C[i]); }
+        $('gT').innerHTML = g + `<line x1="${a.sx(h.t)}" x2="${a.sx(h.t)}" y1="18" y2="220" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 4"/><circle cx="${a.sx(h.t)}" cy="${a.sy(h.th)}" r="6.500" fill="#f59e0b" stroke="#fff" stroke-width="2"/>`;
+        $('rd').innerHTML = `<span>À t = ${num(h.t, 0)} s : <b>${h.et}</b></span><span>Fusion : de ${num(h.T[1], 0)} à ${num(h.T[2], 0)} s</span><span>Ébullition à partir de ${num(h.T[3], 0)} s</span>`;
+      }
+      DEF.forEach((d, i) => root.querySelector('#d' + i).classList.toggle('ok', d.ok()));
+    }
+    $('sM').onchange = e => { st.mode = e.target.value; draw(); };
+    $('sB').onchange = e => { st.b = +e.target.value; draw(); };
+    root.querySelectorAll('input[data-k]').forEach(i => { i.oninput = () => { st[i.dataset.k] = +i.value; draw(); }; });
     draw();
   }
   /* ----- Simulation : dosage acido-basique pH-métrique (courbe pH = f(V), dérivée, indicateurs) ----- */

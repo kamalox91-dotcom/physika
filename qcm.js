@@ -596,6 +596,28 @@ const QCM = {
  {q:"Pour x_max, on résout n(R) = 0 pour chaque réactif et on garde :", c:["la plus grande valeur","la plus petite valeur","la moyenne"], r:1, e:"Pour une valeur supérieure à la plus petite, une quantité deviendrait négative : impossible."},
  {q:"Une laine de fer chauffée gagne de la masse (4 Fe + 3 O₂ → 2 Fe₂O₃). Pour Δm = +0,48 g, x vaut (M(Fe₂O₃) = 160 ; M(Fe) = 56) :", c:["5,0 mmol","15 mmol","20 mmol"], r:0, e:"Δm = x(2×160 − 4×56) = 96·x ⟹ x = 0,48/96 = 5,0 mmol."}
 ],
+'1bac/sm/ethermique': [
+ {q:"La chaleur (transfert thermique) est :", c:["une température élevée","une énergie transférée entre deux corps de températures différentes","une énergie contenue dans un corps chaud"], r:1, e:"Un corps possède une énergie interne ; la chaleur Q est l'énergie échangée, en joule."},
+ {q:"Le transfert spontané de chaleur se fait :", c:["du corps de plus grande masse vers le plus petit","du corps froid vers le corps chaud","du corps chaud vers le corps froid"], r:2, e:"Le transfert se fait du chaud vers le froid, jusqu'à l'équilibre thermique."},
+ {q:"La chaleur du Soleil arrive sur la Terre par :", c:["rayonnement","conduction","convection"], r:0, e:"L'espace est vide : seul le rayonnement peut y transporter l'énergie."},
+ {q:"Le mode de transfert qui se fait avec déplacement de matière est :", c:["la conduction","la convection","le rayonnement"], r:1, e:"La convection a lieu dans les fluides (liquides et gaz) en mouvement."},
+ {q:"L'unité de la capacité thermique massique est :", c:["J·K^{−1}","J·kg^{−1}","J·kg^{−1}·K^{−1}"], r:2, e:"c = {{Q|m·Δθ}} : des joules par kilogramme et par kelvin."},
+ {q:"On chauffe 2,0 kg d'eau (c = 4180 J·kg^{−1}·K^{−1}) de 20 °C à 30 °C. La chaleur reçue vaut :", c:["8,36×10^{4} J","2,51×10^{5} J","8,36×10^{3} J"], r:0, e:"Q = m·c·Δθ = 2,0 × 4180 × 10 = 8,36×10^{4} J."},
+ {q:"Une variation de température de 25 °C correspond à une variation de :", c:["298 K","25 K","−248 K"], r:1, e:"ΔT = Δθ : le décalage de 273 disparaît dans une différence."},
+ {q:"Même masse et même chaleur reçue : le corps qui s'échauffe le plus est celui qui a :", c:["la plus grande capacité thermique massique","la température initiale la plus élevée","la plus petite capacité thermique massique"], r:2, e:"Δθ = {{Q|m·c}} : plus c est petite, plus Δθ est grande."},
+ {q:"Vrai ou faux : si Q < 0, le système cède de la chaleur.", c:["Vrai","Faux","On ne peut pas savoir"], r:0, e:"Convention : énergie reçue positive, énergie cédée négative.", vf:true},
+ {q:"La capacité thermique d'un ensemble {0,50 kg d'eau + calorimètre de 60 J·K^{−1}} est :", c:["2090 J·K^{−1}","2150 J·K^{−1}","4240 J·K^{−1}"], r:1, e:"Les capacités s'ajoutent : 0,50 × 4180 + 60 = 2150 J·K^{−1}."},
+ {q:"Pour un système isolé thermiquement, sans travail échangé :", c:["les chaleurs échangées sont toutes nulles","la somme des chaleurs échangées est nulle","toutes les températures restent constantes"], r:1, e:"ΣQ_{i} = 0 : la chaleur cédée par les uns est reçue par les autres."},
+ {q:"On mélange 100 g d'eau à 80 °C et 300 g d'eau à 20 °C (récipient négligeable). La température finale est :", c:["50 °C","65 °C","35 °C"], r:2, e:"θ_{f} = {{100×80 + 300×20|400}} = 35 °C."},
+ {q:"Si on oublie que le calorimètre est aussi échauffé par l'eau chaude ajoutée, la température finale calculée est :", c:["trop grande","trop petite","exacte"], r:0, e:"Le calorimètre prend une partie de la chaleur : la température réelle est plus basse."},
+ {q:"Pendant la fusion de la glace pure à pression constante :", c:["la température augmente lentement","aucune chaleur n'est échangée","la température reste constante"], r:2, e:"C'est un palier : la chaleur reçue sert à rompre les liaisons entre les molécules."},
+ {q:"La chaleur nécessaire pour fondre 200 g de glace à 0 °C (L_{f} = 3,35×10^{5} J·kg^{−1}) est :", c:["6,70×10^{4} J","6,70×10^{7} J","1,68×10^{6} J"], r:0, e:"Q = m·L_{f} = 0,200 × 3,35×10^{5} = 6,70×10^{4} J."},
+ {q:"Lors de la liquéfaction d'une vapeur, la vapeur :", c:["reçoit m·L_{v}","cède m·L_{v}","n'échange pas de chaleur"], r:1, e:"La liquéfaction est l'inverse de la vaporisation : Q = −m·L_{v}."},
+ {q:"Sur une courbe θ(t) tracée à puissance constante, deux états coexistent :", c:["sur les parties inclinées","sur les paliers","partout"], r:1, e:"Un palier correspond à un changement d'état : les deux états sont présents."},
+ {q:"On mélange 100 g d'eau à 20 °C et 200 g de glace à 0 °C dans une enceinte isolée. L'état final est :", c:["de l'eau et de la glace à 0 °C","de l'eau à 6,7 °C","de la glace seule à 0 °C"], r:0, e:"L'eau peut céder 8360 J, alors qu'il faut 67 000 J pour tout fondre : fusion partielle, θ_{f} = 0 °C."},
+ {q:"Une résistance de 500 W chauffe 1,0 kg d'eau pendant 418 s, sans perte. L'élévation de température est :", c:["5 °C","50 °C","100 °C"], r:1, e:"Δθ = {{P·Δt|m·c}} = {{500 × 418|1,0 × 4180}} = 50 °C."},
+ {q:"Vrai ou faux : on peut augmenter la température d'un corps sans lui fournir de chaleur.", c:["Vrai","Faux","Seulement s'il change d'état"], r:0, e:"ΔU = W + Q : un travail (frottement, choc, compression) suffit à augmenter l'énergie interne.", vf:true}
+],
 '1bac/sm/einterne': [
  {q:"La température de 27 °C correspond, en kelvin, à :", c:["246 K","300 K","27 K"], r:1, e:"T(K) = θ(°C) + 273 = 27 + 273 = 300 K."},
  {q:"Le zéro absolu vaut :", c:["0 °C","−273 °C","−100 °C"], r:1, e:"T = 0 K correspond à θ = −273 °C : l'agitation thermique y est minimale."},
