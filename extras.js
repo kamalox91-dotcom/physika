@@ -3637,6 +3637,124 @@ AIDES['2bac/sm/ondes-perio'] = {
  ]
 };
 SIMS['2bac/sm/ondes-perio'] = 'per';
+// 2ème Bac SM – Propagation d'une onde lumineuse
+FLASH['2bac/sm/onde-lum'] = [
+ {r:"Que montre la diffraction de la lumière ?", v:"Son aspect ondulatoire."},
+ {r:"Définition de l'écart angulaire θ ?", v:"L'angle entre le milieu de la tache centrale et la première extinction, vu depuis la fente."},
+ {r:"Relation entre θ, λ et a ?", v:"θ = {{λ|a}}, avec θ en radians."},
+ {r:"Largeur de la tache centrale ?", v:"L = {{2·λ·D|a}}."},
+ {r:"Comment démontrer L = {{2·λ·D|a}} ?", v:"tan θ = {{L|2D}} ≈ θ et θ = {{λ|a}}."},
+ {r:"Que devient L dans un liquide d'indice n ?", v:"Elle est divisée par n."},
+ {r:"Pente de L en fonction de {{1|a}} ?", v:"2·λ·D."},
+ {r:"Pente de {{1|L}} en fonction de a ?", v:"{{1|2·λ·D}}."},
+ {r:"Pourquoi le centre est-il blanc en lumière blanche ?", v:"Toutes les radiations s'y superposent."},
+ {r:"Quelle radiation est à sa première extinction à la distance x du centre ?", v:"λ = {{a·x|D}}."},
+ {r:"Définition de l'indice de réfraction ?", v:"n = {{c|v}}, sans unité, avec n ≥ 1."},
+ {r:"Longueur d'onde dans un milieu d'indice n ?", v:"λ = {{λ₀|n}}."},
+ {r:"De quoi dépend la couleur ?", v:"De la fréquence, donc de λ₀ dans le vide."},
+ {r:"Retard dû à une épaisseur e ?", v:"Δt = {{(n − 1)·e|c}}."},
+ {r:"Condition pour sortir en phase, verre contre air ?", v:"{{(n − 1)·e|λ₀}} est un nombre entier."},
+ {r:"Loi de la réfraction ?", v:"n₁·sin i₁ = n₂·sin i₂, angles mesurés à partir de la normale."},
+ {r:"Milieu dispersif ?", v:"La célérité de la lumière y dépend de la fréquence."},
+ {r:"Quelle couleur est la plus déviée par un prisme ?", v:"Le violet, car son indice est le plus grand."},
+ {r:"Comment trouver B dans n = A + {{B|λ₀²}} ?", v:"On soustrait les relations de deux radiations, puis on isole B."},
+ {r:"Énergie d'un photon ?", v:"E = {{h·c|λ₀}} ; on divise par 1,6×10⁻¹⁹ pour l'avoir en eV."}
+];
+ESSENTIEL['2bac/sm/onde-lum'] = [
+ "θ = {{λ|a}} et L = {{2·λ·D|a}} : θ ne dépend pas de D.",
+ "Dans un liquide d'indice n, λ, θ et L sont divisées par n ; la couleur ne change pas.",
+ "Une droite donne λ par sa pente ; si elle est décalée, l'ordonnée à l'origine donne la grandeur oubliée.",
+ "n = {{c|v}} et λ = {{λ₀|n}} ; retard d'une épaisseur e : Δt = {{(n − 1)·e|c}}.",
+ "Lumière blanche sur une fente : centre blanc, bords irisés ; première extinction : λ = {{a·x|D}}.",
+ "Milieu dispersif : n dépend de la fréquence ; le violet est le plus lent et le plus dévié."
+];
+METHODES['2bac/sm/onde-lum'] = [
+ {id:'diffraction', titre:"Utiliser θ et L", quand:"Une fente, un fil, une tache centrale à mesurer.",
+  etapes:["Lire la largeur entière L, entre les deux extinctions.", "Écrire {{L|2D}} = {{λ|a}}.", "Isoler la grandeur demandée, puis tout convertir en mètres.", "Avec deux expériences : faire le rapport des deux relations."],
+  exemple:"λ = 600 nm, D = 2,0 m, L = 16 mm : a = {{2·λ·D|L}} = 150 µm.",
+  piege:"Oublier le facteur 2 : θ = {{L|2D}}, pas {{L|D}}.",
+  ex:"Application 1 : Ex 2, 4 · Application 2 : Ex 2, 3 · Travail 1 : Ex 4 · Travail 2 : Ex 3 · Entraînement 1 : Ex 5, 6, 7 · Entraînement 2 : Ex 1, 11"},
+ {id:'droite', titre:"Exploiter une droite", quand:"Un graphe de L, {{1|L}} ou θ, avec {{1|a}}, a, D, N ou t.",
+  etapes:["Écrire la relation avec les grandeurs des axes.", "Calculer la pente avec deux points éloignés, en unités SI.", "Égaler la pente à son expression littérale.", "Si la droite est décalée, exploiter l'ordonnée à l'origine."],
+  exemple:"{{1|L}} = f(a), pente 4,0×10⁵ m⁻², D = 2,00 m : λ = {{1|2·p·D}} = 625 nm.",
+  piege:"Oublier la puissance de 10 écrite sur l'axe.",
+  ex:"Travail 1 : Ex 1, 2, 5 · Travail 2 : Ex 4 · Entraînement 1 : Ex 2, 4 · Entraînement 2 : Ex 4, 8"},
+ {id:'indice', titre:"Passer d'un milieu à un autre", quand:"Un indice, un liquide, un verre, une couleur.",
+  etapes:["Écrire que ν ne change pas.", "Utiliser v = {{c|n}} et λ = {{λ₀|n}}.", "Pour la couleur, revenir à λ₀ dans le vide.", "Pour la réfraction : sin i₁ = n·sin i₂ depuis l'air."],
+  exemple:"λ = 450 nm dans n = 1,5 : λ₀ = 675 nm, la radiation est rouge.",
+  piege:"Écrire v = n·c : on trouverait une célérité plus grande que c.",
+  ex:"Application 1 : Ex 1, 3 · Application 2 : Ex 1 · Entraînement 1 : Ex 9 · Entraînement 2 : Ex 6"},
+ {id:'retard', titre:"Calculer une durée ou un retard", quand:"Une impulsion, un écho, une fibre, une lame.",
+  etapes:["Durée dans un milieu : {{n·e|c}}.", "Écho : compter l'aller et le retour.", "Écrire la différence des deux durées : ce qui est commun disparaît.", "Pour la phase : calculer {{(n − 1)·e|λ₀}}."],
+  exemple:"Δt = 134 ns dans l'eau (n = 1,34) : h = {{c·Δt|2·n}} = 15 m.",
+  piege:"Oublier l'indice : la profondeur trouvée est trop grande.",
+  ex:"Travail 2 : Ex 5, 6 · Entraînement 1 : Ex 8 · Entraînement 2 : Ex 5"},
+ {id:'blanche', titre:"Lumière blanche ou plusieurs radiations", quand:"Une fente éclairée par plusieurs couleurs à la fois.",
+  etapes:["Traiter chaque radiation séparément.", "Au centre : toutes les radiations se superposent.", "Première extinction : x = {{λ·D|a}}.", "Comparer les λ trouvées au domaine 400 à 800 nm."],
+  exemple:"a = 50 µm, D = 1,5 m, x = 1,5 cm : λ = {{a·x|D}} = 500 nm est éteinte.",
+  piege:"Croire que toutes les couleurs s'éteignent au même endroit.",
+  ex:"Travail 1 : Ex 6 · Entraînement 1 : Ex 3 · Entraînement 2 : Ex 2, 7"},
+ {id:'dispersion', titre:"Étudier la dispersion", quand:"Un prisme, un tableau d'indices, une loi n = A + {{B|λ₀²}}.",
+  etapes:["Comparer les indices, donc les célérités, pas les λ.", "Calculer l'angle r de chaque couleur.", "Pour B : soustraire les relations de deux radiations.", "Conclure : le violet est le plus dévié et le plus lent."],
+  exemple:"n = 1,700 à 400 nm et 1,625 à 800 nm : B ≈ 0,016 µm² et A ≈ 1,600.",
+  piege:"Confondre dispersion (indice) et diffraction (fente).",
+  ex:"Application 2 : Ex 4 · Travail 1 : Ex 3 · Travail 2 : Ex 1, 2 · Entraînement 1 : Ex 1 · Entraînement 2 : Ex 3, 9, 10"}
+];
+AIDES['2bac/sm/onde-lum'] = {
+ 'application-1': [
+  ["Vrai ou faux justifié", "λ = {{λ₀|n}} dans un milieu.", "La couleur se lit avec λ₀, dans le vide.", "indice"],
+  ["Deux figures, une seule fente", "L va d'une extinction à l'autre.", "Avec la même fente : {{L_A|L_B}} = {{λ_A|λ_B}}.", "diffraction"],
+  ["D'un milieu à un autre", "ν est la même dans les deux milieux.", "λ₀ = n₁·λ₁.", "indice"],
+  ["National 2010 – rattrapage", "λ = {{c|ν}}.", "Dans le verre, λ est divisée par n.", "diffraction"]
+ ],
+ 'application-2': [
+  ["QCM justifié", "Écris la relation avant de choisir.", "L = {{2·λ·D|a}} : regarde ce qui est multiplié.", "indice"],
+  ["Associer chaque obstacle à sa figure", "La figure est perpendiculaire à la fente.", "Un fil et une fente de même direction donnent la même figure.", "diffraction"],
+  ["Une mesure fausse", "Calcule d·L pour chaque fil.", "d·L = 2·λ·D.", "diffraction"],
+  ["National 2015 – rattrapage", "λ₀ est la longueur d'onde dans l'air.", "v = {{c|n}} et λ = {{λ₀|n}}.", "dispersion"]
+ ],
+ 'travail-1': [
+  ["Un graphe, deux lasers", "La pente est 2·λ·D.", "Attention : cm sur un axe et 10⁴ m⁻¹ sur l'autre.", "droite"],
+  ["National 2008 – rattrapage", "La pente de θ = f({{1|d}}) est λ.", "Au centre, toutes les couleurs se superposent.", "droite"],
+  ["La lumière blanche traverse une vitre", "L'angle sur la seconde face est r.", "Dans la lame, un rayon s'écarte de e·tan r.", "dispersion"],
+  ["National 2017 – normale", "{{ℓ|2D}} = {{λ|a}}.", "Cherche deux niveaux séparés de 1,96 eV.", "diffraction"],
+  ["L'inverse de la largeur", "{{1|L}} = {{a|2·λ·D}}.", "Dans le liquide, λ est divisée par n.", "droite"],
+  ["Deux radiations mélangées", "Calcule L pour chaque radiation.", "Première extinction : x = {{L|2}}.", "blanche"]
+ ],
+ 'travail-2': [
+  ["National 2011 – rattrapage", "La fente est horizontale.", "r₂ = r₁ − α.", "dispersion"],
+  ["Dispersif ou pas ?", "n = {{λ₀|λ}}.", "Compare les indices, pas les longueurs d'onde.", "dispersion"],
+  ["Étirer un fil", "Le volume {{π·d²|4}}·ℓ est constant.", "L² est proportionnelle à ℓ.", "diffraction"],
+  ["National 2021 – rattrapage", "La pente de θ = f({{1|a}}) est λ.", "θ = {{L₁|2D}}.", "droite"],
+  ["Mesurer la profondeur de la mer", "Le trajet dans l'air est commun aux deux échos.", "Δt = {{2·n·h|c}}.", "retard"],
+  ["Compter les longueurs d'onde", "Dans le verre : {{n·e|λ₀}}.", "Fais la différence des deux nombres.", "retard"]
+ ],
+ 'entrainement-1': [
+  ["National 2013 – normale", "Soustrais les deux relations pour éliminer A.", "Pente de d = f({{1|a}}) : 2·λ·D.", "dispersion"],
+  ["Une fente réglable", "Remplace a par a₀ + p·N.", "L'ordonnée à l'origine donne a₀.", "droite"],
+  ["National 2020 – normale", "{{λ|X}} ne dépend que du montage.", "λ₂ = λ₁·{{X₂|X₁}}.", "blanche"],
+  ["Le bon graphe pour mesurer un indice", "sin i₁ = n·sin i₂.", "Le plus grand angle i₂ correspond à i₁ = 90°.", "droite"],
+  ["National 2025 – rattrapage", "θ = {{L|2D}}.", "ν = {{c|θ·d}}.", "diffraction"],
+  ["Trois inconnues, trois mesures", "Fais des rapports : les inconnues communes disparaissent.", "{{L₂|L₁}} = {{D + 0,50|D}}.", "diffraction"],
+  ["L'image donnée par un capteur", "Lis les zéros de la courbe.", "L est proportionnelle à λ et le centre ne bouge pas.", "diffraction"],
+  ["Une impulsion qui s'étale", "La radiation la plus lente arrive en dernier.", "Il faut τ ≤ 20 ns.", "retard"],
+  ["Trois mesures du même indice", "L' = {{L|n}}.", "Pour encadrer n, prends les valeurs extrêmes.", "indice"]
+ ],
+ 'entrainement-2': [
+  ["National 2020 – rattrapage", "λ₁ = {{c|f₁}}.", "Compare λ₂ à λ₁.", "diffraction"],
+  ["National 2024 – normale", "Pente : 2·α·λ·D.", "La partie blanche a la largeur de la plus petite tache.", "blanche"],
+  ["L'arc-en-ciel dans une goutte d'eau", "OI = OJ = OK.", "Calcule r, puis Δ, pour chaque couleur.", "dispersion"],
+  ["Un écran qui recule", "D = D₀ + V·t dans L.", "Au changement de laser, D est la même.", "droite"],
+  ["Une jauge de niveau à laser", "Sépare le trajet dans l'air et dans le liquide.", "Pente : {{2·(n − 1)|c}}.", "retard"],
+  ["Une seule étape est juste", "Compare chaque célérité à c.", "L = 2·θ·D.", "indice"],
+  ["Les couleurs qui manquent", "λ_k = {{a·x|k·D}}.", "Garde seulement les valeurs entre 400 et 800 nm.", "blanche"],
+  ["Retrouver une loi à partir des mesures", "Compare deux expériences où une seule grandeur change.", "K = {{L·a|λ·D}}.", "droite"],
+  ["La célérité selon la couleur", "n = {{c|v}}.", "Soustrais les relations pour trouver B.", "dispersion"],
+  ["Reconnaître un gaz par sa lumière", "Pars de x, puis descends sur l'axe des λ₀.", "Compare la pente de la courbe des deux côtés.", "dispersion"],
+  ["Un écran entre deux fentes", "D₁ + D₂ = 5,0 m.", "{{D₁|a₁}} = {{D₂|a₂}}.", "diffraction"]
+ ]
+};
+SIMS['2bac/sm/onde-lum'] = 'lum';
 // 2ème Bac PC – Ondes mécaniques progressives périodiques
 FLASH['2bac/pc/ondes-perio'] = [
  {r:"Onde progressive périodique ?", v:"Le mouvement de la source se répète identique à lui-même à intervalles de temps égaux."},

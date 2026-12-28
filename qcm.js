@@ -220,6 +220,28 @@ const QCM = {
  {q:"Vrai ou faux : une corde est dispersive, car λ dépend de N.", vf:true, c:["Vrai", "Faux"], r:1, e:"Il faut regarder v : elle ne dépend pas de N."},
  {q:"On mesure d = n·λ + d_0, car la règle est mal placée. Pour trouver λ, on utilise :", c:["la pente de la droite", "l'ordonnée à l'origine", "un seul point"], r:0, e:"La pente ne dépend pas de la position de la règle."}
 ],
+'2bac/sm/onde-lum': [
+ {q:"Une fente de largeur a est éclairée par un laser. L'écart angulaire est :", c:["{{a|λ}}", "{{λ|a}}", "{{L|D}}"], r:1, e:"θ = {{λ|a}}, en radians."},
+ {q:"La largeur de la tache centrale est :", c:["{{2·λ·D|a}}", "{{λ·D|a}}", "{{2·a·D|λ}}"], r:0, e:"θ = {{L|2D}} = {{λ|a}}."},
+ {q:"On recule l'écran. L'écart angulaire θ :", c:["augmente", "diminue", "ne change pas"], r:2, e:"θ = {{λ|a}} ne dépend pas de D. C'est L qui augmente."},
+ {q:"On plonge tout le montage dans un liquide d'indice n. La largeur L est :", c:["multipliée par n", "divisée par n", "inchangée"], r:1, e:"λ = {{λ₀|n}} dans le liquide."},
+ {q:"Le graphe de {{1|L}} en fonction de a est une droite de pente :", c:["{{1|2·λ·D}}", "2·λ·D", "{{2·D|λ}}"], r:0, e:"{{1|L}} = {{a|2·λ·D}}."},
+ {q:"Le graphe de L en fonction de D est une droite de pente :", c:["θ", "{{θ|2}}", "2·θ"], r:2, e:"L = 2·θ·D."},
+ {q:"En lumière blanche, le centre de la figure est :", c:["rouge", "blanc", "violet"], r:1, e:"Toutes les radiations s'y superposent."},
+ {q:"En lumière blanche, quand on s'éloigne du centre, la première couleur éteinte est :", c:["le violet", "le vert", "le rouge"], r:0, e:"L est proportionnelle à λ : la tache du violet est la plus étroite."},
+ {q:"Une radiation a λ = 450 nm dans un verre d'indice 1,5. Sa couleur est :", c:["bleue", "verte", "rouge"], r:2, e:"λ₀ = 1,5 × 450 = 675 nm."},
+ {q:"Quand la lumière change de milieu, la grandeur qui ne change pas est :", c:["la célérité", "la fréquence", "la longueur d'onde"], r:1, e:"La fréquence est imposée par la source."},
+ {q:"Entre deux milieux, {{λ₁|λ₂}} est égal à :", c:["{{n₂|n₁}}", "{{n₁|n₂}}", "n₁·n₂"], r:0, e:"λ = {{λ₀|n}}."},
+ {q:"Un bloc d'épaisseur e et d'indice n retarde une impulsion, par rapport à l'air, de :", c:["{{n·e|c}}", "{{e|n·c}}", "{{(n − 1)·e|c}}"], r:2, e:"{{n·e|c}} − {{e|c}}."},
+ {q:"Une épaisseur e de verre contient un nombre de longueurs d'onde égal à :", c:["{{e|λ₀}}", "{{n·e|λ₀}}", "{{e|n·λ₀}}"], r:1, e:"λ = {{λ₀|n}} dans le verre."},
+ {q:"Un écho laser revient du fond de l'eau, à la profondeur h, après :", c:["{{2·n·h|c}}", "{{n·h|c}}", "{{2·h|n·c}}"], r:0, e:"La lumière fait l'aller et le retour à la célérité {{c|n}}."},
+ {q:"Un milieu est dispersif si :", c:["λ change avec la couleur", "la lumière y est diffractée", "la célérité dépend de la fréquence"], r:2, e:"λ change avec la couleur même dans le vide, qui n'est pas dispersif."},
+ {q:"Dans un verre, la radiation la plus lente est :", c:["la rouge", "la violette", "elles ont la même célérité"], r:1, e:"n est plus grand pour le violet."},
+ {q:"n = A + {{B|λ₀²}}. Pour trouver B avec deux radiations, on commence par :", c:["soustraire les deux relations", "ajouter les deux relations", "prendre A = 1"], r:0, e:"La constante A disparaît."},
+ {q:"Le graphe de sin i₁ (air) en fonction de sin i₂ (verre) est une droite de pente :", c:["{{1|n}}", "n²", "n"], r:2, e:"sin i₁ = n·sin i₂."},
+ {q:"Vrai ou faux : derrière une vitre à faces parallèles, les rayons rouge et violet sont parallèles.", vf:true, c:["Vrai", "Faux"], r:0, e:"Chaque rayon sort avec l'angle d'incidence de départ."},
+ {q:"Sur une courbe d'intensité, la largeur L est la distance entre :", c:["les deux plus grands maximums", "les deux zéros qui entourent le grand pic", "le centre et la première extinction"], r:1, e:"Du centre à la première extinction, il y a {{L|2}}."}
+],
 '2bac/sm/rc': [
  {q:"Pendant la charge d'un dipôle RC, l'intensité i vérifie l'équation :", c:["RC·di/dt + i = E/R","RC·di/dt + i = 0","di/dt = RC·i"], r:1, e:"On dérive RC·du_C/dt + u_C = E et on multiplie par C : RC·di/dt + i = 0."},
  {q:"Pendant la charge, la tension u_R à t = 0⁺ vaut :", c:["0","E","E/2"], r:1, e:"u_C(0⁺) = 0 (continuité) donc u_R(0⁺) = E − u_C = E."},
