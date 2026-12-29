@@ -3393,6 +3393,53 @@ AIDES['2bac/pc/ondes-meca'] = {
  ]
 };
 SIMS['2bac/pc/ondes-meca'] = 'onde';
+// 2ème Bac PC – Transformations lentes et transformations rapides
+FLASH['2bac/pc/lentes'] = [
+ {r:"Oxydant ?", v:"Une espèce qui peut gagner des électrons."},
+ {r:"Réducteur ?", v:"Une espèce qui peut perdre des électrons."},
+ {r:"Ordre pour équilibrer une demi-équation en milieu acide ?", v:"L'élément commun, puis O avec H₂O, puis H avec H⁺, puis les charges avec e⁻."},
+ {r:"Transformation rapide ?", v:"Elle semble terminée dès que les réactifs sont en contact."},
+ {r:"Transformation lente ?", v:"On peut suivre son évolution à l'œil ou avec un appareil du laboratoire."},
+ {r:"Deux exemples de transformations rapides ?", v:"Une précipitation ; la réaction entre MnO₄⁻ et Fe²⁺."},
+ {r:"Facteur cinétique ?", v:"Une grandeur qui change la durée d'une transformation."},
+ {r:"Les deux facteurs cinétiques à connaître ?", v:"La température et la concentration initiale des réactifs."},
+ {r:"Effet de la température sur l'avancement maximal ?", v:"Aucun ici : elle change la durée."},
+ {r:"Pourquoi une trempe avant un dosage ?", v:"Pour arrêter pratiquement la réaction pendant le dosage."}
+];
+ESSENTIEL['2bac/pc/lentes'] = [
+ "L'oxydant gagne des électrons, le réducteur en perd.",
+ "Rapide : terminée dès le contact. Lente : on peut la suivre.",
+ "Facteurs cinétiques : la température et la concentration initiale des réactifs.",
+ "Les facteurs cinétiques changent la durée ; les quantités initiales fixent l'état final.",
+ "Trempe : refroidissement brusque qui arrête pratiquement la réaction."
+];
+METHODES['2bac/pc/lentes'] = [
+ {id:'redox', titre:"Écrire une équation d'oxydoréduction", quand:"On donne deux couples.",
+  etapes:["Écrire chaque demi-équation avec le réactif à gauche.", "Multiplier pour avoir le même nombre d'électrons.", "Additionner et simplifier.", "Vérifier les éléments et les charges."],
+  exemple:"H₂O₂ + 2I⁻ + 2H₃O⁺ → I₂ + 4H₂O.",
+  piege:"Laisser des électrons dans l'équation bilan.",
+  ex:"Application : Ex 2, 4, 5"},
+ {id:'classer', titre:"Dire si une transformation est lente ou rapide", quand:"On décrit une observation.",
+  etapes:["Chercher ce qui change : couleur, précipité, gaz.", "Changement immédiat : rapide.", "Changement progressif : lente."],
+  exemple:"H₂O₂ et I⁻ : la couleur fonce pendant plusieurs minutes, c'est lent.",
+  piege:"Confondre « lente » et « non totale ».",
+  ex:"Application : Ex 1, 3, 4, 6"},
+ {id:'facteur', titre:"Montrer l'effet d'un facteur cinétique", quand:"On compare plusieurs expériences.",
+  etapes:["Vérifier qu'un seul facteur change.", "Comparer les durées.", "Conclure : température ou concentration initiale."],
+  exemple:"130 s à 20 °C, 40 s à 40 °C, 12 s à 60 °C : la température accélère la transformation.",
+  piege:"Changer deux facteurs en même temps.",
+  ex:"Application : Ex 5, 6"}
+];
+AIDES['2bac/pc/lentes'] = {
+ 'application-1': [
+  ["Vrai ou faux justifié", "Un oxydant gagne ou perd des électrons ?", "Que devient la concentration quand on ajoute de l'eau ?", "classer"],
+  ["Les couples oxydant/réducteur", "L'oxydant est toujours écrit en premier.", "Fe³⁺ gagne un électron, Zn en perd deux.", "redox"],
+  ["Lente ou rapide ?", "Regarde si le changement est immédiat.", "La durée ne dit rien sur l'état final.", "classer"],
+  ["L'eau oxygénée et les ions iodure", "H₂O₂ gagne deux électrons, 2I⁻ en perdent deux.", "Compare n(H₂O₂) et {{n(I⁻)|2}}.", "redox"],
+  ["Trois tubes, trois températures", "Plus il fait chaud, plus la durée est courte.", "Multiplie par 2 et par 5 pour avoir 10 électrons.", "facteur"],
+  ["National 2018 – normale", "Compare la quantité d'ester avec 10⁻³ mol.", "Pense aux deux facteurs du cours.", "facteur"]
+ ]
+};
 // 2ème Bac SM – Ondes mécaniques progressives
 FLASH['2bac/sm/ondes-meca'] = [
  {r:"Définition d'une onde mécanique progressive ?", v:"La propagation d'une perturbation dans un milieu matériel élastique, sans transport de matière."},

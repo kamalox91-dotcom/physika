@@ -42,7 +42,7 @@
     return null;
   }
   const FULL = ['cours','resume','application','travail','entrainement'];
-  const isFilled = (lid, fid, cid) => { const o = CONTENT[`${lid}/${fid}/${cid}`]; return !!o && FULL.every(k => Array.isArray(o[k]) && o[k].length); };
+  const isFilled = (lid, fid, cid) => { const o = CONTENT[`${lid}/${fid}/${cid}`]; return !!o && (o.court ? ['cours','resume','application'] : FULL).every(k => Array.isArray(o[k]) && o[k].length); };
   // QCM : S_m, U_Rm… affichés avec un vrai indice
   if(typeof QCM !== 'undefined'){ const sb = x => { x = x.replace(/\{\{([^{}|]+)\|\|([^{}|]+)\}\}/g, '<span class="nuc"><span>$1</span><span>$2</span></span>');
     const fr = /\{\{((?:[^{}|]|\{[^{}]*\})+)\|((?:[^{}|]|\{[^{}]*\})+)\}\}/g;
@@ -2332,7 +2332,7 @@
     setCrumbs([['Accueil','#/'],[lv.title,`#/l/${lid}`],[fil.tag,`#/l/${lid}/${fid}`],[`Leçon ${c.num}`,'']]);
     app.innerHTML = courseHead(lv, fil, c) + `
       <div class="grid fade">
-        ${SECTIONS.map(s => { const n = countOf(content, s);
+        ${SECTIONS.filter(s => !content.court || countOf(content, s)).map(s => { const n = countOf(content, s);
           const badge = s.kind==='qcm' ? (n ? `${n} questions` : 'Bientôt') : s.kind==='series' ? (n ? `${n} disponible${n>1?'s':''}` : 'Bientôt') : (n > 1 ? `${n} versions` : n ? 'Disponible' : 'Bientôt');
           return `<button class="card sec-card" data-go="#/l/${lid}/${fid}/c/${cid}/s/${s.id}">
             <span class="badge">${badge}</span>

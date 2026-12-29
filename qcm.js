@@ -529,6 +529,18 @@ const QCM = {
  {q:"Pour une durée de comptage Δt ≪ τ, le nombre de désintégrations est :", c:["ΔN ≈ a·Δt","ΔN ≈ N·e^{−λΔt}","ΔN ≈ {{a|Δt}}"], r:0, e:"L'activité est quasi constante pendant Δt : ΔN = a·Δt."},
  {q:"Une source a pour activité 8 000 Bq et pour demi-vie 6,0 h. Son activité après 18 h est :", c:["1 000 Bq","2 000 Bq","4 000 Bq"], r:0, e:"18 h = 3 t_{1/2} ⟹ a = {{8000|8}} = 1 000 Bq."}
 ],
+'2bac/pc/lentes': [
+ {q:"Un oxydant est une espèce qui peut :", c:["perdre des électrons", "gagner des électrons", "donner un ion H⁺"], r:1, e:"Le réducteur, lui, perd des électrons."},
+ {q:"Dans le couple MnO₄⁻/Mn²⁺, le réducteur est :", c:["Mn²⁺", "MnO₄⁻", "H⁺"], r:0, e:"On écrit toujours oxydant/réducteur."},
+ {q:"Dans l'équation bilan d'une oxydoréduction, les électrons :", c:["sont à gauche", "sont à droite", "n'apparaissent pas"], r:2, e:"Les électrons perdus par un couple sont gagnés par l'autre."},
+ {q:"La précipitation de AgCl est une transformation :", c:["lente", "rapide", "impossible"], r:1, e:"Le précipité apparaît dès le contact."},
+ {q:"On peut suivre avec un chronomètre une transformation :", c:["lente", "rapide", "explosive"], r:0, e:"Son évolution dure assez longtemps pour être mesurée."},
+ {q:"Un facteur cinétique modifie :", c:["l'équation de la réaction", "l'avancement maximal", "la durée de la transformation"], r:2, e:"L'état final dépend des quantités initiales."},
+ {q:"Pour ralentir une transformation, on peut :", c:["chauffer", "refroidir", "augmenter les concentrations"], r:1, e:"Exemple : le réfrigérateur."},
+ {q:"On ajoute de l'eau au mélange réactionnel. La transformation :", c:["devient plus lente", "devient plus rapide", "ne change pas"], r:0, e:"Les concentrations des réactifs diminuent."},
+ {q:"La trempe consiste à :", c:["chauffer à reflux", "ajouter un réactif", "refroidir brusquement"], r:2, e:"La réaction est pratiquement arrêtée."},
+ {q:"Vrai ou faux : une transformation lente peut être totale.", vf:true, c:["Vrai", "Faux"], r:0, e:"« Lente » décrit la durée, « totale » décrit l'état final."}
+],
 '2bac/pc/ondes-meca': [
  {q:"Une onde mécanique transporte :", c:["de la matière", "de l'énergie, sans matière", "de la matière et de l'énergie"], r:1, e:"Chaque point du milieu revient à sa position après le passage de l'onde."},
  {q:"Le son se propage dans :", c:["un milieu matériel seulement", "le vide seulement", "le vide et la matière"], r:0, e:"C'est une onde mécanique : il lui faut un milieu matériel."},

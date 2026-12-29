@@ -53,7 +53,7 @@ const SEC_ICON = {
 const SECTIONS = [
   {id:'cours',        title:'Cours',                 sub:'Le cours complet et détaillé',            color:'#1f5eff', kind:'doc', label:'Cours'},
   {id:'resume',       title:'Résumé',                sub:"L'essentiel à retenir",                    color:'#00a37a', kind:'doc', label:'Résumé'},
-  {id:'qcm',          title:'QCM – Jeu',             sub:'20 questions pour tester tes acquis',      color:'#e0a100', kind:'qcm', label:'QCM'},
+  {id:'qcm',          title:'QCM – Jeu',             sub:'Des questions pour tester tes acquis',      color:'#e0a100', kind:'qcm', label:'QCM'},
   {id:'application',  title:"Séries d'application",  sub:'Exercices directs + corrections',          color:'#ff8a3d', kind:'series', label:"Série d'application"},
   {id:'travail',      title:'Séries de travail',     sub:'Exercices de travail + corrections',       color:'#7b2ff7', kind:'series', label:'Série de travail'},
   {id:'entrainement', title:"Séries d'entraînement", sub:'Niveau approfondi + corrections',          color:'#e5484d', kind:'series', label:"Série d'entraînement"}
@@ -465,6 +465,12 @@ const CONTENT = {
     application:[ {enonce:'docs/1bac/sm/einterne/application-1.pdf', correction:'docs/1bac/sm/einterne/application-1-correction.pdf'}, {enonce:'docs/1bac/sm/einterne/application-2.pdf', correction:'docs/1bac/sm/einterne/application-2-correction.pdf'} ],
     travail:[ {enonce:'docs/1bac/sm/einterne/travail-1.pdf', correction:'docs/1bac/sm/einterne/travail-1-correction.pdf'}, {enonce:'docs/1bac/sm/einterne/travail-2.pdf', correction:'docs/1bac/sm/einterne/travail-2-correction.pdf'} ],
     entrainement:[ {enonce:'docs/1bac/sm/einterne/entrainement-1.pdf', correction:'docs/1bac/sm/einterne/entrainement-1-correction.pdf'}, {enonce:'docs/1bac/sm/einterne/entrainement-2.pdf', correction:'docs/1bac/sm/einterne/entrainement-2-correction.pdf'} ]
+  },
+  '2bac/pc/lentes': {
+    court:true, // leçon d'introduction : une seule série
+    cours:[ {enonce:'docs/2bac/pc/lentes/cours-1.pdf', titre:'version illustrée'} ],
+    resume:[ {enonce:'docs/2bac/pc/lentes/resume-1.pdf', titre:'manuscrit'} ],
+    application:[ {enonce:'docs/2bac/pc/lentes/application-1.pdf', correction:'docs/2bac/pc/lentes/application-1-correction.pdf'} ]
   },
   '2bac/pc/ondes-meca': {
     cours:[ {enonce:'docs/2bac/pc/ondes-meca/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/pc/ondes-meca/cours-2.pdf', titre:'version activités'} ],
