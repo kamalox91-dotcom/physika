@@ -536,6 +536,20 @@ const CONTENT = {
     travail:[ {enonce:'docs/2bac/sm/ondes-perio/travail-1.pdf', correction:'docs/2bac/sm/ondes-perio/travail-1-correction.pdf'}, {enonce:'docs/2bac/sm/ondes-perio/travail-2.pdf', correction:'docs/2bac/sm/ondes-perio/travail-2-correction.pdf'} ],
     entrainement:[ {enonce:'docs/2bac/sm/ondes-perio/entrainement-1.pdf', correction:'docs/2bac/sm/ondes-perio/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/sm/ondes-perio/entrainement-2.pdf', correction:'docs/2bac/sm/ondes-perio/entrainement-2-correction.pdf'} ]
   },
+  '2bac/sm/lentes': {
+    court:true, // leçon d'introduction : une série d'application, une série de travail
+    cours:[ {enonce:'docs/2bac/sm/lentes/cours-1.pdf', titre:'version illustrée'} ],
+    resume:[ {enonce:'docs/2bac/sm/lentes/resume-1.pdf', titre:'manuscrit'} ],
+    application:[ {enonce:'docs/2bac/sm/lentes/application-1.pdf', correction:'docs/2bac/sm/lentes/application-1-correction.pdf'} ],
+    travail:[ {enonce:'docs/2bac/sm/lentes/travail-1.pdf', correction:'docs/2bac/sm/lentes/travail-1-correction.pdf'} ]
+  },
+  '2bac/sm/suivi-temp': {
+    cours:[ {enonce:'docs/2bac/sm/suivi-temp/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/sm/suivi-temp/cours-2.pdf', titre:'version activités'} ],
+    resume:[ {enonce:'docs/2bac/sm/suivi-temp/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/sm/suivi-temp/resume-2.pdf', titre:'formulaire illustré'} ],
+    application:[ {enonce:'docs/2bac/sm/suivi-temp/application-1.pdf', correction:'docs/2bac/sm/suivi-temp/application-1-correction.pdf'}, {enonce:'docs/2bac/sm/suivi-temp/application-2.pdf', correction:'docs/2bac/sm/suivi-temp/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/2bac/sm/suivi-temp/travail-1.pdf', correction:'docs/2bac/sm/suivi-temp/travail-1-correction.pdf'}, {enonce:'docs/2bac/sm/suivi-temp/travail-2.pdf', correction:'docs/2bac/sm/suivi-temp/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/2bac/sm/suivi-temp/entrainement-1.pdf', correction:'docs/2bac/sm/suivi-temp/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/sm/suivi-temp/entrainement-2.pdf', correction:'docs/2bac/sm/suivi-temp/entrainement-2-correction.pdf'} ]
+  },
   '2bac/sm/onde-lum': {
     cours:[ {enonce:'docs/2bac/sm/onde-lum/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/sm/onde-lum/cours-2.pdf', titre:'version activités'} ],
     resume:[ {enonce:'docs/2bac/sm/onde-lum/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/sm/onde-lum/resume-2.pdf', titre:'imprimé'} ],

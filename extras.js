@@ -4071,6 +4071,197 @@ AIDES['2bac/sm/onde-lum'] = {
  ]
 };
 SIMS['2bac/sm/onde-lum'] = 'lum';
+// 2ème Bac SM – Suivi temporel d'une transformation chimique – Vitesse de réaction
+FLASH['2bac/sm/suivi-temp'] = [
+ {r:"Vitesse volumique ?", v:"v = {{1|V}}·{{dx|dt}}."},
+ {r:"v avec un produit C de coefficient c ?", v:"v = {{1|c}}·{{d[C]|dt}}."},
+ {r:"v avec un réactif A de coefficient a ?", v:"v = −{{1|a}}·{{d[A]|dt}}."},
+ {r:"Grandeur affine : expression de x ?", v:"x = x_f·{{Y − Y₀|Y_f − Y₀}}."},
+ {r:"Grandeur affine : valeur à t½ ?", v:"{{Y₀ + Y_f|2}}."},
+ {r:"Grandeur affine : expression de v ?", v:"v = {{x_f|V·(Y_f − Y₀)}}·{{dY|dt}}."},
+ {r:"x = x_f·(1 − e⁻ᵏᵗ) : vitesse ?", v:"v = {{k|V}}·(x_f − x)."},
+ {r:"x = x_f·(1 − e⁻ᵏᵗ) : t½ ?", v:"{{ln 2|k}}."},
+ {r:"x = x_f·(1 − e⁻ᵏᵗ) : avancement à t₁ = {{1|k}} ?", v:"63 % de x_f."},
+ {r:"[A] = C₀·e⁻ᵏᵗ : que tracer pour avoir une droite ?", v:"ln({{C₀|[A]}}) en fonction de t : la pente est k."},
+ {r:"{{1|[A]}} = {{1|C₀}} + k·t : que tracer ?", v:"{{1|[A]}} en fonction de t : la pente est k."},
+ {r:"{{1|[A]}} = {{1|C₀}} + k·t : t½ ?", v:"{{1|k·C₀}}."},
+ {r:"Durée pour consommer 75 % (loi exponentielle) ?", v:"2·t½."},
+ {r:"Durée pour consommer 75 % (loi en {{1|[A]}}) ?", v:"3·t½."},
+ {r:"Tout est gazeux : méthode ?", v:"Écrire n_total en fonction de x, puis {{P|P₀}} = {{n_total|n₀}}."},
+ {r:"Avancement avec ΔP, un gaz de coefficient c ?", v:"x = {{ΔP·V_g|c·R·T}}."},
+ {r:"Effet d'un ajout d'eau sur x ?", v:"Aucun à cet instant ; ensuite la réaction est plus lente."},
+ {r:"Vitesse sans tangente ?", v:"Pente entre les deux dates voisines."},
+ {r:"Pourquoi une courbe en S ?", v:"Un produit formé accélère la réaction."},
+ {r:"Deux volumes à ne pas confondre ?", v:"V_g, le gaz, pour x ; V, la solution, pour v."}
+];
+ESSENTIEL['2bac/sm/suivi-temp'] = [
+ "v = −{{1|a}}·{{d[A]|dt}} = {{1|c}}·{{d[C]|dt}} : un seul v pour toutes les espèces.",
+ "Si Y = α + β·x : Y(t½) = {{Y₀ + Y_f|2}}, sans connaître α ni β.",
+ "Une loi exponentielle donne t½ = {{ln 2|k}} et v proportionnelle à x_f − x.",
+ "Pour vérifier une loi, on trace la grandeur qui donne une droite.",
+ "Tout est gazeux : compter n_total, puis utiliser {{P|P₀}}.",
+ "Ajouter de l'eau ou chauffer ne change pas x_max d'une réaction totale."
+];
+METHODES['2bac/sm/suivi-temp'] = [
+ {id:'especes', titre:"Relier v à la concentration d'une espèce", quand:"On donne une courbe de concentration.",
+  etapes:["Écrire n = n₀ − a·x ou n = c·x.", "Diviser par V, puis dériver.", "Isoler v : diviser par le coefficient, avec un signe − pour un réactif."],
+  exemple:"n(Cu²⁺) = 3x, donc v = {{1|3}}·{{d[Cu²⁺]|dt}}.",
+  piege:"Diviser encore par V quand on utilise déjà une concentration.",
+  ex:"Application 1 : Ex 2, 4, 5 · Travail 1 : Ex 5, 6 · Entraînement 1 : Ex 3 · Entraînement 2 : Ex 1, 3"},
+ {id:'affine', titre:"Utiliser la règle de la moyenne", quand:"On mesure G, σ, P, V ou n.",
+  etapes:["Montrer que Y = α + β·x.", "Lire Y₀ et Y_f.", "Calculer {{Y₀ + Y_f|2}} et lire t½.", "Vitesse : v = {{x_f|V·(Y_f − Y₀)}}·{{dY|dt}}."],
+  exemple:"G passe de 2,50 à 1,31 mS : G(t½) ≈ 1,9 mS.",
+  piege:"Prendre {{Y₀|2}} ou {{Y_f|2}} sans vérifier.",
+  ex:"Application 1 : Ex 3 · Travail 1 : Ex 1 · Entraînement 1 : Ex 5, 7 · Entraînement 2 : Ex 5, 6, 9"},
+ {id:'gaz', titre:"Exploiter une pression ou un volume de gaz", quand:"Un gaz est formé ou consommé.",
+  etapes:["Compter le gaz avec le tableau d'avancement.", "Tout est gazeux : {{P|P₀}} = {{n_total|n₀}}.", "Sinon : n(gaz) = {{ΔP·V_g|R·T}} ou {{V(gaz)|V_m}}.", "Convertir en Pa, m³ et K."],
+  exemple:"C₂H₄ + H₂ → C₂H₆ avec 2n₀ de H₂ : {{P_f|P₀}} = {{2|3}}.",
+  piege:"Oublier le coefficient du gaz.",
+  ex:"Application 2 : Ex 1, 4 · Travail 1 : Ex 2, 4 · Travail 2 : Ex 2, 3, 6 · Entraînement 1 : Ex 9 · Entraînement 2 : Ex 8"},
+ {id:'droite', titre:"Vérifier une loi avec une droite", quand:"L'énoncé propose une loi.",
+  etapes:["Transformer la loi : ln ou inverse.", "Tracer la nouvelle grandeur en fonction du temps.", "La pente donne k ; l'ordonnée à l'origine donne C₀.", "Établir t½ avec la loi."],
+  exemple:"{{1|[HO⁻]}} = 25 + 1,25·t : C₀ = 40 mmol/L, t½ = 20 min.",
+  piege:"Oublier l'unité de k.",
+  ex:"Application 2 : Ex 2, 3 · Travail 1 : Ex 3 · Travail 2 : Ex 4, 5 · Entraînement 1 : Ex 4 · Entraînement 2 : Ex 7"},
+ {id:'preuve', titre:"Démontrer un résultat général", quand:"On demande « montrer que ».",
+  etapes:["Partir de la définition de v ou de t½.", "Garder les lettres jusqu'au bout.", "Remplacer x par {{x_f|2}} pour t½.", "Vérifier l'unité, puis le graphe."],
+  exemple:"Croisement : n₀ − a·x = b·x, donc x = {{n₀|a + b}}.",
+  piege:"Remplacer par des nombres trop tôt.",
+  ex:"Application 1 : Ex 1 · Entraînement 1 : Ex 1, 6 · Entraînement 2 : Ex 2, 4, 10"},
+ {id:'dosage', titre:"Exploiter des dosages ou des mesures en tableau", quand:"On donne V_E ou une concentration à plusieurs dates.",
+  etapes:["Écrire la relation à l'équivalence.", "Chercher un rapport : les constantes se simplifient.", "Tracer la courbe ou la droite.", "Lire t½ dans le tableau quand c'est possible."],
+  exemple:"{{V_E|V₀}} = {{[H₂O₂]|C₀}} : ni C ni V_p ne sont nécessaires.",
+  piege:"Oublier la trempe ou le volume du prélèvement.",
+  ex:"Travail 2 : Ex 1 · Entraînement 1 : Ex 2, 8, 10"}
+];
+AIDES['2bac/sm/suivi-temp'] = {
+ 'application-1': [
+  ["Vrai ou faux justifié", "Calcule x_max avec le coefficient 2.", "{{dx|dt}} = V·v.", "preuve"],
+  ["Une seule vitesse pour toutes les espèces", "n(Br₂) = 3x.", "Pour H₃O⁺, le coefficient est 6.", "especes"],
+  ["La règle de la moyenne", "Écris G₀ et G_f avec a, b et x_f.", "Pour la question 4, utilise la relation de la question 1.", "affine"],
+  ["Les ions fer changent de couleur", "n(Fe²⁺) = 2x.", "[Fe³⁺] + [Fe²⁺] est constante.", "especes"],
+  ["National 2018 – rattrapage", "n(ClO⁻) = C₀·V − 2x.", "v = −{{1|2}}·{{d[ClO⁻]|dt}}.", "especes"]
+ ],
+ 'application-2': [
+  ["Un gaz qui en donne deux", "n_total = n₀ + x.", "dP en pascals : 500 hPa = 5·10⁴ Pa.", "gaz"],
+  ["Une droite pour trouver une loi", "L'ordonnée à l'origine est ln(C₀).", "Dérive C₀·e⁻ᵏᵗ.", "droite"],
+  ["La vitesse en fonction de l'avancement", "La vitesse est nulle à la fin : x = x_max.", "V = {{dx|dt}} divisé par v.", "droite"],
+  ["National 2019 – normale", "n(CO₂) = x.", "Garde V(CO₂) en m³ et V_S en m³.", "gaz"]
+ ],
+ 'travail-1': [
+  ["Une cellule de constante inconnue", "Na⁺ ne réagit pas, mais il conduit.", "À la fin, x = n₂.", "affine"],
+  ["National 2013 – rattrapage", "n_T = n₀ + 3x.", "Divise les deux équations des gaz.", "gaz"],
+  ["L'inverse de la concentration", "L'ordonnée à l'origine est {{1|C₀}}.", "À 75 %, il reste {{C₀|4}}.", "droite"],
+  ["Identifier un métal avec une pression", "n(H₂) = {{z|2}}·n(M).", "M et z vont ensemble : calcule {{M|z}} pour chaque métal.", "gaz"],
+  ["National 2019 – rattrapage", "[CH₃COO⁻] = {{x|V_T}}.", "La plus petite valeur de t½ donne la température la plus élevée.", "especes"],
+  ["Une courbe en forme de S", "La pente change au cours du temps.", "La tangente est la plus inclinée à t½.", "especes"]
+ ],
+ 'travail-2': [
+  ["Trouver la loi sans calculer les concentrations", "2 MnO₄⁻ réagissent avec 5 H₂O₂.", "{{V_E|V₀}} = {{[H₂O₂]|C₀}}.", "dosage"],
+  ["Une bouteille « 10 volumes »", "1 L de solution libère 10 L de O₂.", "La solution étudiée est diluée 10 fois.", "gaz"],
+  ["National 2024 – rattrapage", "Le gaz occupe V − V₀.", "La tangente donne {{dP|dt}} en Pa/min.", "gaz"],
+  ["Trouver l'effet de chaque concentration", "Compare deux mélanges où une seule concentration change.", "L'ajout d'eau divise les deux concentrations par 2.", "droite"],
+  ["Deux droites, deux températures", "Au départ, il n'y a pas d'ions : σ est proportionnelle à x.", "À t½, y = ln 2.", "droite"],
+  ["Une pression qui diminue", "n_total = 3n₀ − x.", "L'éthène est limitant.", "gaz"]
+ ],
+ 'entrainement-1': [
+  ["Cinq résultats à démontrer", "La dérivée de e⁻ᵏᵗ est −k·e⁻ᵏᵗ.", "e^(−n·ln 2) = {{1|2ⁿ}}.", "preuve"],
+  ["National 2026 – rattrapage", "Chaque tube contient le dixième de S.", "n_E est une fonction affine de V_BE.", "dosage"],
+  ["Le cuivre et l'acide nitrique", "n(Cu²⁺) = 3x et n(NO) = 2x.", "La quantité de cuivre qui a réagi est égale à n(Cu²⁺).", "especes"],
+  ["Choisir le bon axe", "Divise [NO₂] par 5 : que devient v ?", "n_total = n₀ + x.", "droite"],
+  ["La transformation de l'urée", "100 mL = 1,0·10⁻⁴ m³.", "À 5,0 mmol/L, il reste un quart de l'urée.", "affine"],
+  ["L'oubli de la trempe", "x_e(t) = x(t + 5).", "Résous x_e = {{x_f|2}}.", "preuve"],
+  ["National 2018 – normale", "À t½, n(E) est au milieu entre 600 et 400 mmol.", "Sans catalyseur, la réaction est plus lente.", "affine"],
+  ["Le bleu qui revient", "1 I₂ consomme 2 S₂O₃²⁻.", "Le bleu n° 4 correspond à x = 2,0 mmol.", "dosage"],
+  ["L'alliage magnésium-aluminium", "1 Mg donne 1 H₂ ; 2 Al donnent 3 H₂.", "Deux inconnues : la masse et le gaz donnent deux équations.", "gaz"],
+  ["Calculer une vitesse sans tracer de tangente", "À t = 5 min, utilise les valeurs à 0 et à 10 min.", "Calcule {{v|[S]}} pour chaque date.", "dosage"]
+ ],
+ 'entrainement-2': [
+  ["Six allures à reconnaître", "Regarde la valeur au départ et la limite.", "Un réactif en excès ne disparaît pas.", "especes"],
+  ["Une courbe étirée dans le temps", "Remplace t par t½(θ₂) dans la relation.", "La dérivée de x₁(α·t) contient le facteur α.", "preuve"],
+  ["National 2012 – rattrapage", "n_E = n_i − x.", "Compare les concentrations dans le tube et dans le bécher.", "especes"],
+  ["Ajouter de l'eau pendant la réaction", "n = [I₂] × volume du mélange.", "Le volume passe de 200 à 400 mL.", "preuve"],
+  ["Trois graphes, une seule réaction", "Il reste 3,0 mmol de zinc.", "n(H₃O⁺) = 2·x_max au départ.", "affine"],
+  ["National 2015 – rattrapage", "n_r = n₁ − x.", "n_r(t½) est au milieu entre 0,20 et 0,08 mol.", "affine"],
+  ["Conserver l'eau de Javel", "L'ordonnée à l'origine est {{1|C₀}}.", "80 % de C₀ : {{1|0,40}} = 2,5 L/mol.", "droite"],
+  ["Préparer l'expérience pour protéger le capteur", "n(H₂) = {{m|M}}.", "m est proportionnelle à ΔP.", "gaz"],
+  ["National 2013 – normale", "La limite de la courbe est x_f.", "V = V_A + V_B, avec V_B = {{m_B|ρ_B}}.", "affine"],
+  ["Où se croisent les courbes ?", "Au croisement, n₀ − a·x = b·x.", "x(t½) = {{n₀|2a}}.", "preuve"]
+ ]
+};
+SIMS['2bac/sm/suivi-temp'] = 'cin';
+// 2ème Bac SM – Transformations lentes et transformations rapides
+FLASH['2bac/sm/lentes'] = [
+ {r:"Oxydant ?", v:"Espèce qui peut gagner des électrons."},
+ {r:"Réducteur ?", v:"Espèce qui peut donner des électrons."},
+ {r:"Dismutation ?", v:"Réaction où la même espèce est l'oxydant et le réducteur."},
+ {r:"Couples de l'eau oxygénée ?", v:"H₂O₂/H₂O et O₂/H₂O₂."},
+ {r:"Équation générale avec deux couples ?", v:"n₂ Ox₁ + n₁ Red₂ → n₂ Red₁ + n₁ Ox₂."},
+ {r:"Bilan d'électrons dans un mélange stœchiométrique ?", v:"n₁·n(Ox₁) = n₂·n(Red₂)."},
+ {r:"Demi-équation MnO₄⁻/Mn²⁺ ?", v:"MnO₄⁻ + 8H⁺ + 5e⁻ ⇌ Mn²⁺ + 4H₂O."},
+ {r:"Demi-équation Cr₂O₇²⁻/Cr³⁺ ?", v:"Cr₂O₇²⁻ + 14H⁺ + 6e⁻ ⇌ 2Cr³⁺ + 7H₂O."},
+ {r:"Demi-équation S₄O₆²⁻/S₂O₃²⁻ ?", v:"S₄O₆²⁻ + 2e⁻ ⇌ 2S₂O₃²⁻."},
+ {r:"Transformation rapide ?", v:"Elle semble terminée dès le contact des réactifs."},
+ {r:"Transformation lente ?", v:"On peut suivre son évolution pendant un temps assez long."},
+ {r:"Facteur cinétique ?", v:"Grandeur qui change la durée d'une transformation."},
+ {r:"Deux facteurs cinétiques ?", v:"La température et la concentration initiale des réactifs."},
+ {r:"Trempe ?", v:"Refroidissement brusque, souvent avec dilution, qui arrête pratiquement la réaction."},
+ {r:"Effet de l'eau glacée sur les concentrations ?", v:"Elles sont divisées par 1 + {{V_e|V_p}}."},
+ {r:"Effet de l'eau glacée sur les quantités ?", v:"Aucun."},
+ {r:"Horloge chimique ?", v:"Une réaction rapide consomme I₂ ; le bleu apparaît quand le thiosulfate est épuisé."},
+ {r:"Concentration initiale dans un mélange ?", v:"{{C₁·V₁|V_total}}."},
+ {r:"Effet de la température sur x_max d'une réaction totale ?", v:"Aucun."},
+ {r:"Que signifie un saut à t = 0 ?", v:"Une réaction rapide a eu lieu dès le contact."}
+];
+ESSENTIEL['2bac/sm/lentes'] = [
+ "n₂ Ox₁ + n₁ Red₂ → n₂ Red₁ + n₁ Ox₂ : autant d'électrons gagnés que perdus.",
+ "Dismutation : la même espèce est l'oxydant et le réducteur.",
+ "Facteurs cinétiques : la température et les concentrations initiales.",
+ "Ajouter de l'eau : les concentrations diminuent, les quantités ne changent pas.",
+ "Trempe : elle refroidit et dilue ; la réaction est pratiquement arrêtée.",
+ "La durée et l'état final sont deux questions différentes."
+];
+METHODES['2bac/sm/lentes'] = [
+ {id:'redox', titre:"Écrire une équation d'oxydoréduction", quand:"On donne deux couples.",
+  etapes:["Écrire chaque demi-équation avec le réactif à gauche.", "Équilibrer O avec H₂O, puis H avec H⁺, puis les charges avec e⁻.", "Multiplier pour avoir le même nombre d'électrons.", "Additionner et simplifier."],
+  exemple:"3ClO⁻ → 2Cl⁻ + ClO₃⁻ : 4 électrons échangés.",
+  piege:"Oublier de simplifier H⁺ et H₂O.",
+  ex:"Application : Ex 2 · Travail : Ex 1, 6, 8"},
+ {id:'limitant', titre:"Trouver le réactif limitant d'un mélange", quand:"On donne des volumes et des concentrations.",
+  etapes:["Calculer n = C·V pour chaque réactif.", "Diviser par le coefficient.", "Le plus petit résultat est x_max.", "Mélange stœchiométrique : les deux résultats sont égaux."],
+  exemple:"C₁ = 0,050, C₂ = 0,20 mol/L, avec H₂O₂ + 2I⁻ : {{V₂|V₁}} = 0,50.",
+  piege:"Utiliser la concentration de la solution à la place de celle du mélange.",
+  ex:"Application : Ex 3 · Travail : Ex 5, 7"},
+ {id:'trempe', titre:"Exploiter une trempe", quand:"On verse un prélèvement dans l'eau glacée.",
+  etapes:["Séparer concentration et quantité.", "Calculer la dilution : 1 + {{V_e|V_p}}.", "Passer du prélèvement au mélange : multiplier par {{V|V_p}}."],
+  exemple:"10 mL dans 40 mL : concentrations divisées par 5, quantité inchangée.",
+  piege:"Dire que la quantité est divisée.",
+  ex:"Application : Ex 1 · Travail : Ex 2"},
+ {id:'facteur', titre:"Exploiter l'effet d'un facteur cinétique", quand:"On compare des durées.",
+  etapes:["Vérifier qu'un seul facteur change.", "Comparer deux expériences : par combien la durée est-elle divisée ?", "Chercher un produit constant ou une droite.", "Séparer la durée et l'état final."],
+  exemple:"Δt·[I⁻]₀·[S₂O₈²⁻]₀ est constant : {{1|Δt}} est proportionnel au produit.",
+  piege:"Croire que la température change x_max.",
+  ex:"Application : Ex 4, 5 · Travail : Ex 3, 4"}
+];
+AIDES['2bac/sm/lentes'] = {
+ 'application-1': [
+  ["Vrai ou faux justifié", "Écris les deux couples de H₂O₂.", "Compare les concentrations dans le mélange, pas les volumes.", "trempe"],
+  ["Une espèce qui réagit avec elle-même", "Écris une demi-équation dans chaque sens.", "Pour ClO₃⁻/ClO⁻, il y a 4 électrons.", "redox"],
+  ["Choisir les volumes", "Compare C₁·V₁ et {{C₂·V₂|2}}.", "Pour la question 3, exprime V₁ en fonction de V.", "limitant"],
+  ["Tout mesurer à la même date", "x₅ est l'avancement à 5 min, pas l'avancement final.", "Le palier donne x_max.", "facteur"],
+  ["National 2022 – rattrapage", "Cherche l'expérience la plus rapide.", "Compare aussi la limite de chaque courbe.", "facteur"]
+ ],
+ 'travail-1': [
+  ["La règle des électrons", "Multiplie la première demi-équation par n₂, la seconde par n₁.", "Un ion Cr₂O₇²⁻ gagne 6 électrons.", "redox"],
+  ["La trempe, avec des nombres", "n = C·V : l'eau ne change pas n.", "Chaque baisse de 10 °C double la durée : 40 °C donnent 2⁴.", "trempe"],
+  ["Trouver une loi avec l'horloge chimique", "Le bleu apparaît quand il n'y a plus de thiosulfate.", "Compare des mélanges où une seule concentration change.", "facteur"],
+  ["Durée et température : une droite", "Prends deux points éloignés sur la droite.", "Calcule le rapport Δt(θ) sur Δt(θ + 10).", "facteur"],
+  ["Le sommet du triangle", "À gauche du sommet, x_max = C₁·V₁.", "À droite, V₂ = V − V₁.", "limitant"],
+  ["Une réaction rapide, puis une réaction lente", "Le saut correspond à la réaction avec Fe²⁺.", "Après le saut, il reste 1,0 mmol de MnO₄⁻.", "redox"],
+  ["La coque d'un bateau", "La plaque rouille sur deux faces.", "Masse = masse volumique × volume.", "limitant"],
+  ["National 2024 – rattrapage", "Couples : H₂O₂/H₂O et O₂/H₂O₂.", "x_max = {{C₀·V₀|2}}.", "redox"]
+ ]
+};
 // 2ème Bac PC – Ondes mécaniques progressives périodiques
 FLASH['2bac/pc/ondes-perio'] = [
  {r:"Onde progressive périodique ?", v:"Le mouvement de la source se répète identique à lui-même à intervalles de temps égaux."},
