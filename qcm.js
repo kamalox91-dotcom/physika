@@ -44,6 +44,28 @@ const QCM = {
  {q:"Une roue de rayon 0,50 m roule sans glisser et fait 10 tours. Elle avance d'environ :", c:["5,0 m","31 m","16 m"], r:1, e:"d = 10 × 2π × 0,50 ≈ 31 m."},
  {q:"On trace la vitesse v des points d'un disque en fonction de r. La pente de la droite est :", c:["la période","le rayon du disque","la vitesse angulaire"], r:2, e:"v = ω·r : droite passant par l'origine, de pente ω."}
 ],
+'1bac/sm/travail': [
+ {q:"F(3 N ; 4 N) et AB(2 m ; −1 m). Le travail de la force est :", c:["10 J","2 J","−2 J"], r:1, e:"W = 3×2 + 4×(−1) = 2 J."},
+ {q:"Une force constante agit sur un trajet fermé quelconque. Son travail est :", c:["positif","négatif","nul"], r:2, e:"W = F·AA = 0."},
+ {q:"Un frottement de valeur constante f agit sur un cercle complet de rayon R. Son travail est :", c:["−2π·R·f","0","−2·R·f"], r:0, e:"Il s'oppose au mouvement sur toute la longueur 2π·R."},
+ {q:"Vrai ou faux : si la somme des travaux est nulle entre A et B, la vitesse est restée constante.", c:["Vrai","Vrai en ligne droite seulement","Faux"], r:2, e:"Le solide a pu accélérer puis ralentir entre A et B.", vf:true},
+ {q:"L'axe Oz est orienté vers le bas. Le travail du poids s'écrit :", c:["m·g·(z_{A} − z_{B})","m·g·(z_{B} − z_{A})","−m·g·(z_{B} − z_{A})"], r:1, e:"Le poids est dans le sens de l'axe."},
+ {q:"Un pendule de longueur ℓ passe de l'angle α à la verticale. La dénivellation est :", c:["ℓ·(1 − cos α)","ℓ·cos α","ℓ·sin α"], r:0, e:"Le point bas est à ℓ du point d'attache, le départ à ℓ·cos α."},
+ {q:"Une bille descend une piste circulaire de rayon R depuis le rayon horizontal, d'un angle θ. Le travail du poids est :", c:["m·g·R·cos θ","m·g·R·(1 − sin θ)","m·g·R·sin θ"], r:2, e:"La dénivellation vaut R·sin θ."},
+ {q:"Caisse tirée vers le haut d'un plan incliné à vitesse constante, avec une force parallèle :", c:["F = m·g·sin α − f","F = m·g·sin α + f","F = m·g·cos α + f"], r:1, e:"Le poids et le frottement sont tous deux résistants à la montée."},
+ {q:"Un bloc descend seul une pente à vitesse constante. Pour le remonter à vitesse constante avec le même frottement, il faut :", c:["F = 2·m·g·sin α","F = m·g·sin α","F = 0"], r:0, e:"f = m·g·sin α, donc F = m·g·sin α + f."},
+ {q:"Vrai ou faux : le moment d'un couple de forces dépend de la position de l'axe parallèle choisi.", c:["Vrai","Vrai si l'axe est entre les forces","Faux"], r:2, e:"Il vaut toujours F·d.", vf:true},
+ {q:"Le travail d'un couple sur un solide en translation est :", c:["F·d","nul","2·F·d"], r:1, e:"La somme des forces est nulle et tous les points ont le même déplacement."},
+ {q:"Une force décroît régulièrement de 50 N à 10 N sur 4,0 m, dans le sens du mouvement. Son travail est :", c:["120 J","200 J","40 J"], r:0, e:"Aire du trapèze : {{50 + 10|2}} × 4,0 = 120 J."},
+ {q:"Le moment d'un poids varie pendant qu'une barre bascule. Pour calculer son travail, on utilise :", c:["M_{initial}·Δθ","la dénivellation du centre de gravité","la longueur de l'arc"], r:1, e:"W = m·g·(z_{A} − z_{B}) reste valable pour G."},
+ {q:"Une force de 200 N fait 60° avec une vitesse de 3,0 m·s^{−1}. Sa puissance est :", c:["600 W","520 W","300 W"], r:2, e:"P = 200 × 3,0 × cos 60° = 300 W."},
+ {q:"Un réducteur sans perte divise la vitesse angulaire par 4. Le moment est :", c:["multiplié par 4","divisé par 4","inchangé"], r:0, e:"La puissance M·ω est conservée."},
+ {q:"Un moteur de 314 W tourne à 600 tr·min^{−1}. Le moment du couple est proche de :", c:["0,52 N·m","5,0 N·m","50 N·m"], r:1, e:"ω = 20π ≈ 62,8 rad·s^{−1} ; M = {{314|62,8}} ≈ 5,0 N·m."},
+ {q:"Deux appareils en série ont des rendements de 90 % et 80 %. Le rendement total est :", c:["85 %","70 %","72 %"], r:2, e:"0,90 × 0,80 = 0,72."},
+ {q:"À vitesse constante, la résistance vaut f = k·v^{2}. Si la vitesse double, la puissance motrice est multipliée par :", c:["8","4","2"], r:0, e:"P = f·v = k·v^{3}."},
+ {q:"Un ascenseur monte à vitesse constante. Dans le référentiel de la cabine, le travail du poids d'un passager est :", c:["négatif","nul","positif"], r:1, e:"Dans ce référentiel, le passager ne se déplace pas."},
+ {q:"On trace F en fonction de sin α pour un chariot tiré à vitesse constante. L'ordonnée à l'origine est :", c:["m·g","la vitesse","le frottement f"], r:2, e:"F = m·g·sin α + f."}
+],
 '1bac/se/travail': [
  {q:"Une force constante de 20 N agit dans le sens du déplacement sur 5,0 m. Son travail vaut :", c:["4,0 J","100 J","25 J"], r:1, e:"W = F·AB·cos 0° = 20 × 5,0 = 100 J."},
  {q:"Le travail d'une force est nul si cette force est :", c:["parallèle au déplacement","opposée au déplacement","perpendiculaire au déplacement"], r:2, e:"cos 90° = 0."},

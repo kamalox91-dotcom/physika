@@ -707,6 +707,15 @@ const CONTENT = {
     travail:[ {enonce:'docs/2bac/sm/acidobase/travail-1.pdf', correction:'docs/2bac/sm/acidobase/travail-1-correction.pdf'}, {enonce:'docs/2bac/sm/acidobase/travail-2.pdf', correction:'docs/2bac/sm/acidobase/travail-2-correction.pdf'} ],
     entrainement:[ {enonce:'docs/2bac/sm/acidobase/entrainement-1.pdf', correction:'docs/2bac/sm/acidobase/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/sm/acidobase/entrainement-2.pdf', correction:'docs/2bac/sm/acidobase/entrainement-2-correction.pdf'} ]
   },
+  '1bac/sm/travail': {
+    cours:[ {enonce:'docs/1bac/sm/travail/cours-1.pdf', titre:'version illustrée'},
+            {enonce:'docs/1bac/sm/travail/cours-2.pdf', titre:'version cahier'} ],
+    resume:[ {enonce:'docs/1bac/sm/travail/resume-1.pdf', titre:'manuscrit'},
+             {enonce:'docs/1bac/sm/travail/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/1bac/sm/travail/application-1.pdf', correction:'docs/1bac/sm/travail/application-1-correction.pdf'}, {enonce:'docs/1bac/sm/travail/application-2.pdf', correction:'docs/1bac/sm/travail/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/1bac/sm/travail/travail-1.pdf', correction:'docs/1bac/sm/travail/travail-1-correction.pdf'}, {enonce:'docs/1bac/sm/travail/travail-2.pdf', correction:'docs/1bac/sm/travail/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/1bac/sm/travail/entrainement-1.pdf', correction:'docs/1bac/sm/travail/entrainement-1-correction.pdf'}, {enonce:'docs/1bac/sm/travail/entrainement-2.pdf', correction:'docs/1bac/sm/travail/entrainement-2-correction.pdf'} ]
+  },
   '1bac/sm/rotation': {
     cours:[ {enonce:'docs/1bac/sm/rotation/cours-1.pdf', titre:'version illustrée'},
             {enonce:'docs/1bac/sm/rotation/cours-2.pdf', titre:'version cahier'} ],
