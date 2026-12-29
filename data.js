@@ -474,10 +474,11 @@ const CONTENT = {
     entrainement:[ {enonce:'docs/2bac/pc/suivi-temp/entrainement-1.pdf', correction:'docs/2bac/pc/suivi-temp/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/pc/suivi-temp/entrainement-2.pdf', correction:'docs/2bac/pc/suivi-temp/entrainement-2-correction.pdf'} ]
   },
   '2bac/pc/lentes': {
-    court:true, // leçon d'introduction : une seule série
+    court:true, // leçon d'introduction : une série d'application, une série de travail
     cours:[ {enonce:'docs/2bac/pc/lentes/cours-1.pdf', titre:'version illustrée'} ],
     resume:[ {enonce:'docs/2bac/pc/lentes/resume-1.pdf', titre:'manuscrit'} ],
-    application:[ {enonce:'docs/2bac/pc/lentes/application-1.pdf', correction:'docs/2bac/pc/lentes/application-1-correction.pdf'} ]
+    application:[ {enonce:'docs/2bac/pc/lentes/application-1.pdf', correction:'docs/2bac/pc/lentes/application-1-correction.pdf'} ],
+    travail:[ {enonce:'docs/2bac/pc/lentes/travail-1.pdf', correction:'docs/2bac/pc/lentes/travail-1-correction.pdf'} ]
   },
   '2bac/pc/ondes-meca': {
     cours:[ {enonce:'docs/2bac/pc/ondes-meca/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/pc/ondes-meca/cours-2.pdf', titre:'version activités'} ],

@@ -3540,17 +3540,17 @@ METHODES['2bac/pc/lentes'] = [
   etapes:["Écrire chaque demi-équation avec le réactif à gauche.", "Multiplier pour avoir le même nombre d'électrons.", "Additionner et simplifier.", "Vérifier les éléments et les charges."],
   exemple:"H₂O₂ + 2I⁻ + 2H₃O⁺ → I₂ + 4H₂O.",
   piege:"Laisser des électrons dans l'équation bilan.",
-  ex:"Application : Ex 2, 4, 5"},
+  ex:"Application : Ex 2, 4, 5 ; Travail : Ex 1, 2, 7"},
  {id:'classer', titre:"Dire si une transformation est lente ou rapide", quand:"On décrit une observation.",
   etapes:["Chercher ce qui change : couleur, précipité, gaz.", "Changement immédiat : rapide.", "Changement progressif : lente."],
   exemple:"H₂O₂ et I⁻ : la couleur fonce pendant plusieurs minutes, c'est lent.",
   piege:"Confondre « lente » et « non totale ».",
-  ex:"Application : Ex 1, 3, 4, 6"},
+  ex:"Application : Ex 1, 3, 4, 6 ; Travail : Ex 1, 8"},
  {id:'facteur', titre:"Montrer l'effet d'un facteur cinétique", quand:"On compare plusieurs expériences.",
   etapes:["Vérifier qu'un seul facteur change.", "Comparer les durées.", "Conclure : température ou concentration initiale."],
   exemple:"130 s à 20 °C, 40 s à 40 °C, 12 s à 60 °C : la température accélère la transformation.",
   piege:"Changer deux facteurs en même temps.",
-  ex:"Application : Ex 5, 6"}
+  ex:"Application : Ex 5, 6 ; Travail : Ex 3, 4, 5, 6"}
 ];
 AIDES['2bac/pc/lentes'] = {
  'application-1': [
@@ -3560,6 +3560,16 @@ AIDES['2bac/pc/lentes'] = {
   ["L'eau oxygénée et les ions iodure", "H₂O₂ gagne deux électrons, 2I⁻ en perdent deux.", "Compare n(H₂O₂) et {{n(I⁻)|2}}.", "redox"],
   ["Trois tubes, trois températures", "Plus il fait chaud, plus la durée est courte.", "Multiplie par 2 et par 5 pour avoir 10 électrons.", "facteur"],
   ["National 2018 – normale", "Compare la quantité d'ester avec 10⁻³ mol.", "Pense aux deux facteurs du cours.", "facteur"]
+ ],
+ 'travail-1': [
+  ["Corriger la copie d'un élève", "Compare les charges des deux côtés de chaque demi-équation.", "Sépare la durée (facteurs cinétiques) et l'état final (quantités initiales).", "classer"],
+  ["Écrire des équations d'oxydoréduction", "Écris chaque demi-équation avec le réactif à gauche.", "Cherche le même nombre d'électrons avant d'additionner.", "redox"],
+  ["Arrêter une réaction pour la mesurer", "L'eau glacée change la température et dilue le mélange.", "À l'équivalence : n(I₂) = {{C·V_E|2}}. Le mélange contient 20 prélèvements.", "facteur"],
+  ["La croix qui disparaît", "Le volume total de chaque mélange est 100 mL.", "Pour 0,050 mol·L⁻¹, lis {{1|Δt}} sur la droite, puis calcule l'inverse.", "facteur"],
+  ["Préparer l'expérience", "La quantité de matière se conserve lors d'une dilution.", "Le total vaut 100 mL, avec 20 mL d'acide.", "facteur"],
+  ["Quatre courbes à identifier", "Compare n₀(S₂O₈²⁻) et {{n₀(I⁻)|2}}.", "Cherche d'abord la courbe qui tend vers 4 mmol.", "facteur"],
+  ["Le cuivre et l'acide nitrique", "Le cuivre perd 2 électrons, NO₃⁻ en gagne 3.", "Divise chaque quantité initiale par son coefficient : 3, 2 et 8.", "redox"],
+  ["L'horloge chimique", "Le diiode formé par la réaction (1) est consommé par la réaction (2).", "Deux ions thiosulfate consomment une molécule de diiode.", "classer"]
  ]
 };
 // 2ème Bac SM – Ondes mécaniques progressives
