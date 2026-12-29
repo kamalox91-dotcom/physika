@@ -1,8 +1,8 @@
 {
-"v": "8d10b389",
+"v": "30dd99ce",
 "apk": "2.5",
 "apkUrl": "https://kamalox91-dotcom.github.io/physika/apk/PhysiKa.apk",
-"n": 913,
+"n": 917,
 "files": {
 "docs/1bac/rotation-resume.pdf": "fb40bca21e87",
 "docs/1bac/se/suivi/application-1-correction.pdf": "4f468a435592",
@@ -378,6 +378,10 @@
 "docs/2bac/pc/nationaux/pc-theme-physique-ondes-corriges.pdf": "05de09fa9dc0",
 "docs/2bac/pc/nationaux/pc-theme-physique-ondes-enonces-v2.pdf": "351a743bfaf8",
 "docs/2bac/pc/nationaux/pc-theme-physique-ondes-enonces.pdf": "2df792b22666",
+"docs/2bac/pc/lentes/application-1-correction.pdf": "997a00c97a7a",
+"docs/2bac/pc/lentes/application-1.pdf": "dc4b2e1f4efa",
+"docs/2bac/pc/lentes/cours-1.pdf": "abefec166d46",
+"docs/2bac/pc/lentes/resume-1.pdf": "d59d6ceaba2f",
 "docs/2bac/pc/rlc/application-1-correction.pdf": "f4872e671360",
 "docs/2bac/pc/rlc/application-1.pdf": "b3dca0a9d9c6",
 "docs/2bac/pc/rlc/application-2-correction.pdf": "e2f3206d0d77",
