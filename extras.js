@@ -3393,6 +3393,128 @@ AIDES['2bac/pc/ondes-meca'] = {
  ]
 };
 SIMS['2bac/pc/ondes-meca'] = 'onde';
+// 2ème Bac PC – Suivi temporel d'une transformation chimique – Vitesse de réaction
+SIMS['2bac/pc/suivi-temp'] = 'cin';
+FLASH['2bac/pc/suivi-temp'] = [
+ {r:"Suivre une transformation ?", v:"Déterminer l'avancement x à différentes dates."},
+ {r:"Vitesse volumique ?", v:"v = {{1|V}}·{{dx|dt}}, avec V le volume du mélange."},
+ {r:"Unité courante de v ?", v:"mol·L⁻¹·s⁻¹ ou mol·L⁻¹·min⁻¹."},
+ {r:"Comment lire {{dx|dt}} à la date t₁ ?", v:"C'est la pente de la tangente à la courbe x(t) au point d'abscisse t₁."},
+ {r:"Temps de demi-réaction ?", v:"La durée au bout de laquelle x = {{x_f|2}}."},
+ {r:"Pourquoi v diminue-t-elle ?", v:"Les réactifs sont consommés : les chocs efficaces sont moins fréquents."},
+ {r:"v avec un produit P de coefficient b ?", v:"v = {{1|b}}·{{d[P]|dt}}."},
+ {r:"v avec un réactif A de coefficient a ?", v:"v = −{{1|a}}·{{d[A]|dt}}."},
+ {r:"Avancement avec un volume de gaz ?", v:"x = {{V(gaz)|V_m}} (coefficient 1)."},
+ {r:"Avancement avec la pression ?", v:"x = {{ΔP·V_g|R·T}} (coefficient 1)."},
+ {r:"Relation entre x, ΔP et ΔP_max ?", v:"x = x_max·{{ΔP|ΔP_max}}."},
+ {r:"Avancement avec la masse de gaz échappé ?", v:"x = {{m₀ − m|M(gaz)}} (coefficient 1)."},
+ {r:"Conductivité d'une solution ?", v:"σ est la somme des λ_i·[X_i], concentrations en mol/m³."},
+ {r:"Conductance ?", v:"G = {{S|L}}·σ."},
+ {r:"Valeur d'une grandeur affine de x à t½ ?", v:"{{Y₀ + Y_f|2}}, le milieu entre le début et la fin."},
+ {r:"Pourquoi une trempe ?", v:"Pour arrêter pratiquement la réaction pendant le dosage."},
+ {r:"Deux facteurs cinétiques ?", v:"La température et la concentration des réactifs."},
+ {r:"Choc efficace ?", v:"Un choc qui transforme les réactifs en produits."},
+ {r:"Quel volume pour x (pression), quel volume pour v ?", v:"V_g, le gaz, pour x ; V, la solution, pour v."},
+ {r:"Réactif limitant à t½ ?", v:"S'il disparaît complètement, il reste la moitié de sa quantité initiale."}
+];
+ESSENTIEL['2bac/pc/suivi-temp'] = [
+ "Suivre une transformation, c'est trouver x à chaque date avec une mesure : dosage, volume, pression, masse ou conductivité.",
+ "v = {{1|V}}·{{dx|dt}} : pente de la tangente divisée par le volume du mélange.",
+ "t½ est la date où x = {{x_f|2}}.",
+ "Pression : x = {{ΔP·V_g|R·T}}, avec ΔP et non P.",
+ "Conductivité ou masse : à t½, la grandeur est au milieu entre sa valeur initiale et sa valeur finale.",
+ "Chauffer ou concentrer accélère la réaction ; chauffer ne change pas x_f d'une réaction totale."
+];
+METHODES['2bac/pc/suivi-temp'] = [
+ {id:'vitesse', titre:"Calculer une vitesse volumique", quand:"On donne la courbe x(t) et une tangente.",
+  etapes:["Choisir deux points éloignés sur la tangente.", "Calculer la pente {{dx|dt}}.", "Diviser par le volume V du mélange, en litres."],
+  exemple:"(0 ; 2,1) et (20 min ; 8,0 mmol) : pente 0,295 mmol/min ; V = 0,200 L donne v ≈ 1,5 mmol·L⁻¹·min⁻¹.",
+  piege:"Prendre deux points de la courbe ou oublier V.",
+  ex:"Application 1 : Ex 2, 3, 5"},
+ {id:'demi', titre:"Déterminer t½", quand:"On donne une courbe.",
+  etapes:["Lire la valeur initiale et la valeur finale.", "Calculer le milieu : {{Y₀ + Y_f|2}}.", "Lire la date sur la courbe."],
+  exemple:"G passe de 2,49 à 0,91 mS : G(t½) = 1,70 mS, donc t½ ≈ 7 min.",
+  piege:"Prendre la moitié de la durée, ou {{G₀|2}}.",
+  ex:"Application 2 : Ex 2, 3, 4"},
+ {id:'gaz', titre:"Suivre avec un gaz", quand:"On mesure V(gaz) ou P.",
+  etapes:["Écrire n(gaz) = coefficient × x.", "Volume : n = {{V(gaz)|V_m}}. Pression : n = {{ΔP·V_g|R·T}}.", "Convertir : Pa, m³, K."],
+  exemple:"ΔP = 1,00·10⁴ Pa, V_g = 5,0·10⁻⁴ m³, T = 300 K : n ≈ 2,0 mmol.",
+  piege:"Utiliser P à la place de ΔP.",
+  ex:"Travail 1 : Ex 2, 3 ; Entraînement 1 : Ex 2, 6"},
+ {id:'conduc', titre:"Suivre par conductimétrie", quand:"On donne les λ des ions.",
+  etapes:["Faire la liste de tous les ions, même les ions spectateurs.", "Exprimer chaque concentration avec x.", "Écrire σ, puis regrouper : σ = σ₀ + k·x.", "Dériver pour trouver v."],
+  exemple:"σ = 4,26 − 581·x, donc v = −{{1|581·V}}·{{dσ|dt}}.",
+  piege:"Oublier l'ion spectateur, ou mettre V en litres.",
+  ex:"Travail 1 : Ex 4 ; Travail 2 : Ex 3 ; Entraînement 1 : Ex 1, 4"},
+ {id:'dosage', titre:"Exploiter des dosages successifs", quand:"On donne V_E à plusieurs dates.",
+  etapes:["Écrire la relation à l'équivalence.", "Trouver la quantité dans le prélèvement.", "Passer au mélange entier.", "Tracer x(t)."],
+  exemple:"10,0 mL prélevés dans 200 mL : on multiplie par 20.",
+  piege:"Oublier de passer du prélèvement au mélange.",
+  ex:"Travail 1 : Ex 1 ; Entraînement 1 : Ex 3 ; Entraînement 2 : Ex 2"},
+ {id:'facteur', titre:"Associer des courbes à des expériences", quand:"On compare plusieurs mélanges.",
+  etapes:["Calculer x_max de chaque mélange : c'est la limite.", "Même limite : comparer les températures et les concentrations.", "La plus rapide a le plus petit t½."],
+  exemple:"Même limite 1,0 mmol : la courbe à 40 °C monte plus vite que celle à 20 °C.",
+  piege:"Croire que chauffer change la limite.",
+  ex:"Travail 1 : Ex 6 ; Entraînement 1 : Ex 9"}
+];
+AIDES['2bac/pc/suivi-temp'] = {
+ 'application-1': [
+  ["Vrai ou faux justifié", "Relis la définition de t½.", "v diminue au cours du temps ; la température change la durée.", "demi"],
+  ["Lire la courbe de l'avancement", "La limite de la courbe donne x_f.", "Divise la pente par le volume en litres.", "vitesse"],
+  ["Un produit coloré : le diiode", "[I₂] = {{x|V}}.", "V est constant : v = {{d[I₂]|dt}}.", "vitesse"],
+  ["Un volume de gaz", "n(H₂) = x.", "Compare 120 mL avec x_max·V_m.", "gaz"],
+  ["National 2024 – normale", "x(t½) est la moitié de la limite.", "Prends deux points de la tangente (T).", "vitesse"]
+ ],
+ 'application-2': [
+  ["QCM justifié", "L'unité de v contient des litres et une durée.", "Pour B, pense au coefficient 2 et au signe moins.", "vitesse"],
+  ["Un réactif qui disparaît", "n(HO⁻) = n₀ − x.", "À t½, [HO⁻] est la moitié de sa valeur initiale.", "demi"],
+  ["La pression dans un ballon", "Écris PV = nRT avant et pendant la réaction.", "ΔP en pascals : 100 hPa = 10⁴ Pa.", "gaz"],
+  ["La conductivité augmente", "Des ions apparaissent.", "À t½, σ = {{σ_max|2}}.", "conduc"],
+  ["National 2025 – normale", "Une température plus élevée donne une courbe plus rapide.", "La limite commune se lit sur l'axe vertical.", "facteur"]
+ ],
+ 'travail-1': [
+  ["Dosages successifs du diiode", "I₂ réagit avec 2 ions S₂O₃²⁻.", "Le mélange est 20 fois plus grand que le prélèvement.", "dosage"],
+  ["National 2011 – normale", "n(gaz) = n₀ + x.", "À t½, ΔP est la moitié de ΔP_max.", "gaz"],
+  ["La pression totale", "Le gaz occupe le volume du ballon moins celui de la solution.", "Dérive P = P₀ + {{RT|V_g}}·x.", "gaz"],
+  ["La conductance diminue", "Na⁺ ne réagit pas, mais il conduit.", "G(t½) est au milieu entre G₀ et G_f.", "conduc"],
+  ["Une balance qui descend", "La masse perdue est celle de CO₂.", "Trouve d'abord le réactif limitant.", "demi"],
+  ["Trois expériences, trois courbes", "Même x_max pour les trois expériences.", "Compare d'abord la température, ensuite la concentration.", "facteur"]
+ ],
+ 'travail-2': [
+  ["National 2019 – rattrapage", "n = {{m|M}} et n = C·V.", "La tangente est donnée à t = 100 s.", "vitesse"],
+  ["La décomposition de l'eau oxygénée", "2 ions MnO₄⁻ réagissent avec 5 H₂O₂.", "[H₂O₂] = [H₂O₂]₀ − {{2x|V}}.", "dosage"],
+  ["Des ions apparaissent", "Calcule la masse avec la masse volumique.", "V en m³ dans la formule de σ.", "conduc"],
+  ["Un gaz est consommé", "Le gaz O₂ disparaît : P < P₀.", "x = {{(P₀ − P)·V_g|R·T}}.", "gaz"],
+  ["La fermentation du glucose", "Le coefficient de CO₂ est 2.", "x = {{V(CO₂)|2·V_m}}.", "gaz"],
+  ["Quatre courbes sur un graphe", "Les coefficients 2 donnent les plus grandes variations.", "Au croisement, écris l'égalité des deux quantités.", "demi"],
+  ["Une lame qui devient plus lourde", "2 mol d'argent se déposent pour 1 mol de cuivre.", "Δm est proportionnelle à x.", "demi"]
+ ],
+ 'entrainement-1': [
+  ["National 2021 – normale", "L'ester est en excès : HO⁻ est limitant.", "Remplace x par {{x_f|2}} dans σ = 0,25 − 160x.", "conduc"],
+  ["L'aluminium et le bouchon", "Le coefficient de H₂ est 3.", "Quand la masse d'aluminium augmente, l'acide peut devenir limitant.", "gaz"],
+  ["La courbe des volumes à l'équivalence", "V_E est proportionnel à x.", "Passe du prélèvement de 5,0 mL au mélange de 100 mL.", "dosage"],
+  ["Volume de gaz ou conductivité ?", "Cl⁻ est spectateur.", "{{dσ|dt}} = −581·{{dx|dt}}.", "conduc"],
+  ["Choisir la bonne méthode", "Cherche ce qui change : gaz, ions, espèce dosable.", "Compare la masse de 1 mmol de CO₂ et de 1 mmol de H₂.", "gaz"],
+  ["Une réaction entre gaz", "Compte toutes les moles de gaz : n₀ + 3x.", "À t½, x = {{n₀|4}}.", "gaz"],
+  ["La courbe de la vitesse", "v = −{{d[H₂O₂]|dt}}.", "Compare v et [H₂O₂] aux mêmes dates.", "vitesse"],
+  ["Un point de croisement trompeur", "Il reste des ions HO⁻ à la fin.", "Au croisement, 5 − x = x.", "demi"],
+  ["Quatre mélanges à identifier", "La limite de la courbe donne x_max.", "Attention au volume 200 mL du mélange 4.", "facteur"],
+  ["Trouver la concentration de l'acide", "x_max = {{V_f|V_m}}.", "n₀(H₃O⁺) = 2·x_max.", "gaz"]
+ ],
+ 'entrainement-2': [
+  ["National 2012 – rattrapage", "Prends deux points de la tangente (T).", "x(t½) est la moitié de la limite.", "vitesse"],
+  ["Doser le réactif restant", "À l'équivalence, n(HO⁻) = C_A·V_E.", "Le tableau donne directement la moitié de 25,0 mL.", "dosage"],
+  ["Le comprimé effervescent", "n(CO₂) = {{ΔP·V_g|R·T}}.", "n(NaHCO₃) = n(CO₂).", "gaz"],
+  ["La conductance à deux températures", "La figure 1 donne G = 0,50·x.", "La courbe la plus rapide est à la température la plus élevée.", "conduc"],
+  ["Peser le métal restant", "L'acide est limitant.", "m(Zn) = m₀ − M·x.", "demi"],
+  ["Du volume à la concentration", "Le coefficient de H₂O₂ est 2.", "[H₂O₂] = {{n₀ − 2x|V_S}}.", "gaz"],
+  ["Des ions chrome verts", "Les ions Cr₂O₇²⁻ gagnent 6 électrons.", "[Cr³⁺] = {{2x|V}}.", "vitesse"],
+  ["Deux groupes, une même réaction", "Les quantités sont proportionnelles au volume.", "Divise chaque pente par le volume du groupe.", "vitesse"],
+  ["Un réactif en excès", "Compare {{n(Al)|2}} et {{n(H₃O⁺)|6}}.", "À t½, n(H₃O⁺) = 12 − 6·{{x_max|2}}.", "demi"],
+  ["Corriger la copie d'un élève", "Vérifie les unités et le réactif limitant.", "P n'est pas ΔP.", "demi"],
+  ["Sans valeurs numériques", "Garde les lettres : C₀, V, V_m.", "x_max = {{C₀·V|2}}.", "gaz"]
+ ]
+};
 // 2ème Bac PC – Transformations lentes et transformations rapides
 FLASH['2bac/pc/lentes'] = [
  {r:"Oxydant ?", v:"Une espèce qui peut gagner des électrons."},

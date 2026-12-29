@@ -265,7 +265,7 @@
      ico:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>'},
     {id:'flash', title:'Flashcards', sub:'Retourne la carte, vérifie ta mémoire', color:'#d946ef', has:k => FL(k),
      ico:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>'},
-    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', am:'Change U₀, S_m, les fréquences et τ : observe la tension modulée, le trapèze et la détection', rlc:'Change R, L, C et k : observe les régimes, la tension et les énergies', rlcf:'Change la fréquence du GBF : observe la résonance, la phase et la bande passante', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', lum:'Change λ, a et D : observe la diffraction, puis le prisme', per:'Change N, v et la position de M : observe λ, la phase, puis la diffraction', onde:'Change la tension, la masse de la corde et la position de M : observe la corde, v et le retard τ', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, énergie de liaison et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU', calo:'Mélange dans un calorimètre ou chauffage de la glace : observe la température finale, les chaleurs et les paliers'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
+    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({cin:'Choisis la grandeur mesurée et la température : observe la courbe, la tangente et t½', cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', am:'Change U₀, S_m, les fréquences et τ : observe la tension modulée, le trapèze et la détection', rlc:'Change R, L, C et k : observe les régimes, la tension et les énergies', rlcf:'Change la fréquence du GBF : observe la résonance, la phase et la bande passante', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', lum:'Change λ, a et D : observe la diffraction, puis le prisme', per:'Change N, v et la position de M : observe λ, la phase, puis la diffraction', onde:'Change la tension, la masse de la corde et la position de M : observe la corde, v et le retard τ', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, énergie de liaison et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU', calo:'Mélange dans un calorimètre ou chauffage de la glace : observe la température finale, les chaleurs et les paliers'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M3 20h18M4 18c3-12 6-12 8-6s5 6 8-6"/></svg>'},
     {id:'methodes', title:'Fiches méthode', sub:'Comment résoudre chaque type de question', color:'#f97316', has:k => MT(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>'}
@@ -285,7 +285,7 @@
     if(tid === 'flash') flashDeck(root, FL(k));
     else if(tid === 'revision') revision(root, k, base);
     else if(tid === 'methodes') methodes(root, MT(k));
-    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, onde:simOnde, per:simPer, lum:simLum, eqx:simEq, rl:simRL, rlc:simRLC, rlcf:simRLCF, am:simAM, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz, calo:simCalo}[SM(k)] || simRC)(root);
+    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, onde:simOnde, per:simPer, lum:simLum, eqx:simEq, cin:simCin, rl:simRL, rlc:simRLC, rlcf:simRLCF, am:simAM, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz, calo:simCalo}[SM(k)] || simRC)(root);
   }
 
   /* ----- Flashcards ----- */
@@ -1606,6 +1606,69 @@
       const pas = n => { if(!root.isConnected || !$('go')) { run = null; return; } st.t = Math.min(TM, st.t + (n - last)/4000); last = n; draw(); if(st.t >= TM || V()*(st.t - TH) > XM) return stop(); run = requestAnimationFrame(pas); };
       run = requestAnimationFrame(pas);
     };
+    draw();
+  }
+
+  /* ----- Suivi temporel : CaCO₃ + 2H₃O⁺ → Ca²⁺ + CO₂ + 3H₂O, avancement exponentiel (modèle simplifié) ----- */
+  function simCin(root){
+    const st = {g:0, T:20, C:10, V:100, t:40};
+    const num = (v, d = 2) => (Math.abs(v) < 1e-12 ? 0 : v).toFixed(d).replace('.', ',');
+    const RT = 8.31*293, VG = 1e-3;
+    const calc = () => { const C = st.C/100, xm = C*st.V/2, tau = 60*Math.pow(2, -(st.T - 20)/10), x = t => xm*(1 - Math.exp(-t/tau)); return {C, xm, tau, x, th:tau*Math.LN2, p:xm/tau*Math.exp(-st.t/tau)}; }; // x en mmol, t en s
+    const G = [
+      {n:'Avancement x', u:'mmol', d:2, y:(x, s) => x},
+      {n:'Concentration [H₃O⁺]', u:'mmol/L', d:1, y:(x, s) => 1000*(s.C - 2*x/st.V)},
+      {n:'Concentration [Ca²⁺]', u:'mmol/L', d:1, y:(x, s) => 1000*x/st.V},
+      {n:'Volume de CO₂', u:'mL', d:0, y:(x, s) => x*24},
+      {n:'Variation de pression ΔP', u:'hPa', d:0, y:(x, s) => x*1e-3*RT/VG/100},
+      {n:'Masse sur la balance', u:'g', d:2, y:(x, s) => 250 - x*0.044},
+      {n:'Conductivité σ', u:'S/m', d:2, y:(x, s) => 42.6*s.C - 58.1*x/st.V}
+    ];
+    const DEF = [
+      {q:'Choisis une grandeur qui diminue au cours du temps.', ok:() => [1, 5, 6].includes(st.g)},
+      {q:'Obtiens t½ < 12 s en chauffant le mélange.', ok:() => calc().th < 12},
+      {q:'Place le curseur de la date sur t½ (à 1 s près).', ok:() => Math.abs(st.t - calc().th) <= 1},
+      {q:'Multiplie par 2 la vitesse initiale de départ (0,83 mmol·L⁻¹·s⁻¹) sans changer la température.', ok:() => st.T === 20 && st.C === 20}
+    ];
+    root.innerHTML = `<div class="sim fade">
+      <div class="sim-ctl">
+        <label>Grandeur mesurée<select id="cG">${G.map((g, i) => `<option value="${i}">${g.n}</option>`).join('')}</select></label>
+        <label>Température = <b id="vT"></b><input type="range" id="sT" min="10" max="50" step="5" value="${st.T}"></label>
+        <label>[H₃O⁺]₀ = <b id="vC"></b><input type="range" id="sC" min="5" max="20" step="1" value="${st.C}"></label>
+        <label>Volume du mélange = <b id="vV"></b><input type="range" id="sV" min="50" max="200" step="10" value="${st.V}"></label>
+        <label>Date t = <b id="vt"></b><input type="range" id="st" min="0" max="300" step="1" value="${st.t}"></label>
+      </div>
+      <div class="sim-out"><div>x<sub>max</sub><br><b id="oX"></b></div><div>t½<br><b id="oH"></b></div><div>v(t)<br><b id="oV"></b></div><div>v(0)<br><b id="o0"></b></div></div>
+      <div class="sim-g"><div class="sim-gt" id="gt"></div><svg id="gC" viewBox="0 0 600 260"></svg></div>
+      <div class="sim-read" id="rd"></div>
+      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
+      <p class="sim-note">Réaction : CaCO₃ + 2H₃O⁺ → Ca²⁺ + CO₂ + 3H₂O, avec le calcaire en excès. Orange : tangente à la date t. Rouge : t½. Le gaz est mesuré à 20 °C ; pour la pression, il occupe 1,0 L ; pour la masse, le récipient est ouvert. Modèle simplifié : la vitesse double quand la température augmente de 10 °C.</p>
+    </div>`;
+    const $ = id => root.querySelector('#' + id);
+    function draw(){
+      const s = calc(), g0 = G[st.g], f = t => g0.y(s.x(t), s);
+      $('vT').textContent = st.T + ' °C'; $('vC').textContent = num(s.C) + ' mol/L'; $('vV').textContent = st.V + ' mL'; $('vt').textContent = st.t + ' s';
+      $('oX').textContent = num(s.xm) + ' mmol'; $('oH').textContent = num(s.th, 0) + ' s';
+      $('oV').textContent = num(s.p/st.V*1000) + ' mmol·L⁻¹·s⁻¹'; $('o0').textContent = num(s.xm/s.tau/st.V*1000) + ' mmol·L⁻¹·s⁻¹';
+      $('gt').textContent = g0.n + ' (' + g0.u + ') en fonction du temps (s)';
+      const L0 = 62, R0 = 580, T = 14, B = 226, tm = 300, y0 = f(0), yf = g0.y(s.xm, s), big = st.g === 5;
+      const nice = v => { const e = Math.pow(10, Math.floor(Math.log10(v))); return [1, 2, 2.5, 5, 10].map(k => k*e).find(k => k >= v*0.999); };
+      const stp = nice((big ? y0 - yf : Math.max(y0, yf))*1.1/5), hi = big ? 250 : 5*stp, lo = big ? 250 - 5*stp : 0;
+      const sx = t => L0 + t/tm*(R0 - L0), sy = v => B - (v - lo)/(hi - lo)*(B - T), dg = Math.max(0, Math.min(3, Math.ceil(-Math.log10(stp) - 1e-9) + (/[25]5/.test(String(stp).replace('.', '').replace(/0+$/, '')) ? 1 : 0)));
+      let h = '';
+      for(let i = 0; i <= 5; i++){ const v = lo + i*stp; h += `<line x1="${L0}" y1="${sy(v)}" x2="${R0}" y2="${sy(v)}" class="gl gm"/><text x="${L0 - 6}" y="${sy(v) + 4}" class="tk" text-anchor="end">${num(v, dg)}</text>`; }
+      for(let i = 0; i <= 6; i++) h += `<line x1="${sx(50*i)}" y1="${T}" x2="${sx(50*i)}" y2="${B}" class="gl gm"/><text x="${sx(50*i)}" y="${B + 18}" class="tk" text-anchor="middle">${50*i}</text>`;
+      h += `<line x1="${L0}" y1="${B}" x2="${R0}" y2="${B}" class="ax"/><line x1="${L0}" y1="${T}" x2="${L0}" y2="${B}" class="ax"/><line x1="${L0}" y1="${sy(yf)}" x2="${R0}" y2="${sy(yf)}" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/>`;
+      let d = ''; for(let i = 0; i <= 300; i++) d += (i ? 'L' : 'M') + sx(i).toFixed(1) + ' ' + sy(f(i)).toFixed(1);
+      const k = (yf - y0)/s.tau*Math.exp(-st.t/s.tau), a = Math.max(0, st.t - s.tau), b = Math.min(tm, st.t + s.tau), y = f(st.t), ym = (y0 + yf)/2;
+      h += `<line x1="${sx(a)}" y1="${sy(y + k*(a - st.t))}" x2="${sx(b)}" y2="${sy(y + k*(b - st.t))}" stroke="#ea580c" stroke-width="2.4"/><path d="${d}" fill="none" stroke="#2563eb" stroke-width="2.8"/>`;
+      h += `<path d="M${L0} ${sy(ym)}H${sx(s.th)}V${B}" fill="none" stroke="#e5484d" stroke-width="1.8" stroke-dasharray="5 4"/><text x="${sx(s.th) + 5}" y="${B - 6}" class="tk" style="fill:#e5484d">t½</text><circle cx="${sx(st.t)}" cy="${sy(y)}" r="5" fill="#ea580c"/>`;
+      $('gC').innerHTML = h;
+      $('rd').innerHTML = `<span>À t = ${st.t} s : <b>${num(y, g0.d)} ${g0.u}</b></span><span>x = <b>${num(s.x(st.t))} mmol</b></span><span>À t½ : <b>${num(ym, g0.d)} ${g0.u}</b></span>`;
+      DEF.forEach((dd, i) => root.querySelector('#d' + i).classList.toggle('ok', dd.ok()));
+    }
+    $('cG').onchange = e => { st.g = +e.target.value; draw(); };
+    ['T', 'C', 'V', 't'].forEach(L => { $('s' + L).oninput = e => { st[L] = +e.target.value; draw(); }; });
     draw();
   }
 

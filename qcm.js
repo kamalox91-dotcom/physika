@@ -529,6 +529,28 @@ const QCM = {
  {q:"Pour une durée de comptage Δt ≪ τ, le nombre de désintégrations est :", c:["ΔN ≈ a·Δt","ΔN ≈ N·e^{−λΔt}","ΔN ≈ {{a|Δt}}"], r:0, e:"L'activité est quasi constante pendant Δt : ΔN = a·Δt."},
  {q:"Une source a pour activité 8 000 Bq et pour demi-vie 6,0 h. Son activité après 18 h est :", c:["1 000 Bq","2 000 Bq","4 000 Bq"], r:0, e:"18 h = 3 t_{1/2} ⟹ a = {{8000|8}} = 1 000 Bq."}
 ],
+'2bac/pc/suivi-temp': [
+ {q:"La vitesse volumique d'une réaction est :", c:["v = {{dx|dt}}", "v = {{1|V}}·{{dx|dt}}", "v = V·{{dx|dt}}"], r:1, e:"On divise la pente par le volume du mélange."},
+ {q:"Le temps de demi-réaction est la date où :", c:["x = {{x_f|2}}", "la durée est divisée par 2", "les réactifs ont disparu"], r:0, e:"C'est la moitié de l'avancement final, pas de la durée."},
+ {q:"En général, au cours du temps, la vitesse volumique :", c:["augmente", "reste constante", "diminue"], r:2, e:"Les concentrations des réactifs diminuent."},
+ {q:"On lit {{dx|dt}} = 0,40 mmol/min et V = 200 mL. v vaut :", c:["0,08 mmol·L⁻¹·min⁻¹", "2,0 mmol·L⁻¹·min⁻¹", "0,002 mmol·L⁻¹·min⁻¹"], r:1, e:"0,40 ÷ 0,200 L."},
+ {q:"Pour A + 2B → C, la vitesse volumique est :", c:["−{{d[B]|dt}}", "−2·{{d[B]|dt}}", "−{{1|2}}·{{d[B]|dt}}"], r:2, e:"[B] diminue deux fois plus vite que x/V n'augmente."},
+ {q:"Une réaction forme x mol de gaz dans un volume V_g constant. On a :", c:["x = {{ΔP·V_g|R·T}}", "x = {{P·V_g|R·T}}", "x = {{ΔP·R|V_g·T}}"], r:0, e:"P contient aussi la pression de l'air initial."},
+ {q:"Pour calculer x avec la pression, on utilise le volume :", c:["de la solution", "du gaz", "du ballon vide"], r:1, e:"Le volume de la solution sert seulement pour v."},
+ {q:"Al réagit avec un acide : 2Al + 6H₃O⁺ → 2Al³⁺ + 3H₂ + 6H₂O. Alors n(H₂) vaut :", c:["x", "{{x|3}}", "3x"], r:2, e:"Le coefficient de H₂ est 3."},
+ {q:"Le suivi par la mesure d'un volume de gaz donne :", c:["x = {{V(gaz)|V_m}} si le coefficient du gaz est 1", "x = V(gaz)·V_m", "x = {{V_m|V(gaz)}}"], r:0, e:"n = {{V|V_m}}."},
+ {q:"Dans un bécher ouvert, il se forme CO₂. La masse indiquée par la balance :", c:["augmente", "diminue", "reste constante"], r:1, e:"Le gaz s'échappe."},
+ {q:"CH₃COOC₂H₅ + HO⁻ → CH₃COO⁻ + C₂H₅OH. La conductivité :", c:["augmente", "reste constante", "diminue"], r:2, e:"HO⁻ conduit mieux que CH₃COO⁻."},
+ {q:"σ passe de 0,25 à 0,09 S/m. À t½, σ vaut :", c:["0,17 S/m", "0,125 S/m", "0,045 S/m"], r:0, e:"C'est le milieu entre la valeur initiale et la valeur finale."},
+ {q:"Quand on augmente la température, t½ :", c:["augmente", "diminue", "ne change pas"], r:1, e:"La réaction est plus rapide."},
+ {q:"Quand on augmente la température, l'avancement final d'une réaction totale :", c:["augmente", "diminue", "ne change pas"], r:2, e:"Il dépend seulement des quantités initiales."},
+ {q:"La trempe avant un dosage sert à :", c:["arrêter pratiquement la réaction", "accélérer la réaction", "changer la couleur"], r:0, e:"Le prélèvement garde sa composition."},
+ {q:"Pour calculer la pente, on choisit deux points :", c:["de la courbe", "de la tangente", "de l'axe des temps"], r:1, e:"Ils doivent être éloignés l'un de l'autre."},
+ {q:"À t½, un réactif en excès :", c:["a disparu", "a perdu la moitié de sa quantité", "a perdu moins de la moitié de sa quantité"], r:2, e:"Seul le réactif limitant perd la moitié de sa quantité."},
+ {q:"Vrai ou faux : à t = 2·t½, la réaction est toujours terminée.", vf:true, c:["Vrai", "Faux"], r:1, e:"La vitesse diminue : la fin est plus lente."},
+ {q:"Vrai ou faux : si une réaction consomme un gaz sans en produire, la pression diminue.", vf:true, c:["Vrai", "Faux"], r:0, e:"À V et T constants, P est proportionnelle à n(gaz)."},
+ {q:"Au niveau microscopique, chauffer augmente :", c:["la masse des particules", "le nombre de particules", "la fréquence des chocs efficaces"], r:2, e:"Les particules sont plus rapides."}
+],
 '2bac/pc/lentes': [
  {q:"Un oxydant est une espèce qui peut :", c:["perdre des électrons", "gagner des électrons", "donner un ion H⁺"], r:1, e:"Le réducteur, lui, perd des électrons."},
  {q:"Dans le couple MnO₄⁻/Mn²⁺, le réducteur est :", c:["Mn²⁺", "MnO₄⁻", "H⁺"], r:0, e:"On écrit toujours oxydant/réducteur."},
