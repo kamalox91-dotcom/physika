@@ -44,6 +44,28 @@ const QCM = {
  {q:"Une roue de rayon 0,50 m roule sans glisser et fait 10 tours. Elle avance d'environ :", c:["5,0 m","31 m","16 m"], r:1, e:"d = 10 × 2π × 0,50 ≈ 31 m."},
  {q:"On trace la vitesse v des points d'un disque en fonction de r. La pente de la droite est :", c:["la période","le rayon du disque","la vitesse angulaire"], r:2, e:"v = ω·r : droite passant par l'origine, de pente ω."}
 ],
+'1bac/se/travail': [
+ {q:"Une force constante de 20 N agit dans le sens du déplacement sur 5,0 m. Son travail vaut :", c:["4,0 J","100 J","25 J"], r:1, e:"W = F·AB·cos 0° = 20 × 5,0 = 100 J."},
+ {q:"Le travail d'une force est nul si cette force est :", c:["parallèle au déplacement","opposée au déplacement","perpendiculaire au déplacement"], r:2, e:"cos 90° = 0."},
+ {q:"Un travail négatif est un travail :", c:["résistant","moteur","toujours nul"], r:0, e:"La force s'oppose alors au mouvement."},
+ {q:"L'unité du travail est :", c:["le watt","le joule","le newton"], r:1, e:"Le watt est l'unité de puissance ; 1 J = 1 N·m."},
+ {q:"Vrai ou faux : le travail du poids dépend du chemin suivi.", c:["Vrai","Seulement en montée","Faux"], r:2, e:"W = mg(z_{A} − z_{B}) : seules les altitudes comptent.", vf:true},
+ {q:"Un sac de 10 kg monte de 2,0 m (g = 10 N·kg^{−1}). Le travail de son poids est :", c:["−200 J","+200 J","−20 J"], r:0, e:"W = 10 × 10 × (0 − 2,0) = −200 J."},
+ {q:"Une force de 60 N fait un angle de 60° avec un déplacement de 10 m. Son travail est :", c:["600 J","300 J","520 J"], r:1, e:"W = 60 × 10 × cos 60° = 300 J."},
+ {q:"Des frottements de 5,0 N agissent sur un chemin courbe de 30 m. Leur travail est :", c:["0","+150 J","−150 J"], r:2, e:"Ils s'opposent au mouvement tout le long du chemin : W = −f·L."},
+ {q:"Un solide est en mouvement rectiligne uniforme. La somme des travaux des forces est :", c:["nulle","positive","négative"], r:0, e:"Principe d'inertie : la somme des forces est nulle."},
+ {q:"Une caisse glisse sans frottement sur une pente. Quelle force travaille ?", c:["la réaction du plan","le poids","les deux"], r:1, e:"La réaction est perpendiculaire au plan, donc au déplacement."},
+ {q:"Pour une même hauteur, une rampe plus longue et sans frottement demande :", c:["moins de travail","plus de travail","une force plus petite"], r:2, e:"Le travail m·g·h est le même ; la force F = {{m·g·h|L}} diminue."},
+ {q:"Le moment d'une force de 30 N, perpendiculaire à une clé, à 20 cm de l'axe, est :", c:["6,0 N·m","600 N·m","1,5 N·m"], r:0, e:"M = F·d = 30 × 0,20 = 6,0 N·m."},
+ {q:"Un couple de moment 2,0 N·m fait tourner un solide d'un tour. Son travail est :", c:["2,0 J","4π J","720 J"], r:1, e:"W = M·Δθ = 2,0 × 2π = 4π ≈ 12,6 J."},
+ {q:"Vrai ou faux : un couple ne travaille jamais, car la somme de ses forces est nulle.", c:["Vrai","Seulement en translation rapide","Faux"], r:2, e:"Il fait tourner le solide : W = M·Δθ.", vf:true},
+ {q:"Une machine effectue 6,0 kJ en 20 s. Sa puissance moyenne est :", c:["300 W","120 W","0,30 W"], r:0, e:"P = {{W|Δt}} = {{6 000|20}} = 300 W."},
+ {q:"Une force motrice de 400 N agit sur une voiture à 72 km·h^{−1}. Sa puissance est :", c:["28,8 kW","8,0 kW","5,6 W"], r:1, e:"72 km·h^{−1} = 20 m·s^{−1} ; P = 400 × 20 = 8,0 kW."},
+ {q:"Un moteur exerce un couple de 5,0 N·m à 100 rad·s^{−1}. Sa puissance est :", c:["20 W","50 W","500 W"], r:2, e:"P = M·ω = 5,0 × 100 = 500 W."},
+ {q:"Deux grues lèvent la même charge à la même hauteur, l'une deux fois plus vite. La plus rapide développe :", c:["une puissance double","un travail double","une puissance deux fois plus petite"], r:0, e:"Même travail, durée divisée par 2."},
+ {q:"1 kWh est égal à :", c:["1 000 J","3,6×10^{6} J","3 600 J"], r:1, e:"1 000 W pendant 3 600 s."},
+ {q:"On trace W(t) pour une machine de puissance constante. La pente de la droite est :", c:["la force","la vitesse","la puissance"], r:2, e:"W = P·t : la pente est P."}
+],
 '1bac/se/ec': [
  {q:"Une voiture de 1 000 kg roule à 20 m·s⁻¹. Son énergie cinétique vaut :", c:["2,0×10⁴ J", "2,0×10⁵ J", "4,0×10⁵ J"], r:1, e:"Ec = ½·1 000·20² = 2,0×10⁵ J."},
  {q:"Si la vitesse d'un solide est multipliée par 3, son énergie cinétique est multipliée par :", c:["3", "6", "9"], r:2, e:"Ec est proportionnelle à v² : 3² = 9."},

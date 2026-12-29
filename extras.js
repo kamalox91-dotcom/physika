@@ -738,6 +738,147 @@ AIDES['1bac/se/rotation'] = {
 };
 SIMS['1bac/se/rotation'] = 'rot';
 
+/* ===== 1ère Bac SE – Physique – Travail et puissance d'une force ===== */
+FLASH['1bac/se/travail'] = [
+ {r:"Quand une force travaille-t-elle ?", v:"Quand son point d'application se déplace et qu'elle n'est pas perpendiculaire au déplacement."},
+ {r:"Qu'est-ce qu'une force constante ?", v:"Sa direction, son sens et sa valeur ne changent pas."},
+ {r:"Travail d'une force constante ?", v:"W = F·AB·cos α, en joule, avec α l'angle entre la force et le déplacement."},
+ {r:"Travail moteur ?", v:"W > 0 : l'angle est aigu, la force favorise le mouvement."},
+ {r:"Travail résistant ?", v:"W < 0 : l'angle est obtus, la force s'oppose au mouvement."},
+ {r:"Pourquoi la réaction normale ne travaille-t-elle pas ?", v:"Elle est perpendiculaire au support, donc au déplacement : cos 90° = 0."},
+ {r:"Travail du poids ?", v:"W = m·g·(z_{A} − z_{B}), avec l'axe vertical dirigé vers le haut."},
+ {r:"De quoi dépend le travail du poids ?", v:"Du poids et des altitudes de départ et d'arrivée, pas du chemin."},
+ {r:"Travail du poids sur un trajet fermé ?", v:"Nul : départ et arrivée ont la même altitude."},
+ {r:"Travail d'un frottement de valeur constante f ?", v:"W = −f·L, où L est la longueur du chemin parcouru."},
+ {r:"Somme des travaux si la vitesse est constante en ligne droite ?", v:"Nulle : les forces se compensent."},
+ {r:"Dénivellation sur un plan incliné ?", v:"h = L·sin α."},
+ {r:"Tirer une caisse sur une rampe à vitesse constante ?", v:"F·L = m·g·h + f·L."},
+ {r:"Moment d'une force ?", v:"M = F·d, en N·m ; d est la distance entre l'axe et la droite d'action."},
+ {r:"Qu'est-ce qu'un couple de deux forces ?", v:"Deux forces parallèles, de sens contraires et de même valeur, sur deux droites différentes."},
+ {r:"Moment d'un couple ?", v:"M = F·d, où d est la distance entre les deux droites d'action."},
+ {r:"Travail d'un moment constant ?", v:"W = M·Δθ, avec Δθ en radian."},
+ {r:"Angle pour N tours ?", v:"Δθ = 2π·N."},
+ {r:"Puissance moyenne ?", v:"P_{m} = {{W|Δt}}, en watt ; 1 W = 1 J par seconde."},
+ {r:"Puissance d'une force en translation ?", v:"P = F·v·cos α, avec v en m·s^{−1}."},
+ {r:"Puissance d'un couple ?", v:"P = M·ω, avec ω en rad·s^{−1}."},
+ {r:"Combien de joules dans 1 kWh ?", v:"3,6×10^{6} J."}
+];
+ESSENTIEL['1bac/se/travail'] = [
+ "Force constante, translation : W = F·AB·cos α, en joule. W > 0 : moteur ; W < 0 : résistant ; W = 0 si la force est perpendiculaire au déplacement.",
+ "Travail du poids : W = m·g·(z_{A} − z_{B}). Il ne dépend pas du chemin suivi.",
+ "Frottement de valeur constante : W = −f·L, avec L la longueur du chemin.",
+ "Mouvement rectiligne uniforme : la somme des travaux des forces est nulle.",
+ "Rotation, moment constant : W = M·Δθ, avec Δθ en radian. Moment d'une force ou d'un couple : M = F·d.",
+ "Puissance : P_{m} = {{W|Δt}} ; translation : P = F·v·cos α ; rotation : P = M·ω."
+];
+METHODES['1bac/se/travail'] = [
+ {id:"force", titre:"Calculer le travail d'une force constante", quand:"On connaît la force, le déplacement et leur angle.",
+  etapes:["Tracer la force et le déplacement à partir du même point.","Repérer l'angle α entre les deux.","Écrire W = F·AB·cos α, avec AB en mètre.","Isoler F, AB ou cos α si l'un d'eux est inconnu."],
+  exemple:"F = 40 N, AB = 5,0 m, α = 60° : W = 40 × 5,0 × 0,50 = 100 J.",
+  piege:"Prendre l'angle avec la verticale au lieu de l'angle avec le déplacement.", ex:"Application 1 : Ex 2 · Application 2 : Ex 1 · Travail 1 : Ex 3 · Travail 2 : Ex 1"},
+ {id:"signe", titre:"Prévoir le signe d'un travail", quand:"On demande si une force est motrice ou résistante.",
+  etapes:["Comparer le sens de la force et celui du mouvement.","Angle aigu : W > 0, moteur.","Angle droit : W = 0.","Angle obtus : W < 0, résistant."],
+  exemple:"Un parachutiste descend : le poids est moteur, la force de l'air est résistante.",
+  piege:"Croire que le travail du poids est toujours positif : il est négatif en montée.", ex:"Application 1 : Ex 1 · Travail 1 : Ex 10 · Entraînement 2 : Ex 5"},
+ {id:"poids", titre:"Calculer le travail du poids", quand:"Un objet monte, descend ou suit un chemin quelconque.",
+  etapes:["Choisir un axe vertical dirigé vers le haut.","Repérer l'altitude de départ z_{A} et celle d'arrivée z_{B}.","Écrire W = m·g·(z_{A} − z_{B}), avec m en kg.","Contrôler le signe : positif en descente, négatif en montée."],
+  exemple:"m = 2,0 kg, de 5,0 m à 1,0 m : W = 20 × 4,0 = +80 J.",
+  piege:"Utiliser la longueur du chemin au lieu de la dénivellation.", ex:"Application 1 : Ex 4 · Application 2 : Ex 4 · Travail 1 : Ex 1, 6 · Travail 2 : Ex 2, 3 · Entraînement 1 : Ex 8 · Entraînement 2 : Ex 1"},
+ {id:"total", titre:"Trouver une force avec la somme des travaux", quand:"Le mouvement est rectiligne et uniforme et une force est inconnue.",
+  etapes:["Faire le bilan des forces.","Écrire que la somme des travaux est nulle.","Remplacer chaque travail par son expression, avec son signe.","Isoler la force inconnue."],
+  exemple:"Sol horizontal, F parallèle au mouvement : F·d − f·d = 0, donc F = f.",
+  piege:"Appliquer cette relation quand la vitesse varie.", ex:"Application 1 : Ex 3 · Travail 1 : Ex 4 · Travail 2 : Ex 8 · Entraînement 1 : Ex 2, 7 · Entraînement 2 : Ex 2"},
+ {id:"pente", titre:"Étudier un plan incliné", quand:"Un solide monte ou descend une pente.",
+  etapes:["Calculer la dénivellation : h = L·sin α. Pente de 6 % : h = 0,06·L.","Poids : W = −m·g·h en montée, +m·g·h en descente.","Frottements : W = −f·L ; réaction normale : 0.","Vitesse constante : la somme est nulle."],
+  exemple:"Montée, m = 50 kg, L = 4,0 m, h = 1,0 m, f = 75 N : F = {{500 + 300|4,0}} = 200 N.",
+  piege:"Confondre la longueur L et la hauteur h.", ex:"Application 2 : Ex 3 · Travail 1 : Ex 2, 8 · Travail 2 : Ex 9 · Entraînement 1 : Ex 1, 4 · Entraînement 2 : Ex 3, 10"},
+ {id:"moment", titre:"Travail et puissance en rotation", quand:"Clé, treuil, volant, moteur, meule…",
+  etapes:["Moment : M = F·d, avec d en mètre.","Angle en radian : Δθ = 2π·N pour N tours.","Travail : W = M·Δθ.","Puissance : P = M·ω, avec ω = {{2π·N|60}} si N est en tr·min^{−1}."],
+  exemple:"M = 10 N·m à 300 tr·min^{−1} : ω = 10π rad·s^{−1}, P ≈ 314 W.",
+  piege:"Laisser l'angle en tours ou la vitesse en tr·min^{−1}.", ex:"Application 1 : Ex 6, 7 · Application 2 : Ex 6 · Travail 1 : Ex 7, 9 · Travail 2 : Ex 5, 7 · Entraînement 1 : Ex 5, 9, 12 · Entraînement 2 : Ex 4, 7, 9, 12"},
+ {id:"puiss", titre:"Calculer une puissance", quand:"On donne une durée ou une vitesse.",
+  etapes:["Durée connue : P_{m} = {{W|Δt}}, avec Δt en seconde.","Vitesse connue : P = F·v·cos α.","Convertir : 1 kW = 1 000 W ; km·h^{−1} divisé par 3,6.","Énergie : W = P·Δt ; 1 kWh = 3,6×10^{6} J."],
+  exemple:"Charge de 500 kg élevée à 0,40 m·s^{−1} : P = 5 000 × 0,40 = 2,0 kW.",
+  piege:"Mélanger kW et seconde, ou km·h^{−1} et newton.", ex:"Application 1 : Ex 5 · Application 2 : Ex 2, 5 · Travail 2 : Ex 4 · Entraînement 1 : Ex 3, 10 · Entraînement 2 : Ex 8, 11"},
+ {id:"graphe", titre:"Exploiter un graphe", quand:"On donne W(d), W(t), P(v), F(x) ou P(t).",
+  etapes:["Lire les grandeurs et leurs unités.","W(d) : la pente est la force ; P(v) : la pente est la force motrice.","W(t) : la pente est la puissance.","F(x) ou P(t) par paliers : l'aire des rectangles est un travail."],
+  exemple:"W passe de 0 à 500 J en 10 m : F = {{500|10}} = 50 N.",
+  piege:"Oublier de convertir les kW ou les kJ de l'axe vertical.", ex:"Application 2 : Ex 7 · Travail 1 : Ex 5 · Travail 2 : Ex 6, 10 · Entraînement 1 : Ex 6, 11 · Entraînement 2 : Ex 6"}
+];
+AIDES['1bac/se/travail'] = {
+ 'application-1': [
+  ["Moteur, résistant ou nul ?","W = F × AB × cos α : seul le cosinus change d'une colonne à l'autre.","Le signe de W est celui de cos α : positif pour un angle aigu, négatif pour un angle obtus.","signe"],
+  ["Vrai ou faux","Pense à cos 90° et au signe de z_{A} − z_{B}.","Un couple n'entraîne pas de translation, mais il fait tourner le solide.","force"],
+  ["La valise à roulettes","Le poids et la réaction normale sont verticaux, le déplacement est horizontal.","Vitesse constante en ligne droite : les forces se compensent, donc la somme de leurs travaux est nulle.","total"],
+  ["Le sac de ciment","Utilise W = mg(z_{A} − z_{B}), avec A le départ et B l'arrivée.","Le chemin suivi n'intervient pas dans la formule.","poids"],
+  ["La grue du chantier","Vitesse constante : la tension compense le poids.","Deux chemins pour la puissance : {{W|Δt}} ou T·v.","puiss"],
+  ["Serrer un écrou","Moment d'une force perpendiculaire au bras : F·d, avec d en mètre.","Un quart de tour vaut {{π|2}} rad.","moment"],
+  ["La perceuse","Convertis d'abord les tr·min^{−1} en rad·s^{−1} : multiplie par {{π|30}}.","P = M·ω, puis W = P·Δt.","moment"]
+ ],
+ 'application-2': [
+  ["Trouver la grandeur manquante","Écris W = F·d·cos α et isole l'inconnue.","Un travail nul avec F ≠ 0 et d ≠ 0 impose cos α = 0.","force"],
+  ["Convertir et comparer","1 W = 1 J par seconde ; 1 min = 60 s.","W = P·Δt, donc Δt = {{W|P}} avec des unités cohérentes.","puiss"],
+  ["Glisser sans frottement","Dans le triangle rectangle : sin α = {{h|AB}}.","La caisse descend : le travail du poids est positif.","pente"],
+  ["Trois chemins","Le travail du poids ne dépend pas du chemin.","Au retour, départ et arrivée sont échangés : le signe change.","poids"],
+  ["Le moteur d'une voiture","Divise par 3,6 pour passer en m·s^{−1}.","P = F·v lorsque la force est dans le sens du mouvement.","puiss"],
+  ["Pousser une porte","M = F·d ; W = M·Δθ avec Δθ en radian.","Si d est divisée par 2, F doit être multipliée par 2.","moment"],
+  ["Lire un graphe","Le signe du travail indique le rôle de la force.","Pour une force parallèle au mouvement, W = ±F·d : la pente vaut ±F.","graphe"]
+ ],
+ 'travail-1': [
+  ["Démontrer la formule du travail du poids","Le point H est à la verticale de A, à l'altitude de B.","Écris la somme des deux travaux : un terme disparaît.","poids"],
+  ["Le téléski","Le skieur monte de h = AB·sin α : le travail du poids est négatif.","Somme des travaux nulle, puis W(T) = T·AB·cos β.","pente"],
+  ["Tondre la pelouse","Distance totale = surface divisée par largeur d'une bande.","L'angle entre la force et le déplacement est 35°.","force"],
+  ["La péniche","Les deux forces font le même angle avec le déplacement : leurs travaux sont égaux.","Vitesse constante : W(F₁) + W(F₂) + W(f) = 0.","total"],
+  ["Travail et angle","À 0°, cos α = 1 : W = F·d.","La courbe n'est pas une droite : W dépend du cosinus.","graphe"],
+  ["Le château d'eau","Masse = masse volumique × volume.","Une durée en heure se convertit en seconde avant de calculer une puissance.","poids"],
+  ["Le treuil du puits","Le moment de la tension vaut T·r, celui de F vaut F·ℓ.","Corde enroulée sans glissement : h = r·Δθ.","moment"],
+  ["Le cycliste dans la montée","Pour 100 m de route, la dénivellation est 6 m.","Sur le plat, la force motrice compense seulement les frottements.","pente"],
+  ["Tourner le volant","Les deux moments s'ajoutent, car les forces font tourner dans le même sens.","Trois quarts de tour : {{3π|2}} rad.","moment"],
+  ["Le parachutiste","Les deux forces se compensent, car la vitesse est constante.","Une puissance négative correspond à une force résistante.","signe"]
+ ],
+ 'travail-2': [
+  ["Retrouver trois relations du cours","Remplace W par son expression dans P = {{W|Δt}}.","Sur un tout petit arc, la force tangente et le déplacement ont la même direction.","force"],
+  ["Le wagonnet de la mine","Pour le poids, seules les altitudes comptent.","Pour les frottements, additionne les travaux sur les trois segments.","poids"],
+  ["Le travail dans un pendule","Le vecteur vitesse est tangent au cercle, le fil est un rayon.","Projette ℓ sur la verticale : ℓ·cos α.","poids"],
+  ["Escalier ou ascenseur ?","Même dénivellation : même travail du poids de l'élève.","Le câble soulève la cabine et l'élève.","puiss"],
+  ["Affûter un outil","Convertis d'abord les tours par minute.","La force s'oppose à la rotation : moment, travail et puissance sont résistants.","moment"],
+  ["Deux véhicules, deux droites","Compare P = F·v à y = a·x.","Attention : la puissance est en kW sur le graphe.","graphe"],
+  ["L'éolienne","P = M·ω, avec ω en rad·s^{−1}.","2,0 MW pendant 24 h : multiplie directement pour obtenir des MWh.","moment"],
+  ["Le maçon et la poulie","La corde avance de la même longueur des deux côtés de la poulie.","Le moment des frottements compense la différence des moments des deux tensions.","total"],
+  ["Le funiculaire","sin α = dénivellation divisée par longueur de la voie.","À la descente, les frottements aident à retenir la cabine.","pente"],
+  ["Une force qui change par paliers","Sur chaque palier, la force est constante : W = F·Δx.","Mouvement uniforme : la force motrice doit valoir exactement 30 N.","graphe"]
+ ],
+ 'entrainement-1': [
+  ["Monter une charge sur une rampe","Mouvement rectiligne uniforme : la somme des travaux des quatre forces est nulle.","Divise W(F) par L, puis remplace {{h|L}} par sin α.","pente"],
+  ["Traîner ou soulever ?","Pythagore donne la longueur de la planche.","Travail fourni = travail résistant du poids + travail résistant des frottements, en valeur absolue.","total"],
+  ["Les deux vitesses de la grue","Vitesse constante : T = m·g dans chaque étape.","Puissance moyenne = travail total divisé par durée totale.","puiss"],
+  ["Le moteur d'un téléski","Le moteur tire tous les skieurs présents sur la piste.","Un skieur part tous les 15 m de câble, soit toutes les {{15|2,5}} secondes.","pente"],
+  ["Sortir un bateau de l'eau","Écris que la somme des travaux est nulle pour 10 m de cale.","Le câble et le bord du tambour ont la même vitesse : v = r·ω.","moment"],
+  ["La vitesse maximale d'une voiture","À vitesse constante, F = f ; donc P = f·v.","Pour le travail sur 100 km, multiplie la force de frottement par la distance.","graphe"],
+  ["Le palan","Deux brins tirent la poulie mobile vers le haut avec la même force F.","La force est appliquée sur une distance double de celle de la charge.","total"],
+  ["Les montagnes russes","W = mg(z de départ − z d'arrivée) pour chaque partie.","Les frottements s'opposent au mouvement sur chaque petit segment : leurs travaux s'ajoutent.","poids"],
+  ["Le cabestan","Les six moments ont le même sens : ils s'ajoutent.","Longueur enroulée = r·Δθ.","moment"],
+  ["L'escalier mécanique","Calcule d'abord le travail nécessaire pour les 80 personnes d'une minute.","Pendant que le voyageur marche, les marches ne s'élèvent que de la moitié de h.","puiss"],
+  ["Puissance et vitesse de rotation","P = M·ω : la pente de la première partie est le moment.","Sur le palier, P est constante : M = {{P|ω}} diminue quand ω augmente.","graphe"],
+  ["Synthèse : le convoyeur de minerai","Débit en kg par seconde, puis P = {{m·g·h|Δt}}.","À la descente, le poids devient moteur : compare sa puissance à celle des frottements.","moment"]
+ ],
+ 'entrainement-2': [
+  ["Un trajet fermé","Traite chaque côté du carré séparément.","Les frottements changent de sens avec le mouvement : leurs travaux ne se compensent jamais.","poids"],
+  ["Sous quel angle tirer ?","Seule la composante horizontale de F compense les frottements.","Remplace F par son expression dans F·d·cos α : le cosinus se simplifie.","total"],
+  ["La réaction de la piste","Deux forces seulement agissent sur le skieur : le poids et la réaction.","La composante normale ne travaille pas : W(R) = W(f).","pente"],
+  ["L'ascenseur et son contrepoids","Cabine et contrepoids ont chacun une vitesse constante.","Le contrepoids descend : son poids effectue un travail moteur.","moment"],
+  ["Corriger la copie d'un élève","Contrôle les unités : tonne, km·h^{−1}, kN.","Pour le poids, utilise la dénivellation ; pour les frottements, la distance parcourue.","signe"],
+  ["La journée d'un monte-charge","Une aire sous la courbe de puissance représente un travail.","La tension du câble vaut m·g pendant chaque phase.","graphe"],
+  ["De la pédale à la roue","P = M·ω au pédalier ; même puissance à la roue.","V = R·ω′ pour une roue qui roule sans glisser, puis F = {{P|V}}.","moment"],
+  ["Stocker l'énergie avec de l'eau","Même dénivellation à la montée et à la descente : travaux opposés.","1 kWh = 3,6×10^{6} J.","puiss"],
+  ["La porte et son ferme-porte","Décompose F en une composante le long de la porte et une composante perpendiculaire.","Vitesse constante : le moment de F compense celui du ferme-porte.","moment"],
+  ["La descente d'un avion","Perte d'altitude : h = AB·sin 3°.","Quatre forces, somme des travaux nulle ; la portance ne travaille pas.","pente"],
+  ["Mesurer la puissance d'un petit moteur","À vitesse constante, la tension du fil est égale au poids.","P = {{m·g·h|Δt}} avec m en kg.","puiss"],
+  ["Synthèse : la dépanneuse","Le câble compense à la fois le poids et les frottements.","P = M·ω : même puissance, vitesse plus grande, donc moment plus petit.","moment"]
+ ]
+};
+SIMS['1bac/se/travail'] = 'trav';
+
 
 /* ===== 2ème Bac PC – Chimie – Transformations liées aux réactions acido-basiques ===== */
 FLASH['2bac/pc/acidobase'] = [

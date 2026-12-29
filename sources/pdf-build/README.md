@@ -26,3 +26,7 @@ Corrections SM : `corr1.js` / `corr2.js` + `build_corr.js` (+ `frame.py` pour le
 ## Leçon « Rotation d'un solide autour d'un axe fixe » (1ère Bac SE) : `rotation-se/`
 - Même moteur et mêmes commandes que `ethermique/` (`engine.js`, `series.js`, `cours.js`, `resume.js`, `gen_app.js`) ; figures dans `figs.js`, outils communs aux séries dans `h.js`.
 - Contextes différents de ceux de la leçon SM et des contrôles SE. Simulation de l'app : `rot`, partagée avec la leçon SM.
+
+## Leçon « Travail et puissance d'une force » (1ère Bac SE) : `travail-se/`
+- Même moteur et mêmes commandes que `rotation-se/`. Pas de théorème de l'énergie cinétique (leçon suivante) : à vitesse constante, on utilise la somme des travaux nulle.
+- Simulation de l'app : `trav` (`simTrav` dans `app.js`) : sol horizontal, plan incliné, couple en rotation.
