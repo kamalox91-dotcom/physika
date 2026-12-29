@@ -4071,6 +4071,130 @@ AIDES['2bac/sm/onde-lum'] = {
  ]
 };
 SIMS['2bac/sm/onde-lum'] = 'lum';
+// 2ème Bac SM – Transformations chimiques s'effectuant dans les deux sens
+FLASH['2bac/sm/deux-sens'] = [
+ {r:"pH d'un acide en fonction de C et τ ?", v:"pH = −log C − log τ."},
+ {r:"Deux acides, même C : {{τ₁|τ₂}} ?", v:"10^(pH₂ − pH₁)."},
+ {r:"Dilution F fois : variation du pH d'un acide ?", v:"log F − log({{τ'|τ}})."},
+ {r:"Augmentation maximale du pH d'un acide dilué F fois ?", v:"log F."},
+ {r:"τ comme proportion ?", v:"{{[A⁻]_f|[A⁻]_f + [AH]_f}}."},
+ {r:"{{[A⁻]_f|[AH]_f}} avec τ ?", v:"{{τ|1 − τ}}."},
+ {r:"τ avec la conductivité ?", v:"{{σ|C·(λ(H₃O⁺) + λ(A⁻))}}."},
+ {r:"τ d'une base, à 25 °C ?", v:"{{10^(pH − 14)|C}}."},
+ {r:"Autoprotolyse de l'eau ?", v:"2H₂O ⇌ H₃O⁺ + HO⁻."},
+ {r:"Gaz A → b·B, coefficient 1 pour A : {{P_f|P₀}} ?", v:"1 + (b − 1)·τ."},
+ {r:"Deux départs, même état final : relation ?", v:"τ₁ + τ₂ = 1 (mélanges équivalents)."},
+ {r:"Équilibre sur un graphe v₁(x), v₂(x) ?", v:"Le point d'intersection : v₁ = v₂."},
+ {r:"Équilibre sur v₁(t), v₂(t) ?", v:"Les deux courbes ont la même limite, non nulle."},
+ {r:"On ajoute un produit : que se passe-t-il ?", v:"v₂ augmente : sens inverse."},
+ {r:"On enlève un produit : que se passe-t-il ?", v:"v₂ diminue : sens direct."},
+ {r:"Preuve de l'équilibre dynamique ?", v:"Un isotope marqué passe d'une espèce à l'autre, à composition constante."},
+ {r:"Loi {{dx|dt}} = k₁(n₀ − x) − k₂·x : τ ?", v:"{{k₁|k₁ + k₂}}."},
+ {r:"Même loi : t½ ?", v:"{{ln 2|k₁ + k₂}}."},
+ {r:"Solution électriquement neutre de HCl ?", v:"[H₃O⁺] = C + [HO⁻]."},
+ {r:"Même pH : quel acide demande le plus de soude ?", v:"Celui dont le taux τ est le plus petit : C est plus grande."}
+];
+ESSENTIEL['2bac/sm/deux-sens'] = [
+ "pH = −log C − log τ : la distance entre les courbes d'un acide et de HCl est −log τ.",
+ "Quand on dilue F fois, τ augmente et le pH d'un acide augmente au maximum de log F.",
+ "Conductivité : τ = {{σ|C·(λ(H₃O⁺) + λ(A⁻))}}, avec C en mol/m³.",
+ "Tout est gazeux : écrire n_total en fonction de x, puis utiliser {{P|P₀}}.",
+ "Mélanges équivalents : même état final et τ₁ + τ₂ = 1.",
+ "À l'équilibre v₁ = v₂ ≠ 0 ; ajouter ou enlever une espèce change une des deux vitesses."
+];
+METHODES['2bac/sm/deux-sens'] = [
+ {id:'ph', titre:"Relier le pH, C et τ", quand:"On donne le pH ou on compare des solutions.",
+  etapes:["Écrire l'équation avec l'eau et le tableau d'avancement.", "Acide : 10⁻ᵖᴴ = τ·C. Base : [HO⁻] = 10^(pH − 14) = τ·C.", "Garder les lettres et prendre le logarithme si on demande un pH.", "Conclure : totale (τ = 1) ou limitée (τ < 1)."],
+  exemple:"C = 10⁻² mol/L et pH = 3,44 : τ = {{10^(−3,44)|10⁻²}} = 3,6 %.",
+  piege:"Utiliser 10⁻ᵖᴴ pour une base.",
+  ex:"Application 1 : Ex 2, 3, 5 · Application 2 : Ex 4 · Travail 1 : Ex 1, 4, 8 · Travail 2 : Ex 5, 8 · Entraînement 1 : Ex 1, 4 · Entraînement 2 : Ex 4"},
+ {id:'cond', titre:"Relier la conductivité et τ", quand:"On donne σ, G ou des λ.",
+  etapes:["Faire la liste de tous les ions, même spectateurs.", "Écrire leurs concentrations avec τ et C.", "Écrire σ, puis isoler τ.", "Mettre C en mol/m³."],
+  exemple:"NH₄Cl : σ = λ₁·τ·C + λ₂·(1 − τ)·C + λ₃·C.",
+  piege:"Oublier Na⁺ ou Cl⁻ quand ils sont présents.",
+  ex:"Application 2 : Ex 3, 5 · Travail 1 : Ex 2 · Travail 2 : Ex 1, 2, 6 · Entraînement 1 : Ex 6, 7 · Entraînement 2 : Ex 1, 7"},
+ {id:'bilan', titre:"Faire un bilan de matière ou de gaz", quand:"On donne une courbe, une pression ou une composition.",
+  etapes:["Dresser le tableau d'avancement avec les coefficients.", "Trouver x_max avec le réactif limitant.", "Trouver x_f avec la mesure ; pour des gaz : {{P|P₀}} = {{n_total|n₀}}.", "Calculer τ, puis la composition finale."],
+  exemple:"N₂ + 3H₂ ⇌ 2NH₃ : {{160|200}} = 1 − {{τ|2}}, donc τ = 40 %.",
+  piege:"Oublier un coefficient dans n_total.",
+  ex:"Application 1 : Ex 4 · Application 2 : Ex 2 · Travail 1 : Ex 6, 7 · Travail 2 : Ex 3 · Entraînement 1 : Ex 3, 5 · Entraînement 2 : Ex 6, 9"},
+ {id:'sens', titre:"Utiliser v₁ et v₂", quand:"On demande un sens d'évolution ou on perturbe l'équilibre.",
+  etapes:["Dire de quelles espèces dépend chaque vitesse.", "Comparer v₁ et v₂ juste après le changement.", "v₁ > v₂ : sens direct. v₂ > v₁ : sens inverse.", "Le système s'arrête d'évoluer quand v₁ = v₂."],
+  exemple:"On ajoute A : v₁ augmente d'un coup, v₂ non ; le sens est direct.",
+  piege:"Dire que les réactions s'arrêtent à l'équilibre.",
+  ex:"Travail 1 : Ex 3, 5 · Travail 2 : Ex 4 · Entraînement 1 : Ex 9 · Entraînement 2 : Ex 2"},
+ {id:'dilu', titre:"Étudier une dilution", quand:"On compare plusieurs concentrations.",
+  etapes:["Exprimer la nouvelle concentration : {{C|F}}.", "Calculer τ avant et après.", "Comparer l'augmentation du pH à log F.", "Sur un graphe, la distance à la droite de HCl donne −log τ."],
+  exemple:"Acide éthanoïque dilué 10 fois : pH +0,52 et τ multiplié par 3.",
+  piege:"Utiliser pH = −log C pour une solution trop diluée.",
+  ex:"Application 1 : Ex 1 · Application 2 : Ex 1 · Travail 2 : Ex 7 · Entraînement 1 : Ex 10 · Entraînement 2 : Ex 3"},
+ {id:'preuve', titre:"Démontrer un résultat", quand:"On demande « montrer que » ou « établir ».",
+  etapes:["Partir de la définition τ = {{x_f|x_max}}.", "Garder les lettres jusqu'au bout.", "À l'équilibre, écrire v₁ = v₂ ou {{dx|dt}} = 0.", "Vérifier avec un cas simple : τ = 1 ou τ = 0."],
+  exemple:"k₁·(n₀ − x_f) = k₂·x_f, donc τ = {{k₁|k₁ + k₂}}.",
+  piege:"Remplacer par des nombres trop tôt.",
+  ex:"Entraînement 1 : Ex 2, 8 · Entraînement 2 : Ex 5, 8, 10"}
+];
+AIDES['2bac/sm/deux-sens'] = {
+ 'application-1': [
+  ["Vrai ou faux justifié", "Constant ne veut pas dire égal.", "Quand on dilue, que devient τ ?", "dilu"],
+  ["L'eau réagit avec elle-même", "Une molécule cède H⁺, l'autre le capte.", "Deux molécules d'eau réagissent pour un avancement de 1.", "ph"],
+  ["Comparer sans connaître la concentration", "10⁻ᵖᴴ = τ·C.", "Après la dilution, la concentration est {{C|2}}.", "ph"],
+  ["Retrouver l'équation avec les courbes", "Compare la baisse de [A] et la hausse de [B].", "x_f = [B]_f·V.", "bilan"],
+  ["National 2018 – normale", "τ = {{10⁻ᵖᴴ|C}}.", "Compare τ et 1 − τ.", "ph"]
+ ],
+ 'application-2': [
+  ["La distance entre deux courbes", "Pour HCl, τ = 1.", "τ = 10^(−distance verticale).", "dilu"],
+  ["Une pression pour trouver le taux", "n_total = n₀ + x.", "À t½, P est au milieu entre P₀ et P_f.", "bilan"],
+  ["Une base et un conductimètre", "Les ions sont NH₄⁺ et HO⁻.", "C = 10 mol/m³.", "cond"],
+  ["Même pH, trois concentrations", "[H₃O⁺] = 1,0·10⁻³ mol/L dans les trois.", "HO⁻ réagit avec tout l'acide.", "ph"],
+  ["National 2015 – rattrapage", "σ dépend de [H₃O⁺] et de [CH₃COO⁻], qui sont égales.", "σ donne des mol/m³ : convertis en mol/L.", "cond"]
+ ],
+ 'travail-1': [
+  ["National 2008 – normale", "m = c_a·V·M.", "x_f = 10⁻ᵖᴴ·V.", "ph"],
+  ["Une droite et une courbe", "1 mmol/L = 1 mol/m³.", "{{σ|C}} est la pente de (OM).", "cond"],
+  ["L'équilibre à l'intersection de deux droites", "B seul : x = 10 mmol.", "À gauche de l'intersection, v₁ > v₂.", "sens"],
+  ["National 2016 – normale", "[HO⁻] = K_e·10^pH.", "τ₂ est la proportion de NH₄⁺ : lis la courbe (1).", "ph"],
+  ["Un acide gêne l'autre", "Dans S', τ' = {{[CH₃COO⁻]_f|C}}.", "H₃O⁺ est un produit de la réaction.", "sens"],
+  ["Une pression qui ne dit rien", "Compte les moles de gaz des deux côtés.", "n(HI) = 2x pour le mélange 1.", "bilan"],
+  ["Un sel et un acide fort", "H₃O⁺ est le réactif limitant.", "Le pH donne la quantité de H₃O⁺ qui reste.", "bilan"],
+  ["La moyenne des pH est fausse", "On additionne des quantités, pas des pH.", "Dans la question 4, le volume total est 100 mL.", "ph"]
+ ],
+ 'travail-2': [
+  ["National 2014 – rattrapage", "C = 10 mol/m³.", "[H₃O⁺] = τ·C.", "cond"],
+  ["Le taux sans la constante de la cellule", "HCl : réaction totale.", "Divise G₂ par G₁ : k et C se simplifient.", "cond"],
+  ["Tout lire sur un seul graphe", "La pente donne le coefficient et son signe.", "x_max : le premier réactif qui s'annule.", "bilan"],
+  ["Voir que l'équilibre est dynamique", "L'eau est un réactif de la réaction inverse.", "10 % de l'eau est marquée : multiplie par 10.", "sens"],
+  ["L'ammoniac, un gaz très soluble", "n = {{V|V_m}}.", "[HO⁻] = 10^(pH − 14).", "ph"],
+  ["National 2026 – rattrapage", "p(HIn) + τ = 1.", "Calcule le pH de la solution d'ammoniac.", "cond"],
+  ["Une droite pour le taux", "Calcule −log C pour chaque solution.", "10^(0,5·log C) = √C.", "dilu"],
+  ["Le même acide, deux partenaires", "Dans l'expérience 2, HO⁻ est limitant.", "1 − τ = {{n(HO⁻)_f|x_max}}.", "ph"]
+ ],
+ 'entrainement-1': [
+  ["National 2012 – normale", "La réaction forme HO⁻.", "[HO⁻] = K_e·10^pH.", "ph"],
+  ["Cinq résultats à démontrer", "[A⁻]_f + [AH]_f = C.", "Après la dilution : 10^(−pH') = τ'·{{C|F}}.", "preuve"],
+  ["Trois courbes sans nom", "Compare les variations des trois concentrations.", "Le milieu de la variation correspond à x = {{x_f|2}}.", "bilan"],
+  ["National 2022 – normale", "τ = {{10⁻ᵖᴴ|C}}.", "α(AH) = 1 − τ.", "ph"],
+  ["La synthèse de l'ammoniac", "n_total = 4n₀ − 2x.", "La plus petite pression possible correspond à τ = 1.", "bilan"],
+  ["National 2021 – rattrapage", "Il y a trois ions : H₃O⁺, NH₄⁺ et Cl⁻.", "[NH₄⁺] = (1 − τ)·C.", "cond"],
+  ["Une conductivité qui diminue sans s'annuler", "L'urée n'est pas un ion.", "[NH₄⁺] = [CNO⁻] = C − {{x|V}}.", "cond"],
+  ["Quelle mesure est la plus précise ?", "Calcule τ avec pH = 3,36 et pH = 3,46.", "10^δ = 1,01.", "preuve"],
+  ["Un équilibre dérangé", "v₁ dépend de [A], v₂ dépend de [B].", "Δv₁ = 0,060·Δ[A].", "sens"],
+  ["Quatre solutions que l'on dilue", "pH < 7 : acide ; pH > 7 : base.", "Pour log F = 2, C = 10⁻⁴ mol/L.", "dilu"]
+ ],
+ 'entrainement-2': [
+  ["National 2025 – normale", "Na⁺ conduit aussi : [Na⁺] = C.", "[CH₃COO⁻] = (1 − τ)·C.", "cond"],
+  ["Quatre départs, quatre graphes", "Regarde v₁ et v₂ à t = 0.", "Réaction totale : v₂ = 0.", "sens"],
+  ["Préparer une solution de pH donné", "Sur la deuxième courbe, τ·C = 10⁻³ mol/L.", "Dilution : C₀·V₀ = C·V.", "dilu"],
+  ["National 2020 – rattrapage", "À l'équivalence : C_A·V_A = C_B·V_BE.", "M = 14n + 46.", "ph"],
+  ["Du taux aux deux constantes", "À l'équilibre, {{dx|dt}} = 0.", "La tangente donne k₁ + k₂ et τ donne k₁.", "preuve"],
+  ["L'ion hydrogénocarbonate", "HCO₃⁻ peut capter ou céder H⁺.", "2HCO₃⁻ : x_max = {{n₀|2}}.", "bilan"],
+  ["National 2017 – normale", "[H₃O⁺] = {{x_f|V₁}}.", "C = 40 mol/m³.", "cond"],
+  ["Une solution très, très diluée", "Les ions sont H₃O⁺, HO⁻ et Cl⁻.", "[HO⁻] = {{10⁻¹⁴|h}}.", "preuve"],
+  ["Un triangle et une courbe", "Trouve le réactif limitant pour chaque volume.", "Compare n_f à n_max pour calculer τ.", "bilan"],
+  ["Un jeu de billes pour comprendre l'équilibre", "bₙ = 100 − aₙ.", "Calcule aₙ₊₁ − 20.", "preuve"]
+ ]
+};
+SIMS['2bac/sm/deux-sens'] = 'deu';
 // 2ème Bac SM – Suivi temporel d'une transformation chimique – Vitesse de réaction
 FLASH['2bac/sm/suivi-temp'] = [
  {r:"Vitesse volumique ?", v:"v = {{1|V}}·{{dx|dt}}."},

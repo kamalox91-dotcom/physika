@@ -550,6 +550,13 @@ const CONTENT = {
     travail:[ {enonce:'docs/2bac/sm/suivi-temp/travail-1.pdf', correction:'docs/2bac/sm/suivi-temp/travail-1-correction.pdf'}, {enonce:'docs/2bac/sm/suivi-temp/travail-2.pdf', correction:'docs/2bac/sm/suivi-temp/travail-2-correction.pdf'} ],
     entrainement:[ {enonce:'docs/2bac/sm/suivi-temp/entrainement-1.pdf', correction:'docs/2bac/sm/suivi-temp/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/sm/suivi-temp/entrainement-2.pdf', correction:'docs/2bac/sm/suivi-temp/entrainement-2-correction.pdf'} ]
   },
+  '2bac/sm/deux-sens': {
+    cours:[ {enonce:'docs/2bac/sm/deux-sens/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/sm/deux-sens/cours-2.pdf', titre:'version activités'} ],
+    resume:[ {enonce:'docs/2bac/sm/deux-sens/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/sm/deux-sens/resume-2.pdf', titre:'formulaire illustré'} ],
+    application:[ {enonce:'docs/2bac/sm/deux-sens/application-1.pdf', correction:'docs/2bac/sm/deux-sens/application-1-correction.pdf'}, {enonce:'docs/2bac/sm/deux-sens/application-2.pdf', correction:'docs/2bac/sm/deux-sens/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/2bac/sm/deux-sens/travail-1.pdf', correction:'docs/2bac/sm/deux-sens/travail-1-correction.pdf'}, {enonce:'docs/2bac/sm/deux-sens/travail-2.pdf', correction:'docs/2bac/sm/deux-sens/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/2bac/sm/deux-sens/entrainement-1.pdf', correction:'docs/2bac/sm/deux-sens/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/sm/deux-sens/entrainement-2.pdf', correction:'docs/2bac/sm/deux-sens/entrainement-2-correction.pdf'} ]
+  },
   '2bac/sm/onde-lum': {
     cours:[ {enonce:'docs/2bac/sm/onde-lum/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/sm/onde-lum/cours-2.pdf', titre:'version activités'} ],
     resume:[ {enonce:'docs/2bac/sm/onde-lum/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/sm/onde-lum/resume-2.pdf', titre:'imprimé'} ],

@@ -242,6 +242,28 @@ const QCM = {
  {q:"Vrai ou faux : derrière une vitre à faces parallèles, les rayons rouge et violet sont parallèles.", vf:true, c:["Vrai", "Faux"], r:0, e:"Chaque rayon sort avec l'angle d'incidence de départ."},
  {q:"Sur une courbe d'intensité, la largeur L est la distance entre :", c:["les deux plus grands maximums", "les deux zéros qui entourent le grand pic", "le centre et la première extinction"], r:1, e:"Du centre à la première extinction, il y a {{L|2}}."}
 ],
+'2bac/sm/deux-sens': [
+ {q:"L'ion HCO₃⁻ appartient aux couples CO₂,H₂O/HCO₃⁻ et HCO₃⁻/CO₃²⁻. C'est :", c:["un ampholyte", "un acide seulement", "une base seulement"], r:0, e:"Il peut capter ou céder un ion H⁺."},
+ {q:"Un acide de concentration C a un taux τ dans l'eau. Son pH est :", c:["−log C + log τ", "−log C − log τ", "−log({{C|τ}})"], r:1, e:"[H₃O⁺] = τ·C."},
+ {q:"Deux acides ont la même concentration. pH₁ = 2,9 et pH₂ = 3,9. Alors τ₁/τ₂ vaut :", c:["1", "{{1|10}}", "10"], r:2, e:"Le rapport est 10^(pH₂ − pH₁)."},
+ {q:"On dilue 100 fois une solution d'acide éthanoïque. Le pH augmente :", c:["de moins de 2", "de 2 exactement", "de plus de 2"], r:0, e:"τ augmente : l'augmentation est plus petite que log 100."},
+ {q:"Pendant la dilution, la quantité totale d'ions H₃O⁺ d'un acide à réaction limitée :", c:["diminue", "augmente", "ne change pas"], r:1, e:"n = τ·C·V : C·V est constant et τ augmente."},
+ {q:"Dans l'eau, {{[A⁻]_f|[AH]_f}} est égal à :", c:["τ", "1 − τ", "{{τ|1 − τ}}"], r:2, e:"[A⁻]_f = τ·C et [AH]_f = (1 − τ)·C."},
+ {q:"La conductivité d'une solution d'acide AH est σ =", c:["(λ(H₃O⁺) + λ(A⁻))·τ·C", "(λ(H₃O⁺) + λ(A⁻))·C", "λ(H₃O⁺)·C"], r:0, e:"Les deux ions ont la concentration τ·C."},
+ {q:"Pour PCl₅ ⇌ PCl₃ + Cl₂ (gaz), on part de PCl₅ seul. τ est égal à :", c:["{{P₀|P_f}}", "{{P_f|P₀}} − 1", "{{P_f|P₀}}"], r:1, e:"n_total = n₀ + x."},
+ {q:"N₂ + 3H₂ ⇌ 2NH₃ (gaz), mélange stœchiométrique. {{P_f|P₀}} =", c:["1 − τ", "1 + {{τ|2}}", "1 − {{τ|2}}"], r:2, e:"n_total = 4n₀ − 2x."},
+ {q:"H₂ + I₂ ⇌ 2HI, tout est gazeux. La pression :", c:["ne change pas", "augmente", "diminue"], r:0, e:"La quantité totale de gaz est constante."},
+ {q:"On part de n₀ de A et de B : τ₁ = 0,70. On part de n₀ de C et de D : τ₂ =", c:["0,70", "0,30", "1"], r:1, e:"Même état final : τ₁ + τ₂ = 1."},
+ {q:"Sur le graphe v₁(x) et v₂(x), l'équilibre est :", c:["le maximum de v₁", "le point x = 0", "le point d'intersection"], r:2, e:"À l'équilibre, v₁ = v₂."},
+ {q:"À l'équilibre, on ajoute brusquement un réactif. Juste après :", c:["v₁ augmente, v₂ ne change pas", "v₁ et v₂ augmentent", "v₂ augmente, v₁ ne change pas"], r:0, e:"v₂ dépend seulement des produits."},
+ {q:"On ajoute HCl à une solution d'acide éthanoïque. Le taux de la réaction de l'acide éthanoïque :", c:["augmente", "diminue", "ne change pas"], r:1, e:"H₃O⁺ est un produit : le système évolue dans le sens inverse."},
+ {q:"Une erreur de +0,05 sur le pH donne une erreur sur τ d'environ :", c:["0,05 %", "1 %", "11 %"], r:2, e:"τ est multiplié par 10^(−0,05) = 0,89."},
+ {q:"On mélange des volumes égaux de deux solutions de HCl de pH 2 et 4. Le pH est :", c:["2,3", "3,0", "2,0"], r:0, e:"[H₃O⁺] est la moyenne des concentrations."},
+ {q:"On dilue de l'acide chlorhydrique jusqu'à 10⁻⁸ mol/L. Le pH est :", c:["8", "un peu plus petit que 7", "plus grand que 7"], r:1, e:"L'eau forme aussi des ions H₃O⁺."},
+ {q:"Vrai ou faux : deux solutions d'acides de même pH ont la même concentration.", vf:true, c:["Vrai", "Faux"], r:1, e:"[H₃O⁺] = τ·C : C dépend aussi de τ."},
+ {q:"Vrai ou faux : le mélange qui donne le plus de produit a toujours le plus grand taux τ.", vf:true, c:["Vrai", "Faux"], r:1, e:"Un réactif en excès augmente τ, mais x_max est plus petit."},
+ {q:"Vrai ou faux : un même acide peut réagir totalement avec HO⁻ et partiellement avec l'eau.", vf:true, c:["Vrai", "Faux"], r:0, e:"τ dépend de la réaction, donc des deux réactifs."}
+],
 '2bac/sm/suivi-temp': [
  {q:"Pour 2A → 3B, la vitesse volumique est :", c:["{{d[B]|dt}}", "{{1|3}}·{{d[B]|dt}}", "3·{{d[B]|dt}}"], r:1, e:"n(B) = 3x."},
  {q:"Pour 2A → 3B, {{d[A]|dt}} est égal à :", c:["−2v", "2v", "−{{v|2}}"], r:0, e:"[A] = [A]₀ − {{2x|V}}."},
