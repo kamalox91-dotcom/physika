@@ -529,6 +529,28 @@ const QCM = {
  {q:"Pour une durée de comptage Δt ≪ τ, le nombre de désintégrations est :", c:["ΔN ≈ a·Δt","ΔN ≈ N·e^{−λΔt}","ΔN ≈ {{a|Δt}}"], r:0, e:"L'activité est quasi constante pendant Δt : ΔN = a·Δt."},
  {q:"Une source a pour activité 8 000 Bq et pour demi-vie 6,0 h. Son activité après 18 h est :", c:["1 000 Bq","2 000 Bq","4 000 Bq"], r:0, e:"18 h = 3 t_{1/2} ⟹ a = {{8000|8}} = 1 000 Bq."}
 ],
+'2bac/pc/deux-sens': [
+ {q:"Un acide de Brönsted est une espèce capable de :", c:["capter un ion H⁺", "céder un ion H⁺", "capter un électron"], r:1, e:"L'acide cède H⁺, la base le capte."},
+ {q:"La base conjuguée de l'acide HCOOH est :", c:["HCOO⁻", "HCOOH₂⁺", "H₃O⁺"], r:0, e:"HCOOH perd un ion H⁺."},
+ {q:"Dans NH₃ + H₂O ⇌ NH₄⁺ + HO⁻, l'eau joue le rôle :", c:["de base", "de solvant seulement", "d'acide"], r:2, e:"L'eau cède H⁺ à NH₃."},
+ {q:"Une solution a un pH de 3,0. [H₃O⁺] vaut :", c:["3,0 mol/L", "1,0·10⁻³ mol/L", "1,0·10³ mol/L"], r:1, e:"[H₃O⁺] = 10⁻ᵖᴴ."},
+ {q:"[H₃O⁺] est multipliée par 10. Le pH :", c:["augmente de 1", "est divisé par 10", "diminue de 1"], r:2, e:"log 10 = 1, et le signe moins fait diminuer le pH."},
+ {q:"Pour mesurer un pH avec précision, on utilise :", c:["un pH-mètre étalonné", "du papier pH", "un conductimètre"], r:0, e:"Le papier pH donne une valeur approchée."},
+ {q:"Le taux d'avancement final est :", c:["τ = {{x_max|x_f}}", "τ = x_f·x_max", "τ = {{x_f|x_max}}"], r:2, e:"Il est compris entre 0 et 1."},
+ {q:"x_max = 4,0 mmol et x_f = 1,0 mmol. Alors τ vaut :", c:["25 %", "4", "75 %"], r:0, e:"1,0 ÷ 4,0 = 0,25."},
+ {q:"Une transformation est limitée si :", c:["x_f = x_max", "x_f < x_max", "elle est lente"], r:1, e:"Il reste une partie de chaque réactif."},
+ {q:"Pour un acide de concentration C dans l'eau :", c:["τ = {{10⁻ᵖᴴ|C}}", "τ = {{C|10⁻ᵖᴴ}}", "τ = 10⁻ᵖᴴ·C"], r:0, e:"τ = {{[H₃O⁺]_f|C}}."},
+ {q:"C = 1,0·10⁻² mol/L et pH = 2,00. La réaction de l'acide avec l'eau est :", c:["limitée", "totale", "impossible"], r:1, e:"[H₃O⁺] = C, donc τ = 1."},
+ {q:"Pour une base dans l'eau, x_f est donné par :", c:["[H₃O⁺]_f·V", "C·V", "[HO⁻]_f·V"], r:2, e:"La réaction forme des ions HO⁻."},
+ {q:"À l'équilibre chimique :", c:["v₁ = v₂ = 0", "v₁ = v₂ ≠ 0", "v₁ > v₂"], r:1, e:"Les deux réactions continuent et se compensent."},
+ {q:"À l'équilibre, les quantités des réactifs et des produits sont :", c:["constantes", "égales", "nulles"], r:0, e:"Constantes ne veut pas dire égales."},
+ {q:"On ajoute CH₃COO⁻ à une solution d'acide éthanoïque. Le pH :", c:["diminue", "ne change pas", "augmente"], r:2, e:"La réaction inverse consomme H₃O⁺."},
+ {q:"On dilue une solution d'acide éthanoïque. τ :", c:["diminue", "augmente", "ne change pas"], r:1, e:"Une plus grande partie de l'acide réagit."},
+ {q:"On dilue 10 fois une solution d'acide chlorhydrique de pH 2,0. Le nouveau pH est :", c:["3,0", "0,20", "12"], r:0, e:"La réaction est totale : [H₃O⁺] est divisée par 10."},
+ {q:"Dans l'équation d'une réaction limitée, on écrit :", c:["→", "⟶ puis =", "⇌"], r:2, e:"La double flèche indique les deux sens."},
+ {q:"Vrai ou faux : une transformation limitée est toujours lente.", vf:true, c:["Vrai", "Faux"], r:1, e:"Une réaction acide-base peut être rapide et limitée."},
+ {q:"Vrai ou faux : on obtient le même état d'équilibre en partant des réactifs ou des produits correspondants.", vf:true, c:["Vrai", "Faux"], r:0, e:"La réaction se fait dans les deux sens."}
+],
 '2bac/pc/suivi-temp': [
  {q:"La vitesse volumique d'une réaction est :", c:["v = {{dx|dt}}", "v = {{1|V}}·{{dx|dt}}", "v = V·{{dx|dt}}"], r:1, e:"On divise la pente par le volume du mélange."},
  {q:"Le temps de demi-réaction est la date où :", c:["x = {{x_f|2}}", "la durée est divisée par 2", "les réactifs ont disparu"], r:0, e:"C'est la moitié de l'avancement final, pas de la durée."},
