@@ -1,0 +1,34 @@
+const { F, n, r, pi, w, sin, cos, RED, BLUE, GRN, VIO, serie } = require('./h'); const { ex, X } = serie();
+const data = r`**À retenir pour la série.** $W_{AB}(\vec F)=F\times AB\times\cos\alpha$ ; $W_{AB}(\vec P)=mg(z_A-z_B)$ ; $\P=\dfrac{W}{\Delta t}=F\,v\cos\alpha$ ; $W=\Mo\,\Delta\theta$ ; $\P=\Mo\,\omega$. On prend $g=10\Nkg$.`;
+X('Moteur, résistant ou nul ?', 1, r`Une force constante $\vec F$, de valeur $50\N$, s'applique à un solide en translation rectiligne de $A$ à $B$, avec $AB=4,0\m$. On note $\alpha$ l'angle entre $\vec F$ et $\overrightarrow{AB}$.`,
+  [r`Compléter le tableau.`, r`Pour quelles valeurs de $\alpha$ le travail est-il moteur ? résistant ?`],
+  [r`$W=50\times4,0\times\cos\alpha=200\cos\alpha$ : [[$200\J$, moteur]] ; [[$100\J$, moteur]] ; [[$0$, nul]] ; [[$-100\J$, résistant]] ; [[$-200\J$, résistant]]`, r`Moteur si $0\le\alpha<90\dg$ ($\cos\alpha>0$) ; résistant si $90\dg<\alpha\le180\dg$ ($\cos\alpha<0$).`],
+  ["W = F × AB × cos α : seul le cosinus change d'une colonne à l'autre.", "Le signe de W est celui de cos α : positif pour un angle aigu, négatif pour un angle obtus.", 'signe'],
+  { table: [['$\\alpha$', '$0^\\circ$', '$60^\\circ$', '$90^\\circ$', '$120^\\circ$', '$180^\\circ$'], ['$W_{AB}(\\vec F)$ en J', '?', '?', '?', '?', '?'], ['Nature du travail', '?', '?', '?', '?', '?']] });
+X('Vrai ou faux', 1, r`Répondre par vrai ou faux et corriger les affirmations fausses.`,
+  [r`Le travail s'exprime en joule et la puissance en watt.`, r`Une force perpendiculaire au déplacement ne travaille pas.`, r`Le travail du poids dépend du chemin suivi.`, r`Quand un objet monte, le travail de son poids est positif.`, r`À puissance constante, le travail est proportionnel à la durée.`, r`Un couple de forces ne travaille pas, car la somme des deux forces est nulle.`],
+  [r`**Vrai** : $1\W$ correspond à $1\J$ par seconde.`, r`**Vrai** : $\cos90\dg=0$.`, r`**Faux** : il dépend seulement des altitudes de départ et d'arrivée.`, r`**Faux** : $z_A-z_B<0$, le travail est **négatif** (résistant).`, r`**Vrai** : $W=\P\,\Delta t$.`, r`**Faux** : le solide tourne et $W=\Mo\,\Delta\theta$, qui n'est pas nul.`],
+  ["Pense à cos 90° et au signe de z_{A} − z_{B}.", "Un couple n'entraîne pas de translation, mais il fait tourner le solide.", 'force'], { cols: 1 });
+{ const d = 25, Fo = 30, a = 40, W1 = Fo * d * cos(a);
+X('La valise à roulettes', 1, r`Un voyageur tire sa valise sur un sol horizontal, à vitesse constante, sur $d=25\m$. La force $\vec F$ vaut $30\N$ et fait un angle $\alpha=40\dg$ avec l'horizontale.`,
+  [r`Calculer le travail de $\vec F$.`, r`Calculer les travaux du poids et de la réaction normale $\vec R_N$.`, r`La valise est en translation rectiligne uniforme. Que vaut la somme des travaux ? En déduire le travail des frottements $\vec f$.`, r`Calculer la valeur de $\vec f$.`],
+  [r`$W(\vec F)=F\,d\cos\alpha=30\times25\times\cos40\dg$ ⇒ [[$W(\vec F)\approx${n(W1)}\J$]]`, r`Ces deux forces sont perpendiculaires au déplacement ⇒ [[$W(\vec P)=W(\vec R_N)=0$]]`, r`Les forces se compensent, donc la somme des travaux est nulle ⇒ [[$W(\vec f)\approx-${n(W1)}\J$]]`, r`$W(\vec f)=-f\,d$ donc $f=\dfrac{${n(W1)}}{25}$ ⇒ [[$f\approx${n(W1 / d)}\N$]]`],
+  ["Le poids et la réaction normale sont verticaux, le déplacement est horizontal.", "Vitesse constante en ligne droite : les forces se compensent, donc la somme de leurs travaux est nulle.", 'total'],
+  { cols: 1, w: 88, fig: F.hor({ ob: 'valise', a: 40, fo: [['F', 40, 46, RED], ['P', -90, 32, RED, { dx: 10, dy: -12 }], ['R_N', 90, 32, BLUE, { dx: 3 }], ['f', 180, 28, VIO]], d: 'd' }) }); }
+X('Le sac de ciment', 1, r`Un sac de ciment de masse $m=25\kg$ est déplacé dans un immeuble en construction. Un étage mesure $3,0\m$.`,
+  [r`Calculer le travail du poids quand on monte le sac du rez-de-chaussée au 2ᵉ étage.`, r`Même question quand on le descend du 3ᵉ au 1ᵉʳ étage.`, r`Même question quand on le déplace de $10\m$ sur un palier horizontal.`, r`Le résultat de la question 1 change-t-il si on prend l'escalier au lieu du monte-charge ?`],
+  [r`$W(\vec P)=mg(z_A-z_B)=25\times10\times(0-6,0)$ ⇒ [[$-1\,500\J$]], travail résistant.`, r`$25\times10\times(9,0-3,0)$ ⇒ [[$+1\,500\J$]], travail moteur.`, r`$z_A=z_B$ ⇒ [[$W(\vec P)=0$]]`, r`[[Non]] : les altitudes de départ et d'arrivée sont les mêmes.`],
+  ["Utilise W = mg(z_{A} − z_{B}), avec A le départ et B l'arrivée.", "Le chemin suivi n'intervient pas dans la formule.", 'poids'], { cols: 1 });
+X('La grue du chantier', 2, r`Une grue soulève verticalement une charge de $500\kg$ d'une hauteur $h=12\m$ en $30\s$, à vitesse constante.`,
+  [r`Quelle est la valeur de la tension $\vec T$ du câble ? Justifier.`, r`Calculer le travail de $\vec T$.`, r`Calculer la puissance de $\vec T$.`, r`Calculer la vitesse de la charge et retrouver cette puissance d'une autre façon.`],
+  [r`Vitesse constante en ligne droite : les forces se compensent ⇒ [[$T=P=mg=5,0\times10^3\N$]]`, r`$W(\vec T)=T\,h=5\,000\times12$ ⇒ [[$6,0\times10^4\J=60\kJ$]]`, r`$\P=\dfrac{W}{\Delta t}=\dfrac{6,0\times10^4}{30}$ ⇒ [[$\P=2,0\kW$]]`, r`$v=\dfrac{12}{30}=0,40\ms$ ; $\P=T\,v=5\,000\times0,40$ ⇒ [[$2\,000\W$]]`],
+  ["Vitesse constante : la tension compense le poids.", "Deux chemins pour la puissance : {{W|Δt}} ou T·v.", 'puiss'], { cols: 1, w: 64, fig: F.grue() });
+X('Serrer un écrou', 2, r`Un mécanicien exerce à l'extrémité d'une clé une force $\vec F$ de valeur $80\N$, toujours perpendiculaire à la clé, à la distance $d=25\cm$ de l'axe de l'écrou.`,
+  [r`Calculer le moment de $\vec F$ par rapport à l'axe.`, r`Calculer son travail pour un quart de tour.`, r`Par quelle distance faut-il remplacer $d$ pour obtenir le même moment avec une force de $50\N$ ?`],
+  [r`$\Mo=F\,d=80\times0,25$ ⇒ [[$\Mo=20\Nm$]]`, r`$W=\Mo\,\Delta\theta=20\times\dfrac\pi2$ ⇒ [[$W\approx${n(10 * pi)}\J$]]`, r`$d'=\dfrac{\Mo}{F'}=\dfrac{20}{50}$ ⇒ [[$d'=40\cm$]]`],
+  ["Moment d'une force perpendiculaire au bras : F·d, avec d en mètre.", "Un quart de tour vaut {{π|2}} rad.", 'moment'], { w: 64, fig: F.cle() });
+X('La perceuse', 2, r`Une perceuse exerce sur le foret un couple de moment constant $\Mo=2,0\Nm$. Le foret tourne à $1\,200\trm$.`,
+  [r`Calculer la vitesse angulaire $\omega$ du foret.`, r`Calculer la puissance du couple.`, r`Calculer le travail du couple pendant $30\s$.`, r`Combien de tours le foret effectue-t-il pendant ces $30\s$ ?`],
+  [r`$\omega=1\,200\times\dfrac{\pi}{30}=40\pi$ ⇒ [[$\omega\approx126\rads$]]`, r`$\P=\Mo\,\omega=2,0\times126$ ⇒ [[$\P\approx251\W$]]`, r`$W=\P\,\Delta t=251\times30$ ⇒ [[$W\approx${n(80 * pi * 30 / 1000)}\kJ$]]`, r`$N=\dfrac{1\,200}{60}\times30$ ⇒ [[$600$ tours]]`],
+  ["Convertis d'abord les tr·min^{−1} en rad·s^{−1} : multiplie par {{π|30}}.", "P = M·ω, puis W = P·Δt.", 'moment'], { cols: 1 });
+module.exports = { n: 1, theme: 'app', N: 2, label: "Série d'application n°1", data, ex };

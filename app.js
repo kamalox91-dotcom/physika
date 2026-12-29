@@ -265,7 +265,7 @@
      ico:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>'},
     {id:'flash', title:'Flashcards', sub:'Retourne la carte, vérifie ta mémoire', color:'#d946ef', has:k => FL(k),
      ico:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>'},
-    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({deu:'Pars des réactifs ou des produits : observe les vitesses v₁ et v₂ et le taux d’avancement final', cin:'Choisis la grandeur mesurée et la température : observe la courbe, la tangente et t½', cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', am:'Change U₀, S_m, les fréquences et τ : observe la tension modulée, le trapèze et la détection', rlc:'Change R, L, C et k : observe les régimes, la tension et les énergies', rlcf:'Change la fréquence du GBF : observe la résonance, la phase et la bande passante', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', lum:'Change λ, a et D : observe la diffraction, puis le prisme', per:'Change N, v et la position de M : observe λ, la phase, puis la diffraction', onde:'Change la tension, la masse de la corde et la position de M : observe la corde, v et le retard τ', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, énergie de liaison et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU', calo:'Mélange dans un calorimètre ou chauffage de la glace : observe la température finale, les chaleurs et les paliers'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
+    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({deu:'Pars des réactifs ou des produits : observe les vitesses v₁ et v₂ et le taux d’avancement final', cin:'Choisis la grandeur mesurée et la température : observe la courbe, la tangente et t½', cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', trav:'Change la force, l’angle ou la pente : observe les travaux et la puissance', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', am:'Change U₀, S_m, les fréquences et τ : observe la tension modulée, le trapèze et la détection', rlc:'Change R, L, C et k : observe les régimes, la tension et les énergies', rlcf:'Change la fréquence du GBF : observe la résonance, la phase et la bande passante', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', lum:'Change λ, a et D : observe la diffraction, puis le prisme', per:'Change N, v et la position de M : observe λ, la phase, puis la diffraction', onde:'Change la tension, la masse de la corde et la position de M : observe la corde, v et le retard τ', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, énergie de liaison et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU', calo:'Mélange dans un calorimètre ou chauffage de la glace : observe la température finale, les chaleurs et les paliers'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M3 20h18M4 18c3-12 6-12 8-6s5 6 8-6"/></svg>'},
     {id:'methodes', title:'Fiches méthode', sub:'Comment résoudre chaque type de question', color:'#f97316', has:k => MT(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>'}
@@ -285,7 +285,7 @@
     if(tid === 'flash') flashDeck(root, FL(k));
     else if(tid === 'revision') revision(root, k, base);
     else if(tid === 'methodes') methodes(root, MT(k));
-    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, onde:simOnde, per:simPer, lum:simLum, eqx:simEq, deu:simDeux, cin:simCin, rl:simRL, rlc:simRLC, rlcf:simRLCF, am:simAM, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz, calo:simCalo}[SM(k)] || simRC)(root);
+    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, onde:simOnde, per:simPer, lum:simLum, eqx:simEq, deu:simDeux, cin:simCin, rl:simRL, rlc:simRLC, rlcf:simRLCF, am:simAM, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz, calo:simCalo, trav:simTrav}[SM(k)] || simRC)(root);
   }
 
   /* ----- Flashcards ----- */
@@ -990,6 +990,76 @@
     [['sn','n'],['sT','T1'],['sV','V1'],['sVf','Vf'],['sTf','Tf'],['sW','W']].forEach(([id, k]) => { $(id).oninput = e => { st[k] = +e.target.value; draw(); }; });
     draw();
   }
+  /* ----- Simulation : travail et puissance (sol horizontal, plan incliné, rotation) ----- */
+  function simTrav(root){
+    const st = {mode:'hor', F:100, a:30, f:40, d:10, dt:10, m:40, al:20, L:6, M:10, N:300, tr:20}, G0 = 10, RD = Math.PI/180;
+    const num = (v, d = 1) => (Math.abs(v) < 1e-9 ? 0 : v).toFixed(d).replace('.', ',').replace('-', '−');
+    const J = v => Math.abs(v) >= 1000 ? num(v/1000, 2) + ' kJ' : num(v, 0) + ' J', Wt = v => Math.abs(v) >= 1000 ? num(v/1000, 2) + ' kW' : num(v, 0) + ' W';
+    function calc(){
+      if(st.mode === 'hor'){ const W = [['Traction F', st.F*st.d*Math.cos(st.a*RD), '#16a34a'], ['Poids P', 0, '#e5484d'], ['Réaction R', 0, '#2563eb'], ['Frottements f', -st.f*st.d, '#7c3aed']]; return {W, P:W[0][1]/st.dt}; }
+      if(st.mode === 'inc'){ const W = [['Traction F', st.F*st.L, '#16a34a'], ['Poids P', -st.m*G0*st.L*Math.sin(st.al*RD), '#e5484d'], ['Réaction R', 0, '#2563eb'], ['Frottements f', -st.f*st.L, '#7c3aed']]; return {W, P:W[0][1]/st.dt, h:st.L*Math.sin(st.al*RD), Fe:st.m*G0*Math.sin(st.al*RD) + st.f}; }
+      const om = st.N*Math.PI/30, th = 2*Math.PI*st.tr; return {W:[['Couple moteur', st.M*th, '#16a34a']], P:st.M*om, om, th, dt:th/om};
+    }
+    const sum = c => c.W.reduce((s, w) => s + w[1], 0);
+    const DEF = [
+      {q:'Sol horizontal : trouve un angle pour lequel la force F ne travaille pas.', ok:() => st.mode === 'hor' && st.a === 90},
+      {q:'Sol horizontal : obtiens un travail de F négatif.', ok:() => st.mode === 'hor' && st.a > 90},
+      {q:'Plan incliné : règle F pour une montée à vitesse constante (somme des travaux nulle, à 2 % près).', ok:() => { const c = calc(); return st.mode === 'inc' && Math.abs(sum(c)) <= 0.02*c.W[0][1]; }},
+      {q:'Rotation : obtiens une puissance comprise entre 990 et 1010 W.', ok:() => st.mode === 'rot' && Math.abs(calc().P - 1000) <= 10}
+    ];
+    const sl = (id, lab, a, b, s) => `<label id="l${id}">${lab} = <b id="v${id}"></b><input type="range" data-k="${id}" min="${a}" max="${b}" step="${s}" value="${st[id]}"></label>`;
+    root.innerHTML = `<div class="sim fade">
+      <div class="sim-ctl">
+        <label>Situation<select id="sM"><option value="hor">Force sur un sol horizontal</option><option value="inc">Montée sur un plan incliné</option><option value="rot">Couple moteur en rotation</option></select></label>
+        ${sl('F', 'Force F', 0, 400, 5)}${sl('a', 'Angle entre F et le déplacement', 0, 180, 5)}${sl('d', 'Distance', 1, 20, 1)}${sl('m', 'Masse', 10, 80, 5)}${sl('al', 'Pente α', 0, 40, 1)}${sl('L', 'Longueur parcourue', 1, 10, 1)}${sl('f', 'Frottements f', 0, 100, 5)}${sl('dt', 'Durée', 1, 60, 1)}
+        ${sl('M', 'Moment du couple', 1, 50, 1)}${sl('N', 'Vitesse de rotation', 60, 1500, 10)}${sl('tr', 'Nombre de tours', 1, 100, 1)}
+      </div>
+      <div class="sim-out"><div><span id="n1"></span><br><b id="o1"></b></div><div><span id="n2"></span><br><b id="o2"></b></div><div><span id="n3"></span><br><b id="o3"></b></div></div>
+      <div class="sim-g"><div class="sim-gt" id="g1"></div><svg id="sv" viewBox="0 0 600 250"></svg></div>
+      <div class="sim-g" id="gB"><div class="sim-gt">Travail de chaque force (moteur vers le haut, résistant vers le bas)</div><svg id="gT" viewBox="0 0 600 250"></svg></div>
+      <div class="sim-read" id="rd"></div>
+      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
+      <p class="sim-note">${fmt('W = F·d·cos α ; travail du poids en montée : −m·g·h ; frottements : −f·d. On prend g = 10 N·kg^{−1}. Si la somme des travaux est nulle, le mouvement peut être rectiligne uniforme. Rotation : W = M·Δθ et P = M·ω. La force de frottement est réglée librement ; elle ne dépend pas ici de l\'angle de traction.')}</p>
+    </div>`;
+    const $ = id => root.querySelector('#' + id);
+    // flèche : départ, direction (degrés), longueur
+    const ar = (x, y, dir, l, c, t) => { if(l < 6) return ''; const u = Math.cos(dir*RD), v = -Math.sin(dir*RD), X = x + l*u, Y = y + l*v; return `<line x1="${x}" y1="${y}" x2="${X - 8*u}" y2="${Y - 8*v}" stroke="${c}" stroke-width="4"/><path d="M${X},${Y} L${X - 13*u - 6*v},${Y - 13*v + 6*u} L${X - 13*u + 6*v},${Y - 13*v - 6*u} Z" fill="${c}"/><text x="${X + 15*u}" y="${Y + 15*v + 5}" text-anchor="middle" style="fill:${c};font:700 17px Inter,sans-serif">${t}</text>`; };
+    const len = v => Math.min(120, 26 + v*0.24);
+    function draw(){
+      const M = st.mode, c = calc(), show = {F:M !== 'rot', a:M === 'hor', d:M === 'hor', m:M === 'inc', al:M === 'inc', L:M === 'inc', f:M !== 'rot', dt:M !== 'rot', M:M === 'rot', N:M === 'rot', tr:M === 'rot'};
+      Object.entries(show).forEach(([k, v]) => { $('l' + k).style.display = v ? '' : 'none'; });
+      Object.entries({F:' N', a:'°', d:' m', m:' kg', al:'°', L:' m', f:' N', dt:' s', M:' N·m', N:' tr·min⁻¹', tr:' tours'}).forEach(([k, u]) => { $('v' + k).textContent = st[k] + u; });
+      $('gB').style.display = M === 'rot' ? 'none' : '';
+      if(M === 'rot'){
+        $('n1').textContent = 'Travail W'; $('o1').textContent = J(c.W[0][1]); $('n2').textContent = 'Puissance'; $('o2').textContent = Wt(c.P); $('n3').textContent = 'Durée'; $('o3').textContent = num(c.dt, 2) + ' s';
+        $('g1').textContent = 'Travail du couple en fonction de l\'angle : W = M·Δθ';
+        const xm = 700, ym = 35000, sx = v => 60 + v/xm*500, sy = v => 215 - v/ym*185; let s = '';
+        for(let i = 0; i <= 7; i++) s += `<line x1="${sx(i*100)}" x2="${sx(i*100)}" y1="30" y2="215" class="gl gm"/><text x="${sx(i*100)}" y="233" class="tk" text-anchor="middle">${i*100}</text><line x1="60" x2="560" y1="${sy(i*5000)}" y2="${sy(i*5000)}" class="gl gm"/><text x="54" y="${sy(i*5000) + 4}" class="tk" text-anchor="end">${i*5}</text>`;
+        s += `<line x1="60" x2="560" y1="215" y2="215" class="ax"/><line x1="60" x2="60" y1="30" y2="215" class="ax"/><text x="66" y="24" class="tk">W (kJ)</text><text x="560" y="247" class="tk" text-anchor="end">Δθ (rad)</text><line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(xm)}" y2="${sy(st.M*xm)}" stroke="#16a34a" stroke-width="3"/><circle cx="${sx(c.th)}" cy="${sy(c.W[0][1])}" r="7" fill="#f59e0b" stroke="#fff" stroke-width="2"/>`;
+        $('sv').innerHTML = s;
+        $('rd').innerHTML = `<span>ω = <b>${num(c.om)} rad·s⁻¹</b></span><span>Δθ = <b>${num(c.th)} rad</b></span><span>La pente de la droite est le moment : ${st.M} N·m</span>`;
+      } else {
+        const S = sum(c), eq = Math.abs(S) <= 0.02*Math.max(1, Math.abs(c.W[0][1]));
+        $('n1').textContent = 'Travail de F'; $('o1').textContent = J(c.W[0][1]); $('n2').textContent = 'Somme des travaux'; $('o2').textContent = J(S); $('n3').textContent = 'Puissance moyenne de F'; $('o3').textContent = Wt(c.P);
+        $('g1').textContent = M === 'hor' ? 'Les forces et le déplacement' : 'Montée sur le plan incliné';
+        const al = M === 'inc' ? st.al : 0, r = al*RD, x0 = 70, y0 = M === 'inc' ? 226 : 178, LL = 440, x1 = x0 + LL*Math.cos(r), y1 = y0 - Math.min(LL*Math.sin(r), 1e9), k = al > 22 ? (y0 - 60)/(LL*Math.sin(r)) : 1, X1 = x0 + (x1 - x0)*k, Y1 = y0 - (y0 - y1)*k, bx = x0 + (X1 - x0)*0.42, by = y0 - (y0 - Y1)*0.42, cx = bx - 18*Math.sin(r), cy = by - 18*Math.cos(r);
+        let s = M === 'inc' ? `<path d="M${x0},${y0} L${X1},${y0} L${X1},${Y1} Z" fill="#94a3b8" opacity=".25"/><line x1="${x0}" y1="${y0}" x2="${X1}" y2="${y0}" class="ax"/><line x1="${X1}" y1="${y0}" x2="${X1}" y2="${Y1}" class="ax"/><text x="${X1 + 8}" y="${(y0 + Y1)/2 + 5}" class="tk">h = ${num(c.h, 2)} m</text><text x="${x0 + 62}" y="${y0 - 5}" class="tk">${al}°</text>` : `<line x1="190" x2="480" y1="222" y2="222" stroke="#f59e0b" stroke-width="3"/><path d="M490,222 l-13,-6 v12 z" fill="#f59e0b"/><text x="335" y="243" class="tk" text-anchor="middle">déplacement : ${st.d} m</text>`;
+        s += `<line x1="${x0}" y1="${y0}" x2="${X1}" y2="${Y1}" class="ax" stroke-width="3"/><rect x="${bx - 28}" y="${by - 36}" width="56" height="36" rx="4" fill="#fbbf24" stroke="#1f2937" stroke-width="1.6" transform="rotate(${-al} ${bx} ${by})"/>`;
+        s += ar(cx, cy, -90, 52, '#e5484d', 'P') + ar(cx, cy, 90 + al, 62, '#2563eb', 'R') + (st.f ? ar(cx, cy, 180 + al, len(st.f), '#7c3aed', 'f') : '') + (st.F ? ar(cx, cy, M === 'hor' ? st.a : al, len(st.F), '#16a34a', 'F') : '');
+        $('sv').innerHTML = s;
+        const all = [...c.W, ['Somme', S, '#f59e0b']], mx = Math.max(100, ...all.map(w => Math.abs(w[1]))), Y = v => 118 - v/mx*78; let g = `<line x1="30" x2="580" y1="118" y2="118" class="ax"/>`;
+        all.forEach((w, i) => { const x = 50 + i*108, y = Y(w[1]), h = Math.abs(y - 118); g += `<rect x="${x}" y="${Math.min(y, 118)}" width="66" height="${Math.max(h, 1.5)}" rx="3" fill="${w[2]}"/><text x="${x + 33}" y="${w[1] >= 0 ? y - 7 : y + 18}" class="tk" text-anchor="middle">${J(w[1])}</text><text x="${x + 33}" y="240" class="tk" text-anchor="middle">${w[0]}</text>`; });
+        $('gT').innerHTML = g;
+        const na = Math.abs(c.W[0][1]) < 1e-6 ? 'nul' : c.W[0][1] > 0 ? 'moteur' : 'résistant';
+        $('rd').innerHTML = `<span>Travail de F : <b>${na}</b></span><span>${eq ? '<b>Les travaux se compensent</b> : la vitesse peut rester constante.' : 'La somme des travaux n\'est pas nulle : la vitesse varie.'}</span>${M === 'inc' ? `<span>Vitesse constante pour F = ${num(c.Fe, 0)} N</span>` : ''}`;
+      }
+      DEF.forEach((d, i) => root.querySelector('#d' + i).classList.toggle('ok', d.ok()));
+    }
+    $('sM').onchange = e => { st.mode = e.target.value; draw(); };
+    root.querySelectorAll('input[data-k]').forEach(i => { i.oninput = () => { st[i.dataset.k] = +i.value; draw(); }; });
+    draw();
+  }
+
   /* ----- Simulation : calorimétrie (mélange dans un calorimètre) et courbe de chauffage de l'eau ----- */
   function simCalo(root){
     const CE = 4180, CG = 2100, LF = 3.35e5, LV = 2.26e6;

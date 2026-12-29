@@ -597,6 +597,288 @@ AIDES['1bac/sm/rotation'] = {
 };
 SIMS['1bac/sm/rotation'] = 'rot';
 
+/* ===== 1ère Bac SE – Physique – Rotation d'un solide autour d'un axe fixe ===== */
+FLASH['1bac/se/rotation'] = [
+ {r:"Qu'est-ce qu'un solide indéformable ?", v:"Un solide dont la distance entre deux points quelconques ne change pas pendant le mouvement."},
+ {r:"Que font les points de l'axe pendant une rotation ?", v:"Ils restent immobiles : v = 0."},
+ {r:"Que décrit un point situé hors de l'axe ?", v:"Un cercle centré sur l'axe, dans un plan perpendiculaire à l'axe."},
+ {r:"Comment reconnaître une translation ?", v:"Tout segment du solide garde la même direction ; tous les points ont le même vecteur vitesse."},
+ {r:"Une translation peut-elle avoir une trajectoire circulaire ?", v:"Oui : la nacelle d'une grande roue est en translation circulaire."},
+ {r:"Abscisse angulaire et abscisse curviligne ?", v:"θ est un angle orienté (rad) ; s est la mesure de l'arc (m)."},
+ {r:"Relation entre s et θ ?", v:"s = r·θ, avec θ en radian."},
+ {r:"Convertir des degrés en radians ?", v:"Multiplier par {{π|180}} ; 180° = π rad."},
+ {r:"Vitesse angulaire moyenne ?", v:"ω_{m} = {{θ_{2} − θ_{1}|t_{2} − t_{1}}}, en rad·s^{−1}."},
+ {r:"Vitesse angulaire sur un enregistrement ?", v:"ω_{i} ≈ {{θ_{i+1} − θ_{i−1}|2τ}}, τ étant la durée entre deux positions."},
+ {r:"Relation entre v et ω ?", v:"v = r·ω, avec r en m et ω en rad·s^{−1}."},
+ {r:"Comparer les vitesses de deux points d'un même solide ?", v:"{{v_{A}|v_{B}}} = {{r_{A}|r_{B}}} : la même ω se simplifie."},
+ {r:"Direction du vecteur vitesse ?", v:"Tangente au cercle, donc perpendiculaire au rayon, dans le sens du mouvement."},
+ {r:"Définition d'une rotation uniforme ?", v:"La vitesse angulaire ω est constante."},
+ {r:"Équation horaire d'une rotation uniforme ?", v:"θ(t) = ω·t + θ_{0}."},
+ {r:"Que lit-on sur le graphe θ(t) d'une rotation uniforme ?", v:"La pente donne ω ; l'ordonnée à l'origine donne θ_{0}."},
+ {r:"Période T ?", v:"Durée d'un tour : T = {{2π|ω}}, en seconde."},
+ {r:"Fréquence f ?", v:"Nombre de tours par seconde : f = {{1|T}} = {{ω|2π}}, en Hz."},
+ {r:"Convertir des tr·min^{−1} en rad·s^{−1} ?", v:"Multiplier par {{π|30}}."},
+ {r:"Courroie ou chaîne sans glissement ?", v:"Même vitesse au bord : R₁·ω₁ = R₂·ω₂, même sens de rotation."},
+ {r:"Engrenage ?", v:"Z₁·ω₁ = Z₂·ω₂, sens de rotation contraires."},
+ {r:"Roue qui roule sans glisser ?", v:"V = R·ω ; elle avance de 2π·R à chaque tour."}
+];
+ESSENTIEL['1bac/se/rotation'] = [
+ "Rotation autour d'un axe fixe : les points de l'axe sont immobiles, les autres décrivent des cercles centrés sur l'axe.",
+ "Repérage : s = r·θ, avec θ en radian (180° = π rad).",
+ "ω est la même pour tous les points du solide ; v = r·ω dépend de la distance à l'axe, et le vecteur vitesse est tangent au cercle.",
+ "Rotation uniforme : ω constante et θ(t) = ω·t + θ_{0}, une droite de pente ω.",
+ "T = {{2π|ω}} ; f = {{1|T}} ; 1 tr·min^{−1} = {{π|30}} rad·s^{−1} ; nombre de tours = f·Δt.",
+ "Courroie ou chaîne : R₁·ω₁ = R₂·ω₂ ; engrenage : Z₁·ω₁ = Z₂·ω₂ ; roulement sans glissement : V = R·ω."
+];
+METHODES['1bac/se/rotation'] = [
+ {id:"def", titre:"Reconnaître une rotation", quand:"On décrit le mouvement d'un solide et on demande sa nature.",
+  etapes:["Chercher s'il existe un axe dont les points sont immobiles.","Suivre un segment du solide : garde-t-il la même direction ?","Oui : translation (rectiligne, curviligne ou circulaire). Non : rotation."],
+  exemple:"La cabine d'ascenseur garde sa direction : translation. La porte tourne autour des gonds : rotation.",
+  piege:"Une trajectoire circulaire ne suffit pas : la nacelle d'une grande roue est en translation.", ex:"Application 1 : Ex 1"},
+ {id:"conv", titre:"Convertir angles et vitesses de rotation", quand:"On donne des degrés, des tours, des tr·min^{−1} ou des Hz.",
+  etapes:["Degrés → radians : multiplier par {{π|180}}.","Tours → radians : multiplier par 2π.","tr·min^{−1} → rad·s^{−1} : multiplier par {{π|30}}.","ω = 2π·f et T = {{1|f}}."],
+  exemple:"900 tr·min^{−1} : f = 15 Hz, ω = 30π ≈ 94,2 rad·s^{−1}, T ≈ 0,067 s.",
+  piege:"Utiliser directement des tr·min^{−1} dans v = r·ω.", ex:"Application 1 : Ex 3, 5 · Application 2 : Ex 1, 2 · Travail 1 : Ex 4 · Travail 2 : Ex 7"},
+ {id:"vit", titre:"Calculer un arc ou une vitesse linéaire", quand:"On étudie un point à la distance r de l'axe.",
+  etapes:["Convertir r en mètre et ω en rad·s^{−1}.","Arc : s = r·θ. Vitesse : v = r·ω.","Deux points du même solide : écrire le rapport des vitesses, ω se simplifie.","Vecteur vitesse : perpendiculaire au rayon, dans le sens du mouvement."],
+  exemple:"r = 20 cm et ω = 15 rad·s^{−1} : v = 0,20 × 15 = 3,0 m·s^{−1}.",
+  piege:"Prendre le diamètre au lieu du rayon.", ex:"Application 1 : Ex 2, 4 · Application 2 : Ex 4, 5 · Travail 1 : Ex 3, 10 · Travail 2 : Ex 1, 2 · Entraînement 1 : Ex 1, 5, 9 · Entraînement 2 : Ex 5"},
+ {id:"horaire", titre:"Écrire ou utiliser une équation horaire", quand:"La rotation est uniforme et on cherche une position ou une date.",
+  etapes:["Écrire θ(t) = ω·t + θ_{0}.","Trouver ω (signe selon le sens) et θ_{0} (position à t = 0).","Pour une date, résoudre θ(t) = valeur donnée.","Pour une rencontre, égaler les deux équations horaires."],
+  exemple:"θ(t) = 2,0·t + 1,0 : θ = 7,0 rad à t = 3,0 s.",
+  piege:"Oublier θ_{0}, ou prendre ω positive pour un solide qui tourne dans le sens négatif.", ex:"Application 1 : Ex 6 · Application 2 : Ex 7 · Travail 2 : Ex 5 · Entraînement 1 : Ex 3 · Entraînement 2 : Ex 4"},
+ {id:"tours", titre:"Compter des tours et des passages", quand:"On cherche une période, un nombre de tours ou la durée entre deux passages.",
+  etapes:["Durée d'un tour : T = {{2π|ω}}.","Nombre de tours : N = {{Δθ|2π}} = {{Δt|T}}.","Une fraction de tour correspond à la même fraction de période.","Deux mobiles sont de nouveau alignés quand l'un a tourné de 2π de plus que l'autre."],
+  exemple:"Un phare de période 10 s éclaire un bateau 6 fois par minute.",
+  piege:"Croire que deux angles différents repèrent toujours deux positions différentes : 2π rad ramène au même point.", ex:"Application 2 : Ex 3 · Travail 2 : Ex 6, 10 · Entraînement 1 : Ex 8, 11 · Entraînement 2 : Ex 3, 9"},
+ {id:"transm", titre:"Étudier une transmission", quand:"Une rotation passe d'une roue à une autre.",
+  etapes:["Même axe : même ω.","Courroie ou chaîne : R₁·ω₁ = R₂·ω₂, même sens.","Engrenage : Z₁·ω₁ = Z₂·ω₂, sens contraires.","On peut remplacer ω par N en tr·min^{−1} des deux côtés de l'égalité."],
+  exemple:"R₁ = 4 cm, R₂ = 12 cm, N₁ = 300 tr·min^{−1} : N₂ = 100 tr·min^{−1}.",
+  piege:"Inverser le rapport : la petite roue tourne toujours le plus vite.", ex:"Travail 1 : Ex 2, 6, 8 · Travail 2 : Ex 8 · Entraînement 1 : Ex 2 · Entraînement 2 : Ex 7, 12"},
+ {id:"roule", titre:"Roue qui roule, corde qui s'enroule", quand:"Une rotation fait avancer un objet sans glissement.",
+  etapes:["Vitesse d'avancement : V = R·ω.","Distance ou longueur enroulée : L = R·θ, soit 2π·R par tour.","Nombre de tours : N = {{L|2π·R}}.","Vérifier l'hypothèse « sans glissement »."],
+  exemple:"R = 0,40 m et V = 10 m·s^{−1} : ω = 25 rad·s^{−1}.",
+  piege:"Oublier de convertir les km·h^{−1} en m·s^{−1} (diviser par 3,6).", ex:"Application 2 : Ex 6 · Travail 1 : Ex 7 · Travail 2 : Ex 3, 4 · Entraînement 1 : Ex 6, 10, 12 · Entraînement 2 : Ex 1, 2, 6, 10"},
+ {id:"graphe", titre:"Exploiter un graphe ou un enregistrement", quand:"On donne θ(t), v(r) ou des positions successives.",
+  etapes:["Lire les grandeurs et les unités des axes.","θ(t) : la pente est ω, l'ordonnée à l'origine est θ_{0}.","v(r) : la pente est ω, avec r en mètre.","Enregistrement : des angles égaux pendant des durées égales montrent une rotation uniforme."],
+  exemple:"θ passe de 1,0 à 7,0 rad en 10 s : ω = {{7,0 − 1,0|10}} = 0,60 rad·s^{−1}.",
+  piege:"Calculer {{θ|t}} avec un seul point quand la droite ne passe pas par l'origine.", ex:"Application 1 : Ex 7 · Travail 1 : Ex 1, 5, 9 · Travail 2 : Ex 9 · Entraînement 1 : Ex 4, 7 · Entraînement 2 : Ex 8, 11"}
+];
+AIDES['1bac/se/rotation'] = {
+ 'application-1': [
+  ["Rotation ou translation ?","Rotation : les points de l'axe sont immobiles, les autres décrivent des cercles centrés sur l'axe.","Translation : un segment du solide garde toujours la même direction, même si la trajectoire est un cercle.","def"],
+  ["Vrai ou faux","ω est commune à tout le solide ; v = r·ω dépend du point choisi.","Pour la dernière affirmation, écris ω en fonction de T.","vit"],
+  ["Convertir des angles","180° = π rad et 1 tour = 2π rad = 360° : fais une règle de trois.","s = r·θ avec r = 0,20 m et θ en radian.","conv"],
+  ["Le portail","Un quart de tour vaut {{π|2}} rad ; s = r·θ.","v s'obtient par {{s|Δt}} ou par r·ω ; au milieu, r est divisé par 2.","vit"],
+  ["La perceuse","1 800 tours en 60 s, chaque tour vaut 2π rad.","Attention : 8,0 mm est le diamètre ; le nombre de tours est f·Δt.","conv"],
+  ["Lire une équation horaire","Compare avec θ(t) = ω·t + θ_{0}.","s(t) = r·θ(t) : multiplie toute l'expression par r = 0,60 m.","horaire"],
+  ["Le plateau du four","θ_{0} se lit à t = 0 ; ω est la pente de la droite.","Prends les deux extrémités de la droite pour calculer la pente.","graphe"]
+ ],
+ 'application-2': [
+  ["Choisir la bonne réponse","60 tr·min^{−1} signifie 60 tours en 60 s.","Pour l'arc : calcule d'abord l'angle Δθ, puis s = r·Δθ.","conv"],
+  ["Compléter le tableau","f en Hz est le nombre de tours par seconde : divise les tr·min^{−1} par 60.","ω = 2π·f et T = {{1|f}} pour chaque ligne.","conv"],
+  ["La grande roue","T = 10 min = 600 s.","Du plus bas au plus haut, la roue tourne d'un demi-tour : π rad.","tours"],
+  ["Représenter des vecteurs vitesse","v = r·ω avec r en mètre.","Le vecteur vitesse est perpendiculaire au rayon, dans le sens de rotation ; longueur = {{v|0,80}} en cm.","vit"],
+  ["Le disque dur","Calcule d'abord la fréquence en Hz, puis T = {{1|f}}.","Isole r dans v = r·ω.","vit"],
+  ["Remonter un seau","À chaque tour, la corde enroulée a la longueur du cercle : 2π·r.","Le seau avance comme un point du bord du tambour : v = r·ω.","roule"],
+  ["Le phare","ω = {{2π|T}} et θ(t) = ω·t + θ_{0}.","Résous θ(t) = π : tu peux simplifier par π.","horaire"]
+ ],
+ 'travail-1': [
+  ["Exploiter un enregistrement","Mêmes angles pendant mêmes durées : que peut-on dire de ω ?","ω = {{Δθ|τ}} avec Δθ en radian et τ en seconde ; un tour vaut 360°.","graphe"],
+  ["Les vitesses du VTT","Z₁·ω₁ = Z₂·ω₂ : le pignon qui a deux fois moins de dents tourne deux fois plus vite.","Roulement sans glissement : V = R·ω₂ et un tour de roue fait avancer de 2π·R.","transm"],
+  ["Tanger et Dakhla","ω = {{2π|T}} est la même pour les deux villes.","Repère le triangle rectangle : cos λ = {{r|R_{T}}} ; puis v = r·ω, avec r en mètre.","vit"],
+  ["La centrifugeuse","Même ω pour tout le tube, donc {{v_{f}|v_{h}}} = {{r_{f}|r_{h}}}.","Pour revenir aux tr·min^{−1}, multiplie ω par {{30|π}}.","conv"],
+  ["Vitesse en fonction du rayon","Compare l'équation de la droite avec v = ω·r.","Convertis les cm en m avant de calculer la pente.","graphe"],
+  ["La machine à coudre à pédale","Courroie sans glissement : même vitesse linéaire aux bords des deux roues.","R₁·N₁ = R₂·N₂ ; ensuite compte les points nécessaires pour 1,5 m.","transm"],
+  ["Tirer de l'eau avec une manivelle","Manivelle et tambour sont solidaires : même ω, vitesses différentes.","Le seau avance à la vitesse r·ω ; {{v₁|v₂}} = {{L|r}}.","roule"],
+  ["Le moulin à eau","Nombre de dents qui passent en une minute : Z·N, le même pour deux roues en contact.","Deux roues en contact tournent en sens contraires : compte les contacts.","transm"],
+  ["La barrière de parking","Chaque segment de droite correspond à une vitesse angulaire constante : sa pente.","Pour la distance, additionne l'arc de la montée et celui de la descente.","graphe"],
+  ["Deux points, une seule mesure","Écris v_{A} = OA·ω et v_{B} = OB·ω, puis soustrais.","OA − OB = AB = 0,090 m.","vit"]
+ ],
+ 'travail-2': [
+  ["Retrouver les relations du cours","Écris s₁ = r·θ₁ et s₂ = r·θ₂, puis soustrais.","Divise Δs = r·Δθ par la durée Δt.","vit"],
+  ["La scie circulaire","Rayon = 12,5 cm ; la vitesse limite donne ω_{max} = {{v_{max}|r}}.","En une seconde, la lame fait f tours et présente 40 dents à chaque tour.","vit"],
+  ["Les roues d'une voiture","Roulement sans glissement : V = R·ω et chaque tour fait avancer de 2π·R.","Le compteur connaît seulement le nombre de tours N : d affichée = N·2π·0,30.","roule"],
+  ["L'enrouleur de tuyau","Le tuyau se déroule à la vitesse d'un point du bord : v = r·ω.","Le repère tourne du même angle Δθ, mais sur un cercle de rayon 40 cm.","roule"],
+  ["Deux disques, deux équations","Ne confonds pas ω et v : v = r·ω dépend aussi du rayon.","Pose θ₁(t) = θ₂(t) ; nombre de tours = {{Δθ|2π}}.","horaire"],
+  ["Le radar d'un aéroport","L'avion apparaît une fois par tour : la durée est la période.","La durée d'éclairement est proportionnelle à l'angle : {{1,5|360}} d'un tour.","tours"],
+  ["Les rotors d'un hélicoptère","Convertis les deux vitesses de rotation en rad·s^{−1}, puis v = R·ω.","Vitesse limite : ω_{max} = {{340|R₁}}, à reconvertir en tr·min^{−1}.","conv"],
+  ["La boîte de vitesses","Écris Z·N pour les trois roues : le produit est le même.","Le rayon est proportionnel au nombre de dents.","transm"],
+  ["Comparer deux ventilateurs","La pente d'une droite θ(t) est la vitesse angulaire.","Intersection : résous 40·t = 20·t + 5.","graphe"],
+  ["La noria","1,5 min = 90 s ; 24 godets se partagent 360°.","Volume par heure = volume par tour × nombre de tours par heure.","tours"]
+ ],
+ 'entrainement-1': [
+  ["Raisonnement littéral","v_{A} = R·ω et v_{B} = {{R·ω|3}} : même ω pour les deux points.","Pour C, écris r_{C}·ω = {{v_{A} + v_{B}|2}} et simplifie par ω.","vit"],
+  ["Choisir une courroie pour une pompe","Les bords des deux poulies ont la vitesse de la courroie.","Calcule N₂ pour chaque rayon disponible, puis compare à l'intervalle permis.","transm"],
+  ["Deux trains sur une voie circulaire","À t = 0 : θ_{A} = 0 et θ_{B} = π ; écris θ(t) = ω·t + θ_{0} pour chacun.","Première rencontre : θ_{A}(t) = θ_{B}(t) ; en sens contraire, ω_{B} est négative.","horaire"],
+  ["Un enregistrement incomplet","Compare les différences entre deux positions successives.","Δθ = {{Δs_{A}|r_{A}}} est le même pour B.","graphe"],
+  ["La lecture d'un CD","v est imposée et r varie : que devient ω = {{v|r}} ?","Nombre de tours = largeur de la zone lue ÷ écart entre deux spires, dans la même unité.","vit"],
+  ["L'ascenseur et son contrepoids","Le câble avance comme un point du bord de la poulie : v = r·ω.","Croisement : h_{cabine}(t) = 24 − 1,5·t.","roule"],
+  ["Le démarrage d'un ventilateur","Seule une portion de droite correspond à une vitesse angulaire constante.","Équation de la droite : θ = 20·t + b ; trouve b avec le point (4 s ; 40 rad).","graphe"],
+  ["Satellites et antenne","Paraître immobile au-dessus d'un point : même angle pendant la même durée.","Entre deux passages, la Station tourne de 2π de plus que l'antenne.","tours"],
+  ["La grue de chantier","La charge décrit un cercle de rayon d : v = d·ω.","Vitesse limite : d_{max} = {{2,0|ω}}, ou ω_{max} = {{2,0|d}}.","vit"],
+  ["Le papier qui passe d'une bobine à l'autre","Le papier a la vitesse du bord des bobines : ω = {{v|r}}.","Écris la surface de papier sur chaque bobine : π·(r² − r₀²), puis la somme.","roule"],
+  ["La porte tournante","De l'entrée à la sortie opposée, la porte tourne de π rad.","Personnes par minute = tours par minute × 4 compartiments × 3.","tours"],
+  ["Synthèse : le téléphérique","Le câble a la vitesse du bord de la poulie ; une cabine part tous les d = 80 m de câble.","En sens contraires, les vitesses s'ajoutent ; le câble entoure un demi-cercle sur chaque poulie.","roule"]
+ ],
+ 'entrainement-2': [
+  ["Une voiture dans un rond-point","Toute la voiture tourne autour de O avec la même Ω ; les roues sont à r − {{e|2}} et r + {{e|2}}.","Pour chaque roue : ω = {{v|R}}, avec la vitesse de son centre.","roule"],
+  ["Le capteur de vitesse d'une roue","48 dents comptées correspondent à un tour de roue.","f = {{F|Z}}, puis V = 2π·R·f.","roule"],
+  ["Mesurer la vitesse d'une bille","Pendant le trajet Δt = {{d|v}}, les disques tournent de α = ω·Δt.","Avec un tour de plus, l'angle réel est 360° + 40° = 400°.","tours"],
+  ["La hauteur d'une nacelle","Projette le rayon sur la verticale : distance R·cos θ entre le centre et la nacelle.","h = 32 m donne cos θ = −0,50 ; la roue est symétrique par rapport à la verticale.","horaire"],
+  ["Une fente devant un capteur","Pendant la durée δ, la fente avance de sa propre largeur e.","Compare la durée d'un passage (arc e) à la durée d'un tour (arc 2π·r).","vit"],
+  ["Les roues du tracteur","Roulement sans glissement : V = R₁·ω₁ = R₂·ω₂.","Chaque trait touche le sol après un nombre entier de tours ; les distances sont égales.","roule"],
+  ["Le mécanisme d'une horloge","Chaque étage divise la vitesse par le rapport des nombres de dents ; les rapports se multiplient.","À 3 h, l'écart est de 90° ; il diminue de 6° − 0,5° par minute.","transm"],
+  ["Les deux vitesses d'une polisseuse","La pente de v(r) est ω ; convertis les cm en m.","Trace les horizontales v = 3,0 et v = 5,0 et lis les valeurs de r, sans dépasser 20 cm.","graphe"],
+  ["Deux repères qui se rejoignent","Alignés : les abscisses angulaires diffèrent de 2π·k, avec k entier.","Premier alignement : θ₁ − θ₂ = 2π ; en sens contraire, les vitesses angulaires s'ajoutent.","tours"],
+  ["Le tapis de course","La bande a la vitesse du bord des rouleaux : V = r·ω.","Rouleaux usés : même ω, mais r plus petit.","roule"],
+  ["Une mesure suspecte","Rotation uniforme : θ augmente de la même valeur pendant des durées égales.","Calcule ω avec les points extrêmes, puis résous 3,20·t + 0,40 = 2π.","graphe"],
+  ["Synthèse : l'imprimante","En une minute, le papier avance de 20 × (longueur d'une feuille + espace).","À vitesse du moteur constante, la vitesse du papier est proportionnelle à r et au nombre de dents du pignon.","transm"]
+ ]
+};
+SIMS['1bac/se/rotation'] = 'rot';
+
+/* ===== 1ère Bac SE – Physique – Travail et puissance d'une force ===== */
+FLASH['1bac/se/travail'] = [
+ {r:"Quand une force travaille-t-elle ?", v:"Quand son point d'application se déplace et qu'elle n'est pas perpendiculaire au déplacement."},
+ {r:"Qu'est-ce qu'une force constante ?", v:"Sa direction, son sens et sa valeur ne changent pas."},
+ {r:"Travail d'une force constante ?", v:"W = F·AB·cos α, en joule, avec α l'angle entre la force et le déplacement."},
+ {r:"Travail moteur ?", v:"W > 0 : l'angle est aigu, la force favorise le mouvement."},
+ {r:"Travail résistant ?", v:"W < 0 : l'angle est obtus, la force s'oppose au mouvement."},
+ {r:"Pourquoi la réaction normale ne travaille-t-elle pas ?", v:"Elle est perpendiculaire au support, donc au déplacement : cos 90° = 0."},
+ {r:"Travail du poids ?", v:"W = m·g·(z_{A} − z_{B}), avec l'axe vertical dirigé vers le haut."},
+ {r:"De quoi dépend le travail du poids ?", v:"Du poids et des altitudes de départ et d'arrivée, pas du chemin."},
+ {r:"Travail du poids sur un trajet fermé ?", v:"Nul : départ et arrivée ont la même altitude."},
+ {r:"Travail d'un frottement de valeur constante f ?", v:"W = −f·L, où L est la longueur du chemin parcouru."},
+ {r:"Somme des travaux si la vitesse est constante en ligne droite ?", v:"Nulle : les forces se compensent."},
+ {r:"Dénivellation sur un plan incliné ?", v:"h = L·sin α."},
+ {r:"Tirer une caisse sur une rampe à vitesse constante ?", v:"F·L = m·g·h + f·L."},
+ {r:"Moment d'une force ?", v:"M = F·d, en N·m ; d est la distance entre l'axe et la droite d'action."},
+ {r:"Qu'est-ce qu'un couple de deux forces ?", v:"Deux forces parallèles, de sens contraires et de même valeur, sur deux droites différentes."},
+ {r:"Moment d'un couple ?", v:"M = F·d, où d est la distance entre les deux droites d'action."},
+ {r:"Travail d'un moment constant ?", v:"W = M·Δθ, avec Δθ en radian."},
+ {r:"Angle pour N tours ?", v:"Δθ = 2π·N."},
+ {r:"Puissance moyenne ?", v:"P_{m} = {{W|Δt}}, en watt ; 1 W = 1 J par seconde."},
+ {r:"Puissance d'une force en translation ?", v:"P = F·v·cos α, avec v en m·s^{−1}."},
+ {r:"Puissance d'un couple ?", v:"P = M·ω, avec ω en rad·s^{−1}."},
+ {r:"Combien de joules dans 1 kWh ?", v:"3,6×10^{6} J."}
+];
+ESSENTIEL['1bac/se/travail'] = [
+ "Force constante, translation : W = F·AB·cos α, en joule. W > 0 : moteur ; W < 0 : résistant ; W = 0 si la force est perpendiculaire au déplacement.",
+ "Travail du poids : W = m·g·(z_{A} − z_{B}). Il ne dépend pas du chemin suivi.",
+ "Frottement de valeur constante : W = −f·L, avec L la longueur du chemin.",
+ "Mouvement rectiligne uniforme : la somme des travaux des forces est nulle.",
+ "Rotation, moment constant : W = M·Δθ, avec Δθ en radian. Moment d'une force ou d'un couple : M = F·d.",
+ "Puissance : P_{m} = {{W|Δt}} ; translation : P = F·v·cos α ; rotation : P = M·ω."
+];
+METHODES['1bac/se/travail'] = [
+ {id:"force", titre:"Calculer le travail d'une force constante", quand:"On connaît la force, le déplacement et leur angle.",
+  etapes:["Tracer la force et le déplacement à partir du même point.","Repérer l'angle α entre les deux.","Écrire W = F·AB·cos α, avec AB en mètre.","Isoler F, AB ou cos α si l'un d'eux est inconnu."],
+  exemple:"F = 40 N, AB = 5,0 m, α = 60° : W = 40 × 5,0 × 0,50 = 100 J.",
+  piege:"Prendre l'angle avec la verticale au lieu de l'angle avec le déplacement.", ex:"Application 1 : Ex 2 · Application 2 : Ex 1 · Travail 1 : Ex 3 · Travail 2 : Ex 1"},
+ {id:"signe", titre:"Prévoir le signe d'un travail", quand:"On demande si une force est motrice ou résistante.",
+  etapes:["Comparer le sens de la force et celui du mouvement.","Angle aigu : W > 0, moteur.","Angle droit : W = 0.","Angle obtus : W < 0, résistant."],
+  exemple:"Un parachutiste descend : le poids est moteur, la force de l'air est résistante.",
+  piege:"Croire que le travail du poids est toujours positif : il est négatif en montée.", ex:"Application 1 : Ex 1 · Travail 1 : Ex 10 · Entraînement 2 : Ex 5"},
+ {id:"poids", titre:"Calculer le travail du poids", quand:"Un objet monte, descend ou suit un chemin quelconque.",
+  etapes:["Choisir un axe vertical dirigé vers le haut.","Repérer l'altitude de départ z_{A} et celle d'arrivée z_{B}.","Écrire W = m·g·(z_{A} − z_{B}), avec m en kg.","Contrôler le signe : positif en descente, négatif en montée."],
+  exemple:"m = 2,0 kg, de 5,0 m à 1,0 m : W = 20 × 4,0 = +80 J.",
+  piege:"Utiliser la longueur du chemin au lieu de la dénivellation.", ex:"Application 1 : Ex 4 · Application 2 : Ex 4 · Travail 1 : Ex 1, 6 · Travail 2 : Ex 2, 3 · Entraînement 1 : Ex 8 · Entraînement 2 : Ex 1"},
+ {id:"total", titre:"Trouver une force avec la somme des travaux", quand:"Le mouvement est rectiligne et uniforme et une force est inconnue.",
+  etapes:["Faire le bilan des forces.","Écrire que la somme des travaux est nulle.","Remplacer chaque travail par son expression, avec son signe.","Isoler la force inconnue."],
+  exemple:"Sol horizontal, F parallèle au mouvement : F·d − f·d = 0, donc F = f.",
+  piege:"Appliquer cette relation quand la vitesse varie.", ex:"Application 1 : Ex 3 · Travail 1 : Ex 4 · Travail 2 : Ex 8 · Entraînement 1 : Ex 2, 7 · Entraînement 2 : Ex 2"},
+ {id:"pente", titre:"Étudier un plan incliné", quand:"Un solide monte ou descend une pente.",
+  etapes:["Calculer la dénivellation : h = L·sin α. Pente de 6 % : h = 0,06·L.","Poids : W = −m·g·h en montée, +m·g·h en descente.","Frottements : W = −f·L ; réaction normale : 0.","Vitesse constante : la somme est nulle."],
+  exemple:"Montée, m = 50 kg, L = 4,0 m, h = 1,0 m, f = 75 N : F = {{500 + 300|4,0}} = 200 N.",
+  piege:"Confondre la longueur L et la hauteur h.", ex:"Application 2 : Ex 3 · Travail 1 : Ex 2, 8 · Travail 2 : Ex 9 · Entraînement 1 : Ex 1, 4 · Entraînement 2 : Ex 3, 10"},
+ {id:"moment", titre:"Travail et puissance en rotation", quand:"Clé, treuil, volant, moteur, meule…",
+  etapes:["Moment : M = F·d, avec d en mètre.","Angle en radian : Δθ = 2π·N pour N tours.","Travail : W = M·Δθ.","Puissance : P = M·ω, avec ω = {{2π·N|60}} si N est en tr·min^{−1}."],
+  exemple:"M = 10 N·m à 300 tr·min^{−1} : ω = 10π rad·s^{−1}, P ≈ 314 W.",
+  piege:"Laisser l'angle en tours ou la vitesse en tr·min^{−1}.", ex:"Application 1 : Ex 6, 7 · Application 2 : Ex 6 · Travail 1 : Ex 7, 9 · Travail 2 : Ex 5, 7 · Entraînement 1 : Ex 5, 9, 12 · Entraînement 2 : Ex 4, 7, 9, 12"},
+ {id:"puiss", titre:"Calculer une puissance", quand:"On donne une durée ou une vitesse.",
+  etapes:["Durée connue : P_{m} = {{W|Δt}}, avec Δt en seconde.","Vitesse connue : P = F·v·cos α.","Convertir : 1 kW = 1 000 W ; km·h^{−1} divisé par 3,6.","Énergie : W = P·Δt ; 1 kWh = 3,6×10^{6} J."],
+  exemple:"Charge de 500 kg élevée à 0,40 m·s^{−1} : P = 5 000 × 0,40 = 2,0 kW.",
+  piege:"Mélanger kW et seconde, ou km·h^{−1} et newton.", ex:"Application 1 : Ex 5 · Application 2 : Ex 2, 5 · Travail 2 : Ex 4 · Entraînement 1 : Ex 3, 10 · Entraînement 2 : Ex 8, 11"},
+ {id:"graphe", titre:"Exploiter un graphe", quand:"On donne W(d), W(t), P(v), F(x) ou P(t).",
+  etapes:["Lire les grandeurs et leurs unités.","W(d) : la pente est la force ; P(v) : la pente est la force motrice.","W(t) : la pente est la puissance.","F(x) ou P(t) par paliers : l'aire des rectangles est un travail."],
+  exemple:"W passe de 0 à 500 J en 10 m : F = {{500|10}} = 50 N.",
+  piege:"Oublier de convertir les kW ou les kJ de l'axe vertical.", ex:"Application 2 : Ex 7 · Travail 1 : Ex 5 · Travail 2 : Ex 6, 10 · Entraînement 1 : Ex 6, 11 · Entraînement 2 : Ex 6"}
+];
+AIDES['1bac/se/travail'] = {
+ 'application-1': [
+  ["Moteur, résistant ou nul ?","W = F × AB × cos α : seul le cosinus change d'une colonne à l'autre.","Le signe de W est celui de cos α : positif pour un angle aigu, négatif pour un angle obtus.","signe"],
+  ["Vrai ou faux","Pense à cos 90° et au signe de z_{A} − z_{B}.","Un couple n'entraîne pas de translation, mais il fait tourner le solide.","force"],
+  ["La valise à roulettes","Le poids et la réaction normale sont verticaux, le déplacement est horizontal.","Vitesse constante en ligne droite : les forces se compensent, donc la somme de leurs travaux est nulle.","total"],
+  ["Le sac de ciment","Utilise W = mg(z_{A} − z_{B}), avec A le départ et B l'arrivée.","Le chemin suivi n'intervient pas dans la formule.","poids"],
+  ["La grue du chantier","Vitesse constante : la tension compense le poids.","Deux chemins pour la puissance : {{W|Δt}} ou T·v.","puiss"],
+  ["Serrer un écrou","Moment d'une force perpendiculaire au bras : F·d, avec d en mètre.","Un quart de tour vaut {{π|2}} rad.","moment"],
+  ["La perceuse","Convertis d'abord les tr·min^{−1} en rad·s^{−1} : multiplie par {{π|30}}.","P = M·ω, puis W = P·Δt.","moment"]
+ ],
+ 'application-2': [
+  ["Trouver la grandeur manquante","Écris W = F·d·cos α et isole l'inconnue.","Un travail nul avec F ≠ 0 et d ≠ 0 impose cos α = 0.","force"],
+  ["Convertir et comparer","1 W = 1 J par seconde ; 1 min = 60 s.","W = P·Δt, donc Δt = {{W|P}} avec des unités cohérentes.","puiss"],
+  ["Glisser sans frottement","Dans le triangle rectangle : sin α = {{h|AB}}.","La caisse descend : le travail du poids est positif.","pente"],
+  ["Trois chemins","Le travail du poids ne dépend pas du chemin.","Au retour, départ et arrivée sont échangés : le signe change.","poids"],
+  ["Le moteur d'une voiture","Divise par 3,6 pour passer en m·s^{−1}.","P = F·v lorsque la force est dans le sens du mouvement.","puiss"],
+  ["Pousser une porte","M = F·d ; W = M·Δθ avec Δθ en radian.","Si d est divisée par 2, F doit être multipliée par 2.","moment"],
+  ["Lire un graphe","Le signe du travail indique le rôle de la force.","Pour une force parallèle au mouvement, W = ±F·d : la pente vaut ±F.","graphe"]
+ ],
+ 'travail-1': [
+  ["Démontrer la formule du travail du poids","Le point H est à la verticale de A, à l'altitude de B.","Écris la somme des deux travaux : un terme disparaît.","poids"],
+  ["Le téléski","Le skieur monte de h = AB·sin α : le travail du poids est négatif.","Somme des travaux nulle, puis W(T) = T·AB·cos β.","pente"],
+  ["Tondre la pelouse","Distance totale = surface divisée par largeur d'une bande.","L'angle entre la force et le déplacement est 35°.","force"],
+  ["La péniche","Les deux forces font le même angle avec le déplacement : leurs travaux sont égaux.","Vitesse constante : W(F₁) + W(F₂) + W(f) = 0.","total"],
+  ["Travail et angle","À 0°, cos α = 1 : W = F·d.","La courbe n'est pas une droite : W dépend du cosinus.","graphe"],
+  ["Le château d'eau","Masse = masse volumique × volume.","Une durée en heure se convertit en seconde avant de calculer une puissance.","poids"],
+  ["Le treuil du puits","Le moment de la tension vaut T·r, celui de F vaut F·ℓ.","Corde enroulée sans glissement : h = r·Δθ.","moment"],
+  ["Le cycliste dans la montée","Pour 100 m de route, la dénivellation est 6 m.","Sur le plat, la force motrice compense seulement les frottements.","pente"],
+  ["Tourner le volant","Les deux moments s'ajoutent, car les forces font tourner dans le même sens.","Trois quarts de tour : {{3π|2}} rad.","moment"],
+  ["Le parachutiste","Les deux forces se compensent, car la vitesse est constante.","Une puissance négative correspond à une force résistante.","signe"]
+ ],
+ 'travail-2': [
+  ["Retrouver trois relations du cours","Remplace W par son expression dans P = {{W|Δt}}.","Sur un tout petit arc, la force tangente et le déplacement ont la même direction.","force"],
+  ["Le wagonnet de la mine","Pour le poids, seules les altitudes comptent.","Pour les frottements, additionne les travaux sur les trois segments.","poids"],
+  ["Le travail dans un pendule","Le vecteur vitesse est tangent au cercle, le fil est un rayon.","Projette ℓ sur la verticale : ℓ·cos α.","poids"],
+  ["Escalier ou ascenseur ?","Même dénivellation : même travail du poids de l'élève.","Le câble soulève la cabine et l'élève.","puiss"],
+  ["Affûter un outil","Convertis d'abord les tours par minute.","La force s'oppose à la rotation : moment, travail et puissance sont résistants.","moment"],
+  ["Deux véhicules, deux droites","Compare P = F·v à y = a·x.","Attention : la puissance est en kW sur le graphe.","graphe"],
+  ["L'éolienne","P = M·ω, avec ω en rad·s^{−1}.","2,0 MW pendant 24 h : multiplie directement pour obtenir des MWh.","moment"],
+  ["Le maçon et la poulie","La corde avance de la même longueur des deux côtés de la poulie.","Le moment des frottements compense la différence des moments des deux tensions.","total"],
+  ["Le funiculaire","sin α = dénivellation divisée par longueur de la voie.","À la descente, les frottements aident à retenir la cabine.","pente"],
+  ["Une force qui change par paliers","Sur chaque palier, la force est constante : W = F·Δx.","Mouvement uniforme : la force motrice doit valoir exactement 30 N.","graphe"]
+ ],
+ 'entrainement-1': [
+  ["Monter une charge sur une rampe","Mouvement rectiligne uniforme : la somme des travaux des quatre forces est nulle.","Divise W(F) par L, puis remplace {{h|L}} par sin α.","pente"],
+  ["Traîner ou soulever ?","Pythagore donne la longueur de la planche.","Travail fourni = travail résistant du poids + travail résistant des frottements, en valeur absolue.","total"],
+  ["Les deux vitesses de la grue","Vitesse constante : T = m·g dans chaque étape.","Puissance moyenne = travail total divisé par durée totale.","puiss"],
+  ["Le moteur d'un téléski","Le moteur tire tous les skieurs présents sur la piste.","Un skieur part tous les 15 m de câble, soit toutes les {{15|2,5}} secondes.","pente"],
+  ["Sortir un bateau de l'eau","Écris que la somme des travaux est nulle pour 10 m de cale.","Le câble et le bord du tambour ont la même vitesse : v = r·ω.","moment"],
+  ["La vitesse maximale d'une voiture","À vitesse constante, F = f ; donc P = f·v.","Pour le travail sur 100 km, multiplie la force de frottement par la distance.","graphe"],
+  ["Le palan","Deux brins tirent la poulie mobile vers le haut avec la même force F.","La force est appliquée sur une distance double de celle de la charge.","total"],
+  ["Les montagnes russes","W = mg(z de départ − z d'arrivée) pour chaque partie.","Les frottements s'opposent au mouvement sur chaque petit segment : leurs travaux s'ajoutent.","poids"],
+  ["Le cabestan","Les six moments ont le même sens : ils s'ajoutent.","Longueur enroulée = r·Δθ.","moment"],
+  ["L'escalier mécanique","Calcule d'abord le travail nécessaire pour les 80 personnes d'une minute.","Pendant que le voyageur marche, les marches ne s'élèvent que de la moitié de h.","puiss"],
+  ["Puissance et vitesse de rotation","P = M·ω : la pente de la première partie est le moment.","Sur le palier, P est constante : M = {{P|ω}} diminue quand ω augmente.","graphe"],
+  ["Synthèse : le convoyeur de minerai","Débit en kg par seconde, puis P = {{m·g·h|Δt}}.","À la descente, le poids devient moteur : compare sa puissance à celle des frottements.","moment"]
+ ],
+ 'entrainement-2': [
+  ["Un trajet fermé","Traite chaque côté du carré séparément.","Les frottements changent de sens avec le mouvement : leurs travaux ne se compensent jamais.","poids"],
+  ["Sous quel angle tirer ?","Seule la composante horizontale de F compense les frottements.","Remplace F par son expression dans F·d·cos α : le cosinus se simplifie.","total"],
+  ["La réaction de la piste","Deux forces seulement agissent sur le skieur : le poids et la réaction.","La composante normale ne travaille pas : W(R) = W(f).","pente"],
+  ["L'ascenseur et son contrepoids","Cabine et contrepoids ont chacun une vitesse constante.","Le contrepoids descend : son poids effectue un travail moteur.","moment"],
+  ["Corriger la copie d'un élève","Contrôle les unités : tonne, km·h^{−1}, kN.","Pour le poids, utilise la dénivellation ; pour les frottements, la distance parcourue.","signe"],
+  ["La journée d'un monte-charge","Une aire sous la courbe de puissance représente un travail.","La tension du câble vaut m·g pendant chaque phase.","graphe"],
+  ["De la pédale à la roue","P = M·ω au pédalier ; même puissance à la roue.","V = R·ω′ pour une roue qui roule sans glisser, puis F = {{P|V}}.","moment"],
+  ["Stocker l'énergie avec de l'eau","Même dénivellation à la montée et à la descente : travaux opposés.","1 kWh = 3,6×10^{6} J.","puiss"],
+  ["La porte et son ferme-porte","Décompose F en une composante le long de la porte et une composante perpendiculaire.","Vitesse constante : le moment de F compense celui du ferme-porte.","moment"],
+  ["La descente d'un avion","Perte d'altitude : h = AB·sin 3°.","Quatre forces, somme des travaux nulle ; la portance ne travaille pas.","pente"],
+  ["Mesurer la puissance d'un petit moteur","À vitesse constante, la tension du fil est égale au poids.","P = {{m·g·h|Δt}} avec m en kg.","puiss"],
+  ["Synthèse : la dépanneuse","Le câble compense à la fois le poids et les frottements.","P = M·ω : même puissance, vitesse plus grande, donc moment plus petit.","moment"]
+ ]
+};
+SIMS['1bac/se/travail'] = 'trav';
+
 
 /* ===== 2ème Bac PC – Chimie – Transformations liées aux réactions acido-basiques ===== */
 FLASH['2bac/pc/acidobase'] = [
