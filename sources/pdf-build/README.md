@@ -30,3 +30,8 @@ Corrections SM : `corr1.js` / `corr2.js` + `build_corr.js` (+ `frame.py` pour le
 ## Leçon « Travail et puissance d'une force » (1ère Bac SE) : `travail-se/`
 - Même moteur et mêmes commandes que `rotation-se/`. Pas de théorème de l'énergie cinétique (leçon suivante) : à vitesse constante, on utilise la somme des travaux nulle.
 - Simulation de l'app : `trav` (`simTrav` dans `app.js`) : sol horizontal, plan incliné, couple en rotation.
+
+## Leçon « Travail et puissance d'une force » (1ère Bac SM) : `travail-sm/`
+- Même moteur et mêmes commandes que `travail-se/` ; figures supplémentaires dans `figs2.js`. Contextes et valeurs différents de ceux de la leçon SE.
+- Pas de théorème de l'énergie cinétique ni de relation de la dynamique. Force ou moment variable : applications guidées, par découpage ou par aire sous la courbe.
+- Simulation de l'app : `trav`, partagée avec la leçon SE.

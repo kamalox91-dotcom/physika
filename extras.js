@@ -597,6 +597,149 @@ AIDES['1bac/sm/rotation'] = {
 };
 SIMS['1bac/sm/rotation'] = 'rot';
 
+/* ===== 1ère Bac SM – Physique – Travail et puissance d'une force ===== */
+FLASH['1bac/sm/travail'] = [
+ {r:"Définition du travail d'une force constante ?", v:"Le produit scalaire de la force et du déplacement : W = F·AB·cos α."},
+ {r:"Travail avec les coordonnées ?", v:"W = F_{x}·(x_{B} − x_{A}) + F_{y}·(y_{B} − y_{A})."},
+ {r:"Pourquoi le travail d'une force constante ne dépend-il pas du chemin ?", v:"On met la force en facteur et on applique la relation de Chasles."},
+ {r:"Travail d'une force constante sur un trajet fermé ?", v:"Nul."},
+ {r:"Travail du poids, axe vers le haut ?", v:"W = m·g·(z_{A} − z_{B})."},
+ {r:"Et si l'axe est orienté vers le bas ?", v:"W = m·g·(z_{B} − z_{A}) : même valeur du travail."},
+ {r:"Dénivellation d'un pendule entre l'angle α et la verticale ?", v:"h = ℓ·(1 − cos α)."},
+ {r:"Dénivellation sur un cercle, depuis le rayon horizontal ?", v:"h = R·sin θ."},
+ {r:"Un frottement de valeur constante est-il une force constante ?", v:"Non sur une courbe : sa direction change."},
+ {r:"Travail d'un frottement de valeur constante ?", v:"W = −f·L, avec L la longueur du chemin."},
+ {r:"Un frottement peut-il être moteur ?", v:"Oui : celui qui entraîne une caisse posée sur un camion en côte."},
+ {r:"Force variable parallèle au déplacement : comment calculer W ?", v:"Par l'aire sous la courbe F(x)."},
+ {r:"Mouvement rectiligne uniforme ?", v:"La somme des forces est nulle, donc la somme des travaux aussi."},
+ {r:"La réciproque est-elle vraie ?", v:"Non : une somme nulle entre deux points ne prouve pas que la vitesse est constante."},
+ {r:"Moment d'un couple de deux forces ?", v:"M = F·d, identique pour tous les axes parallèles."},
+ {r:"Travail d'un moment constant ?", v:"W = M·Δθ, avec Δθ en radian."},
+ {r:"Et si le moment varie ?", v:"On prend l'aire sous la courbe M(θ), ou la dénivellation s'il s'agit du poids."},
+ {r:"Puissance instantanée en translation ?", v:"P = F·v·cos α."},
+ {r:"Puissance d'un couple ?", v:"P = M·ω."},
+ {r:"Que fait un réducteur sans perte ?", v:"Il diminue ω et augmente M : M_{1}·ω_{1} = M_{2}·ω_{2}."},
+ {r:"Rendement ?", v:"η = {{P utile|P reçue}}, toujours inférieur à 1 en réalité."},
+ {r:"Rendement de deux étages en série ?", v:"Le produit des deux rendements."}
+];
+ESSENTIEL['1bac/sm/travail'] = [
+ "Force constante : W = F·AB·cos α = F_{x}·Δx + F_{y}·Δy. Le travail ne dépend pas du chemin et il est nul sur un trajet fermé.",
+ "Poids, axe vers le haut : W = m·g·(z_{A} − z_{B}). Dénivellations utiles : L·sin α ; ℓ·(1 − cos α) ; R·sin θ.",
+ "Frottement de valeur constante : W = −f·L. Force variable parallèle au déplacement : aire sous la courbe F(x).",
+ "Mouvement rectiligne uniforme : somme des travaux nulle. Rotation uniforme : somme des moments nulle.",
+ "Moment constant ou couple : W = M·Δθ (en radian). Le moment d'un couple, F·d, ne dépend pas de l'axe.",
+ "Puissance : P_{m} = {{W|Δt}} ; P = F·v·cos α ; P = M·ω. Une transmission sans perte conserve la puissance."
+];
+METHODES['1bac/sm/travail'] = [
+ {id:"force", titre:"Utiliser W = F·AB·cos α", quand:"On connaît trois grandeurs parmi F, AB, α et W.",
+  etapes:["Tracer la force et le déplacement à partir du même point.","Repérer l'angle entre les deux vecteurs.","Écrire la relation, puis isoler l'inconnue.","Contrôler le signe : angle obtus, travail négatif."],
+  exemple:"W = −300 J, AB = 4,0 m, α = 120° : F = {{−300|4,0 × (−0,50)}} = 150 N.",
+  piege:"Prendre l'angle avec l'horizontale quand le déplacement est incliné.", ex:"Application 1 : Ex 2"},
+ {id:"coord", titre:"Travailler avec les coordonnées", quand:"La force et les points sont donnés dans un repère, ou le déplacement est oblique.",
+  etapes:["Choisir un repère orthonormé.","Écrire les coordonnées de la force et du déplacement.","Calculer W = F_{x}·Δx + F_{y}·Δy.","Pour l'angle : cos α = {{W|F·AB}}."],
+  exemple:"F(30 N ; 40 N), AB(5 m ; 3 m) : W = 150 + 120 = 270 J.",
+  piege:"Oublier le signe d'une coordonnée.", ex:"Application 1 : Ex 1 · Travail 1 : Ex 2, 3 · Entraînement 2 : Ex 7"},
+ {id:"signe", titre:"Justifier le signe d'un travail", quand:"On demande si une force est motrice, résistante ou sans travail.",
+  etapes:["Préciser le référentiel.","Chercher si le point d'application se déplace.","Comparer la direction de la force et celle du déplacement.","Conclure avec le signe de cos α."],
+  exemple:"Caisse posée sur un camion en côte : le frottement du plancher est moteur.",
+  piege:"Affirmer que tout frottement est résistant.", ex:"Application 2 : Ex 1 · Entraînement 2 : Ex 1"},
+ {id:"poids", titre:"Calculer le travail du poids", quand:"Un solide change d'altitude, sur un chemin quelconque.",
+  etapes:["Orienter l'axe vertical et l'écrire.","Repérer les altitudes du centre de gravité.","Écrire W = m·g·(z_{A} − z_{B}).","Exprimer la dénivellation avec les angles et les longueurs."],
+  exemple:"Barre de longueur ℓ qui passe de la verticale à l'angle θ : W = m·g·{{ℓ|2}}·(1 − cos θ).",
+  piege:"Utiliser l'extrémité de la barre au lieu de son centre de gravité.", ex:"Application 1 : Ex 3 · Travail 2 : Ex 3"},
+ {id:"pente", titre:"Étudier un plan incliné", quand:"Un solide monte ou descend une pente.",
+  etapes:["Faire un bilan des forces et dessiner f opposé au mouvement.","Écrire les travaux sur une longueur L, avec h = L·sin α.","Écrire que la somme est nulle si la vitesse est constante.","Projeter sur la normale au plan pour trouver R_{N}."],
+  exemple:"Montée : F = m·g·sin α + f. Descente uniforme sans traction : f = m·g·sin α.",
+  piege:"Garder le même sens pour f à la montée et à la descente.", ex:"Application 2 : Ex 2 · Travail 1 : Ex 4 · Entraînement 1 : Ex 2, 8 · Entraînement 2 : Ex 5"},
+ {id:"courbe", titre:"Trajet curviligne", quand:"Le solide suit un arc, un relief ou une courbe quelconque.",
+  etapes:["La force est-elle constante ? Alors W = F·AB, en ligne droite de A à B.","Sinon, découper le trajet en petits segments.","Écrire le petit travail, puis additionner.","Frottement de valeur constante : W = −f·L ; arc : L = R·θ."],
+  exemple:"Quart de cercle, R = 0,80 m, f = 0,20 N : W = −0,20 × 0,80 × {{π|2}} ≈ −0,25 J.",
+  piege:"Multiplier f par la distance AB en ligne droite.", ex:"Application 2 : Ex 3 · Travail 1 : Ex 1 · Travail 2 : Ex 2 · Entraînement 1 : Ex 1 · Entraînement 2 : Ex 2"},
+ {id:"total", titre:"Utiliser une somme de travaux nulle", quand:"Le mouvement est rectiligne uniforme, avec un ou plusieurs solides.",
+  etapes:["Choisir un système et faire son bilan.","Écrire la somme des travaux pour chaque solide.","Fil inextensible : même déplacement ; poulie idéale : même tension.","Additionner pour éliminer la tension."],
+  exemple:"S₂ suspendu qui tire S₁ sur une pente : m_{2} = m_{1}·sin α + {{f|g}}.",
+  piege:"Appliquer la relation quand la vitesse varie.", ex:"Application 1 : Ex 4 · Travail 1 : Ex 5, 6 · Travail 2 : Ex 4 · Entraînement 2 : Ex 3"},
+ {id:"moment", titre:"Travail et puissance en rotation", quand:"Treuil, couple, engrenage, frein, barre articulée…",
+  etapes:["Calculer chaque moment : force × bras de levier.","Moment constant : W = M·Δθ ; P = M·ω, en radian.","Rotation uniforme : somme des moments nulle.","Transmission : M_{1}·ω_{1} = M_{2}·ω_{2}, ou multiplier par le rendement."],
+  exemple:"Tambour r = 12 cm, charge 2 500 N : M = 300 N·m ; pour 75 rad, W = 22,5 kJ.",
+  piege:"Utiliser W = M·Δθ avec un moment qui dépend de θ.", ex:"Application 1 : Ex 5, 7 · Application 2 : Ex 7 · Travail 1 : Ex 7, 8, 9 · Travail 2 : Ex 1, 5, 6 · Entraînement 1 : Ex 3, 6, 9 · Entraînement 2 : Ex 8, 10"},
+ {id:"puiss", titre:"Calculer et comparer des puissances", quand:"On donne une durée, une vitesse, un débit ou un rendement.",
+  etapes:["Puissance moyenne : diviser le travail par la durée.","Puissance instantanée : P = F·v·cos α ou M·ω.","Débit : calculer le travail pour une seconde.","Rendement : puissance utile divisée par puissance fournie."],
+  exemple:"Débit D élevé de h : P = ρ·g·h·D.",
+  piege:"Prendre la moyenne des puissances au début et à la fin.", ex:"Application 1 : Ex 6 · Application 2 : Ex 5, 6 · Travail 2 : Ex 9 · Entraînement 1 : Ex 10 · Entraînement 2 : Ex 6"},
+ {id:"graphe", titre:"Exploiter un graphe", quand:"On donne F(x), M(θ), W(θ), P(v) ou une droite d'ajustement.",
+  etapes:["Écrire la relation théorique entre les grandeurs.","La comparer à y = a·x + b.","Pente : calculer avec deux points éloignés de la droite, avec l'unité.","F(x) ou M(θ) : l'aire est un travail."],
+  exemple:"F = m·g·sin α + f : la pente donne m·g, l'ordonnée à l'origine donne f.",
+  piege:"Utiliser un point de mesure qui n'est pas sur la droite.", ex:"Application 2 : Ex 4 · Travail 2 : Ex 7, 8 · Entraînement 1 : Ex 4, 5, 7 · Entraînement 2 : Ex 4, 9"}
+];
+AIDES['1bac/sm/travail'] = {
+ 'application-1': [
+  ["Travail et coordonnées","Multiplie les coordonnées de même axe, puis additionne.","Utilise ensuite W = F·AB·cos α pour trouver l'angle.","coord"],
+  ["Compléter le tableau","Une seule relation suffit : W = F·AB·cos α.","cos 180° = −1 et cos 120° = −0,50.","force"],
+  ["Choisir le sens de l'axe","Écris les coordonnées du poids dans chaque repère.","Le travail est une grandeur physique : il ne dépend pas de l'axe choisi.","poids"],
+  ["Le wagonnet tiré de côté","Seule la composante de F le long des rails travaille.","Mouvement rectiligne uniforme : la somme des travaux est nulle.","total"],
+  ["Un couple, deux points","Les deux forces font tourner la vanne dans le même sens.","Mesure les distances IA et IB, puis additionne les moments.","moment"],
+  ["La pompe immergée","Calcule d'abord la masse d'eau élevée.","La pompe compense au moins le travail résistant du poids.","puiss"],
+  ["Le touret du bricoleur","P = M·ω, avec ω en rad·s^{−1}.","À vitesse angulaire constante, la somme des moments est nulle.","moment"]
+ ],
+ 'application-2': [
+  ["Vrai ou faux, avec justification","Cherche un contre-exemple simple pour chaque phrase.","Une force constante garde sa direction, son sens et sa valeur.","signe"],
+  ["La caisse sur le toboggan","Exprime la dénivellation avec L et sin α.","Isole sin α dans l'expression littérale.","pente"],
+  ["La bille dans le bol","Projette le segment OM sur la verticale.","Le travail du poids ne dépend que de la dénivellation.","courbe"],
+  ["Lire W en fonction de θ","Compare W = M·θ à y = a·x.","Choisis un point facile à lire, loin de l'origine.","graphe"],
+  ["Du cheval-vapeur au kilowattheure","Calcule le travail du poids pour un mètre, puis divise par la durée.","1 kWh = 3,6×10^{6} J.","puiss"],
+  ["La locomotive","Convertis la vitesse en m·s^{−1}.","À vitesse constante, la force motrice compense exactement la résistance.","puiss"],
+  ["La vis et le tournevis","Moment d'un couple : M = F·D.","Convertis les tours en radians avant de calculer W.","moment"]
+ ],
+ 'travail-1': [
+  ["Force constante, trajectoire quelconque","Mets la force en facteur dans la somme des produits scalaires.","Pour le poids, seule la composante verticale du déplacement compte.","courbe"],
+  ["Trois points et deux forces","W = F_{x}·Δx + F_{y}·Δy pour chaque segment.","Un travail nul signifie que le produit scalaire est nul.","coord"],
+  ["Le pont roulant","La charge a un mouvement rectiligne uniforme : que dire des forces ?","L'angle entre T et le déplacement se lit dans le triangle rectangle.","coord"],
+  ["Une corde qui ne suit pas la pente","L'angle utile pour le travail de F est β, l'angle avec le déplacement.","Pour R_{N}, projette les forces sur la normale au plan.","pente"],
+  ["Le train de marchandises","Le système « wagon 2 » n'est tiré que par T₂.","Pour chaque système, les forces horizontales se compensent.","total"],
+  ["Plan incliné, fil et poulie","La tension a la même valeur des deux côtés de la poulie.","Quand S₁ descend, le frottement est dirigé vers le haut du plan.","total"],
+  ["La poulie à deux gorges","Chaque fil exerce un moment sur la poulie : tension fois rayon.","Un même angle de rotation donne deux longueurs différentes : R·Δθ et r·Δθ.","moment"],
+  ["La barre qui bascule","Le poids s'applique au centre G de la barre.","Vérifie si le moment garde la même valeur pendant la rotation.","moment"],
+  ["Mesurer une puissance avec un ruban","Écris l'équilibre du ruban, puis le principe des actions réciproques.","Vitesse angulaire constante : couple moteur et couple de frottement se compensent.","moment"]
+ ],
+ 'travail-2': [
+  ["Travail d'un couple : la démonstration","En translation, tous les points ont le même déplacement.","Un petit arc de cercle a pour longueur r·δθ.","moment"],
+  ["La cuvette demi-circulaire","La dénivellation est R·sin θ, même au-delà de B.","Le frottement reste opposé à la vitesse : additionne les petits travaux.","courbe"],
+  ["Courir sur un tapis incliné","Le travail dépend du référentiel : précise-le avant de calculer.","Dans le référentiel du tapis, le coureur monte une pente à vitesse constante.","poids"],
+  ["Le téléphérique","Une cabine monte et l'autre descend de la même hauteur.","Écris la somme des travaux pour l'ensemble des deux cabines.","total"],
+  ["Le cric à vis","Pour un tour : Δθ = 2π et la charge monte de p.","Compare le travail utile m·g·p au travail fourni.","moment"],
+  ["Le réducteur à engrenages","Le rayon d'une roue dentée est proportionnel à son nombre de dents.","Sans perte, la puissance reçue par (2) est celle fournie par (1).","moment"],
+  ["Un moment qui varie avec l'angle","Hauteur × largeur : N·m × rad donne des joules.","Aire d'un trapèze : demi-somme des bases fois la hauteur.","graphe"],
+  ["Une côte à puissance constante","À vitesse constante, la force motrice compense f et la composante m·g·sin α.","Compare la relation à y = a·x + b.","graphe"],
+  ["Le voilier","Projette les forces sur la direction du mouvement, puis sur la perpendiculaire.","Écris f = F·cos α dans les deux situations et fais le rapport.","puiss"]
+ ],
+ 'entrainement-1': [
+  ["Le frottement et le relief","Dessine le petit triangle rectangle de côtés δx et δs.","Additionne les petites avancées horizontales : leur somme est d.","courbe"],
+  ["Descendre seul, remonter tiré","Descente uniforme : deux travaux seulement se compensent.","À la montée, le frottement change de sens.","pente"],
+  ["Le palan différentiel","Le point de contact d'un brin se déplace de 2π × rayon par tour.","La charge est portée par deux brins.","moment"],
+  ["La corde pesante","La corde déjà enroulée ne tire plus sur le treuil.","Aire d'un trapèze : demi-somme des bases fois la hauteur.","graphe"],
+  ["La résistance de l'air","Divise la puissance par la vitesse.","Compare {{P|v}} à y = b·x + a avec x = v².","graphe"],
+  ["Le pont-levis","Bras de levier du poids : distance horizontale entre O et G.","ω constante : la somme des moments est nulle.","moment"],
+  ["Un moteur à quatre temps","Travail sur un palier : moment fois π.","Un cycle correspond à 4π rad.","graphe"],
+  ["Rouler un tonneau avec une corde","La longueur totale de la corde ne change pas.","Le tonneau s'élève de x·sin α quand la main avance de 2x.","pente"],
+  ["Le treuil à engrenage","Compare les angles de rotation de la manivelle et du tambour.","Le rendement est le quotient du travail utile par le travail fourni.","moment"],
+  ["Synthèse : le train à crémaillère","Fais le bilan des forces parallèles à la voie, à la montée puis à la descente.","Énergie électrique = travail utile divisé par le rendement.","puiss"]
+ ],
+ 'entrainement-2': [
+  ["Qui travaille, et pour quel référentiel ?","Cherche d'abord si le point d'application de la force se déplace.","Précise le référentiel, puis compare la force et le déplacement.","signe"],
+  ["Force constante ou force tangente ?","Utilise les coordonnées de M : R·cos θ et R·sin θ.","Pour T, découpe l'arc en petits morceaux de longueur R·δθ.","courbe"],
+  ["Deux pentes, deux solides","Le fil impose la même longueur L aux deux solides.","Sur chaque plan, R_{N} = m·g·cos de l'angle.","total"],
+  ["Exploiter une série de mesures","Compare F = m·g·sin α + f à y = a·x + b.","Utilise deux points éloignés de la droite, pas les mesures.","graphe"],
+  ["Route directe ou route en lacets ?","Le travail du poids est le même sur les deux routes.","À la descente, le poids est moteur : les freins et f le compensent.","pente"],
+  ["La roue à aubes","P = F·u, avec F = k(v − u).","Un carré est toujours positif ou nul : quand la puissance est-elle la plus grande ?","puiss"],
+  ["Deux remorqueurs","Le cargo garde sa direction : les composantes perpendiculaires se compensent.","Seule la composante parallèle au mouvement travaille.","coord"],
+  ["Le levier","Travail d'un moment : M·δθ, avec M = force × bras de levier.","Dans la question 4, compare le côté de G et celui de B par rapport à O.","moment"],
+  ["Le malaxeur","À vitesse constante, le couple moteur compense le couple résistant.","Travail = moment × angle ; ici le moment dépend de ω.","graphe"],
+  ["Synthèse : le moulin à huile d'olive","Décompose F suivant la tangente et le rayon.","Une réduction de vitesse sans perte conserve la puissance.","moment"]
+ ]
+};
+SIMS['1bac/sm/travail'] = 'trav';
+
 /* ===== 1ère Bac SE – Physique – Rotation d'un solide autour d'un axe fixe ===== */
 FLASH['1bac/se/rotation'] = [
  {r:"Qu'est-ce qu'un solide indéformable ?", v:"Un solide dont la distance entre deux points quelconques ne change pas pendant le mouvement."},
