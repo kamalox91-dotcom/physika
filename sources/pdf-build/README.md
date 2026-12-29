@@ -22,3 +22,7 @@ Corrections SM : `corr1.js` / `corr2.js` + `build_corr.js` (+ `frame.py` pour le
 - Cours : `cours_content.js` puis `node cours.js 1` (illustrée) ou `2` (cahier). Résumés : `node resume.js`.
 - `gen_app.js` génère QCM, flashcards, essentiel, méthodes et aides. Simulation de l'app : `simCalo` dans `app.js`.
 - Créer un dossier `out/` et un `node_modules` avec `katex`, `@fontsource/comic-relief` et `@fontsource/poppins`.
+
+## Leçon « Rotation d'un solide autour d'un axe fixe » (1ère Bac SE) : `rotation-se/`
+- Même moteur et mêmes commandes que `ethermique/` (`engine.js`, `series.js`, `cours.js`, `resume.js`, `gen_app.js`) ; figures dans `figs.js`, outils communs aux séries dans `h.js`.
+- Contextes différents de ceux de la leçon SM et des contrôles SE. Simulation de l'app : `rot`, partagée avec la leçon SM.

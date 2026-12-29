@@ -597,6 +597,147 @@ AIDES['1bac/sm/rotation'] = {
 };
 SIMS['1bac/sm/rotation'] = 'rot';
 
+/* ===== 1ère Bac SE – Physique – Rotation d'un solide autour d'un axe fixe ===== */
+FLASH['1bac/se/rotation'] = [
+ {r:"Qu'est-ce qu'un solide indéformable ?", v:"Un solide dont la distance entre deux points quelconques ne change pas pendant le mouvement."},
+ {r:"Que font les points de l'axe pendant une rotation ?", v:"Ils restent immobiles : v = 0."},
+ {r:"Que décrit un point situé hors de l'axe ?", v:"Un cercle centré sur l'axe, dans un plan perpendiculaire à l'axe."},
+ {r:"Comment reconnaître une translation ?", v:"Tout segment du solide garde la même direction ; tous les points ont le même vecteur vitesse."},
+ {r:"Une translation peut-elle avoir une trajectoire circulaire ?", v:"Oui : la nacelle d'une grande roue est en translation circulaire."},
+ {r:"Abscisse angulaire et abscisse curviligne ?", v:"θ est un angle orienté (rad) ; s est la mesure de l'arc (m)."},
+ {r:"Relation entre s et θ ?", v:"s = r·θ, avec θ en radian."},
+ {r:"Convertir des degrés en radians ?", v:"Multiplier par {{π|180}} ; 180° = π rad."},
+ {r:"Vitesse angulaire moyenne ?", v:"ω_{m} = {{θ_{2} − θ_{1}|t_{2} − t_{1}}}, en rad·s^{−1}."},
+ {r:"Vitesse angulaire sur un enregistrement ?", v:"ω_{i} ≈ {{θ_{i+1} − θ_{i−1}|2τ}}, τ étant la durée entre deux positions."},
+ {r:"Relation entre v et ω ?", v:"v = r·ω, avec r en m et ω en rad·s^{−1}."},
+ {r:"Comparer les vitesses de deux points d'un même solide ?", v:"{{v_{A}|v_{B}}} = {{r_{A}|r_{B}}} : la même ω se simplifie."},
+ {r:"Direction du vecteur vitesse ?", v:"Tangente au cercle, donc perpendiculaire au rayon, dans le sens du mouvement."},
+ {r:"Définition d'une rotation uniforme ?", v:"La vitesse angulaire ω est constante."},
+ {r:"Équation horaire d'une rotation uniforme ?", v:"θ(t) = ω·t + θ_{0}."},
+ {r:"Que lit-on sur le graphe θ(t) d'une rotation uniforme ?", v:"La pente donne ω ; l'ordonnée à l'origine donne θ_{0}."},
+ {r:"Période T ?", v:"Durée d'un tour : T = {{2π|ω}}, en seconde."},
+ {r:"Fréquence f ?", v:"Nombre de tours par seconde : f = {{1|T}} = {{ω|2π}}, en Hz."},
+ {r:"Convertir des tr·min^{−1} en rad·s^{−1} ?", v:"Multiplier par {{π|30}}."},
+ {r:"Courroie ou chaîne sans glissement ?", v:"Même vitesse au bord : R₁·ω₁ = R₂·ω₂, même sens de rotation."},
+ {r:"Engrenage ?", v:"Z₁·ω₁ = Z₂·ω₂, sens de rotation contraires."},
+ {r:"Roue qui roule sans glisser ?", v:"V = R·ω ; elle avance de 2π·R à chaque tour."}
+];
+ESSENTIEL['1bac/se/rotation'] = [
+ "Rotation autour d'un axe fixe : les points de l'axe sont immobiles, les autres décrivent des cercles centrés sur l'axe.",
+ "Repérage : s = r·θ, avec θ en radian (180° = π rad).",
+ "ω est la même pour tous les points du solide ; v = r·ω dépend de la distance à l'axe, et le vecteur vitesse est tangent au cercle.",
+ "Rotation uniforme : ω constante et θ(t) = ω·t + θ_{0}, une droite de pente ω.",
+ "T = {{2π|ω}} ; f = {{1|T}} ; 1 tr·min^{−1} = {{π|30}} rad·s^{−1} ; nombre de tours = f·Δt.",
+ "Courroie ou chaîne : R₁·ω₁ = R₂·ω₂ ; engrenage : Z₁·ω₁ = Z₂·ω₂ ; roulement sans glissement : V = R·ω."
+];
+METHODES['1bac/se/rotation'] = [
+ {id:"def", titre:"Reconnaître une rotation", quand:"On décrit le mouvement d'un solide et on demande sa nature.",
+  etapes:["Chercher s'il existe un axe dont les points sont immobiles.","Suivre un segment du solide : garde-t-il la même direction ?","Oui : translation (rectiligne, curviligne ou circulaire). Non : rotation."],
+  exemple:"La cabine d'ascenseur garde sa direction : translation. La porte tourne autour des gonds : rotation.",
+  piege:"Une trajectoire circulaire ne suffit pas : la nacelle d'une grande roue est en translation.", ex:"Application 1 : Ex 1"},
+ {id:"conv", titre:"Convertir angles et vitesses de rotation", quand:"On donne des degrés, des tours, des tr·min^{−1} ou des Hz.",
+  etapes:["Degrés → radians : multiplier par {{π|180}}.","Tours → radians : multiplier par 2π.","tr·min^{−1} → rad·s^{−1} : multiplier par {{π|30}}.","ω = 2π·f et T = {{1|f}}."],
+  exemple:"900 tr·min^{−1} : f = 15 Hz, ω = 30π ≈ 94,2 rad·s^{−1}, T ≈ 0,067 s.",
+  piege:"Utiliser directement des tr·min^{−1} dans v = r·ω.", ex:"Application 1 : Ex 3, 5 · Application 2 : Ex 1, 2 · Travail 1 : Ex 4 · Travail 2 : Ex 7"},
+ {id:"vit", titre:"Calculer un arc ou une vitesse linéaire", quand:"On étudie un point à la distance r de l'axe.",
+  etapes:["Convertir r en mètre et ω en rad·s^{−1}.","Arc : s = r·θ. Vitesse : v = r·ω.","Deux points du même solide : écrire le rapport des vitesses, ω se simplifie.","Vecteur vitesse : perpendiculaire au rayon, dans le sens du mouvement."],
+  exemple:"r = 20 cm et ω = 15 rad·s^{−1} : v = 0,20 × 15 = 3,0 m·s^{−1}.",
+  piege:"Prendre le diamètre au lieu du rayon.", ex:"Application 1 : Ex 2, 4 · Application 2 : Ex 4, 5 · Travail 1 : Ex 3, 10 · Travail 2 : Ex 1, 2 · Entraînement 1 : Ex 1, 5, 9 · Entraînement 2 : Ex 5"},
+ {id:"horaire", titre:"Écrire ou utiliser une équation horaire", quand:"La rotation est uniforme et on cherche une position ou une date.",
+  etapes:["Écrire θ(t) = ω·t + θ_{0}.","Trouver ω (signe selon le sens) et θ_{0} (position à t = 0).","Pour une date, résoudre θ(t) = valeur donnée.","Pour une rencontre, égaler les deux équations horaires."],
+  exemple:"θ(t) = 2,0·t + 1,0 : θ = 7,0 rad à t = 3,0 s.",
+  piege:"Oublier θ_{0}, ou prendre ω positive pour un solide qui tourne dans le sens négatif.", ex:"Application 1 : Ex 6 · Application 2 : Ex 7 · Travail 2 : Ex 5 · Entraînement 1 : Ex 3 · Entraînement 2 : Ex 4"},
+ {id:"tours", titre:"Compter des tours et des passages", quand:"On cherche une période, un nombre de tours ou la durée entre deux passages.",
+  etapes:["Durée d'un tour : T = {{2π|ω}}.","Nombre de tours : N = {{Δθ|2π}} = {{Δt|T}}.","Une fraction de tour correspond à la même fraction de période.","Deux mobiles sont de nouveau alignés quand l'un a tourné de 2π de plus que l'autre."],
+  exemple:"Un phare de période 10 s éclaire un bateau 6 fois par minute.",
+  piege:"Croire que deux angles différents repèrent toujours deux positions différentes : 2π rad ramène au même point.", ex:"Application 2 : Ex 3 · Travail 2 : Ex 6, 10 · Entraînement 1 : Ex 8, 11 · Entraînement 2 : Ex 3, 9"},
+ {id:"transm", titre:"Étudier une transmission", quand:"Une rotation passe d'une roue à une autre.",
+  etapes:["Même axe : même ω.","Courroie ou chaîne : R₁·ω₁ = R₂·ω₂, même sens.","Engrenage : Z₁·ω₁ = Z₂·ω₂, sens contraires.","On peut remplacer ω par N en tr·min^{−1} des deux côtés de l'égalité."],
+  exemple:"R₁ = 4 cm, R₂ = 12 cm, N₁ = 300 tr·min^{−1} : N₂ = 100 tr·min^{−1}.",
+  piege:"Inverser le rapport : la petite roue tourne toujours le plus vite.", ex:"Travail 1 : Ex 2, 6, 8 · Travail 2 : Ex 8 · Entraînement 1 : Ex 2 · Entraînement 2 : Ex 7, 12"},
+ {id:"roule", titre:"Roue qui roule, corde qui s'enroule", quand:"Une rotation fait avancer un objet sans glissement.",
+  etapes:["Vitesse d'avancement : V = R·ω.","Distance ou longueur enroulée : L = R·θ, soit 2π·R par tour.","Nombre de tours : N = {{L|2π·R}}.","Vérifier l'hypothèse « sans glissement »."],
+  exemple:"R = 0,40 m et V = 10 m·s^{−1} : ω = 25 rad·s^{−1}.",
+  piege:"Oublier de convertir les km·h^{−1} en m·s^{−1} (diviser par 3,6).", ex:"Application 2 : Ex 6 · Travail 1 : Ex 7 · Travail 2 : Ex 3, 4 · Entraînement 1 : Ex 6, 10, 12 · Entraînement 2 : Ex 1, 2, 6, 10"},
+ {id:"graphe", titre:"Exploiter un graphe ou un enregistrement", quand:"On donne θ(t), v(r) ou des positions successives.",
+  etapes:["Lire les grandeurs et les unités des axes.","θ(t) : la pente est ω, l'ordonnée à l'origine est θ_{0}.","v(r) : la pente est ω, avec r en mètre.","Enregistrement : des angles égaux pendant des durées égales montrent une rotation uniforme."],
+  exemple:"θ passe de 1,0 à 7,0 rad en 10 s : ω = {{7,0 − 1,0|10}} = 0,60 rad·s^{−1}.",
+  piege:"Calculer {{θ|t}} avec un seul point quand la droite ne passe pas par l'origine.", ex:"Application 1 : Ex 7 · Travail 1 : Ex 1, 5, 9 · Travail 2 : Ex 9 · Entraînement 1 : Ex 4, 7 · Entraînement 2 : Ex 8, 11"}
+];
+AIDES['1bac/se/rotation'] = {
+ 'application-1': [
+  ["Rotation ou translation ?","Rotation : les points de l'axe sont immobiles, les autres décrivent des cercles centrés sur l'axe.","Translation : un segment du solide garde toujours la même direction, même si la trajectoire est un cercle.","def"],
+  ["Vrai ou faux","ω est commune à tout le solide ; v = r·ω dépend du point choisi.","Pour la dernière affirmation, écris ω en fonction de T.","vit"],
+  ["Convertir des angles","180° = π rad et 1 tour = 2π rad = 360° : fais une règle de trois.","s = r·θ avec r = 0,20 m et θ en radian.","conv"],
+  ["Le portail","Un quart de tour vaut {{π|2}} rad ; s = r·θ.","v s'obtient par {{s|Δt}} ou par r·ω ; au milieu, r est divisé par 2.","vit"],
+  ["La perceuse","1 800 tours en 60 s, chaque tour vaut 2π rad.","Attention : 8,0 mm est le diamètre ; le nombre de tours est f·Δt.","conv"],
+  ["Lire une équation horaire","Compare avec θ(t) = ω·t + θ_{0}.","s(t) = r·θ(t) : multiplie toute l'expression par r = 0,60 m.","horaire"],
+  ["Le plateau du four","θ_{0} se lit à t = 0 ; ω est la pente de la droite.","Prends les deux extrémités de la droite pour calculer la pente.","graphe"]
+ ],
+ 'application-2': [
+  ["Choisir la bonne réponse","60 tr·min^{−1} signifie 60 tours en 60 s.","Pour l'arc : calcule d'abord l'angle Δθ, puis s = r·Δθ.","conv"],
+  ["Compléter le tableau","f en Hz est le nombre de tours par seconde : divise les tr·min^{−1} par 60.","ω = 2π·f et T = {{1|f}} pour chaque ligne.","conv"],
+  ["La grande roue","T = 10 min = 600 s.","Du plus bas au plus haut, la roue tourne d'un demi-tour : π rad.","tours"],
+  ["Représenter des vecteurs vitesse","v = r·ω avec r en mètre.","Le vecteur vitesse est perpendiculaire au rayon, dans le sens de rotation ; longueur = {{v|0,80}} en cm.","vit"],
+  ["Le disque dur","Calcule d'abord la fréquence en Hz, puis T = {{1|f}}.","Isole r dans v = r·ω.","vit"],
+  ["Remonter un seau","À chaque tour, la corde enroulée a la longueur du cercle : 2π·r.","Le seau avance comme un point du bord du tambour : v = r·ω.","roule"],
+  ["Le phare","ω = {{2π|T}} et θ(t) = ω·t + θ_{0}.","Résous θ(t) = π : tu peux simplifier par π.","horaire"]
+ ],
+ 'travail-1': [
+  ["Exploiter un enregistrement","Mêmes angles pendant mêmes durées : que peut-on dire de ω ?","ω = {{Δθ|τ}} avec Δθ en radian et τ en seconde ; un tour vaut 360°.","graphe"],
+  ["Les vitesses du VTT","Z₁·ω₁ = Z₂·ω₂ : le pignon qui a deux fois moins de dents tourne deux fois plus vite.","Roulement sans glissement : V = R·ω₂ et un tour de roue fait avancer de 2π·R.","transm"],
+  ["Tanger et Dakhla","ω = {{2π|T}} est la même pour les deux villes.","Repère le triangle rectangle : cos λ = {{r|R_{T}}} ; puis v = r·ω, avec r en mètre.","vit"],
+  ["La centrifugeuse","Même ω pour tout le tube, donc {{v_{f}|v_{h}}} = {{r_{f}|r_{h}}}.","Pour revenir aux tr·min^{−1}, multiplie ω par {{30|π}}.","conv"],
+  ["Vitesse en fonction du rayon","Compare l'équation de la droite avec v = ω·r.","Convertis les cm en m avant de calculer la pente.","graphe"],
+  ["La machine à coudre à pédale","Courroie sans glissement : même vitesse linéaire aux bords des deux roues.","R₁·N₁ = R₂·N₂ ; ensuite compte les points nécessaires pour 1,5 m.","transm"],
+  ["Tirer de l'eau avec une manivelle","Manivelle et tambour sont solidaires : même ω, vitesses différentes.","Le seau avance à la vitesse r·ω ; {{v₁|v₂}} = {{L|r}}.","roule"],
+  ["Le moulin à eau","Nombre de dents qui passent en une minute : Z·N, le même pour deux roues en contact.","Deux roues en contact tournent en sens contraires : compte les contacts.","transm"],
+  ["La barrière de parking","Chaque segment de droite correspond à une vitesse angulaire constante : sa pente.","Pour la distance, additionne l'arc de la montée et celui de la descente.","graphe"],
+  ["Deux points, une seule mesure","Écris v_{A} = OA·ω et v_{B} = OB·ω, puis soustrais.","OA − OB = AB = 0,090 m.","vit"]
+ ],
+ 'travail-2': [
+  ["Retrouver les relations du cours","Écris s₁ = r·θ₁ et s₂ = r·θ₂, puis soustrais.","Divise Δs = r·Δθ par la durée Δt.","vit"],
+  ["La scie circulaire","Rayon = 12,5 cm ; la vitesse limite donne ω_{max} = {{v_{max}|r}}.","En une seconde, la lame fait f tours et présente 40 dents à chaque tour.","vit"],
+  ["Les roues d'une voiture","Roulement sans glissement : V = R·ω et chaque tour fait avancer de 2π·R.","Le compteur connaît seulement le nombre de tours N : d affichée = N·2π·0,30.","roule"],
+  ["L'enrouleur de tuyau","Le tuyau se déroule à la vitesse d'un point du bord : v = r·ω.","Le repère tourne du même angle Δθ, mais sur un cercle de rayon 40 cm.","roule"],
+  ["Deux disques, deux équations","Ne confonds pas ω et v : v = r·ω dépend aussi du rayon.","Pose θ₁(t) = θ₂(t) ; nombre de tours = {{Δθ|2π}}.","horaire"],
+  ["Le radar d'un aéroport","L'avion apparaît une fois par tour : la durée est la période.","La durée d'éclairement est proportionnelle à l'angle : {{1,5|360}} d'un tour.","tours"],
+  ["Les rotors d'un hélicoptère","Convertis les deux vitesses de rotation en rad·s^{−1}, puis v = R·ω.","Vitesse limite : ω_{max} = {{340|R₁}}, à reconvertir en tr·min^{−1}.","conv"],
+  ["La boîte de vitesses","Écris Z·N pour les trois roues : le produit est le même.","Le rayon est proportionnel au nombre de dents.","transm"],
+  ["Comparer deux ventilateurs","La pente d'une droite θ(t) est la vitesse angulaire.","Intersection : résous 40·t = 20·t + 5.","graphe"],
+  ["La noria","1,5 min = 90 s ; 24 godets se partagent 360°.","Volume par heure = volume par tour × nombre de tours par heure.","tours"]
+ ],
+ 'entrainement-1': [
+  ["Raisonnement littéral","v_{A} = R·ω et v_{B} = {{R·ω|3}} : même ω pour les deux points.","Pour C, écris r_{C}·ω = {{v_{A} + v_{B}|2}} et simplifie par ω.","vit"],
+  ["Choisir une courroie pour une pompe","Les bords des deux poulies ont la vitesse de la courroie.","Calcule N₂ pour chaque rayon disponible, puis compare à l'intervalle permis.","transm"],
+  ["Deux trains sur une voie circulaire","À t = 0 : θ_{A} = 0 et θ_{B} = π ; écris θ(t) = ω·t + θ_{0} pour chacun.","Première rencontre : θ_{A}(t) = θ_{B}(t) ; en sens contraire, ω_{B} est négative.","horaire"],
+  ["Un enregistrement incomplet","Compare les différences entre deux positions successives.","Δθ = {{Δs_{A}|r_{A}}} est le même pour B.","graphe"],
+  ["La lecture d'un CD","v est imposée et r varie : que devient ω = {{v|r}} ?","Nombre de tours = largeur de la zone lue ÷ écart entre deux spires, dans la même unité.","vit"],
+  ["L'ascenseur et son contrepoids","Le câble avance comme un point du bord de la poulie : v = r·ω.","Croisement : h_{cabine}(t) = 24 − 1,5·t.","roule"],
+  ["Le démarrage d'un ventilateur","Seule une portion de droite correspond à une vitesse angulaire constante.","Équation de la droite : θ = 20·t + b ; trouve b avec le point (4 s ; 40 rad).","graphe"],
+  ["Satellites et antenne","Paraître immobile au-dessus d'un point : même angle pendant la même durée.","Entre deux passages, la Station tourne de 2π de plus que l'antenne.","tours"],
+  ["La grue de chantier","La charge décrit un cercle de rayon d : v = d·ω.","Vitesse limite : d_{max} = {{2,0|ω}}, ou ω_{max} = {{2,0|d}}.","vit"],
+  ["Le papier qui passe d'une bobine à l'autre","Le papier a la vitesse du bord des bobines : ω = {{v|r}}.","Écris la surface de papier sur chaque bobine : π·(r² − r₀²), puis la somme.","roule"],
+  ["La porte tournante","De l'entrée à la sortie opposée, la porte tourne de π rad.","Personnes par minute = tours par minute × 4 compartiments × 3.","tours"],
+  ["Synthèse : le téléphérique","Le câble a la vitesse du bord de la poulie ; une cabine part tous les d = 80 m de câble.","En sens contraires, les vitesses s'ajoutent ; le câble entoure un demi-cercle sur chaque poulie.","roule"]
+ ],
+ 'entrainement-2': [
+  ["Une voiture dans un rond-point","Toute la voiture tourne autour de O avec la même Ω ; les roues sont à r − {{e|2}} et r + {{e|2}}.","Pour chaque roue : ω = {{v|R}}, avec la vitesse de son centre.","roule"],
+  ["Le capteur de vitesse d'une roue","48 dents comptées correspondent à un tour de roue.","f = {{F|Z}}, puis V = 2π·R·f.","roule"],
+  ["Mesurer la vitesse d'une bille","Pendant le trajet Δt = {{d|v}}, les disques tournent de α = ω·Δt.","Avec un tour de plus, l'angle réel est 360° + 40° = 400°.","tours"],
+  ["La hauteur d'une nacelle","Projette le rayon sur la verticale : distance R·cos θ entre le centre et la nacelle.","h = 32 m donne cos θ = −0,50 ; la roue est symétrique par rapport à la verticale.","horaire"],
+  ["Une fente devant un capteur","Pendant la durée δ, la fente avance de sa propre largeur e.","Compare la durée d'un passage (arc e) à la durée d'un tour (arc 2π·r).","vit"],
+  ["Les roues du tracteur","Roulement sans glissement : V = R₁·ω₁ = R₂·ω₂.","Chaque trait touche le sol après un nombre entier de tours ; les distances sont égales.","roule"],
+  ["Le mécanisme d'une horloge","Chaque étage divise la vitesse par le rapport des nombres de dents ; les rapports se multiplient.","À 3 h, l'écart est de 90° ; il diminue de 6° − 0,5° par minute.","transm"],
+  ["Les deux vitesses d'une polisseuse","La pente de v(r) est ω ; convertis les cm en m.","Trace les horizontales v = 3,0 et v = 5,0 et lis les valeurs de r, sans dépasser 20 cm.","graphe"],
+  ["Deux repères qui se rejoignent","Alignés : les abscisses angulaires diffèrent de 2π·k, avec k entier.","Premier alignement : θ₁ − θ₂ = 2π ; en sens contraire, les vitesses angulaires s'ajoutent.","tours"],
+  ["Le tapis de course","La bande a la vitesse du bord des rouleaux : V = r·ω.","Rouleaux usés : même ω, mais r plus petit.","roule"],
+  ["Une mesure suspecte","Rotation uniforme : θ augmente de la même valeur pendant des durées égales.","Calcule ω avec les points extrêmes, puis résous 3,20·t + 0,40 = 2π.","graphe"],
+  ["Synthèse : l'imprimante","En une minute, le papier avance de 20 × (longueur d'une feuille + espace).","À vitesse du moteur constante, la vitesse du papier est proportionnelle à r et au nombre de dents du pignon.","transm"]
+ ]
+};
+SIMS['1bac/se/rotation'] = 'rot';
+
 
 /* ===== 2ème Bac PC – Chimie – Transformations liées aux réactions acido-basiques ===== */
 FLASH['2bac/pc/acidobase'] = [

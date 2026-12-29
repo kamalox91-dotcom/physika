@@ -409,7 +409,15 @@ const NATIONAUX = {
 };
 
 const CONTENT = {
-  '1bac/se/rotation': { resume:'docs/1bac/rotation-resume.pdf' },
+  '1bac/se/rotation': {
+    cours:[ {enonce:'docs/1bac/se/rotation/cours-1.pdf', titre:'version illustrée'},
+            {enonce:'docs/1bac/se/rotation/cours-2.pdf', titre:'version cahier'} ],
+    resume:[ {enonce:'docs/1bac/se/rotation/resume-1.pdf', titre:'manuscrit'},
+             {enonce:'docs/1bac/se/rotation/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/1bac/se/rotation/application-1.pdf', correction:'docs/1bac/se/rotation/application-1-correction.pdf'}, {enonce:'docs/1bac/se/rotation/application-2.pdf', correction:'docs/1bac/se/rotation/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/1bac/se/rotation/travail-1.pdf', correction:'docs/1bac/se/rotation/travail-1-correction.pdf'}, {enonce:'docs/1bac/se/rotation/travail-2.pdf', correction:'docs/1bac/se/rotation/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/1bac/se/rotation/entrainement-1.pdf', correction:'docs/1bac/se/rotation/entrainement-1-correction.pdf'}, {enonce:'docs/1bac/se/rotation/entrainement-2.pdf', correction:'docs/1bac/se/rotation/entrainement-2-correction.pdf'} ]
+  },
   '1bac/se/ec': {
     cours:[ {enonce:'docs/1bac/se/ec/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/1bac/se/ec/cours-2.pdf', titre:'version cahier'} ],
     resume:[ {enonce:'docs/1bac/se/ec/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/1bac/se/ec/resume-2.pdf', titre:'imprimé'} ],

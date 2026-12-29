@@ -22,6 +22,28 @@ const QCM = {
  {q:"Vrai ou faux : les points situés sur l'axe de rotation ont une vitesse nulle.", vf:true, c:["Vrai","Faux","Seulement en rotation uniforme"], r:0, e:"Pour r = 0, v = r·ω = 0 : l'axe est immobile."},
  {q:"Un engrenage de deux roues dentées, N₁ = 20 dents et N₂ = 60 dents, avec ω₁ = 30 rad·s⁻¹ : ω₂ vaut :", c:["90 rad·s⁻¹, même sens","10 rad·s⁻¹, sens contraire","10 rad·s⁻¹, même sens"], r:1, e:"N₁·ω₁ = N₂·ω₂ ⟹ ω₂ = 20 × 30 / 60 = 10 rad·s⁻¹ ; les roues tournent en sens contraires."}
 ],
+'1bac/se/rotation': [
+ {q:"Lorsqu'une porte s'ouvre, sa poignée décrit :", c:["une droite","un arc de cercle centré sur l'axe des gonds","un cercle centré sur la poignée"], r:1, e:"Tout point hors de l'axe décrit un cercle centré sur l'axe, ici une partie de ce cercle."},
+ {q:"La nacelle d'une grande roue, qui reste verticale, est en :", c:["rotation autour du centre de la roue","translation rectiligne","translation circulaire"], r:2, e:"Elle garde la même direction : c'est une translation, sur une trajectoire circulaire."},
+ {q:"Pour deux points d'un même solide en rotation, la grandeur toujours égale est :", c:["la vitesse angulaire","la vitesse linéaire","la distance parcourue"], r:0, e:"Ils tournent du même angle pendant la même durée."},
+ {q:"Un angle de 60° vaut en radian :", c:["{{π|6}}","{{π|3}}","{{2π|3}}"], r:1, e:"60 × {{π|180}} = {{π|3}}."},
+ {q:"Un point à 40 cm de l'axe tourne de 0,50 rad. L'arc parcouru est :", c:["20 m","0,80 m","0,20 m"], r:2, e:"s = r·θ = 0,40 × 0,50 = 0,20 m."},
+ {q:"Vrai ou faux : dans s = r·θ, on peut laisser θ en degrés.", c:["Vrai","Faux","Seulement si r est en cm"], r:1, e:"La relation est valable seulement avec θ en radian.", vf:true},
+ {q:"Un solide tourne de 6,0 rad en 1,5 s. Sa vitesse angulaire moyenne est :", c:["4,0 rad·s^{−1}","9,0 rad·s^{−1}","0,25 rad·s^{−1}"], r:0, e:"ω_{m} = {{Δθ|Δt}} = {{6,0|1,5}} = 4,0 rad·s^{−1}."},
+ {q:"Un moteur tourne à 600 tr·min^{−1}. Sa fréquence est :", c:["600 Hz","10 Hz","0,10 Hz"], r:1, e:"600 tours en 60 s : 10 tours par seconde, soit 10 Hz."},
+ {q:"La vitesse angulaire d'un solide qui tourne à 30 tr·min^{−1} est :", c:["30 rad·s^{−1}","0,50 rad·s^{−1}","π rad·s^{−1}"], r:2, e:"ω = 30 × {{π|30}} = π rad·s^{−1}."},
+ {q:"Un point à 25 cm de l'axe tourne à 8,0 rad·s^{−1}. Sa vitesse est :", c:["2,0 m·s^{−1}","200 m·s^{−1}","32 m·s^{−1}"], r:0, e:"v = r·ω = 0,25 × 8,0 = 2,0 m·s^{−1}."},
+ {q:"On rapproche un point de l'axe : sa distance est divisée par 3. Sa vitesse linéaire est :", c:["multipliée par 3","inchangée","divisée par 3"], r:2, e:"v = r·ω : v est proportionnelle à r."},
+ {q:"Le vecteur vitesse d'un point d'un solide en rotation est :", c:["dirigé vers l'axe","tangent au cercle décrit","parallèle à l'axe"], r:1, e:"Il est perpendiculaire au rayon, dans le sens du mouvement."},
+ {q:"Vrai ou faux : si θ(t) est une droite, la rotation est uniforme.", c:["Vrai","Faux","Seulement si elle passe par l'origine"], r:0, e:"La pente de la droite, donc ω, est constante ; l'ordonnée à l'origine est θ_{0}.", vf:true},
+ {q:"θ(t) = 5,0·t + 2,0 (rad et s). À t = 0, l'abscisse angulaire est :", c:["0","5,0 rad","2,0 rad"], r:2, e:"θ_{0} est l'ordonnée à l'origine : 2,0 rad."},
+ {q:"Un solide a une période de 0,20 s. En 3,0 s, il effectue :", c:["15 tours","0,60 tour","6 tours"], r:0, e:"N = {{Δt|T}} = {{3,0|0,20}} = 15 tours."},
+ {q:"Si la vitesse angulaire double, la période :", c:["double","est divisée par 2","ne change pas"], r:1, e:"T = {{2π|ω}}."},
+ {q:"Une courroie relie une poulie de rayon 5 cm à une poulie de rayon 20 cm. La grande poulie tourne :", c:["4 fois plus vite","à la même vitesse angulaire","4 fois moins vite"], r:2, e:"R₁·ω₁ = R₂·ω₂ : le plus grand rayon a la plus petite vitesse angulaire."},
+ {q:"Deux roues dentées en contact tournent :", c:["en sens contraires","dans le même sens","toujours à la même vitesse angulaire"], r:0, e:"Au point de contact, les dents ont la même vitesse ; les sens de rotation sont opposés."},
+ {q:"Une roue de rayon 0,50 m roule sans glisser et fait 10 tours. Elle avance d'environ :", c:["5,0 m","31 m","16 m"], r:1, e:"d = 10 × 2π × 0,50 ≈ 31 m."},
+ {q:"On trace la vitesse v des points d'un disque en fonction de r. La pente de la droite est :", c:["la période","le rayon du disque","la vitesse angulaire"], r:2, e:"v = ω·r : droite passant par l'origine, de pente ω."}
+],
 '1bac/se/ec': [
  {q:"Une voiture de 1 000 kg roule à 20 m·s⁻¹. Son énergie cinétique vaut :", c:["2,0×10⁴ J", "2,0×10⁵ J", "4,0×10⁵ J"], r:1, e:"Ec = ½·1 000·20² = 2,0×10⁵ J."},
  {q:"Si la vitesse d'un solide est multipliée par 3, son énergie cinétique est multipliée par :", c:["3", "6", "9"], r:2, e:"Ec est proportionnelle à v² : 3² = 9."},
