@@ -1,0 +1,23 @@
+const { F, r } = require('../h');
+const tb = x => `<table class="tb">${x.map((l, i) => `<tr>${l.map((c, j) => i && j ? `<td>${c}</td>` : `<th>${c}</th>`).join('')}</tr>`).join('')}</table>`;
+const { tx } = require('../lib'), T = x => tb(x.map(l => l.map(tx)));
+const fg = (a, b, c, d) => `<div class="du"><figure class="fig">${a}<figcaption>${b}</figcaption></figure><figure class="fig">${c}<figcaption>${d}</figcaption></figure></div>`;
+const iso = k => Array.from({ length: 41 }, (_, i) => { const v = k / 5 + (10 - k / 5) * i / 40; return [v, k / v]; });
+const C = [
+ ['#1d4ed8', 'Mole et masse', r`[[$n=\dfrac{m}{M}$]] ; $N=n\cdot\mathcal{N}_A$|$M$ : somme des masses molaires des atomes`],
+ ['#c2410c', 'Solide ou liquide', r`$\rho=\dfrac{m}{V}$ ; $d=\dfrac{\rho}{\rho_e}$|[[$n=\dfrac{\rho\cdot V}{M}$]]`],
+ ['#0e7490', "Variables d'état", r`Pression $P$, volume $V$, température $T$, quantité $n$|$1\bar=10^5\Pa$ ; $1\L=10^{-3}\mc$`],
+ ['#7c3aed', 'Boyle-Mariotte', r`$T$ et $n$ constants : [[$P_1V_1=P_2V_2$]]`, F.SC(240, 62, F.SER(84, 26, 60, 100, '1000 hPa')), 62],
+ ['#0369a1', 'Échelle absolue', r`[[$T(\mathrm{K})=\theta(^\circ\mathrm{C})+273$]]|Zéro absolu : $0\Kk$, soit $-273\dC$`],
+ ['#be123c', 'Gaz parfait', r`[[$P\cdot V=n\cdot R\cdot T$]]|$P$ en Pa, $V$ en $\mathrm{m^3}$, $T$ en K|$R=8,314\Rgp$`],
+ ['#15803d', 'Volume molaire', r`[[$V_m=\dfrac{RT}{P}$]] ; $n=\dfrac{V}{V_m}$|$22,4\Lmol$ à $0\dC$ ; $24,0\Lmol$ à $20\dC$ sous $1,013\times10^5\Pa$`],
+ ['#a16207', "Densité d'un gaz", r`[[$d=\dfrac{M}{29}$]] par rapport à l'air|$d>1$ : le gaz descend ; $d<1$ : il monte`]];
+const FO = [[r`$n=\dfrac{m}{M}$`, 'à partir de la masse'], [r`$N=n\cdot\mathcal{N}_A$`, "nombre d'entités"], [r`$n=\dfrac{d\cdot\rho_e\cdot V}{M}$`, "volume d'un liquide"], [r`$PV=nRT$`, 'gaz parfait'], [r`$P_1V_1=P_2V_2$`, 'T et n constants'], [r`$\dfrac{P_1V_1}{T_1}=\dfrac{P_2V_2}{T_2}$`, 'n constante'], [r`$V_m=\dfrac{RT}{P}$`, 'volume molaire'], [r`$n=\dfrac{V}{V_m}$`, "volume d'un gaz"], [r`$d=\dfrac{M}{29}$`, "densité d'un gaz"]];
+const map = [['#1d4ed8', 'Masse', 'tous les états'], ['#c2410c', 'Volume', 'solides et liquides'], ['#0e7490', "Variables d'état", 'P, V, T et n'], ['#7c3aed', 'Boyle-Mariotte', 'température constante'], ['#be123c', 'Gaz parfait', 'PV = nRT, T en kelvin'], ['#15803d', 'Volume molaire', 'même volume, même quantité']];
+const blocs = [
+ ['Deux graphes à reconnaître', fg(F.gr({ xmax: 10, ymax: 5, xt: 2, yt: 1, mx: .4, my: .2, xlab: 'V (L)', ylab: 'P (bar)', se: [{ p: iso(6), c: F.BLUE, l: [6.6, .45, 'T₁'] }, { p: iso(10), c: F.RED, l: [9.2, 1.5, 'T₂'] }] }), 'À T constante : P·V est constant (ici T₂ > T₁)', F.gr({ W: 262, pw: 200, xmin: -300, xmax: 150, ymax: 1500, xt: 50, yt: 300, mx: 10, my: 60, xlab: 'θ (°C)', ylab: 'P (hPa)', se: [{ p: [[-273, 0], [-30, 1000 * 243 / 273]], dash: '4 3' }, { p: [[-30, 1000 * 243 / 273], [120, 1000 * 393 / 273]] }] }), 'À V constant : une droite qui passe par −273 °C')],
+ ['Quelle relation choisir ?', T([['On connaît', 'Relation', 'Attention'], ["la masse d'un corps", r`$n=\dfrac{m}{M}$`, r`$m$ en grammes`], ["le volume d'un liquide", r`$n=\dfrac{\rho V}{M}$`, r`$\rho=d\times1,00\gmL$ et $V$ en mL`], ["le volume d'un gaz et $V_m$", r`$n=\dfrac{V}{V_m}$`, r`mêmes unités pour $V$ et $V_m$`], [r`$P$, $V$ et $T$`, r`$n=\dfrac{PV}{RT}$`, r`Pa, $\mathrm{m^3}$, K`], ['deux états du même gaz', r`$\dfrac{P_1V_1}{T_1}=\dfrac{P_2V_2}{T_2}$`, 'températures en kelvins']])],
+ ['Conversions utiles', T([['Grandeur', 'Conversion', 'Exemple'], ['pression', r`$1\bar=10^5\Pa=1000\hPa$`, r`$2,5\bar=2,5\times10^5\Pa$`], ['volume', r`$1\mc=1000\L$ ; $1\mL=10^{-6}\mc$`, r`$250\mL=2,5\times10^{-4}\mc$`], ['température', r`$T=\theta+273$`, r`$20\dC=293\Kk$`]])]];
+const EX = [r`$50\mL$ d'éthanol ($d=0,79$, $M=46\gmol$) : $m=39,5\g$ ⇒ [[$n\approx0,86\mol$]]`, r`$60\mL$ d'air à $1000\hPa$ comprimés à $24\mL$ : $\dfrac{1000\times60}{24}$ ⇒ [[$2500\hPa$]]`, r`$10\L$ de gaz à $27\dC$ sous $5,0\times10^5\Pa$ : $\dfrac{5,0\times10^5\times0,010}{8,314\times300}$ ⇒ [[$\approx2,0\mol$]]`, r`Pneu à $2,5\bar$ et $15\dC$, chauffé à $50\dC$ : $2,5\times\dfrac{323}{288}$ ⇒ [[$\approx2,8\bar$]]`, r`$1,20\L$ de gaz ($V_m=24,0\Lmol$) pèsent $2,20\g$ : $M=\dfrac{2,20}{0,0500}$ ⇒ [[$44\gmol$ ; $d\approx1,52$]]`];
+const pieges = [r`Laisser la température en degrés Celsius dans $PV=nRT$.`, r`Laisser $V$ en litres quand $P$ est en pascals.`, r`Utiliser $V_m$ pour un liquide.`, r`Utiliser $24\Lmol$ dans toutes les conditions.`, r`Appliquer Boyle-Mariotte quand la température ou la quantité change.`];
+module.exports = { C, FO, EX, map, blocs, pieges, ctr: ['Quantité', 'de matière'], A: '#1d4ed8', B: '#c2410c', col: { d: '#1e3a8a', s: '#eff6ff', t: '#dbeafe', l: '#93c5fd' } };

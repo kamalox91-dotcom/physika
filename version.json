@@ -1,8 +1,8 @@
 {
-"v": "f0481e01",
+"v": "a060fb13",
 "apk": "2.5",
 "apkUrl": "https://kamalox91-dotcom.github.io/physika/apk/PhysiKa.apk",
-"n": 1095,
+"n": 1111,
 "files": {
 "docs/1bac/rotation-resume.pdf": "fb40bca21e87",
 "docs/1bac/se/suivi/application-1-correction.pdf": "4f468a435592",
@@ -1098,6 +1098,22 @@
 "docs/1bac/se/importance/resume-1.pdf": "174780e93f2c",
 "docs/1bac/se/importance/resume-2.pdf": "0bcdf86448b7",
 "docs/1bac/se/importance/travail-1-correction.pdf": "5fb925d14c1f",
-"docs/1bac/se/importance/travail-1.pdf": "e28a469268ae"
+"docs/1bac/se/importance/travail-1.pdf": "e28a469268ae",
+"docs/1bac/se/grandeurs/application-1-correction.pdf": "dd4a8296b01b",
+"docs/1bac/se/grandeurs/application-1.pdf": "173e5aa4e188",
+"docs/1bac/se/grandeurs/application-2-correction.pdf": "b5d4326271c0",
+"docs/1bac/se/grandeurs/application-2.pdf": "67c316b18a48",
+"docs/1bac/se/grandeurs/cours-1.pdf": "ad56070c0c62",
+"docs/1bac/se/grandeurs/cours-2.pdf": "16a99efd11d7",
+"docs/1bac/se/grandeurs/entrainement-1-correction.pdf": "b52a51507d6b",
+"docs/1bac/se/grandeurs/entrainement-1.pdf": "f071a992009a",
+"docs/1bac/se/grandeurs/entrainement-2-correction.pdf": "f071cb5135c3",
+"docs/1bac/se/grandeurs/entrainement-2.pdf": "4edb2ebbdeb8",
+"docs/1bac/se/grandeurs/resume-1.pdf": "cdeb8d4d6229",
+"docs/1bac/se/grandeurs/resume-2.pdf": "faa272217a10",
+"docs/1bac/se/grandeurs/travail-1-correction.pdf": "5e834bd20a0b",
+"docs/1bac/se/grandeurs/travail-1.pdf": "a0717270c3a7",
+"docs/1bac/se/grandeurs/travail-2-correction.pdf": "42423935fdd1",
+"docs/1bac/se/grandeurs/travail-2.pdf": "a91eaa88ed8f"
 }
 }

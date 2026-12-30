@@ -220,6 +220,28 @@ const QCM = {
  {q:"Une valeur mesurée est 95, la référence est 100. L'écart relatif vaut :", c:["95 %","0,5 %","5 %"], r:2, e:"{{100 − 95|100}} = 0,05."},
  {q:"Vrai ou faux : 1 m³ = 100 L.", c:["Vrai","Faux"], r:1, e:"1 m³ = 1000 L.", vf:true}
 ],
+'1bac/se/grandeurs': [
+ {q:"Une mole d'atomes de fer contient :", c:["6,02 × 10^{23} atomes","56 atomes","1000 atomes"], r:0, e:"C'est le nombre d'entités dans une mole."},
+ {q:"La relation entre n, m et M est :", c:["n = m·M","n = {{M|m}}","n = {{m|M}}"], r:2, e:"m en g et M en g·mol^{−1}."},
+ {q:"La quantité de matière contenue dans 9,0 g d'eau (M = 18 g·mol^{−1}) est :", c:["2,0 mol","0,50 mol","162 mol"], r:1, e:"{{9,0|18}} = 0,50."},
+ {q:"Un liquide a une densité de 0,79. La masse de 100 mL est :", c:["79 g","127 g","0,79 g"], r:0, e:"ρ = 0,79 g·mL^{−1}, donc m = 79 g."},
+ {q:"Pour un liquide, la quantité de matière est :", c:["{{V|V_{m}}}","{{ρ·V|M}}","ρ·V·M"], r:1, e:"m = ρ·V, puis on divise par M."},
+ {q:"Les variables d'état d'un gaz sont :", c:["la masse et la couleur","P et V seulement","P, V, T et n"], r:2, e:"Pression, volume, température et quantité de matière."},
+ {q:"L'unité SI de la pression est :", c:["le bar","le pascal","le kelvin"], r:1, e:"1 bar = 10^{5} Pa."},
+ {q:"À température constante, on divise par 2 le volume d'un gaz enfermé. Sa pression :", c:["double","est divisée par 2","ne change pas"], r:0, e:"P·V reste constant."},
+ {q:"60 mL d'air à 1000 hPa sont comprimés à 40 mL. La pression devient :", c:["667 hPa","2400 hPa","1500 hPa"], r:2, e:"{{1000 × 60|40}} = 1500 hPa."},
+ {q:"Vrai ou faux : la loi de Boyle-Mariotte s'applique quand la température change.", c:["Vrai","Faux"], r:1, e:"Elle demande T et n constants.", vf:true},
+ {q:"27 °C correspond à :", c:["−246 K","300 K","273 K"], r:1, e:"27 + 273 = 300."},
+ {q:"Le zéro absolu correspond à :", c:["−273 °C","0 °C","−100 °C"], r:0, e:"C'est l'origine de l'échelle kelvin."},
+ {q:"Dans PV = nRT avec R = 8,314, le volume V s'exprime en :", c:["L","mL","m³"], r:2, e:"P en Pa, V en m³ et T en K."},
+ {q:"Un gaz est chauffé de 300 K à 600 K à volume constant. Sa pression :", c:["ne change pas","double","est divisée par 2"], r:1, e:"{{P|T}} est constant."},
+ {q:"Vrai ou faux : si la température passe de 20 °C à 40 °C, la pression d'un gaz enfermé double.", c:["Vrai","Faux"], r:1, e:"En kelvins, T passe de 293 à 313 seulement.", vf:true},
+ {q:"L'expression du volume molaire d'un gaz est :", c:["{{P|RT}}","{{RT|P}}","RTP"], r:1, e:"On prend n = 1 mol dans PV = nRT."},
+ {q:"À 20 °C et 1,013 × 10^{5} Pa, 12 L de gaz contiennent :", c:["0,50 mol","2,0 mol","12 mol"], r:0, e:"{{12|24}} = 0,50."},
+ {q:"Vrai ou faux : dans les mêmes conditions, 1 L de H_{2} et 1 L de CO_{2} contiennent autant de molécules.", c:["Vrai","Faux"], r:0, e:"C'est la loi d'Avogadro-Ampère.", vf:true},
+ {q:"La densité du dioxyde de carbone (M = 44 g·mol^{−1}) par rapport à l'air est :", c:["0,66","44","1,52"], r:2, e:"{{44|29}} ≈ 1,52."},
+ {q:"Le butane a une densité de 2 par rapport à l'air. En cas de fuite :", c:["il s'accumule au sol","il monte au plafond","il disparaît"], r:0, e:"Il est plus lourd que l'air."}
+],
 '1bac/se/suivi': [
  {q:"Pour la réaction Zn + 2 H₃O⁺ → Zn²⁺ + H₂ + 2 H₂O, avec n₀(Zn) = 6,0 mmol et n₀(H₃O⁺) = 10 mmol, x_max vaut :", c:["6,0 mmol","5,0 mmol","10 mmol"], r:1, e:"Zn : 6,0 ; H₃O⁺ : 10/2 = 5,0. La plus petite valeur est x_max = 5,0 mmol (H₃O⁺ limitant)."},
  {q:"Le réactif limitant est celui qui :", c:["a la plus petite quantité initiale","donne la plus petite valeur de n₀/coefficient","a la plus grande masse molaire"], r:1, e:"C'est le premier réactif entièrement consommé : celui qui donne le plus petit x."},

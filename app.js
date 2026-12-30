@@ -265,7 +265,7 @@
      ico:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>'},
     {id:'flash', title:'Flashcards', sub:'Retourne la carte, vérifie ta mémoire', color:'#d946ef', has:k => FL(k),
      ico:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>'},
-    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({aimant:'Deux aimants, boussole, champ terrestre : change les champs et observe le résultat', deu:'Pars des réactifs ou des produits : observe les vitesses v₁ et v₂ et le taux d’avancement final', cin:'Choisis la grandeur mesurée et la température : observe la courbe, la tangente et t½', cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', pouillet:'Générateur, moteur, association : suis l’intensité, la puissance et le rendement', joule:'Loi de Joule, maison, ligne électrique : observe la puissance et l’énergie', trav:'Change la force, l’angle ou la pente : observe les travaux et la puissance', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', am:'Change U₀, S_m, les fréquences et τ : observe la tension modulée, le trapèze et la détection', rlc:'Change R, L, C et k : observe les régimes, la tension et les énergies', rlcf:'Change la fréquence du GBF : observe la résonance, la phase et la bande passante', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', lum:'Change λ, a et D : observe la diffraction, puis le prisme', per:'Change N, v et la position de M : observe λ, la phase, puis la diffraction', onde:'Change la tension, la masse de la corde et la position de M : observe la corde, v et le retard τ', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, énergie de liaison et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU', calo:'Mélange dans un calorimètre ou chauffage de la glace : observe la température finale, les chaleurs et les paliers'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
+    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({etat:'Seringue, récipient rigide, gaz parfait : change V, T et n et observe la pression', aimant:'Deux aimants, boussole, champ terrestre : change les champs et observe le résultat', deu:'Pars des réactifs ou des produits : observe les vitesses v₁ et v₂ et le taux d’avancement final', cin:'Choisis la grandeur mesurée et la température : observe la courbe, la tangente et t½', cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', pouillet:'Générateur, moteur, association : suis l’intensité, la puissance et le rendement', joule:'Loi de Joule, maison, ligne électrique : observe la puissance et l’énergie', trav:'Change la force, l’angle ou la pente : observe les travaux et la puissance', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', am:'Change U₀, S_m, les fréquences et τ : observe la tension modulée, le trapèze et la détection', rlc:'Change R, L, C et k : observe les régimes, la tension et les énergies', rlcf:'Change la fréquence du GBF : observe la résonance, la phase et la bande passante', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', lum:'Change λ, a et D : observe la diffraction, puis le prisme', per:'Change N, v et la position de M : observe λ, la phase, puis la diffraction', onde:'Change la tension, la masse de la corde et la position de M : observe la corde, v et le retard τ', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, énergie de liaison et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU', calo:'Mélange dans un calorimètre ou chauffage de la glace : observe la température finale, les chaleurs et les paliers'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M3 20h18M4 18c3-12 6-12 8-6s5 6 8-6"/></svg>'},
     {id:'methodes', title:'Fiches méthode', sub:'Comment résoudre chaque type de question', color:'#f97316', has:k => MT(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>'}
@@ -285,7 +285,7 @@
     if(tid === 'flash') flashDeck(root, FL(k));
     else if(tid === 'revision') revision(root, k, base);
     else if(tid === 'methodes') methodes(root, MT(k));
-    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, onde:simOnde, per:simPer, lum:simLum, eqx:simEq, deu:simDeux, cin:simCin, rl:simRL, rlc:simRLC, rlcf:simRLCF, am:simAM, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz, calo:simCalo, trav:simTrav, joule:simJoule, pouillet:simPouillet, aimant:simAimant}[SM(k)] || simRC)(root);
+    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, onde:simOnde, per:simPer, lum:simLum, eqx:simEq, deu:simDeux, cin:simCin, rl:simRL, rlc:simRLC, rlcf:simRLCF, am:simAM, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz, calo:simCalo, trav:simTrav, joule:simJoule, pouillet:simPouillet, aimant:simAimant, etat:simEtat}[SM(k)] || simRC)(root);
   }
 
   /* ----- Flashcards ----- */
@@ -1122,6 +1122,82 @@
       DEF.forEach((d, i) => root.querySelector('#d' + i).classList.toggle('ok', d.ok()));
     }
     $('sM').onchange = e => { st.mode = e.target.value; draw(); };
+    root.querySelectorAll('input[data-k]').forEach(i => { i.oninput = () => { st[i.dataset.k] = +i.value; draw(); }; });
+    draw();
+  }
+  function simEtat(root){
+    const st = {mode:'bo', V:60, t:20, u:20, n:80, a:1, W:25, k:20, g:0}, R = 8.314;
+    const num = (v, d = 1) => (Math.abs(v) < 1e-9 ? 0 : v).toFixed(d).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d)(,|$))/g, ' ');
+    const GAZ = [['Hélium He', 4], ['Méthane CH₄', 16], ['Diazote N₂', 28], ['Dioxygène O₂', 32], ['Dioxyde de carbone CO₂', 44], ['Butane C₄H₁₀', 58]];
+    const pBo = (V, t) => 60000/V*(t + 273)/293;
+    const pVo = t => st.n*1e-3*R*(t + 273)/2e-3/100;
+    const pGp = () => st.a*R*(st.k + 273)/(st.W*1e-3)/1e5;
+    const DEF = [
+      {q:'Seringue à 20 °C : double la pression de départ (1000 hPa).', ok:() => st.mode === 'bo' && st.t === 20 && st.V === 30},
+      {q:'Récipient rigide : trouve la température, à 1 °C près, où la pression est la moitié de celle à 0 °C.', ok:() => st.mode === 'vo' && Math.abs(st.u + 136.5) <= 1},
+      {q:'Gaz parfait à 20 °C : obtiens un volume molaire de 24 L·mol^{−1}.', ok:() => st.mode === 'gp' && st.k === 20 && Math.abs(st.W/st.a - 24) < 1e-6},
+      {q:'Gaz parfait : choisis un gaz plus léger que l\'air et obtiens une pression de 5,0 bar, à 0,1 bar près.', ok:() => st.mode === 'gp' && GAZ[st.g][1] < 28.5 && Math.abs(pGp() - 5) <= 0.1 + 1e-9}
+    ];
+    const sl = (id, lab, a, b, s) => `<label id="l${id}">${lab} = <b id="v${id}"></b><input type="range" data-k="${id}" min="${a}" max="${b}" step="${s}" value="${st[id]}"></label>`;
+    root.innerHTML = `<div class="sim fade">
+      <div class="sim-ctl">
+        <label>Situation<select id="sM"><option value="bo">Seringue : loi de Boyle-Mariotte</option><option value="vo">Récipient rigide : zéro absolu</option><option value="gp">Gaz parfait : PV = nRT</option></select></label>
+        ${sl('V', "Volume d'air", 20, 100, 1)}${sl('t', 'Température', 0, 100, 5)}${sl('u', 'Température', -250, 200, 1)}${sl('n', 'Quantité de gaz', 20, 120, 5)}
+        <label id="lg">Gaz<select id="sG">${GAZ.map((g, i) => `<option value="${i}">${g[0]}</option>`).join('')}</select></label>
+        ${sl('a', 'Quantité de gaz', 0.5, 4, 0.5)}${sl('W', 'Volume', 5, 60, 1)}${sl('k', 'Température', -50, 200, 5)}
+      </div>
+      <div class="sim-out"><div><span id="n1"></span><br><b id="o1"></b></div><div><span id="n2"></span><br><b id="o2"></b></div><div><span id="n3"></span><br><b id="o3"></b></div></div>
+      <div class="sim-g"><div class="sim-gt" id="g1"></div><svg id="sv" viewBox="0 0 600 270"></svg></div>
+      <div class="sim-read" id="rd"></div>
+      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
+      <p class="sim-note">${fmt("Modèle du gaz parfait : PV = nRT, avec T = θ + 273 et R = 8,314 SI. Un gaz réel s'en écarte quand la pression est forte ou quand la température est très basse (il peut devenir liquide).")}</p>
+    </div>`;
+    const $ = id => root.querySelector('#' + id), out = a => a.forEach(([n, o], i) => { $('n' + (i + 1)).textContent = n; $('o' + (i + 1)).textContent = o; });
+    const tx = (x, y, s, a = 'middle', c = '') => `<text x="${x}" y="${y}" class="tk" text-anchor="${a}" ${c ? `style="fill:${c};font-weight:800"` : ''}>${s}</text>`;
+    // cylindre à piston : f = fraction remplie, nb = nombre de molécules dessinées
+    const cyl = (f, nb, fixe, col) => {
+      const x = 40, y = 235, w = 130, H = 185, h = 24 + (H - 34)*f, q = [];
+      for(let i = 0; i < nb; i++){ const a = (i*0.7548777 + 0.31) % 1, b = (i*0.5698403 + 0.17) % 1; q.push(`<circle cx="${x + 9 + a*(w - 18)}" cy="${y - 8 - b*(h - 16)}" r="4" fill="${col}"/>`); }
+      return `<rect x="${x}" y="${y - h}" width="${w}" height="${h}" fill="${col}22"/>` + q.join('') + `<path d="M${x},${y - H}V${y}H${x + w}V${y - H}" fill="none" stroke="#64748b" stroke-width="4"/>`
+        + (fixe ? `<path d="M${x},${y - h}H${x + w}" stroke="#64748b" stroke-width="4"/>` : `<rect x="${x + 2}" y="${y - h - 10}" width="${w - 4}" height="10" fill="#94a3b8" stroke="#475569"/><path d="M${x + w/2},${y - h - 10}V${y - H - 18}M${x + w/2 - 20},${y - H - 18}h40" stroke="#94a3b8" stroke-width="6" fill="none"/>`);
+    };
+    // repère : fonction f, bornes, point courant
+    const rep = (x0, x1, dx, y1, dy, xl, yl, fs, pt) => {
+      const X = v => 270 + (v - x0)/(x1 - x0)*300, Y = v => 228 - v/y1*190; let s = '';
+      for(let v = x0; v <= x1 + 1e-9; v += dx) s += `<line x1="${X(v)}" y1="38" x2="${X(v)}" y2="228" class="gl"/>` + tx(X(v), 244, num(v, 0));
+      for(let v = 0; v <= y1 + 1e-9; v += dy) s += `<line x1="270" y1="${Y(v)}" x2="570" y2="${Y(v)}" class="gl"/>` + tx(264, Y(v) + 4, num(v, dy < 1 ? 1 : 0), 'end');
+      s += `<path d="M270,30V228H578" fill="none" stroke="#64748b" stroke-width="2"/>` + tx(570, 262, xl, 'end') + tx(262, 22, yl, 'start');
+      fs.forEach(([f, a, b, c, d]) => { let p = ''; for(let i = 0; i <= 80; i++){ const v = a + (b - a)*i/80, z = f(v); if(z <= y1*1.0001) p += (p ? 'L' : 'M') + X(v).toFixed(1) + ',' + Y(z).toFixed(1); } s += `<path d="${p}" fill="none" stroke="${c}" stroke-width="3" ${d ? 'stroke-dasharray="6 5"' : ''}/>`; });
+      if(pt[1] <= y1) s += `<path d="M${X(pt[0])},228V${Y(pt[1])}H270" fill="none" stroke="#94a3b8" stroke-dasharray="4 4"/><circle cx="${X(pt[0])}" cy="${Y(pt[1])}" r="6.5" fill="#e5484d" stroke="#fff" stroke-width="2"/>`;
+      return s;
+    };
+    function draw(){
+      const M = st.mode;
+      Object.entries({V:'bo', t:'bo', u:'vo', n:'vo', a:'gp', W:'gp', k:'gp', g:'gp'}).forEach(([k, m]) => { $('l' + k).style.display = m === M ? '' : 'none'; });
+      Object.entries({V:' mL', t:' °C', u:' °C', n:' mmol', a:' mol', W:' L', k:' °C'}).forEach(([k, u]) => { $('v' + k).textContent = num(st[k], k === 'a' ? 1 : 0).replace('-', '−') + u; });
+      if(M === 'bo'){
+        const P = pBo(st.V, st.t);
+        out([['Pression P', num(P, 0) + ' hPa'], ['Produit P·V', num(P*st.V, 0) + ' hPa·mL'], ['Température T', num(st.t + 273, 0) + ' K']]);
+        $('g1').textContent = st.t === 20 ? 'À température constante, la courbe est toujours la même' : 'En pointillés : la courbe à 20 °C';
+        $('sv').innerHTML = cyl(st.V/100, 22, 0, '#2563eb') + rep(0, 100, 20, 4000, 1000, 'V (mL)', 'P (hPa)', [...(st.t === 20 ? [] : [[v => pBo(v, 20), 12, 100, '#94a3b8', 1]]), [v => pBo(v, st.t), 12, 100, '#2563eb']], [st.V, P]);
+        $('rd').innerHTML = `<span>Départ : <b>1000 hPa et 60 mL</b> à 20 °C</span><span>${st.t === 20 ? 'Le produit P·V garde la valeur <b>60 000 hPa·mL</b>.' : 'La température a changé : le produit P·V n’a <b>plus la même valeur</b>.'}</span>`;
+      } else if(M === 'vo'){
+        const P = pVo(st.u), T = st.u + 273;
+        out([['Pression P', num(P, 0) + ' hPa'], ['Température T', num(T, 0) + ' K'], ['Rapport P sur T', num(P/T, 2) + ' hPa·K⁻¹']]);
+        $('g1').textContent = 'Récipient de volume constant 2,0 L : la droite prolongée passe par −273 °C';
+        $('sv').innerHTML = cyl(0.78, Math.round(st.n/4), 1, '#0d9488') + rep(-300, 200, 100, 2500, 500, 'θ (°C)', 'P (hPa)', [[pVo, -273, -200, '#0d9488', 1], [pVo, -200, 200, '#0d9488']], [st.u, P]).replace(/>-/g, '>−');
+        $('rd').innerHTML = `<span>Pression à 0 °C : <b>${num(pVo(0), 0)} hPa</b></span><span>Pression à 100 °C : <b>${num(pVo(100), 0)} hPa</b></span><span>Change la quantité de gaz : la pente change, pas le point <b>−273 °C</b>.</span>`;
+      } else {
+        const P = pGp(), m = GAZ[st.g][1], d = m/29, y1 = P > 20 ? 80 : P > 8 ? 20 : 8;
+        out([['Pression P', num(P, 2) + ' bar'], ['Volume molaire', num(st.W/st.a, 1) + ' L·mol⁻¹'], ['Masse de gaz', num(st.a*m, 0) + ' g']]);
+        $('g1').textContent = 'Le point rouge se déplace quand tu changes V ; la courbe change avec n et T';
+        $('sv').innerHTML = cyl(st.W/60, Math.round(st.a*8), 0, '#7c3aed') + rep(0, 60, 10, y1, y1/4, 'V (L)', 'P (bar)', [[v => st.a*R*(st.k + 273)/(v*100), 1, 60, '#7c3aed']], [st.W, P]);
+        $('rd').innerHTML = `<span>T = <b>${st.k + 273} K</b></span><span>Densité par rapport à l’air : <b>${num(d, 2)}</b>, ${d < 0.98 ? 'gaz plus léger que l’air' : 'gaz plus lourd que l’air'}</span><span>La nature du gaz change la masse, <b>pas la pression</b>.</span>`;
+      }
+      DEF.forEach((d, i) => root.querySelector('#d' + i).classList.toggle('ok', d.ok()));
+    }
+    $('sM').onchange = e => { st.mode = e.target.value; draw(); };
+    $('sG').onchange = e => { st.g = +e.target.value; draw(); };
     root.querySelectorAll('input[data-k]').forEach(i => { i.oninput = () => { st[i.dataset.k] = +i.value; draw(); }; });
     draw();
   }

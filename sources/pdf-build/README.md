@@ -56,3 +56,4 @@ Corrections SM : `corr1.js` / `corr2.js` + `build_corr.js` (+ `frame.py` pour le
 - Commandes : `L=<dossier> node series.js app1,trav1,ent1` ; `L=<dossier> node cours.js 12` ; `L=<dossier> node resume.js` ; `L=<dossier> node gen_app.js`. Créer d'abord `<dossier>/out/`.
 - `figs.js` : verrerie, balance, étiquettes, seringue et manomètre, piston, ions hydratés, échelle de pH, cellule conductimétrique, graphes et histogrammes.
 - Leçon 1 (`importance/`) volontairement légère : une seule série par niveau, pas de simulation.
+- Leçon 2 (`grandeurs/`) : dossier complet ; simulation `etat` (`simEtat` dans `app.js` : seringue, récipient rigide, gaz parfait).
