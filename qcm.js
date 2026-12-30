@@ -1048,6 +1048,28 @@ const QCM = {
  {q:"Vrai ou faux : sur un plan rugueux, la réaction totale du plan ne travaille jamais.", vf:true, c:["Vrai","Faux","Seulement à la descente"], r:1, e:"Seule la composante normale ne travaille pas ; la composante tangentielle (frottement) travaille, négativement."}
 ],
 
+'1bac/sm/importance': [
+ {q:"Un laboratoire mesure chaque semaine les nitrates d'une nappe d'eau. Le but est :", c:["d'agir sur un malade","de surveiller et protéger","d'informer un acheteur"], r:1, e:"Le résultat est comparé régulièrement à une norme."},
+ {q:"La relation entre C_{m} et C se démontre avec :", c:["m = n·M","m = ρ·V","n = C·V²"], r:0, e:"C_{m} = {{n·M|V}} = C·M."},
+ {q:"Une solution a C = 2,5 mmol·L^{−1} et M = 40 g·mol^{−1}. C_{m} vaut :", c:["16 mg·L^{−1}","0,0625 g·L^{−1}","0,10 g·L^{−1}"], r:2, e:"2,5 × 10^{−3} × 40 = 0,10 g·L^{−1}."},
+ {q:"La densité d'un liquide est :", c:["égale à {{ρ|ρ_{e}}}","égale à ρ·ρ_{e}","exprimée en g·mL^{−1}"], r:0, e:"Quotient de deux masses volumiques : pas d'unité."},
+ {q:"Une fiole pèse 40 g vide, 140 g pleine d'eau et 130 g pleine d'huile. d vaut :", c:["1,11","0,93","0,90"], r:2, e:"{{130 − 40|140 − 40}} = 0,90."},
+ {q:"La masse d'un litre de solution de densité 1,18 est :", c:["118 g","1180 g","1,18 g"], r:1, e:"1000 × d grammes."},
+ {q:"Une solution à p % en masse et de densité d a une concentration massique :", c:["10·p·d","{{p·d|10}}","{{10·p|d}}"], r:0, e:"{{p|100}} × 1000·d = 10·p·d, en g·L^{−1}."},
+ {q:"Une solution à 20 % en masse a une densité de 1,10. C_{m} vaut :", c:["22 g·L^{−1}","182 g·L^{−1}","220 g·L^{−1}"], r:2, e:"10 × 20 × 1,10 = 220."},
+ {q:"Vrai ou faux : quand on mélange 1 L à 20 mg·L^{−1} et 1 L à 60 mg·L^{−1}, on obtient 80 mg·L^{−1}.", c:["Vrai","Faux"], r:1, e:"{{20 + 60|2}} = 40 mg·L^{−1}.", vf:true},
+ {q:"On mélange 1 L à 20 mg·L^{−1} et 3 L à 60 mg·L^{−1}. On obtient :", c:["40 mg·L^{−1}","50 mg·L^{−1}","45 mg·L^{−1}"], r:1, e:"{{20 + 180|4}} = 50."},
+ {q:"V = 25,0 ± 0,5 mL. L'erreur relative vaut :", c:["2 %","0,5 %","12,5 %"], r:0, e:"{{0,5|25,0}} = 0,02."},
+ {q:"Pour trouver la plus grande valeur possible de ρ = {{m|V}}, on prend :", c:["m maximale et V maximal","m minimale et V maximal","m maximale et V minimal"], r:2, e:"Un quotient augmente quand son dénominateur diminue."},
+ {q:"On trouve 47 ± 5 mg·L^{−1} et la norme est 50 mg·L^{−1}. On conclut :", c:["conforme","on ne peut pas conclure","non conforme"], r:1, e:"La norme est dans l'intervalle de 42 à 52."},
+ {q:"Vrai ou faux : cinq résultats très proches sont toujours justes.", c:["Vrai","Faux"], r:1, e:"Un appareil mal réglé donne toujours la même erreur.", vf:true},
+ {q:"Pour prélever 20,0 mL avec la meilleure précision, on choisit :", c:["une pipette jaugée","une éprouvette","un bécher"], r:0, e:"Son erreur est d'environ 0,05 mL."},
+ {q:"Pour détecter un pic de pollution, on choisit une mesure :", c:["par prélèvement mensuel","destructive","en continu"], r:2, e:"Un prélèvement peut manquer le pic."},
+ {q:"Mesurer la densité d'un parfum rare est une technique :", c:["destructive","non destructive","impossible"], r:1, e:"Le parfum reste intact."},
+ {q:"Une rivière (4 m³·s^{−1}, 5 mg·L^{−1}) reçoit un rejet (1 m³·s^{−1}, 30 mg·L^{−1}). En aval :", c:["10 mg·L^{−1}","17,5 mg·L^{−1}","35 mg·L^{−1}"], r:0, e:"{{4 × 5 + 1 × 30|5}} = 10."},
+ {q:"Vrai ou faux : 1 mg·L^{−1} est égal à 1 g·m^{−3}.", c:["Vrai","Faux"], r:0, e:"1 m³ = 1000 L et 1 g = 1000 mg.", vf:true},
+ {q:"Un lait a une densité normale. On est sûr que :", c:["il est pur","rien : une seule mesure ne suffit pas","il est frais"], r:1, e:"Écrémer puis ajouter de l'eau peut redonner la même densité."}
+],
 '1bac/sm/suivi': [
  {q:"Pour A + 3 B → C avec n₀(A) = 4,0 mmol et n₀(B) = 9,0 mmol, x_max vaut :", c:["3,0 mmol","4,0 mmol","1,3 mmol"], r:0, e:"A : 4,0/1 = 4,0 ; B : 9,0/3 = 3,0. La plus petite valeur : x_max = 3,0 mmol (B limitant)."},
  {q:"Le réactif limitant est celui qui :", c:["a la plus petite quantité initiale","donne la plus petite valeur de n₀/ν","a la plus petite masse molaire"], r:1, e:"On compare n₀/ν, pas n₀ : 2 mmol de A (ν = 1) et 3 mmol de B (ν = 3) → B est limitant."},

@@ -25,7 +25,7 @@ const extra = A => `.bl{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm
 const secs = (h, v, cls) => D.sec.map((s, i) => ({ cls, atoms: [{ h: h(i + 1, s.t), keep: true }, ...s.b.flatMap(b => atoms(b, v))] }));
 const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 const illus = () => { const A = I.A, B = I.B, dk = I.dk; return { N: +(process.argv[3] || CF.nCours || 6), footer: [FT, `Cours • Leçon ${CF.num} • version illustrée`], fsMax: 11.6, fsMin: 9, figs: [1.25, 1.12, 1, .9, .8],
-  banner: `<header class="hc"><div>${big}</div><div><span>Chimie • Leçon ${CF.num} • 1ère Bac Sciences Expérimentales</span><h1>${TITRE}</h1><em>Prof. Kamal Boukentar — 2026/2027</em></div></header>`,
+  banner: `<header class="hc"><div>${big}</div><div><span>Chimie • Leçon ${CF.num} • 1ère Bac ${CF.fil === 'sm' ? 'Sciences Mathématiques' : 'Sciences Expérimentales'}</span><h1>${TITRE}</h1><em>Prof. Kamal Boukentar — 2026/2027</em></div></header>`,
   groups: [{ cls: 'si', sep: 9, atoms: [{ h: `<div class="s2"><div><b>Situation</b><p>${tx(D.intro.sit)}</p></div><div><b>Objectifs</b><ul>${D.intro.obj.map(x => `<li>${tx(x)}</li>`).join('')}</ul></div></div>` }] },
     ...secs((i, t) => `<h2><i>${i}</i>${t}</h2>`, 1, 'se'), { cls: 'se', atoms: [{ h: `<h2><i>★</i>À retenir</h2>`, keep: true }, { h: bil }, { h: met }, { h: fl }] }],
   css: base(A, B, dk) + extra(A) + `
@@ -36,7 +36,7 @@ const illus = () => { const A = I.A, B = I.B, dk = I.dk; return { N: +(process.a
   .mt,.fl{background:${I.s1};border-radius:3mm;border:1px solid ${I.l1};padding:2mm 4mm}.mt>b,.fl>b{color:${B}}.fl{background:${I.s2};border-color:${I.l2}}.rp{font-size:.86em;color:#475569;margin:1mm 0 0}` }; };
 const cahier = () => { const A = J.A, B = J.B, dk = J.dk; const rap = CF.rap;
   return { N: +(process.argv[3] || CF.nCours || 6), footer: [FT, `Cours • Leçon ${CF.num} • version cahier`], pad: [10, 11, 13.5, 19], fsMax: 12, fsMin: 9, figs: [1.2, 1.08, .98, .88, .78], frame: `<div style="position:absolute;left:14mm;top:0;bottom:0;border-left:.5mm solid #f8717188"></div>` + [40, 110, 180, 250].map(y => `<div style="position:absolute;left:4.6mm;top:${y}mm;width:5mm;height:5mm;border-radius:50%;background:#e2e8f0;box-shadow:inset .4mm .5mm .8mm #94a3b8"></div>`).join(''),
-  banner: `<header class="hk"><small>1ère Bac SE — Chimie — Leçon ${CF.num}</small><h1>${TITRE}</h1><small>Prof. Kamal Boukentar • 2026/2027</small></header>`,
+  banner: `<header class="hk"><small>1ère Bac ${CF.fil === 'sm' ? 'SM' : 'SE'} — Chimie — Leçon ${CF.num}</small><h1>${TITRE}</h1><small>Prof. Kamal Boukentar • 2026/2027</small></header>`,
   groups: [{ cls: 'se', sep: 9, atoms: [{ h: `<h2><i>✎</i><span>Rappels</span></h2>`, keep: true }, { h: `<div class="ra">${rap.map(([a, b]) => `<div><b>${a}</b><br>${tx(b)}</div>`).join('')}</div>` }] },
     { cls: 'se', atoms: [{ h: `<div class="ac"><b>Activité : ${CF.act.t}</b><p>${tx(D.intro.sit)}</p><p>${tx(CF.act.q)}</p></div>` }] },
     ...secs((i, t) => `<h2><i>${roman[i - 1]}</i><span>${t}</span></h2>`, 2, 'se'), { cls: 'se', atoms: [{ h: met }, { h: fl }] }],

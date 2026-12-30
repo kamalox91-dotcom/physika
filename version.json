@@ -1,8 +1,8 @@
 {
-"v": "7a931ff9",
+"v": "9c51ca5e",
 "apk": "2.5",
 "apkUrl": "https://kamalox91-dotcom.github.io/physika/apk/PhysiKa.apk",
-"n": 1143,
+"n": 1153,
 "files": {
 "docs/1bac/rotation-resume.pdf": "fb40bca21e87",
 "docs/1bac/se/suivi/application-1-correction.pdf": "4f468a435592",
@@ -1146,6 +1146,16 @@
 "docs/1bac/se/conductimetrie/travail-1-correction.pdf": "385da618d39d",
 "docs/1bac/se/conductimetrie/travail-1.pdf": "3ed21b0806d9",
 "docs/1bac/se/conductimetrie/travail-2-correction.pdf": "e628d53d1903",
-"docs/1bac/se/conductimetrie/travail-2.pdf": "ef6b8e7c0123"
+"docs/1bac/se/conductimetrie/travail-2.pdf": "ef6b8e7c0123",
+"docs/1bac/sm/importance/application-1-correction.pdf": "494e222835e5",
+"docs/1bac/sm/importance/application-1.pdf": "e2bfa50bfeb1",
+"docs/1bac/sm/importance/cours-1.pdf": "8caa7d32184a",
+"docs/1bac/sm/importance/cours-2.pdf": "83658a478a2c",
+"docs/1bac/sm/importance/entrainement-1-correction.pdf": "8d58d2dc9af6",
+"docs/1bac/sm/importance/entrainement-1.pdf": "888e4e5f1d61",
+"docs/1bac/sm/importance/resume-1.pdf": "9403789ad256",
+"docs/1bac/sm/importance/resume-2.pdf": "6352e98e5070",
+"docs/1bac/sm/importance/travail-1-correction.pdf": "f39fb43450fa",
+"docs/1bac/sm/importance/travail-1.pdf": "21bf79305960"
 }
 }

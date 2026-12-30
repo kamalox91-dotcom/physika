@@ -22,7 +22,7 @@ function tx(s) {
   const p = s.split('$'); if (p.length % 2 === 0) throw new Error('$ impair : ' + s.slice(0, 120)); let out = '';
   for (let i = 0; i < p.length; i++) {
     if (i % 2) { let h = math(p[i]); const m = (p[i + 1] || '').match(/^(?:[.,)]+| [:;?!»])+/) || (/\($/.test(out) && ['']); if (/\($/.test(out)) { out = out.slice(0, -1); h = '(' + h; } if (m) { h = `<span class="nw">${h}${m[0].replace(/ /g, '&nbsp;')}</span>`; p[i + 1] = p[i + 1].slice(m[0].length); } out += h; }
-    else out += p[i].replace(/ ([?!:;»])/g, '&nbsp;$1').replace(/« /g, '«&nbsp;');
+    else out += p[i].replace(/-(t-)?(?=(?:ils?|elles?|on|t-|ce|je|vous)\b)/g, (z, u) => '-\u2060' + (u ? 't-\u2060' : '')).replace(/ ([?!:;»])/g, '&nbsp;$1').replace(/« /g, '«&nbsp;');
   }
   return out.replace(/⇒ \u0001([\s\S]*?)\u0002/g, '<span class="nw">⇒ \u0001$1\u0002</span>').replace(/\u0001/g, '<span class="bx">').replace(/\u0002/g, '</span>').replace(/\u0003/g, '<b>').replace(/\u0004/g, '</b>');
 }

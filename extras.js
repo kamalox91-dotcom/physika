@@ -1441,6 +1441,123 @@ AIDES['1bac/se/champmag'] = {
 };
 SIMS['1bac/se/champmag'] = 'aimant';
 
+/* ===== 1ère Bac SM – Chimie – Importance de la mesure en chimie ===== */
+FLASH['1bac/sm/importance'] = [
+ {r:"Les trois buts de la mesure ?", v:"Informer, surveiller et protéger, agir."},
+ {r:"Qu'est-ce qu'une norme ?", v:"Une valeur limite ou un intervalle auquel on compare le résultat."},
+ {r:"Démontre C_{m} = C·M.", v:"C_{m} = {{m|V}} = {{n·M|V}} = C·M."},
+ {r:"Définition de la densité ?", v:"d = {{ρ|ρ_{e}}} = {{m|m_{e}}}, pour des volumes égaux."},
+ {r:"Densité par trois pesées ?", v:"d = {{m_{3} − m_{1}|m_{2} − m_{1}}} : vide, eau, liquide."},
+ {r:"Masse d'un litre de solution de densité d ?", v:"1000·d grammes."},
+ {r:"C_{m} avec un pourcentage p et une densité d ?", v:"C_{m} = 10·p·d, en g·L^{−1}."},
+ {r:"C avec p et d ?", v:"C = {{10·p·d|M}}."},
+ {r:"Concentration d'un mélange du même soluté ?", v:"{{C_{1}V_{1} + C_{2}V_{2}|V_{1} + V_{2}}}."},
+ {r:"Que se conserve-t-il pendant une dilution ?", v:"La quantité et la masse de soluté."},
+ {r:"Encadrement d'une mesure x précise à Δx près ?", v:"De x − Δx à x + Δx."},
+ {r:"Quand un quotient {{m|V}} est-il maximal ?", v:"m maximale et V minimal."},
+ {r:"Écart relatif ?", v:"Écart avec la référence, divisé par la référence."},
+ {r:"La norme est dans l'intervalle : que faire ?", v:"Utiliser une technique plus précise."},
+ {r:"Résultats groupés mais faux : cause possible ?", v:"Un appareil mal réglé."},
+ {r:"Comment réduire une erreur due au hasard ?", v:"Répéter la mesure et prendre la moyenne."},
+ {r:"Avantage de la mesure en continu ?", v:"On voit les variations rapides et les pics."},
+ {r:"Quand choisir une technique non destructive ?", v:"Quand l'échantillon est rare ou doit servir après."},
+ {r:"pH d'un lait frais ?", v:"Entre 6,5 et 6,7."},
+ {r:"Densité d'un lait entier ?", v:"Entre 1,030 et 1,034."},
+ {r:"Limite en nitrate dans l'eau potable ?", v:"50 mg·L^{−1}."},
+ {r:"1 mg·L^{−1} en g·m^{−3} ?", v:"1 g·m^{−3}."}
+];
+ESSENTIEL['1bac/sm/importance'] = [
+ "On mesure pour informer, pour surveiller et protéger, et pour agir.",
+ "C_{m} = {{m|V}} ; C = {{n|V}} ; C_{m} = C·M car m = n·M.",
+ "Densité : d = {{ρ|ρ_{e}}}, sans unité ; un litre de solution pèse 1000·d grammes.",
+ "Pourcentage en masse : C_{m} = 10·p·d, en g·L^{−1}.",
+ "Un résultat s'encadre : on conclut seulement si la norme est en dehors de l'intervalle.",
+ "Une technique se choisit selon la précision, la durée et l'échantillon."
+];
+METHODES['1bac/sm/importance'] = [
+ {id:"but", titre:"Trouver le but d'une mesure", quand:"On décrit une situation.",
+  etapes:["Chercher qui utilise le résultat.","Composition affichée : informer.","Comparaison à une norme : surveiller et protéger.","Décision qui suit : agir."],
+  exemple:"Cholestérol élevé, puis régime : agir.",
+  piege:"Une même mesure peut avoir deux buts.", ex:"Application 1 : Ex 2"},
+ {id:"cm", titre:"Passer d'une concentration à l'autre", quand:"On donne une masse, une quantité ou une concentration.",
+  etapes:["Calculer M.","C_{m} = C·M ou C = {{C_{m}|M}}.","Masse dans un volume : m = C_{m}·V.","Attention aux mmol et aux mg."],
+  exemple:"0,57 g·L^{−1} d'urée : 9,5 mmol·L^{−1}.",
+  piege:"mg avec M en g·mol^{−1} donne des mmol.", ex:"Application 1 : Ex 1, 3 · Travail 1 : Ex 4, 5 · Entraînement 1 : Ex 9"},
+ {id:"dens", titre:"Établir une densité", quand:"On donne des pesées ou un flotteur.",
+  etapes:["Masse du liquide : différence de deux pesées.","Masse d'eau du même volume.","d = {{m|m_{e}}}, d'abord en lettres.","Flotteur : poids = poids du liquide déplacé."],
+  exemple:"d = {{90,2 − 36,7|50,0}} = 1,070.",
+  piege:"Le volume doit être le même pour l'eau et le liquide.", ex:"Application 1 : Ex 4 · Entraînement 1 : Ex 3"},
+ {id:"norme", titre:"Interpréter une analyse", quand:"On donne un résultat et un intervalle.",
+  etapes:["Mettre dans la même unité.","Situer le résultat.","Calculer l'excès ou le manque.","Proposer une décision."],
+  exemple:"9,5 mmol·L^{−1} d'urée dépasse 8,0 : trop élevé.",
+  piege:"Vérifie toujours l'unité de l'intervalle.", ex:"Application 1 : Ex 5 · Travail 1 : Ex 2"},
+ {id:"encad", titre:"Encadrer un résultat", quand:"On donne la précision des appareils.",
+  etapes:["Écrire les valeurs minimale et maximale de chaque mesure.","Produit : les minimales ensemble, les maximales ensemble.","Quotient : m minimale avec V maximal, puis l'inverse.","Comparer l'intervalle à la norme."],
+  exemple:"39,2 ± 0,1 g et 50,0 ± 0,5 mL : 0,774 < ρ < 0,794.",
+  piege:"Pour une différence de pesées, les erreurs s'ajoutent.", ex:"Application 1 : Ex 6 · Travail 1 : Ex 7 · Entraînement 1 : Ex 2"},
+ {id:"melm", titre:"Mélange : masses et volumes", quand:"On mélange deux liquides, ou on retire une partie.",
+  etapes:["Ajouter (ou retirer) les masses.","Ajouter (ou retirer) les volumes.","ρ = {{masse totale|volume total}}.","Isoler l'inconnue."],
+  exemple:"ρ = ρ_{1} + x(ρ_{2} − ρ_{1}).",
+  piege:"On n'ajoute jamais des densités.", ex:"Travail 1 : Ex 1 · Entraînement 1 : Ex 1"},
+ {id:"comm", titre:"Pourcentage en masse et densité", quand:"On donne une étiquette : p % et d.",
+  etapes:["Prendre un litre : masse 1000·d.","Soluté : {{p|100}} × 1000·d = 10·p·d.","C = {{10·p·d|M}}.","Diluer ensuite si nécessaire."],
+  exemple:"3,6 % et d = 1,05 : 37,8 g·L^{−1}.",
+  piege:"p concerne la masse, pas le volume.", ex:"Travail 1 : Ex 6 · Entraînement 1 : Ex 6, 12"},
+ {id:"dilu", titre:"Dilution et volume inconnu", quand:"On injecte ou on verse une solution connue dans un volume inconnu.",
+  etapes:["Masse introduite : m = C_{0}·V_{0}.","Enlever la part perdue si elle existe.","V = {{m|C_{1}}}.","Vérifier l'ordre de grandeur."],
+  exemple:"100 mg donnent 34,5 mg·L^{−1} : V ≈ 2,90 L.",
+  piege:"Attendre que le mélange soit homogène.", ex:"Entraînement 1 : Ex 4"},
+ {id:"flux", titre:"Raisonner avec un débit", quand:"Rivière, pluie, ventilation, usine.",
+  etapes:["Choisir une durée : 1 s, 1 h ou 1 an.","Masse = débit × concentration × durée.","Ajouter les masses et les volumes.","Diviser pour trouver la concentration."],
+  exemple:"{{5,0 × 8,0 + 0,40 × 120|5,4}} ≈ 16 mg·L^{−1}.",
+  piege:"1 mg·L^{−1} = 1 g·m^{−3}.", ex:"Travail 1 : Ex 3 · Entraînement 1 : Ex 5, 11"},
+ {id:"graph", titre:"Exploiter un graphe", quand:"On donne une droite d'étalonnage ou une évolution.",
+  etapes:["Lire les axes et les unités.","Droite : pente avec deux points éloignés, puis ordonnée à l'origine.","Tracer la ligne de la norme.","Conclure par une durée, une valeur ou un seuil."],
+  exemple:"U = 0,030·C_{m} + 0,50 : 1,70 V donne 40 mg·L^{−1}.",
+  piege:"Une droite qui ne passe pas par l'origine n'est pas une proportionnalité.", ex:"Travail 1 : Ex 8 · Entraînement 1 : Ex 8, 10"},
+ {id:"tech", titre:"Choisir une technique", quand:"On compare des instruments ou des laboratoires.",
+  etapes:["Calculer l'erreur relative de chacun.","Comparer à la précision nécessaire.","La grandeur change vite : mesure en continu.","Échantillon rare : technique non destructive."],
+  exemple:"Pipette jaugée : 0,25 % ; bécher : 10 %.",
+  piege:"Groupé ne veut pas dire juste.", ex:"Application 1 : Ex 7 · Travail 1 : Ex 9 · Entraînement 1 : Ex 7"}
+];
+AIDES['1bac/sm/importance'] = {
+ 'application-1': [
+  ["Deux eaux à comparer","Convertis les mg en g avant de diviser par M.","V = {{m|C_{m}}}, avec la même unité de masse.","cm"],
+  ["Vrai ou faux, avec justification","Regarde les unités de ρ et de ρ_{e}.","Trois buts : informer, surveiller, agir.","but"],
+  ["Démontrer une relation","Remplace m par n·M dans la définition.","Compte deux groupes NH_{2} dans M.","cm"],
+  ["La densité d'un jus","La masse du jus est une différence.","Même volume d'eau : 50,0 mL.","dens"],
+  ["Une analyse de sang","Multiplie chaque borne par M.","Compare dans la même unité.","norme"],
+  ["Une bandelette et un encadrement","Multiplie les deux bornes par le volume.","Teste le cas le plus défavorable.","encad"],
+  ["Choisir sa verrerie","Divise l'erreur par le volume mesuré.","Une technique précise n'est pas toujours nécessaire.","tech"]
+ ],
+ 'travail-1': [
+  ["De l'huile d'argan coupée","Prends 1 mL de mélange et ajoute les deux masses.","Isole x dans la relation démontrée.","melm"],
+  ["Un bilan sanguin","Lis la position de chaque triangle.","La masse à éliminer dépend de la différence entre les deux concentrations.","norme"],
+  ["L'acide tombé du ciel","350 mm de pluie : une couche d'eau de 0,350 m.","Note μ la masse d'acide reçue par unité de surface.","flux"],
+  ["Combien de cafés ?","C = {{m|M·V}}.","N est un nombre entier : arrondis vers le bas.","cm"],
+  ["Le résidu à sec","Compare la masse perdue à la masse de 2 mol de HCO_{3}^{−}.","Calcule d'abord pour un litre.","cm"],
+  ["Une eau de Javel pour l'hôpital","Prends 1 L de solution : quelle est sa masse ?","La masse de chlore se conserve pendant la dilution.","comm"],
+  ["Encadrer une masse volumique","ρ est maximale quand m est maximale et V minimal.","Regarde si chaque valeur est dans l'intervalle.","encad"],
+  ["Étalonner une sonde","Lis l'ordonnée à l'origine, puis un point éloigné.","Isole C_{m} dans l'équation.","graph"],
+  ["Le lait qui tourne","Trace les droites pH = 6,5 et pH = 4,6.","Compare la précision à la largeur de l'intervalle.","tech"]
+ ],
+ 'entrainement-1': [
+  ["La fraude parfaite ?","Enlève la masse et le volume de la crème.","L'eau ajoutée : 1 g par mL. Pose d_{2} = 1,032.","melm"],
+  ["Filtrer pour connaître l'air","Un jour contient 1440 minutes.","L'erreur sur une différence : ajoute les deux erreurs de pesée.","encad"],
+  ["Le pèse-lait","Équilibre : poids du flotteur = poids du liquide déplacé.","La différence des volumes immergés est le volume s·h de tige.","dens"],
+  ["Le volume du sang","C'est une dilution dans un volume inconnu.","V_{p} = {{m|C_{1}}}, avec la masse réellement présente.","dilu"],
+  ["Le bon rejet au bon moment","1 mg·L^{−1} = 1 g·m^{−3}.","Fais le bilan de masse pendant une seconde.","flux"],
+  ["Le sel iodé","Une mole de KIO_{3} contient une mole d'iode.","30 mg par kg = 30 µg par g.","comm"],
+  ["Précis ou juste ?","Lis les cinq valeurs sur l'axe.","Une erreur constante se corrige, une erreur au hasard se réduit avec la moyenne.","tech"],
+  ["Le chlore qui reste","Tant que le chlore restant est nul, tout est consommé.","1 mg·L^{−1} = 1 g·m^{−3}.","graph"],
+  ["Trois formes de cholestérol","Le total est la somme des trois formes.","Remplace C_{TG} par c_{TG}·M(triglycérides).","cm"],
+  ["Un médicament dans le corps","Trace la droite C = 2,0 mg·L^{−1}.","Lis la concentration à 2 h, 4 h, 6 h et 8 h.","graph"],
+  ["L'air de la salle de classe","1 m^{3} = 1000 L.","En régime constant : volume de CO_{2} emporté = volume rejeté.","flux"],
+  ["La solution sucrée du laboratoire","Prends un litre de solution.","Compare les quotients {{C_{m}|p}}.","comm"]
+ ]
+};
+/* fin 1bac/sm/importance */
+
 /* ===== 1ère Bac SE – Chimie – Mesure des quantités de matière en solution par conductimétrie ===== */
 FLASH['1bac/se/conductimetrie'] = [
  {r:"Qui transporte le courant dans une solution ?", v:"Les ions : cations et anions."},
