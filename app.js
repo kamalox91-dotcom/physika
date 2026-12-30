@@ -265,7 +265,7 @@
      ico:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>'},
     {id:'flash', title:'Flashcards', sub:'Retourne la carte, vérifie ta mémoire', color:'#d946ef', has:k => FL(k),
      ico:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>'},
-    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({etat:'Seringue, récipient rigide, gaz parfait : change V, T et n et observe la pression', aimant:'Deux aimants, boussole, champ terrestre : change les champs et observe le résultat', deu:'Pars des réactifs ou des produits : observe les vitesses v₁ et v₂ et le taux d’avancement final', cin:'Choisis la grandeur mesurée et la température : observe la courbe, la tangente et t½', cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', pouillet:'Générateur, moteur, association : suis l’intensité, la puissance et le rendement', joule:'Loi de Joule, maison, ligne électrique : observe la puissance et l’énergie', trav:'Change la force, l’angle ou la pente : observe les travaux et la puissance', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', am:'Change U₀, S_m, les fréquences et τ : observe la tension modulée, le trapèze et la détection', rlc:'Change R, L, C et k : observe les régimes, la tension et les énergies', rlcf:'Change la fréquence du GBF : observe la résonance, la phase et la bande passante', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', lum:'Change λ, a et D : observe la diffraction, puis le prisme', per:'Change N, v et la position de M : observe λ, la phase, puis la diffraction', onde:'Change la tension, la masse de la corde et la position de M : observe la corde, v et le retard τ', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, énergie de liaison et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU', calo:'Mélange dans un calorimètre ou chauffage de la glace : observe la température finale, les chaleurs et les paliers'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
+    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({dissol:'Dissous, dilue, mélange : regarde les ions, la lampe et les concentrations', etat:'Seringue, récipient rigide, gaz parfait : change V, T et n et observe la pression', aimant:'Deux aimants, boussole, champ terrestre : change les champs et observe le résultat', deu:'Pars des réactifs ou des produits : observe les vitesses v₁ et v₂ et le taux d’avancement final', cin:'Choisis la grandeur mesurée et la température : observe la courbe, la tangente et t½', cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', pouillet:'Générateur, moteur, association : suis l’intensité, la puissance et le rendement', joule:'Loi de Joule, maison, ligne électrique : observe la puissance et l’énergie', trav:'Change la force, l’angle ou la pente : observe les travaux et la puissance', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', am:'Change U₀, S_m, les fréquences et τ : observe la tension modulée, le trapèze et la détection', rlc:'Change R, L, C et k : observe les régimes, la tension et les énergies', rlcf:'Change la fréquence du GBF : observe la résonance, la phase et la bande passante', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', lum:'Change λ, a et D : observe la diffraction, puis le prisme', per:'Change N, v et la position de M : observe λ, la phase, puis la diffraction', onde:'Change la tension, la masse de la corde et la position de M : observe la corde, v et le retard τ', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, énergie de liaison et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU', calo:'Mélange dans un calorimètre ou chauffage de la glace : observe la température finale, les chaleurs et les paliers'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M3 20h18M4 18c3-12 6-12 8-6s5 6 8-6"/></svg>'},
     {id:'methodes', title:'Fiches méthode', sub:'Comment résoudre chaque type de question', color:'#f97316', has:k => MT(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>'}
@@ -285,7 +285,7 @@
     if(tid === 'flash') flashDeck(root, FL(k));
     else if(tid === 'revision') revision(root, k, base);
     else if(tid === 'methodes') methodes(root, MT(k));
-    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, onde:simOnde, per:simPer, lum:simLum, eqx:simEq, deu:simDeux, cin:simCin, rl:simRL, rlc:simRLC, rlcf:simRLCF, am:simAM, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz, calo:simCalo, trav:simTrav, joule:simJoule, pouillet:simPouillet, aimant:simAimant, etat:simEtat}[SM(k)] || simRC)(root);
+    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, onde:simOnde, per:simPer, lum:simLum, eqx:simEq, deu:simDeux, cin:simCin, rl:simRL, rlc:simRLC, rlcf:simRLCF, am:simAM, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz, calo:simCalo, trav:simTrav, joule:simJoule, pouillet:simPouillet, aimant:simAimant, etat:simEtat, dissol:simDissol}[SM(k)] || simRC)(root);
   }
 
   /* ----- Flashcards ----- */
@@ -1198,6 +1198,83 @@
     }
     $('sM').onchange = e => { st.mode = e.target.value; draw(); };
     $('sG').onchange = e => { st.g = +e.target.value; draw(); };
+    root.querySelectorAll('input[data-k]').forEach(i => { i.oninput = () => { st[i.dataset.k] = +i.value; draw(); }; });
+    draw();
+  }
+  function simDissol(root){
+    const st = {mode:'dis', s:0, m:12, V:500, a:20, b:200, A:100, B:50};
+    const num = (v, d = 2) => (Math.abs(v) < 1e-9 ? 0 : v).toFixed(d).replace('.', ',');
+    // nom, M, ions : [écriture, nombre par formule, charge, couleur]
+    const Na = n => ['Na⁺', n, 1, '#a78bfa'], Cl = n => ['Cl⁻', n, -1, '#22c55e'], Su = n => ['SO₄²⁻', n, -2, '#f59e0b'], Al = n => ['Al³⁺', n, 3, '#e5484d'];
+    const SEL = [['Chlorure de sodium NaCl', 58.5, [Na(1), Cl(1)]], ['Chlorure de calcium CaCl₂', 111, [['Ca²⁺', 1, 2, '#0ea5e9'], Cl(2)]], ["Chlorure d'aluminium AlCl₃", 133.5, [Al(1), Cl(3)]], ['Sulfate de sodium Na₂SO₄', 142, [Na(2), Su(1)]], ["Sulfate d'aluminium Al₂(SO₄)₃", 342, [Al(2), Su(3)]], ['Saccharose C₁₂H₂₂O₁₁', 342, [['sucre', 1, 0, '#cbd5e1']]]];
+    const cDis = () => st.m/SEL[st.s][1]/(st.V/1000);
+    const DEF = [
+      {q:'Dissolution : avec le chlorure de calcium, obtiens [Cl^{−}] = 0,40 mol·L^{−1}, à 0,01 près.', ok:() => st.mode === 'dis' && st.s === 1 && Math.abs(2*cDis() - 0.4) <= 0.01},
+      {q:'Dissolution : dissous au moins 20 g d\'un corps en laissant la lampe éteinte.', ok:() => st.mode === 'dis' && st.s === 5 && st.m >= 20},
+      {q:'Dilution : prépare une solution fille exactement 10 fois moins concentrée.', ok:() => st.mode === 'dil' && Math.abs(st.b/st.a - 10) < 1e-9},
+      {q:'Mélange : obtiens la même concentration effective en ions sulfate et en ions chlorure.', ok:() => st.mode === 'mel' && st.A === 2*st.B}
+    ];
+    const sl = (id, lab, a, b, s) => `<label id="l${id}">${lab} = <b id="v${id}"></b><input type="range" data-k="${id}" min="${a}" max="${b}" step="${s}" value="${st[id]}"></label>`;
+    root.innerHTML = `<div class="sim fade">
+      <div class="sim-ctl">
+        <label>Situation<select id="sM"><option value="dis">Dissoudre un solide</option><option value="dil">Diluer une solution</option><option value="mel">Mélanger deux solutions</option></select></label>
+        <label id="ls">Soluté<select id="sS">${SEL.map((g, i) => `<option value="${i}">${g[0]}</option>`).join('')}</select></label>
+        ${sl('m', 'Masse dissoute', 1, 30, 0.1)}${sl('V', 'Volume de la solution', 200, 1000, 50)}
+        ${sl('a', 'Volume prélevé', 5, 100, 5)}${sl('b', 'Volume de la fiole', 100, 1000, 50)}
+        ${sl('A', 'Volume de Na₂SO₄ à 0,10 mol·L⁻¹', 10, 200, 10)}${sl('B', 'Volume de NaCl à 0,20 mol·L⁻¹', 10, 200, 10)}
+      </div>
+      <div class="sim-out"><div><span id="n1"></span><br><b id="o1"></b></div><div><span id="n2"></span><br><b id="o2"></b></div><div><span id="n3"></span><br><b id="o3"></b></div></div>
+      <div class="sim-g"><div class="sim-gt" id="g1"></div><svg id="sv" viewBox="0 0 600 270"></svg></div>
+      <div class="sim-read" id="rd"></div>
+      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
+      <p class="sim-note">${fmt("Modèle : la dissolution est complète, le volume indiqué est celui de la solution et les ions ne réagissent pas entre eux. Le dessin montre les proportions, pas le nombre réel d'ions.")}</p>
+    </div>`;
+    const $ = id => root.querySelector('#' + id), out = a => a.forEach(([n, o], i) => { $('n' + (i + 1)).textContent = n; $('o' + (i + 1)).textContent = o; });
+    const tx = (x, y, s, a = 'middle', c = '') => `<text x="${x}" y="${y}" class="tk" text-anchor="${a}" ${c ? `style="fill:${c};font-weight:800"` : ''}>${s}</text>`;
+    // bécher avec lampe : es = [[nom, concentration, charge, couleur]], f = hauteur relative du liquide, eau = couleur
+    const bec = (es, f, eau) => {
+      const tot = es.reduce((s, e) => s + e[1]*Math.abs(e[2]), 0), on = Math.min(1, tot/0.5), y1 = 245, h = 60 + 70*f; let s = '', k = 0;
+      s += `<rect x="42" y="${y1 - h}" width="156" height="${h}" fill="${eau}"/>`;
+      const U = es.reduce((u, e) => Math.max(u, e[1]), 0)/(es.length > 2 ? 9 : 10);
+      es.forEach(e => { for(let i = 0; i < Math.round(e[1]/U); i++){ const a = (k*0.7548777 + 0.21) % 1, b = (k*0.5698403 + 0.13) % 1; k++; s += `<circle cx="${54 + a*132}" cy="${y1 - 11 - b*(h - 24)}" r="6.5" fill="${e[3]}" stroke="#fff"/>`; const c = e[2]; if(c) s += `<text x="${54 + a*132}" y="${y1 - 8 - b*(h - 24)}" text-anchor="middle" style="font:800 9px sans-serif;fill:#fff">${c > 0 ? '+' : '−'}</text>`; } });
+      s += `<path d="M40,95V${y1}H200V95" fill="none" stroke="#64748b" stroke-width="4"/><g fill="#475569"><rect x="78" y="86" width="9" height="${y1 - 116}" rx="2"/><rect x="153" y="86" width="9" height="${y1 - 116}" rx="2"/></g>`;
+      s += `<path d="M82,86V44H104M136,44H158V86" fill="none" stroke="#64748b" stroke-width="3"/>`;
+      if(tot > 1e-6) s += `<circle cx="120" cy="44" r="${20 + 10*on}" fill="#fde047" opacity="${0.2 + 0.5*on}"/>`;
+      return s + `<circle cx="120" cy="44" r="16" fill="${tot > 1e-6 ? '#fde047' : '#e2e8f0'}" stroke="#475569" stroke-width="2.5"/><path d="M109,33L131,55M131,33L109,55" stroke="#475569" stroke-width="2"/>` + tx(120, 16, tot > 1e-6 ? 'lampe allumée' : 'lampe éteinte');
+    };
+    const bar = es => {
+      const mx = Math.max(...es.map(e => e[1])), pas = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1].find(p => mx <= 4*p) || 2, Y = v => 220 - v/(4*pas)*170; let s = '';
+      for(let i = 0; i <= 4; i++) s += `<line x1="300" y1="${Y(i*pas)}" x2="570" y2="${Y(i*pas)}" class="gl"/>` + tx(293, Y(i*pas) + 4, num(i*pas, 2), 'end');
+      es.forEach((e, i) => { const x = 300 + 270*(i + 0.5)/es.length; s += `<rect x="${x - 24}" y="${Y(e[1])}" width="48" height="${220 - Y(e[1])}" rx="4" fill="${e[3]}"/>` + tx(x, Y(e[1]) - 7, num(e[1], 3)) + tx(x, 240, e[0]); });
+      return s + `<path d="M300,40V220H575" fill="none" stroke="#64748b" stroke-width="2"/>` + tx(262, 22, 'Concentration (mol·L⁻¹)', 'start');
+    };
+    function draw(){
+      const M = st.mode;
+      Object.entries({s:'dis', m:'dis', V:'dis', a:'dil', b:'dil', A:'mel', B:'mel'}).forEach(([k, m]) => { $('l' + k).style.display = m === M ? '' : 'none'; });
+      Object.entries({m:' g', V:' mL', a:' mL', b:' mL', A:' mL', B:' mL'}).forEach(([k, u]) => { $('v' + k).textContent = num(st[k], k === 'm' ? 1 : 0) + u; });
+      if(M === 'dis'){
+        const [nom, mm, io] = SEL[st.s], C = cDis(), es = io.map(e => [e[0], e[1]*C, e[2], e[3]]);
+        out([['Quantité de soluté', num(st.m/mm, 3) + ' mol'], ['Concentration apportée C', num(C, 3) + ' mol·L⁻¹'], ['Concentration massique', num(st.m/st.V*1000, 1) + ' g·L⁻¹']]);
+        $('g1').textContent = st.s === 5 ? 'Le sucre se dissout en molécules : pas d’ions, pas de courant' : 'Concentrations effectives des ions dans la solution';
+        $('sv').innerHTML = bec(es, st.V/1000, '#2563eb22') + bar(es);
+        $('rd').innerHTML = st.s === 5 ? `<span>Une mole de saccharose donne <b>une mole de molécules</b> dissoutes.</span>` : es.map((e, i) => `<span>[${e[0]}] = ${io[i][1] > 1 ? io[i][1] + ' × ' : ''}C = <b>${num(e[1], 3)} mol·L⁻¹</b></span>`).join('') + `<span>Charges + : <b>${num(es[0][1]*es[0][2], 3)}</b> ; charges − : <b>${num(-es[1][1]*es[1][2], 3)}</b> mol par litre</span>`;
+      } else if(M === 'dil'){
+        const C1 = 0.2*st.a/st.b, F = st.b/st.a, es = [['K⁺', C1, 1, '#64748b'], ['MnO₄⁻', C1, -1, '#7e22ce']];
+        out([['Solution mère C₀', '0,20 mol·L⁻¹'], ['Solution fille C₁', num(C1, 4) + ' mol·L⁻¹'], ['Facteur de dilution', num(F, 1)]]);
+        $('g1').textContent = 'Permanganate de potassium : plus on dilue, plus la couleur est claire';
+        $('sv').innerHTML = bec(es, st.b/1000, `rgba(147,51,234,${(0.08 + 0.75*Math.sqrt(Math.min(1, C1/0.2))).toFixed(3)})`) + bar(es);
+        $('rd').innerHTML = `<span>Quantité de soluté : <b>${num(0.2*st.a, 1)} mmol</b>, avant et après la dilution</span><span>Eau ajoutée : <b>environ ${num(st.b - st.a, 0)} mL</b></span>`;
+      } else {
+        const V = st.A + st.B, n = [0.2*st.A + 0.2*st.B, 0.1*st.A, 0.2*st.B], es = [['Na⁺', n[0]/V, 1, '#a78bfa'], ['SO₄²⁻', n[1]/V, -2, '#f59e0b'], ['Cl⁻', n[2]/V, -1, '#22c55e']];
+        out([['Volume total', num(V, 0) + ' mL'], ['[SO₄²⁻]', num(es[1][1], 3) + ' mol·L⁻¹'], ['[Cl⁻]', num(es[2][1], 3) + ' mol·L⁻¹']]);
+        $('g1').textContent = 'On ajoute les quantités d’ions, puis on divise par le volume total';
+        $('sv').innerHTML = bec(es, V/400, '#2563eb22') + bar(es);
+        $('rd').innerHTML = `<span>n(Na⁺) = <b>${num(n[0], 1)} mmol</b> ; n(SO₄²⁻) = <b>${num(n[1], 1)} mmol</b> ; n(Cl⁻) = <b>${num(n[2], 1)} mmol</b></span><span>Les ions Na⁺ viennent des deux solutions : [Na⁺] reste égale à <b>0,200 mol·L⁻¹</b>.</span>`;
+      }
+      DEF.forEach((d, i) => root.querySelector('#d' + i).classList.toggle('ok', d.ok()));
+    }
+    $('sM').onchange = e => { st.mode = e.target.value; draw(); };
+    $('sS').onchange = e => { st.s = +e.target.value; draw(); };
     root.querySelectorAll('input[data-k]').forEach(i => { i.oninput = () => { st[i.dataset.k] = +i.value; draw(); }; });
     draw();
   }

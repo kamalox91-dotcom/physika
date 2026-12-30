@@ -242,6 +242,28 @@ const QCM = {
  {q:"La densité du dioxyde de carbone (M = 44 g·mol^{−1}) par rapport à l'air est :", c:["0,66","44","1,52"], r:2, e:"{{44|29}} ≈ 1,52."},
  {q:"Le butane a une densité de 2 par rapport à l'air. En cas de fuite :", c:["il s'accumule au sol","il monte au plafond","il disparaît"], r:0, e:"Il est plus lourd que l'air."}
 ],
+'1bac/se/solutions': [
+ {q:"Un solide ionique est formé :", c:["de molécules","d'anions et de cations","d'atomes neutres"], r:1, e:"Les ions sont régulièrement rangés."},
+ {q:"La formule du sulfate d'aluminium est :", c:["Al_{2}(SO_{4})_{3}","AlSO_{4}","Al_{3}(SO_{4})_{2}"], r:0, e:"2 × (+3) + 3 × (−2) = 0."},
+ {q:"Vrai ou faux : un cristal de NaCl est électriquement neutre.", c:["Vrai","Faux"], r:0, e:"Il contient autant de Na^{+} que de Cl^{−}.", vf:true},
+ {q:"Dans la molécule HCl, la charge partielle δ^{−} est portée par :", c:["l'hydrogène","aucun atome","le chlore"], r:2, e:"Le chlore est plus électronégatif."},
+ {q:"Quelle molécule n'est pas polaire ?", c:["H_{2}O","CO_{2}","HCl"], r:1, e:"Elle est droite et symétrique : les centres des charges sont confondus."},
+ {q:"L'eau dissout bien les solides ioniques parce qu'elle est :", c:["polaire","incolore","chaude"], r:0, e:"Ses molécules attirent les ions."},
+ {q:"La solvatation est l'étape où :", c:["le solide fond","l'eau s'évapore","chaque ion s'entoure de molécules de solvant"], r:2, e:"Dans l'eau, on parle aussi d'hydratation."},
+ {q:"Autour d'un ion Na^{+}, les molécules d'eau présentent :", c:["leur atome d'oxygène","leurs atomes d'hydrogène","un côté au hasard"], r:0, e:"L'oxygène porte 2δ^{−}, attiré par un cation."},
+ {q:"Quelle solution ne conduit pas le courant ?", c:["l'eau salée","l'eau sucrée","l'acide chlorhydrique"], r:1, e:"Le saccharose ne donne pas d'ions."},
+ {q:"L'équation correcte est :", c:["CaCl_{2}(s) → Ca^{2+}(aq) + Cl^{−}(aq)","CaCl_{2}(s) → Ca^{2+}(aq) + 2 Cl^{−}(aq)","CaCl_{2}(s) → Ca^{+}(aq) + 2 Cl^{−}(aq)"], r:1, e:"Les éléments et la charge doivent être conservés."},
+ {q:"La concentration C en soluté apporté vaut :", c:["n·V","{{V|n}}","{{n|V}}"], r:2, e:"n en mol et V, volume de la solution, en litres."},
+ {q:"La relation entre C_{m} et C est :", c:["C_{m} = C·M","C_{m} = {{C|M}}","C_{m} = {{M|C}}"], r:0, e:"g·L^{−1} = mol·L^{−1} × g·mol^{−1}."},
+ {q:"On dissout 0,10 mol de NaCl pour obtenir 250 mL de solution. C vaut :", c:["0,025 mol·L^{−1}","0,40 mol·L^{−1}","4,0 mol·L^{−1}"], r:1, e:"{{0,10|0,250}} = 0,40."},
+ {q:"Dans une solution de Na_{2}SO_{4} à 0,10 mol·L^{−1}, [Na^{+}] vaut :", c:["0,10 mol·L^{−1}","0,050 mol·L^{−1}","0,20 mol·L^{−1}"], r:2, e:"Deux ions Na^{+} par formule."},
+ {q:"Une solution de AlCl_{3} vérifie :", c:["3[Al^{3+}] = [Cl^{−}]","[Al^{3+}] = 3[Cl^{−}]","[Al^{3+}] = [Cl^{−}]"], r:0, e:"C'est la neutralité électrique."},
+ {q:"Vrai ou faux : pendant une dilution, la quantité de soluté diminue.", c:["Vrai","Faux"], r:1, e:"On ajoute seulement de l'eau : la quantité de soluté est la même.", vf:true},
+ {q:"On complète 10 mL d'une solution à 0,50 mol·L^{−1} jusqu'à 100 mL. On obtient :", c:["0,050 mol·L^{−1}","5,0 mol·L^{−1}","0,40 mol·L^{−1}"], r:0, e:"Le facteur de dilution est 10."},
+ {q:"Pour prélever exactement 10,0 mL de solution mère, on utilise :", c:["un bécher","une fiole jaugée","une pipette jaugée"], r:2, e:"La fiole jaugée sert à compléter la solution fille."},
+ {q:"Le nitrate d'argent donne un précipité blanc avec :", c:["les ions Na^{+}","les ions Cl^{−}","le saccharose"], r:1, e:"Le précipité noircit à la lumière."},
+ {q:"Vrai ou faux : quand on mélange deux solutions, on ajoute leurs concentrations.", c:["Vrai","Faux"], r:1, e:"On ajoute les quantités de matière, puis on divise par le volume total.", vf:true}
+],
 '1bac/se/suivi': [
  {q:"Pour la réaction Zn + 2 H₃O⁺ → Zn²⁺ + H₂ + 2 H₂O, avec n₀(Zn) = 6,0 mmol et n₀(H₃O⁺) = 10 mmol, x_max vaut :", c:["6,0 mmol","5,0 mmol","10 mmol"], r:1, e:"Zn : 6,0 ; H₃O⁺ : 10/2 = 5,0. La plus petite valeur est x_max = 5,0 mmol (H₃O⁺ limitant)."},
  {q:"Le réactif limitant est celui qui :", c:["a la plus petite quantité initiale","donne la plus petite valeur de n₀/coefficient","a la plus grande masse molaire"], r:1, e:"C'est le premier réactif entièrement consommé : celui qui donne le plus petit x."},

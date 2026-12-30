@@ -1441,6 +1441,169 @@ AIDES['1bac/se/champmag'] = {
 };
 SIMS['1bac/se/champmag'] = 'aimant';
 
+/* ===== 1ère Bac SE – Chimie – Concentration et solutions électrolytiques ===== */
+FLASH['1bac/se/solutions'] = [
+ {r:"Qu'est-ce qu'un solide ionique ?", v:"Un solide neutre formé d'anions et de cations bien rangés."},
+ {r:"Qu'est-ce qui assure la cohésion du cristal ?", v:"L'attraction électrique entre ions de signes contraires."},
+ {r:"Formule du chlorure de fer (III) ?", v:"FeCl_{3}."},
+ {r:"Formule du sulfate d'aluminium ?", v:"Al_{2}(SO_{4})_{3}."},
+ {r:"Quand une liaison est-elle polarisée ?", v:"Quand les deux atomes ont des électronégativités différentes."},
+ {r:"Quand une molécule est-elle polaire ?", v:"Quand les centres des charges + et − sont séparés."},
+ {r:"Pourquoi CO_{2} n'est-il pas polaire ?", v:"La molécule est droite et symétrique."},
+ {r:"Qu'est-ce qu'une solution électrolytique ?", v:"Une solution qui contient des ions et conduit le courant."},
+ {r:"Les trois étapes de la dissolution ?", v:"Dissociation, solvatation, dispersion."},
+ {r:"Vers quel ion se tourne l'oxygène de l'eau ?", v:"Vers un cation."},
+ {r:"Équation de la dissolution de HCl ?", v:"HCl(g) → H^{+}(aq) + Cl^{−}(aq)."},
+ {r:"Équation de la dissolution de H_{2}SO_{4} ?", v:"H_{2}SO_{4}(l) → 2 H^{+}(aq) + SO_{4}^{2−}(aq)."},
+ {r:"Définition de C ?", v:"C = {{n|V}}, quantité de soluté apporté par litre de solution."},
+ {r:"Définition de [X] ?", v:"[X] = {{n(X)|V}}, pour une espèce présente dans la solution."},
+ {r:"Relation entre C_{m} et C ?", v:"C_{m} = C·M."},
+ {r:"[Cl^{−}] dans une solution de CaCl_{2} ?", v:"[Cl^{−}] = 2C."},
+ {r:"Que dit la neutralité électrique ?", v:"La somme des charges + est égale à la somme des charges −."},
+ {r:"Masse à peser pour préparer une solution ?", v:"m = C·V·M."},
+ {r:"Relation de dilution ?", v:"C_{0}V_{0} = C_{1}V_{1}."},
+ {r:"Facteur de dilution ?", v:"F = {{C_{0}|C_{1}}} = {{V_{1}|V_{0}}}."},
+ {r:"Comment calculer [X] dans un mélange ?", v:"On ajoute les quantités de X, puis on divise par le volume total."},
+ {r:"Comment reconnaître les ions SO_{4}^{2−} ?", v:"Avec le chlorure de baryum : précipité blanc."}
+];
+ESSENTIEL['1bac/se/solutions'] = [
+ "Un solide ionique est neutre : sa formule équilibre les charges des ions.",
+ "L'eau est une molécule polaire : elle sépare les ions, les entoure et les disperse.",
+ "Équation de dissolution : CaCl_{2}(s) → Ca^{2+}(aq) + 2 Cl^{−}(aq).",
+ "Soluté apporté : C = {{n|V}} ; massique : C_{m} = C·M ; effective : [X] = {{n(X)|V}}.",
+ "Neutralité : la somme des charges + est égale à la somme des charges −.",
+ "Dilution : C_{0}V_{0} = C_{1}V_{1} ; mélange : on ajoute les quantités, jamais les concentrations."
+];
+METHODES['1bac/se/solutions'] = [
+ {id:"formule", titre:"Trouver la formule d'un solide ionique", quand:"On donne le nom du solide ou ses ions.",
+  etapes:["Écrire les deux ions avec leurs charges.","Chercher les plus petits nombres qui donnent une charge totale nulle.","Écrire le cation, puis l'anion, avec les indices.","Mettre des parenthèses autour d'un ion à plusieurs atomes s'il est répété."],
+  exemple:"Al^{3+} et SO_{4}^{2−} : 2 × 3 = 3 × 2, donc Al_{2}(SO_{4})_{3}.",
+  piege:"Les charges n'apparaissent pas dans la formule du solide.", ex:"Application 1 : Ex 1, 2 · Travail 1 : Ex 1 · Entraînement 1 : Ex 1"},
+ {id:"polaire", titre:"Dire si une molécule est polaire", quand:"On donne une molécule et des électronégativités.",
+  etapes:["Comparer les électronégativités : la liaison est-elle polarisée ?","Placer δ^{−} sur l'atome le plus électronégatif.","Regarder la forme de la molécule.","Centres des charges séparés : polaire ; confondus : non polaire."],
+  exemple:"H_{2}O est coudée : polaire. CO_{2} est droite : non polaire.",
+  piege:"Des liaisons polarisées ne suffisent pas.", ex:"Application 1 : Ex 3, 4 · Travail 2 : Ex 1"},
+ {id:"equa", titre:"Écrire une équation de dissolution", quand:"Un solide, un liquide ou un gaz donne des ions dans l'eau.",
+  etapes:["À gauche : la formule avec son état (s), (l) ou (g).","À droite : les ions avec (aq).","Ajuster les nombres avec les indices de la formule.","Vérifier : charge totale nulle à droite."],
+  exemple:"Na_{2}SO_{4}(s) → 2 Na^{+}(aq) + SO_{4}^{2−}(aq).",
+  piege:"SO_{4}^{2−} reste un seul ion : il ne se coupe pas.", ex:"Application 1 : Ex 5, 6 · Travail 1 : Ex 2 · Travail 2 : Ex 6"},
+ {id:"solv", titre:"Expliquer une dissolution", quand:"On demande de décrire ce qui se passe dans l'eau.",
+  etapes:["Dissociation : l'eau attire les ions de la surface.","Solvatation : l'oxygène se tourne vers les cations, les hydrogènes vers les anions.","Dispersion : les ions se répartissent partout.","Conclure sur la conduction du courant."],
+  exemple:"Autour de Na^{+}, les atomes O sont vers l'ion.",
+  piege:"Un sucre se dissout aussi, mais il ne donne pas d'ions.", ex:"Application 1 : Ex 7 · Entraînement 1 : Ex 12 · Entraînement 2 : Ex 7"},
+ {id:"conc", titre:"Calculer une concentration apportée", quand:"On donne une masse et un volume de solution.",
+  etapes:["Calculer M.","n = {{m|M}}.","C = {{n|V}} avec V en litres.","Concentration massique : C_{m} = C·M."],
+  exemple:"11,7 g de NaCl dans 500 mL : C = 0,400 mol·L^{−1}.",
+  piege:"V est le volume de la solution, pas celui de l'eau versée.", ex:"Application 2 : Ex 1, 4 · Travail 2 : Ex 9 · Entraînement 2 : Ex 11"},
+ {id:"eff", titre:"Passer de C aux concentrations effectives", quand:"On connaît C et la formule du soluté.",
+  etapes:["Écrire l'équation de dissolution.","Lire les nombres devant les ions.","Multiplier C par ces nombres.","Vérifier la neutralité."],
+  exemple:"AlCl_{3} à 0,10 : [Al^{3+}] = 0,10 et [Cl^{−}] = 0,30 mol·L^{−1}.",
+  piege:"C et [X] sont souvent différentes.", ex:"Application 2 : Ex 2, 3 · Travail 1 : Ex 5 · Travail 2 : Ex 2 · Entraînement 1 : Ex 11"},
+ {id:"neutre", titre:"Utiliser la neutralité électrique", quand:"Une concentration manque ou on veut vérifier un résultat.",
+  etapes:["Lister tous les ions.","Multiplier chaque concentration par la charge de l'ion.","Égaler les deux totaux.","Calculer l'inconnue."],
+  exemple:"Na^{+} : 0,15 ; Mg^{2+} : 0,10 ; donc [Cl^{−}] = 0,15 + 2 × 0,10 = 0,35 mol·L^{−1}.",
+  piege:"Un ion Mg^{2+} compte pour deux charges.", ex:"Application 2 : Ex 5 · Travail 2 : Ex 3 · Entraînement 1 : Ex 10 · Entraînement 2 : Ex 1"},
+ {id:"dilu", titre:"Diluer une solution", quand:"On ajoute de l'eau à une solution.",
+  etapes:["La quantité de soluté se conserve : C_{0}V_{0} = C_{1}V_{1}.","Calculer le volume V_{0} à prélever.","Volume d'eau ajouté : V_{1} − V_{0}.","Prélever à la pipette jaugée, compléter dans une fiole jaugée."],
+  exemple:"100 mL à 0,010 à partir de 0,20 mol·L^{−1} : V_{0} = 5,0 mL.",
+  piege:"Garde la même unité pour les deux volumes.", ex:"Application 2 : Ex 6 · Travail 2 : Ex 5 · Entraînement 1 : Ex 7 · Entraînement 2 : Ex 3, 8"},
+ {id:"melange", titre:"Mélanger deux solutions", quand:"On réunit deux solutions sans réaction entre les ions.",
+  etapes:["Calculer la quantité de chaque ion dans chaque solution.","Ajouter les quantités d'un même ion.","Diviser par le volume total.","Vérifier la neutralité."],
+  exemple:"100 mL de NaCl à 0,10 et 100 mL de KCl à 0,20 : [Cl^{−}] = 0,15 mol·L^{−1}.",
+  piege:"N'ajoute jamais directement les concentrations.", ex:"Application 2 : Ex 7 · Travail 1 : Ex 4, 8 · Travail 2 : Ex 7 · Entraînement 1 : Ex 2, 8 · Entraînement 2 : Ex 5, 9"},
+ {id:"prep", titre:"Préparer une solution par dissolution", quand:"On demande un protocole.",
+  etapes:["Calculer m = C·V·M.","Peser dans une coupelle.","Verser dans la fiole jaugée et rincer la coupelle.","Dissoudre dans un peu d'eau, puis compléter au trait et agiter."],
+  exemple:"250 mL de KMnO_{4} à 0,020 mol·L^{−1} : m = 0,79 g.",
+  piege:"Si le trait est dépassé, il faut recommencer.", ex:"Travail 1 : Ex 3 · Entraînement 1 : Ex 9"},
+ {id:"hydr", titre:"Traiter un solide hydraté", quand:"La formule contient de l'eau : CuSO_{4}, 5 H_{2}O.",
+  etapes:["Ajouter la masse des molécules d'eau dans M.","Dans l'équation, écrire l'eau à droite avec (l).","Une mole de solide donne les mêmes ions que le solide anhydre.","Par chauffage, la perte de masse donne la quantité d'eau."],
+  exemple:"CuSO_{4}, 5 H_{2}O : M = 249,5 g·mol^{−1}.",
+  piege:"À masse égale, le solide hydraté donne une solution moins concentrée.", ex:"Travail 1 : Ex 6 · Entraînement 1 : Ex 3, 6 · Entraînement 2 : Ex 10"},
+ {id:"satu", titre:"Raisonner sur une solution saturée", quand:"On donne une solubilité ou il reste du solide au fond.",
+  etapes:["Calculer la masse maximale que l'on peut dissoudre dans ce volume.","Comparer à la masse versée.","Solide restant = masse versée − masse dissoute.","Tant qu'il reste du solide, la concentration est fixée."],
+  exemple:"1,7 g·L^{−1} et 2,0 L : au maximum 3,4 g dissous.",
+  piege:"Ajouter du solide à une solution saturée ne change pas sa concentration.", ex:"Travail 2 : Ex 4 · Entraînement 1 : Ex 4 · Entraînement 2 : Ex 6"},
+ {id:"comm", titre:"Exploiter une étiquette commerciale", quand:"On donne une densité et un pourcentage en masse.",
+  etapes:["Prendre un litre de solution : masse = d × 1000 g.","Masse de soluté = pourcentage × masse du litre.","Diviser par M : on trouve C_{0}.","Utiliser ensuite la dilution."],
+  exemple:"HCl à 37 %, d = 1,18 : C_{0} ≈ 12 mol·L^{−1}.",
+  piege:"Le pourcentage concerne la masse, pas le volume.", ex:"Travail 1 : Ex 7 · Entraînement 1 : Ex 5 · Entraînement 2 : Ex 2"},
+ {id:"tests", titre:"Identifier les ions d'une solution", quand:"On donne des réactifs et des observations.",
+  etapes:["Lire chaque test : ion présent ou absent.","Trouver le cation et l'anion.","Écrire la formule neutre.","Si un solide se forme, enlever ses ions du bilan."],
+  exemple:"Précipité rouille avec la soude et blanc avec le nitrate d'argent : FeCl_{3}.",
+  piege:"Les ions qui ont précipité ne sont plus en solution.", ex:"Travail 1 : Ex 9 · Travail 2 : Ex 8 · Entraînement 2 : Ex 4"}
+];
+AIDES['1bac/se/solutions'] = {
+ 'application-1': [
+  ["Écrire la formule d'un solide ionique","Compte les charges : le total doit être nul.","Croise les charges : la charge du cation donne le nombre d'anions, et inversement.","formule"],
+  ["Le cristal de sel","Compte les signes + et les signes −.","Deux charges de signes contraires s'attirent.","formule"],
+  ["Liaison polarisée ou non","Compare les électronégativités des deux atomes.","L'atome le plus électronégatif attire le doublet : il porte δ^{−}.","polaire"],
+  ["La molécule d'eau","Compare 3,5 et 2,1.","Cherche où se trouve le milieu des charges positives.","polaire"],
+  ["La lampe témoin","Ce sont les ions qui transportent le courant dans une solution.","Dissoudre ne veut pas toujours dire former des ions.","equa"],
+  ["Équations de dissolution","Écris d'abord la formule du soluté.","Les indices de la formule deviennent des coefficients devant les ions.","equa"],
+  ["Un ion dans l'eau","Regarde l'orientation des petites boules blanches.","Des charges de signes contraires s'attirent.","solv"]
+ ],
+ 'application-2': [
+  ["De la balance à la concentration","Convertis le volume en litres.","Écris l'équation de dissolution avant de parler des ions.","conc"],
+  ["Deux ions chlorure pour un ion calcium","Les coefficients de l'équation donnent les proportions.","Multiplie la concentration de chaque ion par sa charge.","eff"],
+  ["Le sulfate d'aluminium","La parenthèse multiplie le soufre et les quatre oxygènes par 3.","2 ions aluminium et 3 ions sulfate par formule.","eff"],
+  ["Le bon ordre de grandeur","C = {{C_{m}|M}}.","Le glucose est un corps moléculaire.","conc"],
+  ["Compléter grâce à la neutralité","L'ion magnésium porte deux charges.","Somme des charges positives = somme des charges négatives.","neutre"],
+  ["Diluer une solution","On ajoute seulement de l'eau.","C_{1} = {{C_{0}V_{0}|V_{1}}} : garde les mêmes unités de volume.","dilu"],
+  ["Mélanger deux solutions","Calcule d'abord les quantités de matière de chaque ion.","Les ions chlorure viennent des deux solutions.","melange"]
+ ],
+ 'travail-1': [
+  ["Du nom à la solution","Utilise la neutralité du solide.","Compte les ions donnés par une seule formule.","formule"],
+  ["Le jet d'eau rouge","Que devient la pression quand la quantité de gaz diminue ?","n = {{V|V_{m}}}, puis divise par le volume de la solution.","equa"],
+  ["Une solution violette","m = C_{0}·V·M avec V en litres.","Dilution : C_{0}V_{0} = C_{1}V_{1}.","prep"],
+  ["L'eau de l'Atlantique","Les ions chlorure ont deux origines.","Multiplie la concentration de Mg^{2+} par 2 dans la neutralité.","melange"],
+  ["Trois droites pour trois sels","La pente est le nombre d'ions chlorure dans la formule.","Calcule d'abord n(Cl^{−}), puis la quantité de sel.","eff"],
+  ["Deux sulfates de cuivre","Ajoute la masse molaire des cinq molécules d'eau.","La même masse contient moins de moles si M est plus grande.","hydr"],
+  ["L'acide du commerce","Prends toujours un litre de solution pour raisonner.","C_{0} = masse de HCl dans un litre, divisée par M(HCl).","comm"],
+  ["Un mélange de sulfate et de chlorure","Une mole de Na_{2}SO_{4} donne deux moles de Na^{+}.","Le volume total est la somme des deux volumes.","melange"],
+  ["Quel est ce solide jaune ?","Lis le tableau des tests.","Trois ions chlorure pour un ion fer (III).","tests"]
+ ],
+ 'travail-2': [
+  ["Polaire ou non ?","Compare les électronégativités des atomes liés.","La forme de la molécule compte autant que les liaisons.","polaire"],
+  ["Le nettoyant sans mousse","Trois ions sodium pour un ion phosphate.","Multiplie [PO_{4}^{3−}] par 3 dans la neutralité.","eff"],
+  ["L'étiquette incomplète","Chaque ion Ca^{2+}, Mg^{2+} ou SO_{4}^{2−} compte pour deux charges.","Égalise les charges positives et négatives.","neutre"],
+  ["Des cristaux au refroidissement","Ramène la masse à un litre d'eau.","Cherche sur la courbe le point d'ordonnée 850 g·L^{−1}.","satu"],
+  ["Une échelle de teintes","Chaque tube est une dilution de S_{0}.","Le tube supplémentaire doit avoir la concentration du milieu.","dilu"],
+  ["L'acide sulfurique","Une mole d'acide donne deux moles de H^{+}.","Le volume final est 800 mL.","equa"],
+  ["L'engrais liquide","Les ions nitrate viennent des deux engrais.","L'azote est présent dans NO_{3}^{−} et dans NH_{4}^{+}.","melange"],
+  ["Un ion qui disparaît","Deux ions chlorure par formule BaCl_{2}, deux ions sodium par formule Na_{2}SO_{4}.","Le volume total est 40,0 mL.","tests"],
+  ["L'eau sucrée-salée","Un soluté moléculaire ne donne pas d'ions.","Compare les quantités de matière, pas les masses.","conc"]
+ ],
+ 'entrainement-1': [
+  ["Au cœur du cristal de sel","Le cube contient quatre formules NaCl.","ρ = {{m|a^{3}}}.","formule"],
+  ["Trois solutions dans une fiole","Fais un tableau : une ligne par ion, une colonne par solution.","Divise par le volume total, 0,500 L.","melange"],
+  ["L'alun qui soigne les coupures","Un ion K^{+} et un ion Al^{3+} pour deux ions sulfate.","N'oublie pas les 12 molécules d'eau dans M.","hydr"],
+  ["Le marais salant","La masse de sel dissous reste constante jusqu'aux premiers cristaux.","Ensuite, la solution reste saturée à 360 g·L^{−1}.","satu"],
+  ["Un gaz très soluble","Le volume de la solution n'est pas 1,00 L.","Additionne les masses, puis utilise la densité.","comm"],
+  ["Combien de molécules d'eau ?","x est le nombre de moles d'eau pour une mole de Na_{2}CO_{3}.","La dilution divise toutes les concentrations par le même facteur.","hydr"],
+  ["Ajouter de l'eau","Seule l'eau est ajoutée : la quantité d'ions est constante.","Volume d'eau ajouté = V − V_{0}.","dilu"],
+  ["Un sachet contre la déshydratation","Travaille en millimoles : c'est plus simple.","Les ions sodium viennent de deux solutés.","melange"],
+  ["Un trait dépassé","Compte la masse des six molécules d'eau.","La solution est homogène : en retirer ne change pas sa concentration.","prep"],
+  ["Deux sels, une même solution","Commence par l'ion qui n'a qu'une seule origine.","Une mole de CaCl_{2} donne deux moles de Cl^{−}.","neutre"],
+  ["Une droite pour reconnaître un sel","Une mole de sel donne x moles d'ions chlorure.","Divise la pente par le volume 0,200 L pour trouver {{M|x}}.","eff"],
+  ["Les étapes d'une dissolution","Cherche le schéma où le cristal est encore visible.","Une formule CaCl_{2} donne trois ions.","solv"]
+ ],
+ 'entrainement-2': [
+  ["Lire une analyse de sang","Un ion Ca^{2+} compte pour deux charges.","Écris la neutralité électrique du plasma.","neutre"],
+  ["L'acide de la batterie","Raisonne sur un litre de solution commerciale.","Masse d'un litre = densité × 1000 g.","comm"],
+  ["L'eau trop salée de la piscine","Le volume retiré contient du sel à 6,0 g·L^{−1}.","L'évaporation enlève seulement de l'eau.","dilu"],
+  ["Trois flacons sans étiquette","Le nitrate d'argent révèle Cl^{−}, le chlorure de baryum révèle SO_{4}^{2−}.","La lampe reste éteinte quand il n'y a pas d'ions.","tests"],
+  ["Deux ions fer dans un bécher","Fais le bilan ion par ion, puis divise par 0,200 L.","Égalise les quantités de matière des deux ions fer.","melange"],
+  ["L'eau de chaux","Compare la masse versée à la masse maximale dissoute.","Dans une solution saturée, la concentration ne dépend pas de la masse de solide restant.","satu"],
+  ["Assez d'eau pour tous les ions ?","Une mole de NaCl donne deux moles d'ions.","Divise la quantité d'eau par la quantité totale d'ions.","solv"],
+  ["Diluer, diluer encore","Chaque étape divise la concentration par 100.","Multiplie C_{k} par 0,100 L, puis par N_{A}.","dilu"],
+  ["Atteindre la bonne concentration","Écris la quantité d'ions sodium de deux façons.","Remplace V_{B} par 100 − V_{A}.","melange"],
+  ["Rendre l'eau limpide","1 m³ = 1000 L : la dose est 0,040 g par litre.","Deux ions Al^{3+} et trois ions sulfate par formule.","hydr"],
+  ["Deux masses, une même concentration","n(MgCl_{2}) est la moitié de n(Cl^{−}).","La masse de soluté se conserve pendant la dilution.","conc"]
+ ]
+};
+SIMS['1bac/se/solutions'] = 'dissol';
+/* fin 1bac/se/solutions */
+
 /* ===== 1ère Bac SE – Chimie – Grandeurs physiques liées aux quantités de matière ===== */
 FLASH['1bac/se/grandeurs'] = [
  {r:"Qu'est-ce qu'une mole ?", v:"Un ensemble de 6,02 × 10^{23} entités identiques."},
