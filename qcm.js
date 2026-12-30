@@ -88,6 +88,28 @@ const QCM = {
  {q:"Des appareils de puissance totale 2 300 W sont branchés sous 230 V. L'intensité totale est :", c:["10 A","0,10 A","23 A"], r:0, e:"I = {{P|U}} = {{2 300|230}} = 10 A."},
  {q:"Un fusible protège une installation parce que :", c:["il augmente la tension","il fond par effet Joule quand le courant est trop grand","il fournit de l'énergie"], r:1, e:"Le circuit s'ouvre et les fils ne surchauffent pas."}
 ],
+'1bac/se/comportement': [
+ {q:"La tension aux bornes d'un générateur qui débite est :", c:["U_{PN} = E + r·I","U_{PN} = E − r·I","U_{PN} = r·I"], r:1, e:"La résistance interne fait baisser la tension de r·I."},
+ {q:"La tension aux bornes d'un récepteur actif est :", c:["U_{AB} = E' + r'·I","U_{AB} = E' − r'·I","U_{AB} = r'·I"], r:0, e:"Il faut vaincre la f.c.é.m. et la résistance interne."},
+ {q:"Un voltmètre idéal branché sur une pile isolée indique :", c:["r·I","0 V","la f.é.m. E"], r:2, e:"I = 0, donc U_{PN} = E."},
+ {q:"Une pile (E = 9,0 V ; r = 2,0 Ω) débite 0,50 A. Sa tension est :", c:["10 V","8,0 V","9,0 V"], r:1, e:"9,0 − 2,0 × 0,50 = 8,0 V."},
+ {q:"Dans la caractéristique U(I) d'un générateur, la pente vaut :", c:["E","r","−r"], r:2, e:"U_{PN} = E − r·I : la droite descend."},
+ {q:"Vrai ou faux : un conducteur ohmique a une force contre-électromotrice nulle.", c:["Vrai","Faux"], r:0, e:"U = R·I : toute l'énergie reçue devient thermique.", vf:true},
+ {q:"La puissance utile d'un moteur est :", c:["U_{AB}·I","r'·I^{2}","E'·I"], r:2, e:"U_{AB}·I = E'·I + r'·I^{2}."},
+ {q:"Un moteur reçoit 12 V et sa f.c.é.m. est 9,0 V. Son rendement est :", c:["75 %","25 %","133 %"], r:0, e:"{{E'|U_{AB}}} = {{9,0|12}} = 0,75."},
+ {q:"Le rendement d'un générateur est :", c:["{{E|U_{PN}}}","{{U_{PN}|E}}","{{r·I|E}}"], r:1, e:"Énergie fournie divisée par énergie totale."},
+ {q:"Vrai ou faux : le rendement d'une pile augmente quand elle débite plus de courant.", c:["Vrai","Faux"], r:1, e:"Le rendement 1 − {{r·I|E}} diminue quand I augmente.", vf:true},
+ {q:"La loi de Pouillet pour un générateur, un conducteur ohmique et un moteur en série est :", c:["I = {{E + E'|R + r + r'}}","I = {{E|R}} − E'","I = {{E − E'|R + r + r'}}"], r:2, e:"La f.c.é.m. se soustrait et les résistances s'ajoutent."},
+ {q:"E = 12 V, E' = 6,0 V et la résistance totale vaut 12 Ω. L'intensité est :", c:["0,50 A","1,5 A","2,0 A"], r:0, e:"{{12 − 6,0|12}} = 0,50 A."},
+ {q:"Dans ce même circuit, le rendement global est :", c:["100 %","50 %","200 %"], r:1, e:"{{E'|E}} = {{6,0|12}} = 0,50."},
+ {q:"Un moteur est bloqué. Alors :", c:["I = 0","E' augmente","E' = 0 et I devient très grande"], r:2, e:"I = {{U|r'}} : le moteur chauffe et peut brûler."},
+ {q:"La puissance fournie à un conducteur ohmique R est maximale quand :", c:["R = r","R = 0","R est très grande"], r:0, e:"Elle vaut alors {{E^{2}|4·r}}."},
+ {q:"Quand la puissance fournie est maximale, le rendement du générateur est :", c:["100 %","50 %","75 %"], r:1, e:"Avec R = r, la moitié de l'énergie est dissipée dans le générateur."},
+ {q:"Une pile (E = 4,5 V ; r = 1,5 Ω) est court-circuitée. L'intensité est :", c:["0 A","6,8 A","3,0 A"], r:2, e:"{{E|r}} = {{4,5|1,5}} = 3,0 A."},
+ {q:"On branche une deuxième lampe en dérivation. L'intensité débitée par le générateur :", c:["augmente","diminue","ne change pas"], r:0, e:"La résistance équivalente diminue."},
+ {q:"Un conducteur ohmique porte « 100 Ω ; 1,0 W ». Son intensité maximale est :", c:["0,010 A","0,10 A","10 A"], r:1, e:"√(0,010) = 0,10 A, car I^{2} = {{P|R}} = 0,010."},
+ {q:"Une batterie (E = 12 V ; r = 0,10 Ω) est rechargée avec 10 A. La tension à ses bornes est :", c:["11 V","12 V","13 V"], r:2, e:"Elle est réceptrice : U = 12 + 0,10 × 10 = 13 V."}
+],
 '1bac/se/travail': [
  {q:"Une force constante de 20 N agit dans le sens du déplacement sur 5,0 m. Son travail vaut :", c:["4,0 J","100 J","25 J"], r:1, e:"W = F·AB·cos 0° = 20 × 5,0 = 100 J."},
  {q:"Le travail d'une force est nul si cette force est :", c:["parallèle au déplacement","opposée au déplacement","perpendiculaire au déplacement"], r:2, e:"cos 90° = 0."},
