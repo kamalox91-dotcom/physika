@@ -1022,6 +1022,285 @@ AIDES['1bac/se/travail'] = {
 };
 SIMS['1bac/se/travail'] = 'trav';
 
+/* ===== 1ère Bac SE – Physique – Transfert d'énergie dans un circuit électrique ===== */
+FLASH['1bac/se/transfert'] = [
+ {r:"Qu'est-ce qu'un récepteur ?", v:"Un dipôle qui reçoit de l'énergie électrique et la convertit."},
+ {r:"Qu'est-ce qu'un générateur ?", v:"Un dipôle qui fournit de l'énergie électrique au circuit."},
+ {r:"Convention récepteur ?", v:"U_{AB} et I ont des sens contraires."},
+ {r:"Convention générateur ?", v:"U_{PN} et I ont le même sens ; le courant sort par P."},
+ {r:"Puissance reçue par un récepteur ?", v:"P = U_{AB}·I, en watt."},
+ {r:"Énergie reçue par un récepteur ?", v:"W = U_{AB}·I·Δt, en joule."},
+ {r:"Loi d'Ohm ?", v:"U_{AB} = R·I, pour un conducteur ohmique."},
+ {r:"Loi de Joule ?", v:"W = R·I^{2}·Δt."},
+ {r:"Deux expressions de la puissance Joule ?", v:"P = R·I^{2} = {{U^{2}|R}}, pour un conducteur ohmique."},
+ {r:"1 Wh en joules ?", v:"3 600 J."},
+ {r:"1 kWh en joules ?", v:"3,6 × 10^{6} J."},
+ {r:"Puissance fournie par un générateur ?", v:"P = U_{PN}·I."},
+ {r:"Bilan de puissance d'un circuit ?", v:"Puissance fournie = somme des puissances reçues."},
+ {r:"Grandeur commune en série ?", v:"L'intensité I."},
+ {r:"Grandeur commune en dérivation ?", v:"La tension U."},
+ {r:"Conversion dans un moteur ?", v:"Énergie électrique → énergie mécanique + énergie thermique."},
+ {r:"Conversion dans un électrolyseur ?", v:"Énergie électrique → énergie chimique + énergie thermique."},
+ {r:"Puissance Joule dans le bobinage d'un moteur ?", v:"R_{b}·I^{2}."},
+ {r:"Trois applications utiles de l'effet Joule ?", v:"Radiateur, bouilloire, fusible."},
+ {r:"Un inconvénient de l'effet Joule ?", v:"Les pertes dans les lignes et l'échauffement des appareils."},
+ {r:"Pourquoi la haute tension ?", v:"Pour la même puissance, I est plus petite, donc les pertes r·I^{2} aussi."},
+ {r:"Que signifie « 230 V ; 60 W » ?", v:"Sous 230 V, l'appareil reçoit une puissance de 60 W."}
+];
+ESSENTIEL['1bac/se/transfert'] = [
+ "Récepteur : U_{AB} et I de sens contraires ; il reçoit P = U_{AB}·I et W = U_{AB}·I·Δt.",
+ "Générateur : U_{PN} et I de même sens ; il fournit P = U_{PN}·I et W = U_{PN}·I·Δt.",
+ "Loi de Joule, conducteur ohmique : W = R·I^{2}·Δt et P = R·I^{2} = {{U^{2}|R}}.",
+ "Bilan : puissance fournie = somme des puissances reçues, en série comme en dérivation.",
+ "Moteur : il reçoit U·I et dissipe R_{b}·I^{2} dans son bobinage ; le reste est surtout mécanique.",
+ "Unités : watt × seconde = joule ; kilowatt × heure = kWh ; 1 kWh = 3,6 × 10^{6} J."
+];
+METHODES['1bac/se/transfert'] = [
+ {id:"conv", titre:"Reconnaître un générateur ou un récepteur", quand:"On donne un schéma ou le sens du courant.",
+  etapes:["Repérer les bornes et le sens du courant.","Tracer la flèche de la tension positive.","Même sens : générateur ; sens contraires : récepteur.","Nommer la conversion d'énergie."],
+  exemple:"Batterie en charge : le courant entre par la borne positive, elle est récepteur.",
+  piege:"Croire qu'une batterie est toujours un générateur.", ex:"Application 1 : Ex 1, 4 · Travail 2 : Ex 4"},
+ {id:"puis", titre:"Calculer une puissance ou une intensité", quand:"On connaît deux grandeurs parmi P, U et I.",
+  etapes:["Vérifier que U est la tension aux bornes du dipôle étudié.","Convertir en volt, ampère et watt.","Écrire P = U·I et isoler l'inconnue.","Contrôler l'ordre de grandeur."],
+  exemple:"Radiateur 1 150 W sous 230 V : I = {{1 150|230}} = 5,0 A.",
+  piege:"Utiliser la tension du générateur pour un dipôle d'un circuit en série.", ex:"Application 1 : Ex 2 · Application 2 : Ex 2"},
+ {id:"ener", titre:"Calculer une énergie", quand:"On donne une puissance et une durée.",
+  etapes:["Choisir l'unité du résultat : J ou kWh.","Pour des joules : watt et seconde.","Pour des kWh : kilowatt et heure.","Écrire W = P·Δt et calculer."],
+  exemple:"1,5 kW pendant 20 min : W = 1,5 × {{20|60}} = 0,50 kWh = 1,8 MJ.",
+  piege:"Multiplier des watts par des minutes.", ex:"Application 1 : Ex 5 · Application 2 : Ex 3 · Travail 1 : Ex 2 · Travail 2 : Ex 9"},
+ {id:"joule", titre:"Utiliser la loi de Joule", quand:"Le dipôle est un conducteur ohmique, un fil ou un bobinage.",
+  etapes:["Vérifier que le dipôle est un conducteur ohmique.","Intensité connue ou commune : P = R·I^{2}.","Tension connue ou commune : P = {{U^{2}|R}}.","Multiplier par la durée pour l'énergie."],
+  exemple:"R = 50 Ω, I = 0,40 A : P = 50 × 0,16 = 8,0 W.",
+  piege:"Oublier le carré ou utiliser {{U^{2}|R}} pour un moteur.", ex:"Application 1 : Ex 3 · Application 2 : Ex 1, 5 · Travail 1 : Ex 1, 7 · Entraînement 1 : Ex 1, 5 · Entraînement 2 : Ex 1, 3"},
+ {id:"bilan", titre:"Faire un bilan de puissance", quand:"Le circuit contient plusieurs dipôles.",
+  etapes:["Repérer le générateur et tous les récepteurs.","Noter la grandeur commune de chaque branche.","Écrire : puissance fournie = somme des puissances reçues.","Isoler l'inconnue, puis vérifier les tensions ou les intensités."],
+  exemple:"Pile 12 V, 0,50 A, lampe de 4,0 W en série avec R : P_{R} = 6,0 − 4,0 = 2,0 W.",
+  piege:"Oublier un dipôle ou les fils résistants.", ex:"Application 1 : Ex 6 · Application 2 : Ex 4 · Travail 1 : Ex 8, 9 · Travail 2 : Ex 7 · Entraînement 1 : Ex 3 · Entraînement 2 : Ex 2, 9"},
+ {id:"moteur", titre:"Étudier un moteur ou un électrolyseur", quand:"Le récepteur ne convertit pas toute l'énergie en énergie thermique.",
+  etapes:["Puissance reçue : P = U·I.","Effet Joule : R_{b}·I^{2}.","Le reste est utile, sauf d'autres pertes citées.","Charge soulevée à vitesse constante : puissance utile = m·g·v."],
+  exemple:"12 V, 2,0 A, R_{b} = 1,0 Ω : 24 − 4,0 = 20 W.",
+  piege:"Écrire U = R_{b}·I pour un moteur qui tourne.", ex:"Application 2 : Ex 6 · Travail 1 : Ex 4, 5 · Travail 2 : Ex 3 · Entraînement 1 : Ex 2, 6, 8, 10 · Entraînement 2 : Ex 4, 6"},
+ {id:"graphe", titre:"Exploiter un graphe de puissance", quand:"On donne P en fonction de I, de I^{2} ou du temps.",
+  etapes:["Lire les grandeurs et les unités des axes.","P en fonction de I^{2} : la pente est R.","P en fonction du temps : l'aire est l'énergie.","Découper l'aire en rectangles et en triangles."],
+  exemple:"2,0 kW pendant 15 min puis 0,50 kW pendant 30 min : 0,50 + 0,25 = 0,75 kWh.",
+  piege:"Mélanger des kilowatts et des minutes.", ex:"Application 1 : Ex 7 · Application 2 : Ex 7 · Travail 1 : Ex 3 · Travail 2 : Ex 6, 8 · Entraînement 1 : Ex 9 · Entraînement 2 : Ex 7"},
+ {id:"ligne", titre:"Étudier une ligne ou une rallonge", quand:"Les fils ont une résistance non négligeable.",
+  etapes:["Compter la résistance des deux fils : aller et retour.","Trouver l'intensité dans la ligne.","Tension perdue : r·I ; puissance perdue : r·I^{2}.","Comparer à la puissance fournie."],
+  exemple:"r = 2,0 Ω, I = 10 A : 20 V et 200 W perdus.",
+  piege:"Calculer la perte avec {{U^{2}|r}}, U étant la tension totale.", ex:"Travail 1 : Ex 6 · Travail 2 : Ex 2 · Entraînement 1 : Ex 4, 7 · Entraînement 2 : Ex 8"},
+ {id:"maison", titre:"Étudier une installation domestique", quand:"Plusieurs appareils sont en dérivation sous 230 V.",
+  etapes:["Additionner les puissances des appareils allumés.","Calculer I = {{P|U}} et comparer au calibre.","Calculer l'énergie de chaque appareil en kWh.","Prix = énergie totale × prix du kWh."],
+  exemple:"1 840 W sous 230 V : 8,0 A ; un fusible de 10 A convient.",
+  piege:"Additionner les puissances d'appareils qui ne marchent pas ensemble.", ex:"Travail 2 : Ex 1, 5 · Entraînement 2 : Ex 5, 10"}
+];
+AIDES['1bac/se/transfert'] = {
+ 'application-1': [
+  ["Des appareils qui convertissent l'énergie","Un générateur fournit l'énergie électrique au reste du circuit.","Touche un appareil qui a fonctionné : que remarques-tu ?","conv"],
+  ["Le phare d'une moto","La puissance reçue est le produit U·I.","Pour des joules, la durée doit être en secondes ; pour des Wh, en heures.","puis"],
+  ["Le fer à repasser","Commence par la loi d'Ohm : U = R·I.","Tu peux utiliser R·I^{2}, U·I ou {{U^{2}|R}}.","joule"],
+  ["Récepteur ou générateur ?","U_{AB} positive signifie que A est au potentiel le plus haut.","Dans un récepteur, le courant entre par la borne au potentiel le plus haut.","conv"],
+  ["Lire un compteur","L'énergie est la différence des deux relevés.","kWh divisé par h donne des kW.","ener"],
+  ["Une pile, une lampe, une résistance","En série, les tensions s'additionnent et I est la même partout.","Pour chaque dipôle : P = U·I.","bilan"],
+  ["Énergie en fonction du temps","Compare W = P·Δt à y = a·x.","Attention : l'énergie est en kJ sur le graphe.","graphe"]
+ ],
+ 'application-2': [
+  ["Vrai ou faux","Regarde si la grandeur contient une durée.","Dans R·I^{2}, l'intensité est au carré.","joule"],
+  ["Compléter le tableau","Deux relations suffisent : P = U·I et W = P·Δt.","Commence par la colonne où deux des grandeurs U, I, P sont connues.","puis"],
+  ["La batterie d'un téléphone","Le wattheure est l'énergie d'une puissance de 1 W pendant 1 h.","Une batterie qui débite est un générateur : P = U·I.","ener"],
+  ["Lampe et radiateur en dérivation","En dérivation, la tension est la même pour les deux appareils.","Loi des nœuds : I = I_{1} + I_{2}.","bilan"],
+  ["Ne pas brûler une résistance","Pars de P = R·I^{2} et isole I.","La loi d'Ohm donne ensuite la tension.","joule"],
+  ["Le moteur d'un jouet","Le moteur reçoit U·I ; le bobinage chauffe avec R_{b}·I^{2}.","La différence est convertie en énergie mécanique.","moteur"],
+  ["Vérifier la loi de Joule","P_{J} = R·I^{2} : quelle est la pente si l'abscisse est I^{2} ?","Calcule la pente avec un point éloigné de l'origine.","graphe"]
+ ],
+ 'travail-1': [
+  ["Série ou dérivation : qui chauffe le plus ?","En série, utilise R·I^{2} ; en dérivation, {{U^{2}|R}}.","Cherche la grandeur commune aux deux conducteurs.","joule"],
+  ["Compter les impulsions","Une impulsion vaut 1 Wh, soit 3 600 J.","Dans la question 4, les puissances s'ajoutent.","ener"],
+  ["Le filament n'est pas un conducteur ohmique","Lis les deux points sur la courbe, avec les unités.","En série, la lampe et la résistance ont la même intensité.","graphe"],
+  ["Le treuil électrique","À vitesse constante, la force du câble est égale au poids.","Écris que la puissance reçue est la somme de trois puissances.","moteur"],
+  ["L'électrolyseur","Énergie reçue : U·I·Δt, avec Δt en secondes.","Énergie reçue = énergie chimique + énergie thermique.","moteur"],
+  ["Transporter la même puissance","L'intensité se calcule avec la puissance de l'atelier.","Remplace I par {{P|U}} dans r·I^{2}.","ligne"],
+  ["Un radiateur à trois positions","Résistance équivalente : 2R en série, {{R|2}} en dérivation.","Un conducteur coupé ouvre toute la branche où il se trouve.","joule"],
+  ["Adapter une lampe","Les tensions s'additionnent : U = U_{lampe} + R·I.","Combien de lampes de 6,0 V peut-on mettre sous 15 V ?","bilan"],
+  ["Des lois qui viennent de l'énergie","Énergie fournie = somme des énergies reçues.","En dérivation U est commune ; en série c'est I.","bilan"]
+ ],
+ 'travail-2': [
+  ["La facture d'électricité","Énergie en kWh = puissance en kW × durée en h.","La puissance du tableau est la puissance totale de la ligne.","maison"],
+  ["Une rallonge trop longue","R se calcule avec les indications nominales.","La rallonge et le radiateur sont en série sous 230 V.","ligne"],
+  ["Le vélo électrique","Commence par P = U·I, puis prends 80 %.","À vitesse constante, P_{méca} = f·v.","moteur"],
+  ["Une batterie, deux rôles","Le sens du courant s'inverse entre les deux phases.","Énergie chimique consommée = énergie fournie + effet Joule.","conv"],
+  ["Le sèche-cheveux","En dérivation, les puissances s'ajoutent.","Fais la liste des quatre positions de K_{1} et K_{2}.","maison"],
+  ["Trouver une résistance avec la loi de Joule","Compare P = R·I^{2} à y = a·x.","Calcule {{P|I^{2}}} pour chaque colonne.","graphe"],
+  ["La guirlande","Les 20 lampes se partagent 230 V.","Avec 16 lampes, la tension de chaque lampe augmente.","bilan"],
+  ["Le lave-linge","20 min correspondent à un tiers d'heure.","La puissance moyenne n'est pas la moyenne des trois puissances.","graphe"],
+  ["Un panneau solaire","La puissance lumineuse est proportionnelle à la surface.","Calcule d'abord l'énergie d'un panneau par jour.","ener"]
+ ],
+ 'entrainement-1': [
+  ["Deux lampes en série : laquelle brille le plus ?","Les indications nominales donnent la résistance : R = {{U^{2}|P}}.","En série, même intensité : compare R_{1}·I^{2} et R_{2}·I^{2}.","joule"],
+  ["L'ascenseur et son contrepoids","Le poids du contrepoids effectue un travail moteur pendant la montée.","Puissance électrique = puissance mécanique divisée par 0,85.","moteur"],
+  ["Recevoir la plus grande puissance","Puissance fournie = R_{0}·I^{2} + P.","Un carré est toujours positif ou nul.","bilan"],
+  ["Pourquoi des lignes à très haute tension ?","La puissance fournie fixe l'intensité : I = {{P_{0}|U_{0}}}.","La tension perdue dans la ligne est r·I.","ligne"],
+  ["Un chauffe-eau, deux résistances","Chaque durée donne une puissance : P = {{W|t}}.","En dérivation, additionne les puissances ; en série, les résistances.","joule"],
+  ["Voiture électrique : jusqu'où ?","À vitesse constante : force motrice = f sur le plat.","Dans la descente, le poids est moteur : m·g·h − f·L.","moteur"],
+  ["Choisir la section des fils","Le courant parcourt deux fils : l'aller et le retour.","1 mm^{2} = 10^{−6} m^{2}.","ligne"],
+  ["Le moteur bloqué","Bilan : U·I = R_{b}·I^{2} + frottements + puissance utile.","Moteur bloqué : la puissance mécanique est nulle.","moteur"],
+  ["Une journée au soleil","L'aire sous P(t) est une énergie.","La batterie se charge quand la courbe (1) est au-dessus de (2).","graphe"],
+  ["Synthèse : le pompage solaire dans une oasis","Tension des panneaux = tension du moteur + r·I.","Pour l'eau, calcule l'énergie pour une seconde.","moteur"]
+ ],
+ 'entrainement-2': [
+  ["Analyser cinq affirmations","Demande-toi quelle grandeur reste constante.","La loi d'Ohm n'est valable que pour un conducteur ohmique.","joule"],
+  ["Trois conducteurs ohmiques","Le courant se partage également entre deux résistances égales.","Écris toutes les puissances en fonction de R et I.","bilan"],
+  ["La bouilloire du voyageur","Deux conducteurs R_{0} en dérivation : puissance {{2U^{2}|R_{0}}}.","La puissance varie comme le carré de la tension.","joule"],
+  ["À la recherche du meilleur fonctionnement d'un moteur","Fais le bilan : puissance reçue = utile + Joule + frottements.","Compare les pertes à la puissance reçue, pas à la puissance utile.","moteur"],
+  ["Le fusible","Additionne les puissances des appareils, puis divise par U.","L'énergie accumulée est r·I^{2}·Δt.","maison"],
+  ["Fabriquer de l'aluminium","1 µΩ = 10^{−6} Ω ; 1 kA = 10^{3} A.","Énergie reçue = énergie chimique + effet Joule.","moteur"],
+  ["Le réfrigérateur et son thermostat","Puissance moyenne = énergie d'une période divisée par la période.","1 an = 8 760 h.","graphe"],
+  ["Le tramway","La résistance de la ligne vaut 0,050·d avec d en km.","La puissance perdue augmente régulièrement : utilise une aire.","ligne"],
+  ["Un éclairage à DEL économe","Dans une branche en série, les tensions s'additionnent.","Le pourcentage utile est le rapport des tensions.","bilan"],
+  ["Synthèse : l'installation d'un riad","Additionne les puissances et compare à la puissance maximale.","À résistance constante, la puissance varie comme U^{2}.","maison"]
+ ]
+};
+SIMS['1bac/se/transfert'] = 'joule';
+
+/* ===== 1ère Bac SE – Physique – Comportement global d'un circuit électrique ===== */
+FLASH['1bac/se/comportement'] = [
+ {r:"Que signifie f.é.m. ?", v:"Force électromotrice E, en volt : tension du générateur quand I = 0."},
+ {r:"Que signifie f.c.é.m. ?", v:"Force contre-électromotrice E', en volt, d'un récepteur actif."},
+ {r:"Loi d'Ohm d'un générateur ?", v:"U_{PN} = E − r·I."},
+ {r:"Loi d'Ohm d'un récepteur ?", v:"U_{AB} = E' + r'·I."},
+ {r:"Puissance totale d'un générateur ?", v:"E·I."},
+ {r:"Puissance fournie au circuit ?", v:"U_{PN}·I = E·I − r·I^{2}."},
+ {r:"Puissance reçue par un récepteur ?", v:"U_{AB}·I = E'·I + r'·I^{2}."},
+ {r:"Puissance utile d'un récepteur ?", v:"E'·I : mécanique ou chimique."},
+ {r:"Rendement d'un générateur ?", v:"{{U_{PN}|E}}."},
+ {r:"Rendement d'un récepteur ?", v:"{{E'|U_{AB}}}."},
+ {r:"Rendement global d'un circuit ?", v:"{{E'|E}}."},
+ {r:"Loi de Pouillet ?", v:"I = {{E − E'|R + r + r'}} dans un circuit en série."},
+ {r:"f.c.é.m. d'un conducteur ohmique ?", v:"Elle est nulle."},
+ {r:"Que lit-on sur la caractéristique d'un générateur ?", v:"L'ordonnée à l'origine donne E ; la pente est −r."},
+ {r:"Que lit-on sur la caractéristique d'un récepteur ?", v:"Le prolongement jusqu'à I = 0 donne E' ; la pente est r'."},
+ {r:"Qu'est-ce que le point de fonctionnement ?", v:"L'intersection des caractéristiques du générateur et du récepteur."},
+ {r:"Condition de puissance fournie maximale ?", v:"R = r, avec un rendement de 50 %."},
+ {r:"Puissance maximale fournie ?", v:"{{E^{2}|4·r}}."},
+ {r:"Intensité de court-circuit ?", v:"I = {{E|r}} : dangereuse."},
+ {r:"Que se passe-t-il si un moteur est bloqué ?", v:"E' = 0 : l'intensité est très grande et le moteur chauffe."},
+ {r:"Résistance équivalente en dérivation ?", v:"R_{eq} = {{R_{1}·R_{2}|R_{1} + R_{2}}}."},
+ {r:"Limite d'un conducteur ohmique ?", v:"R·I^{2} ne doit pas dépasser P_{max}."}
+];
+ESSENTIEL['1bac/se/comportement'] = [
+ "Générateur : U_{PN} = E − r·I ; bilan : E·I = U_{PN}·I + r·I^{2} ; rendement {{U_{PN}|E}}.",
+ "Récepteur : U_{AB} = E' + r'·I ; bilan : U_{AB}·I = E'·I + r'·I^{2} ; rendement {{E'|U_{AB}}}.",
+ "Loi de Pouillet, circuit en série : I = {{E − E'|R + r + r'}}.",
+ "Rendement global : {{E'|E}} ; tout le reste est dissipé par effet Joule.",
+ "Puissance fournie à un conducteur ohmique : maximale pour R = r ; elle vaut {{E^{2}|4·r}}.",
+ "Dangers : court-circuit (I = {{E|r}}), moteur bloqué (E' = 0), P_{max} dépassée."
+];
+METHODES['1bac/se/comportement'] = [
+ {id:"param", titre:"Trouver E et r ou E' et r'", quand:"On donne deux mesures ou une caractéristique.",
+  etapes:["Écrire la loi d'Ohm du dipôle.","Écrire les deux mesures et soustraire : on trouve la résistance.","Remplacer pour trouver la f.é.m. ou la f.c.é.m.","Avec un graphe : ordonnée à l'origine et pente."],
+  exemple:"Pile : 5,6 V pour 0,20 A et 5,2 V pour 0,40 A : r = {{0,4|0,20}} = 2,0 Ω et E = 6,0 V.",
+  piege:"Lire E' sur le premier point au lieu de prolonger la droite.", ex:"Application 1 : Ex 2 · Application 2 : Ex 3 · Travail 1 : Ex 1, 4 · Travail 2 : Ex 2, 3, 5 · Entraînement 1 : Ex 2 · Entraînement 2 : Ex 3, 5"},
+ {id:"gene", titre:"Étudier un générateur", quand:"Une pile ou une batterie débite un courant.",
+  etapes:["Tension : U_{PN} = E − r·I.","Puissance totale : E·I.","Puissance fournie : U_{PN}·I ; dissipée : r·I^{2}.","Vérifier que la somme est exacte."],
+  exemple:"E = 12 V, r = 0,50 Ω, I = 4,0 A : U = 10 V ; 48 = 40 + 8,0 W.",
+  piege:"Écrire U_{PN} = E alors que le générateur débite.", ex:"Application 1 : Ex 1, 7 · Application 2 : Ex 2 · Travail 1 : Ex 2 · Travail 2 : Ex 1 · Entraînement 2 : Ex 1"},
+ {id:"rece", titre:"Étudier un moteur, un électrolyseur ou une batterie en charge", quand:"Le dipôle a une f.c.é.m.",
+  etapes:["Tension : U_{AB} = E' + r'·I.","Puissance reçue : U_{AB}·I.","Puissance utile : E'·I ; dissipée : r'·I^{2}.","Si le moteur est bloqué : E' = 0."],
+  exemple:"E' = 10 V, r' = 1,0 Ω, I = 2,0 A : U = 12 V ; 24 = 20 + 4,0 W.",
+  piege:"Utiliser E − r·I pour une batterie en charge.", ex:"Application 1 : Ex 3 · Travail 1 : Ex 3, 8 · Entraînement 1 : Ex 3, 7 · Entraînement 2 : Ex 4"},
+ {id:"rend", titre:"Calculer un rendement", quand:"On demande une efficacité ou un pourcentage.",
+  etapes:["Choisir le système : générateur, récepteur ou circuit entier.","Écrire : énergie utile divisée par énergie totale reçue ou produite.","Simplifier par I·Δt.","Vérifier que le résultat est inférieur à 1."],
+  exemple:"E = 12 V, U = 10 V, E' = 8,0 V : {{10|12}} = 83 % ; {{8,0|10}} = 80 % ; {{8,0|12}} = 67 %.",
+  piege:"Additionner les rendements au lieu de les multiplier.", ex:"Application 2 : Ex 1, 4 · Entraînement 1 : Ex 6, 8 · Entraînement 2 : Ex 8"},
+ {id:"pouillet", titre:"Appliquer la loi de Pouillet", quand:"Le circuit est en série et on cherche I.",
+  etapes:["Repérer générateurs et récepteurs.","Numérateur : somme des f.é.m. moins somme des f.c.é.m.","Dénominateur : somme de toutes les résistances.","Vérifier que le numérateur est positif."],
+  exemple:"E = 9,0 V, E' = 3,0 V, R = 9,0 Ω, r = r' = 1,5 Ω : I = {{6,0|12}} = 0,50 A.",
+  piege:"Oublier r ou r' dans la somme.", ex:"Application 1 : Ex 5, 6 · Application 2 : Ex 5 · Travail 1 : Ex 9 · Travail 2 : Ex 8 · Entraînement 1 : Ex 5, 10 · Entraînement 2 : Ex 7"},
+ {id:"bilan", titre:"Faire le bilan d'un circuit complet", quand:"On demande la répartition de l'énergie.",
+  etapes:["Calculer I, puis E·I.","Calculer la puissance utile E'·I.","Calculer l'effet Joule dans chaque résistance.","Contrôler : totale = utile + effet Joule."],
+  exemple:"E = 9,0 V, E' = 3,0 V, I = 0,50 A, résistance totale 12 Ω : 4,5 = 1,5 + 3,0 W.",
+  piege:"Compter deux fois la puissance fournie U_{PN}·I.", ex:"Application 1 : Ex 4 · Travail 1 : Ex 5 · Travail 2 : Ex 4, 7 · Entraînement 1 : Ex 4, 11 · Entraînement 2 : Ex 10"},
+ {id:"asso", titre:"Comparer série et dérivation", quand:"Plusieurs conducteurs ohmiques sont associés.",
+  etapes:["Calculer R_{eq} pour chaque montage.","Calculer I = {{E|R_{eq} + r}}.","Calculer U_{PN} = E − r·I.","Comparer les puissances et les rendements."],
+  exemple:"E = 12 V, r = 1,0 Ω, deux 10 Ω en dérivation : R_{eq} = 5,0 Ω et I = 2,0 A.",
+  piege:"Garder la même tension après avoir ajouté une branche.", ex:"Application 2 : Ex 6 · Travail 1 : Ex 6 · Travail 2 : Ex 6 · Entraînement 1 : Ex 9 · Entraînement 2 : Ex 2"},
+ {id:"pmax", titre:"Trouver la puissance maximale", quand:"La résistance extérieure est réglable.",
+  etapes:["Écrire P = {{R·E^{2}|(R + r)^{2}}}.","Le maximum est obtenu pour R = r.","Calculer {{E^{2}|4·r}}.","Donner le rendement : 50 %."],
+  exemple:"E = 6,0 V, r = 3,0 Ω : P_{max} = {{36|12}} = 3,0 W.",
+  piege:"Croire que la puissance maximale donne le meilleur rendement.", ex:"Travail 1 : Ex 7 · Entraînement 1 : Ex 1 · Entraînement 2 : Ex 9"},
+ {id:"limite", titre:"Respecter les limites de fonctionnement", quand:"On donne une puissance ou une intensité maximale.",
+  etapes:["Conducteur ohmique : I_{max}^{2} = {{P_{max}|R}}.","Tension : U_{max} = R·I_{max}.","Générateur : comparer I à I_{max}.","Court-circuit : I = {{E|r}}."],
+  exemple:"R = 40 Ω, P_{max} = 0,40 W : I_{max} = 0,10 A et U_{max} = 4,0 V.",
+  piege:"Oublier la racine carrée.", ex:"Application 2 : Ex 7 · Travail 2 : Ex 9 · Entraînement 2 : Ex 6"}
+];
+AIDES['1bac/se/comportement'] = {
+ 'application-1': [
+  ["Une pile qui débite","À vide, l'intensité est nulle.","U_{PN} = E − r·I.","gene"],
+  ["Lire la caractéristique d'un générateur","E est la tension pour I = 0.","La pente de la droite est −r.","param"],
+  ["Le moteur d'un ventilateur","Pour un récepteur : U_{AB} = E' + r'·I.","La puissance utile est E'·I.","rece"],
+  ["Bilan d'énergie d'un électrolyseur","10 min = 600 s.","Énergie reçue = énergie utile + énergie thermique.","bilan"],
+  ["Appliquer la loi de Pouillet","Ajoute toutes les résistances du circuit.","Le conducteur ohmique n'a pas de force contre-électromotrice.","pouillet"],
+  ["Un circuit avec un moteur","Loi de Pouillet : somme des f.é.m. moins somme des f.c.é.m., divisée par la somme des résistances.","Rendement global = puissance utile divisée par E·I.","pouillet"],
+  ["Pile neuve, pile usée","Un voltmètre laisse passer un courant presque nul.","I = {{E|R + r}}, puis U = R·I.","gene"]
+ ],
+ 'application-2': [
+  ["Vrai ou faux","Pense au terme r·I.","Le rendement compare l'énergie utile à l'énergie totale.","rend"],
+  ["Compléter le tableau","Une seule relation : U_{PN} = E − r·I.","Isole l'inconnue avant de calculer.","gene"],
+  ["La caractéristique d'un récepteur","L'ordonnée à l'origine du prolongement est E'.","La pente est r'.","param"],
+  ["Le rendement d'une batterie","Rendement du générateur : {{U_{PN}|E}}.","L'énergie perdue est r·I^{2}·Δt.","rend"],
+  ["Trois piles en série","Multiplie par le nombre de piles.","Utilise ensuite la loi de Pouillet.","pouillet"],
+  ["Série ou dérivation ?","Deux résistances égales en dérivation : {{R|2}}.","Puissance fournie = R_{eq}·I^{2}.","asso"],
+  ["Respecter les limites","Puissance maximale : R·I_{max}^{2}.","Écris la loi de Pouillet avec I = I_{max}.","limite"]
+ ],
+ 'travail-1': [
+  ["Déterminer E et r au laboratoire","Que change-t-on quand on déplace le curseur ?","Prends deux points éloignés de la droite pour la pente.","param"],
+  ["Au moment du démarrage","Le terme r·I devient grand quand I est grande.","Contrôle : totale = fournie + dissipée.","gene"],
+  ["La trottinette électrique","Isole E' dans U = E' + r'·I.","Pour une force dans le sens du mouvement : P = F·v.","rece"],
+  ["Produire de l'hydrogène","Prolonge la droite jusqu'à I = 0.","La puissance utile est proportionnelle à I, la puissance Joule à I^{2}.","param"],
+  ["Bilan complet d'un circuit","U_{PN} = U_{R} + U_{AB}.","Simplifie par I dans l'expression du rendement.","bilan"],
+  ["Allumer d'autres lampes","Quatre résistances égales en dérivation : {{R|4}}.","Calcule d'abord la tension commune aux lampes.","asso"],
+  ["La puissance fournie dépend du circuit","Utilise la loi de Pouillet, puis R·I^{2}.","Rendement : {{U|E}} = {{R|R + r}}.","pmax"],
+  ["La batterie d'un téléphone","Pendant la charge, la batterie est un récepteur.","Énergie stockée : E·I·Δt.","rece"],
+  ["Combien de piles faut-il ?","En série, les f.é.m. et les résistances internes s'ajoutent.","Ajoute R à la somme des résistances dans la loi de Pouillet.","pouillet"]
+ ],
+ 'travail-2': [
+  ["La dynamo du vélo","La lampe et la dynamo ont la même tension.","Puissance mécanique reçue = E·I + frottements.","gene"],
+  ["Quelle pile choisir ?","Lis l'ordonnée à l'origine, puis calcule la pente.","À l'intersection, les deux tensions sont égales.","param"],
+  ["Le point de fonctionnement","Les bornes des deux dipôles sont communes.","Écris chaque rendement avec des tensions.","param"],
+  ["Le drone","En dérivation, le courant de la batterie se partage.","Durée = énergie stockée divisée par la puissance totale.","bilan"],
+  ["Reconnaître trois dipôles","Calcule {{U|I}}, puis la variation de U.","Pour Y et Z, prolonge jusqu'à I = 0.","param"],
+  ["Deux résistances chauffantes","Commence par R_{eq} : 2R ; R ; {{R|2}}.","Puissance de chauffage = R_{eq}·I^{2}.","asso"],
+  ["Le bateau électrique","Le câble est une résistance de plus dans la loi de Pouillet.","Chaque résistance dissipe R·I^{2}.","bilan"],
+  ["La lampe torche","Commence par I = {{P|U}} pour la lampe.","La pile retournée s'oppose aux deux autres, mais sa résistance reste dans le circuit.","pouillet"],
+  ["Les limites d'une alimentation","Compare chaque valeur à la valeur maximale indiquée.","Pour un conducteur ohmique : P_{max} = {{U_{max}^{2}|R}}.","limite"]
+ ],
+ 'entrainement-1': [
+  ["La puissance maximale","Commence par la loi de Pouillet.","(R + r)^{2} = (R − r)^{2} + 4·R·r.","pmax"],
+  ["Deux mesures suffisent","E est la même dans les deux expériences.","L'ampèremètre est en série avec la pile.","param"],
+  ["Une grue qui récupère de l'énergie","Montée : E'·I = m·g·v + frottements.","Descente : le poids fournit la puissance, les frottements en prennent une partie.","rece"],
+  ["Un électrolyseur dans une dérivation","La tension U_{AB} est commune à R_{2} et à l'électrolyseur.","I = I_{2} + I_{e} donne une équation à une inconnue.","bilan"],
+  ["Recharger une batterie sans l'abîmer","La batterie en charge est un récepteur.","Bornes inversées : la batterie devient un générateur en série avec le chargeur.","pouillet"],
+  ["Lire un graphe de rendement","Rendement d'un générateur : {{U_{PN}|E}}.","Lis les deux points où la droite coupe les axes.","rend"],
+  ["Démarrer un gros moteur","Un moteur qui ne tourne pas est un simple conducteur ohmique.","U = E' + (r' + R_{h})·I à chaque instant.","rece"],
+  ["Stocker l'énergie avec l'hydrogène","Multiplie E et r par le nombre de cellules.","La pile consomme une puissance chimique E·I.","rend"],
+  ["Pourquoi les phares faiblissent-ils ?","Les phares et le démarreur ont la même tension que la batterie.","Calcule R_{eq}, puis I, puis U.","asso"],
+  ["Une jauge électrique","Ajoute les quatre résistances, l'ampèremètre idéal ayant une résistance nulle.","Le reste du circuit joue le rôle d'une résistance interne r + R_{0}.","pouillet"],
+  ["Synthèse : le fauteuil roulant électrique","Les câbles sont en série : ajoute leur résistance.","À vitesse constante, le travail moteur compense le poids et les frottements.","bilan"]
+ ],
+ 'entrainement-2': [
+  ["Cinq questions « Pourquoi ? »","Écris la loi d'Ohm du dipôle concerné.","Cherche ce que devient l'intensité.","gene"],
+  ["Même puissance en série et en dérivation","Écris R_{d} sous la forme {{R_{1}·R_{2}|R_{1} + R_{2}}}.","Puissance extérieure : R_{eq}·I^{2}.","asso"],
+  ["Les mesures d'un moteur","Prolonge la droite moyenne jusqu'à I = 0.","Rendement du moteur : {{E'|U}}.","param"],
+  ["La batterie d'une voiture électrique","Multiplie par 96, puis convertis les milliohms.","En charge : U = E + r·I ; puissance stockée : E·I.","rece"],
+  ["Rendre un graphe rectiligne","Inverse les deux membres de I = {{E|R + r}}.","Compare avec y = a·x + b.","param"],
+  ["Les dangers du court-circuit","En court-circuit, R = 0.","Durée = énergie divisée par la puissance totale E·I.","limite"],
+  ["Deux générateurs dans un même circuit","En opposition, les f.é.m. se soustraient.","Un générateur traversé en sens inverse se comporte comme un récepteur.","pouillet"],
+  ["Deux vitesses pour un ventilateur","Applique deux fois la loi de Pouillet.","Le rendement global ne contient que E et E'.","rend"],
+  ["Un générateur qui ne suit pas la loi du cours","Le point de fonctionnement est sur la courbe et vérifie U = R·I.","Calcule U·I pour chaque point lu.","pmax"],
+  ["Synthèse : un refuge en montagne","Chaque branche est soumise à 12 V.","Batterie en charge : U = E + r·I et puissance stockée E·I.","bilan"]
+ ]
+};
+SIMS['1bac/se/comportement'] = 'pouillet';
+
 
 /* ===== 2ème Bac PC – Chimie – Transformations liées aux réactions acido-basiques ===== */
 FLASH['2bac/pc/acidobase'] = [

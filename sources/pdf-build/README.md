@@ -35,3 +35,13 @@ Corrections SM : `corr1.js` / `corr2.js` + `build_corr.js` (+ `frame.py` pour le
 - Même moteur et mêmes commandes que `travail-se/` ; figures supplémentaires dans `figs2.js`. Contextes et valeurs différents de ceux de la leçon SE.
 - Pas de théorème de l'énergie cinétique ni de relation de la dynamique. Force ou moment variable : applications guidées, par découpage ou par aire sous la courbe.
 - Simulation de l'app : `trav`, partagée avec la leçon SE.
+
+## Leçon « Transfert d'énergie dans un circuit électrique » (1ère Bac SE) : `transfert-se/`
+- Même moteur et mêmes commandes que `travail-se/` ; les schémas de circuits sont dans `figs.js` (`F.loop` en série, `F.par` en dérivation).
+- Hors de cette leçon (leçon suivante « Comportement global d'un circuit ») : E, r, E′, r′ et loi de Pouillet. Le moteur est traité avec la résistance de son bobinage.
+- Simulation de l'app : `joule` (`simJoule` dans `app.js`) : conducteur ohmique, installation domestique, ligne de transport.
+
+## Leçon « Comportement global d'un circuit électrique » (1ère Bac SE) : `comportement-se/`
+- Même moteur et mêmes commandes que `transfert-se/` ; `F.mod` dans `figs.js` dessine les modèles (E, r) et (E′, r′).
+- Contenu : lois d'Ohm d'un générateur et d'un récepteur, bilans, rendements, loi de Pouillet, puissance maximale, associations, limites de fonctionnement.
+- Simulation de l'app : `pouillet` (`simPouillet` dans `app.js`) : conducteur ohmique, moteur, série ou dérivation.

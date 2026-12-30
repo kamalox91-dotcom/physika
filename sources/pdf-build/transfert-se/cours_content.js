@@ -1,0 +1,54 @@
+const { F, n, r } = require('./h');
+const intro = { sit: r`Le soir, Salma branche un radiateur, un chargeur de téléphone et un ventilateur sur la même prise. Le radiateur chauffe, le ventilateur tourne, la batterie se recharge. Au bout d'un moment, le fil de la multiprise devient tiède. Pourtant, tout vient de la même prise. Que devient l'**énergie électrique** dans chaque appareil ? Pourquoi un simple fil chauffe-t-il ? Et comment calcule-t-on la facture ?`,
+  obj: [r`Reconnaître un récepteur et un générateur, et choisir la bonne convention.`, r`Calculer la puissance et l'énergie électriques reçues par un récepteur.`, r`Énoncer et utiliser la loi de Joule.`, r`Calculer l'énergie fournie par un générateur.`, r`Faire le bilan d'énergie d'un circuit simple.`] };
+const sec = [
+ { t: 'Générateur et récepteurs', b: [
+  { sub: 'Des conversions d\'énergie' },
+  { p: r`On ferme un circuit qui contient une pile, une lampe et un moteur. La lampe brille et chauffe, le moteur tourne. La pile fournit l'énergie ; la lampe et le moteur la reçoivent et la convertissent.` },
+  { fig: F.loop({ g: { t: 'B', u: 'U_PN' }, top: [{ t: 'K', l: 'K', m: 1 }, { t: 'L', l: 'lampe', u: 'U_1' }, { t: 'M', l: 'moteur', u: 'U_2' }], W: 262, H: 104 }), w: 80, cap: 'Un générateur (la pile) et deux récepteurs en série' },
+  { def: 'Récepteur', x: r`Dipôle qui **reçoit** de l'énergie électrique et la convertit en une autre forme d'énergie, dont toujours une part d'énergie thermique.` },
+  { def: 'Générateur', x: r`Dipôle qui **fournit** de l'énergie électrique au reste du circuit, à partir d'une autre forme d'énergie.` },
+  { tab: [['Dipôle', 'Énergie reçue', 'Énergie recherchée'], ['Lampe', 'électrique', 'rayonnement'], ['Moteur', 'électrique', 'mécanique'], ['Électrolyseur', 'électrique', 'chimique'], ['Radiateur', 'électrique', 'thermique'], ['Pile', 'chimique', 'électrique'], ['Photopile', 'rayonnement', 'électrique']] },
+  { sub: 'Tension et courant : deux conventions' },
+  { prop: 'Convention récepteur', x: r`Le courant entre par la borne au potentiel le plus haut. $U_{AB}$ et $I$ ont des sens **contraires**, et $U_{AB}>0$.` },
+  { prop: 'Convention générateur', x: r`Le courant sort par la borne positive $P$. $U_{PN}$ et $I$ ont le **même sens**.` },
+  { fig: (s => [['>A<', '>P<'], ['>B<', '>N<'], ['>AB<', '>PN<']].reduce((s, [a, b]) => { const k = s.lastIndexOf(a); return s.slice(0, k) + b + s.slice(k + a.length); }, s))(F.dip([{ n: 'réc.' }, { n: 'gén.', i: -1 }])), w: 70, cap: 'À gauche : récepteur ; à droite : générateur' } ] },
+ { t: 'Énergie électrique reçue par un récepteur', b: [
+  { p: r`En courant continu, on mesure la tension $U_{AB}$ aux bornes du récepteur et l'intensité $I$ du courant qui le traverse, dirigé de $A$ vers $B$.` },
+  { prop: 'Énergie reçue', x: r`$W_e=U_{AB}\,I\,\Delta t$, avec $W_e$ en joule (J), $U_{AB}$ en volt (V), $I$ en ampère (A) et $\Delta t$ en seconde (s).` },
+  { def: 'Puissance électrique reçue', x: r`$\P_e=\dfrac{W_e}{\Delta t}=U_{AB}\,I$, en watt (W). Elle mesure la rapidité du transfert d'énergie.` },
+  { p: r`**Mesure.** L'ampèremètre se place en série avec le récepteur, le voltmètre en dérivation à ses bornes. Le produit des deux mesures donne la puissance reçue.` },
+  { fig: F.par({ g: { t: 'G' }, main: [{ t: 'K' }, { t: 'A' }], br: [[{ t: 'L', l: 'lampe' }], [{ t: 'V' }]], W: 262, H: 104, sp: 56, no: ['A', 'B'] }), w: 78, cap: "Mesurer la puissance reçue par une lampe" },
+  { p: r`**Valeurs nominales.** La plaque d'un appareil donne la tension et la puissance du fonctionnement normal. Sous une tension plus grande, l'appareil peut être détruit ; sous une tension plus petite, il fonctionne mal.` },
+  { fig: F.plaque('RADIATEUR', ['230 V', '1 500 W']), w: 44, cap: 'Tension et puissance nominales' },
+  { warn: r`Dans la vie courante, on utilise le wattheure et le kilowattheure : $1\Wh=3\,600\J$ et $1\kWh=3,6\times10^6\J$. Le kWh est une unité d'**énergie**, pas de puissance.` },
+  { exr: 'Le téléviseur', q: r`Un téléviseur de $90\W$ fonctionne $4,0\h$ par jour sous $230\V$. Calculer l'intensité du courant et l'énergie reçue en un jour.`, s: [r`$I=\dfrac{\P_e}U=\dfrac{90}{230}$ ⇒ [[$I\approx${n(90 / 230)}\A$]]`, r`$W_e=90\times4,0$ ⇒ [[$360\Wh=0,36\kWh$]] $=360\times3\,600\approx1,30\MJ$`] } ] },
+ { t: "L'effet Joule", b: [
+  { def: 'Effet Joule', x: r`Dégagement d'énergie thermique dans un conducteur parcouru par un courant électrique. Il existe dans **tous** les récepteurs, dans les fils et même dans les générateurs.` },
+  { p: r`**Démonstration.** Un conducteur ohmique vérifie la loi d'Ohm $U_{AB}=R\,I$. L'énergie qu'il reçoit est donc $W_e=U_{AB}\,I\,\Delta t=R\,I\times I\,\Delta t$. Elle est entièrement convertie en énergie thermique.` },
+  { prop: 'Loi de Joule', x: r`Dans un conducteur ohmique : $W_J=R\,I^2\,\Delta t$ et $\P_J=R\,I^2=\dfrac{U_{AB}^2}R$.` },
+  { fig: F.gr({ xmax: .5, ymax: 5, xt: .1, yt: 1, mx: .02, my: .2, xdec: 1, xlab: 'I (A)', ylab: 'P (W)', se: [{ p: Array.from({ length: 26 }, (_, k) => [k * .02, 20 * (k * .02) ** 2]), l: [.34, 3.3, '20 Ω'] }, { p: Array.from({ length: 26 }, (_, k) => [k * .02, 10 * (k * .02) ** 2]), c: '#c62828', l: [.44, 1.2, '10 Ω'] }] }), w: 74, cap: "La puissance varie comme le carré de l'intensité" },
+  { warn: r`$R\,I^2$ et $\dfrac{U^2}R$ ne sont valables que pour un conducteur ohmique. Pour un moteur, la puissance reçue est $U\,I$ et l'effet Joule dans le bobinage est $R_b\,I^2$.` },
+  { tab: [['Effet Joule utile', 'Effet Joule nuisible'], ['radiateur, four, fer à repasser', 'échauffement des moteurs et des processeurs'], ['chauffe-eau, bouilloire', 'pertes dans les lignes électriques'], ['fusible (protection)', "risque d'incendie : fils trop fins ou prises surchargées"]] },
+  { exr: 'La bouilloire', q: r`Une bouilloire de résistance $R=26\Om$ est branchée sous $230\V$ pendant $3,0\mn$. Calculer la puissance dissipée et l'énergie thermique produite.`, s: [r`$\P_J=\dfrac{U^2}R=\dfrac{230^2}{26}$ ⇒ [[$\P_J\approx${n(52.9 / 26)}\kW$]]`, r`$W_J=\P_J\,\Delta t\approx2\,035\times180$ ⇒ [[$W_J\approx${n(52.9 / 26 * 180)}\kJ$]]`] },
+  { exr: 'Deux résistances en série', q: r`On relie en série $R_1=10\Om$ et $R_2=40\Om$ à un générateur de $25\V$. Laquelle chauffe le plus ?`, s: [r`$I=\dfrac{25}{10+40}=0,50\A$ ; $\P_1=R_1I^2=2,5\W$ et $\P_2=R_2I^2=10\W$ ⇒ [[$R_2$ chauffe quatre fois plus]]`] },
+  { p: r`**Transport de l'électricité.** Une ligne de résistance $r$ transporte une puissance $\P$ sous une tension $U$. Comme $I=\dfrac\P U$, la puissance perdue est $\P_J=r\,I^2=\dfrac{r\,\P^2}{U^2}$. On utilise la haute tension pour diminuer l'intensité et donc les pertes.` },
+  { fig: F.ligne({ a: 'centrale', b: 'ville', l: 'résistance r', u: 'U' }), w: 92, cap: 'Tension multipliée par 10 : pertes divisées par 100' } ] },
+ { t: 'Énergie électrique fournie par un générateur', b: [
+  { prop: 'Énergie et puissance fournies', x: r`Un générateur de bornes $P$ et $N$, qui débite un courant $I$, fournit au circuit : $W_g=U_{PN}\,I\,\Delta t$ et $\P_g=U_{PN}\,I$.` },
+  { exr: 'La batterie', q: r`Une batterie maintient $U_{PN}=12\V$ et débite $4,5\A$ pendant $20\mn$. Calculer la puissance et l'énergie qu'elle fournit.`, s: [r`$\P_g=12\times4,5$ ⇒ [[$54\W$]] ; $W_g=54\times1\,200$ ⇒ [[$64,8\kJ=18\Wh$]]`] } ] },
+ { t: "Bilan d'énergie d'un circuit", b: [
+  { prop: 'Conservation de l\'énergie', x: r`L'énergie fournie par le générateur est égale à la **somme** des énergies reçues par tous les récepteurs. Il en est de même pour les puissances.` },
+  { fig: F.par({ g: { t: 'G', u: 'U' }, br: [[{ t: 'L', l: 'L' }], [{ t: 'R', l: 'R', m: 1 }], [{ t: 'M' }]], is: ['I_1', 'I_2', 'I_3'], W: 262, H: 104 }), w: 78, cap: 'Trois récepteurs en dérivation : U I = U I₁ + U I₂ + U I₃' },
+  { tab: [['Montage', 'Grandeur commune', 'Bilan de puissance', 'Conséquence'], ['Série', '$I$', '$U\\,I=U_1I+U_2I$', '$U=U_1+U_2$'], ['Dérivation', '$U$', '$U\\,I=U\\,I_1+U\\,I_2$', '$I=I_1+I_2$']] },
+  { p: r`**Pour un moteur**, la puissance reçue se partage : $\P_e=\P_{mécanique}+\P_J$, avec $\P_J=R_b\,I^2$.`.replace('mécanique}', 'm}') },
+  { fig: F.flux({ in: 'électrique', n: 'moteur', out: [{ l: 'énergie mécanique', w: 8 }, { l: 'énergie thermique (Joule, frottements)', w: 3 }], W: 366 }), w: 96, cap: "Chaîne d'énergie d'un moteur" },
+  { p: r`**Puissance variable.** Si la puissance change au cours du temps, on calcule l'énergie de chaque phase, $\P\,\Delta t$, puis on additionne. Sur le graphe de $\P$ en fonction de $t$, l'énergie est **l'aire sous la courbe**.` },
+  { fig: F.gr({ xmax: 60, ymax: 2.5, xt: 10, yt: .5, mx: 2, my: .1, ydec: 1, xlab: 't (min)', ylab: 'P (kW)', se: [{ p: [[0, 0], [0, 2], [15, 2], [15, .5], [45, .5], [45, 0]], fill: '#2563eb22' }] }), w: 74, cap: 'Un four : 2,0 kW pendant 15 min, puis 0,50 kW pendant 30 min ; énergie : 0,50 + 0,25 = 0,75 kWh' },
+  { exr: 'Trois appareils en dérivation', q: r`Un radiateur ($1\,500\W$), une lampe ($40\W$) et un ordinateur ($110\W$) sont en dérivation sous $230\V$. La ligne est protégée par un fusible de $10\A$. Calculer l'intensité totale. Peut-on ajouter un four de $2,0\kW$ ?`, s: [r`$\P=1\,500+40+110=1\,650\W$ ; $I=\dfrac{1\,650}{230}$ ⇒ [[$I\approx${n(1650 / 230)}\A$]]`, r`Avec le four : $I=\dfrac{3\,650}{230}\approx${n(3650 / 230)}\A>10\A$ ⇒ [[non]], le fusible fond.`] },
+  { exr: 'Le moteur du ventilateur', q: r`Un moteur reçoit $0,40\A$ sous $24\V$. Son bobinage a une résistance $R_b=6,0\Om$. Calculer les puissances électrique, thermique (effet Joule) et mécanique.`, s: [r`$\P_e=24\times0,40$ ⇒ [[$9,6\W$]] ; $\P_J=6,0\times0,16$ ⇒ [[$0,96\W$]] ; $\P_m=9,6-0,96$ ⇒ [[$\approx8,6\W$]]`] } ] } ];
+const bilan = [['puissance reçue', r`$\P_e=U_{AB}\,I$`], ['énergie reçue', r`$W_e=U_{AB}\,I\,\Delta t$`], ["loi d'Ohm", r`$U_{AB}=R\,I$`], ['loi de Joule', r`$W_J=R\,I^2\,\Delta t$`], ['conducteur ohmique', r`$\P_J=R\,I^2=\dfrac{U^2}R$`], ['générateur', r`$\P_g=U_{PN}\,I$`], ['bilan', r`$\P_g=\sum\P_{reçues}$`.replace('reçues', 'e')], ['unité pratique', r`$1\kWh=3,6\,\mathrm{MJ}$`]];
+const meth = [r`Repérer le générateur, les récepteurs et le montage.`, r`Noter la grandeur commune : $I$ en série, $U$ en dérivation.`, r`Conducteur ohmique ? $R\,I^2$ ou $\dfrac{U^2}R$. Sinon : seulement $U\,I$.`, r`Énergie : multiplier par la durée (s → J ; h → Wh).`, r`Vérifier : puissance fournie = somme des puissances reçues.`];
+const flash = [r`Une lampe reçoit $0,25\A$ sous $12\V$. Quelle est sa puissance ?`, r`Un conducteur ohmique de $50\Om$ est traversé par $0,20\A$. Calculer $\P_J$.`, r`Un four de $2,0\kW$ marche $45\mn$. Énergie en $\kWh$ ?`, r`La tension aux bornes d'un conducteur ohmique est divisée par $2$. Que devient la puissance ?`];
+const flashR = [r`$3,0\W$`, r`$2,0\W$`, r`$1,5\kWh$`, r`divisée par $4$`];
+module.exports = { intro, sec, bilan, meth, flash, flashR };

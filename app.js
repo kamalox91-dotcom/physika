@@ -265,7 +265,7 @@
      ico:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>'},
     {id:'flash', title:'Flashcards', sub:'Retourne la carte, vérifie ta mémoire', color:'#d946ef', has:k => FL(k),
      ico:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>'},
-    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({deu:'Pars des réactifs ou des produits : observe les vitesses v₁ et v₂ et le taux d’avancement final', cin:'Choisis la grandeur mesurée et la température : observe la courbe, la tangente et t½', cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', trav:'Change la force, l’angle ou la pente : observe les travaux et la puissance', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', am:'Change U₀, S_m, les fréquences et τ : observe la tension modulée, le trapèze et la détection', rlc:'Change R, L, C et k : observe les régimes, la tension et les énergies', rlcf:'Change la fréquence du GBF : observe la résonance, la phase et la bande passante', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', lum:'Change λ, a et D : observe la diffraction, puis le prisme', per:'Change N, v et la position de M : observe λ, la phase, puis la diffraction', onde:'Change la tension, la masse de la corde et la position de M : observe la corde, v et le retard τ', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, énergie de liaison et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU', calo:'Mélange dans un calorimètre ou chauffage de la glace : observe la température finale, les chaleurs et les paliers'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
+    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({deu:'Pars des réactifs ou des produits : observe les vitesses v₁ et v₂ et le taux d’avancement final', cin:'Choisis la grandeur mesurée et la température : observe la courbe, la tangente et t½', cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', pouillet:'Générateur, moteur, association : suis l’intensité, la puissance et le rendement', joule:'Loi de Joule, maison, ligne électrique : observe la puissance et l’énergie', trav:'Change la force, l’angle ou la pente : observe les travaux et la puissance', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', am:'Change U₀, S_m, les fréquences et τ : observe la tension modulée, le trapèze et la détection', rlc:'Change R, L, C et k : observe les régimes, la tension et les énergies', rlcf:'Change la fréquence du GBF : observe la résonance, la phase et la bande passante', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', lum:'Change λ, a et D : observe la diffraction, puis le prisme', per:'Change N, v et la position de M : observe λ, la phase, puis la diffraction', onde:'Change la tension, la masse de la corde et la position de M : observe la corde, v et le retard τ', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, énergie de liaison et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU', calo:'Mélange dans un calorimètre ou chauffage de la glace : observe la température finale, les chaleurs et les paliers'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M3 20h18M4 18c3-12 6-12 8-6s5 6 8-6"/></svg>'},
     {id:'methodes', title:'Fiches méthode', sub:'Comment résoudre chaque type de question', color:'#f97316', has:k => MT(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>'}
@@ -285,7 +285,7 @@
     if(tid === 'flash') flashDeck(root, FL(k));
     else if(tid === 'revision') revision(root, k, base);
     else if(tid === 'methodes') methodes(root, MT(k));
-    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, onde:simOnde, per:simPer, lum:simLum, eqx:simEq, deu:simDeux, cin:simCin, rl:simRL, rlc:simRLC, rlcf:simRLCF, am:simAM, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz, calo:simCalo, trav:simTrav}[SM(k)] || simRC)(root);
+    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, onde:simOnde, per:simPer, lum:simLum, eqx:simEq, deu:simDeux, cin:simCin, rl:simRL, rlc:simRLC, rlcf:simRLCF, am:simAM, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz, calo:simCalo, trav:simTrav, joule:simJoule, pouillet:simPouillet}[SM(k)] || simRC)(root);
   }
 
   /* ----- Flashcards ----- */
@@ -990,6 +990,142 @@
     [['sn','n'],['sT','T1'],['sV','V1'],['sVf','Vf'],['sTf','Tf'],['sW','W']].forEach(([id, k]) => { $(id).oninput = e => { st[k] = +e.target.value; draw(); }; });
     draw();
   }
+  /* ----- Simulation : transfert d'énergie dans un circuit (loi de Joule, maison, ligne) ----- */
+  function simJoule(root){
+    const AP = [['Radiateur', 1500, 4], ['Four', 2000, 1], ['Bouilloire', 2200, 0.2], ['Lave-linge', 1000, 1], ['Réfrigérateur', 150, 10], ['Téléviseur', 100, 4], ['Lampes', 60, 5]];
+    const st = {mode:'ohm', U:12, R:24, t:10, cal:16, on:[4, 6], P:20, V:20, r:4}, UM = 230, PX = 1.2;
+    const num = (v, d = 1) => (Math.abs(v) < 1e-9 ? 0 : v).toFixed(d).replace('.', ',');
+    const E = v => v >= 1e6 ? num(v/1e6, 2) + ' MJ' : v >= 1000 ? num(v/1000, 2) + ' kJ' : num(v, 0) + ' J';
+    const ohm = () => { const I = st.U/st.R, P = st.U*I; return {I, P, W:P*st.t*60}; };
+    const mai = () => { const P = st.on.reduce((s, i) => s + AP[i][1], 0), I = P/UM; return {P, I, off:I > st.cal, W:st.on.reduce((s, i) => s + AP[i][1]*AP[i][2]/1000, 0)}; };
+    const lig = () => { const I = st.P*1000/st.V, pj = st.r*I*I/1e6, k = pj/st.P; return {I, pj, k}; };
+    const DEF = [
+      {q:'Conducteur ohmique : obtiens une puissance comprise entre 9,8 et 10,2 W.', ok:() => st.mode === 'ohm' && Math.abs(ohm().P - 10) <= 0.2},
+      {q:'Maison : allume au moins quatre appareils sans dépasser le calibre de 16 A.', ok:() => st.mode === 'mai' && st.cal === 16 && st.on.length >= 4 && !mai().off},
+      {q:'Maison : provoque la coupure du disjoncteur.', ok:() => st.mode === 'mai' && mai().off},
+      {q:'Ligne : transporte au moins 50 MW avec moins de 1 % de pertes.', ok:() => st.mode === 'lig' && st.P >= 50 && lig().k < 0.01}
+    ];
+    const sl = (id, lab, a, b, s) => `<label id="l${id}">${lab} = <b id="v${id}"></b><input type="range" data-k="${id}" min="${a}" max="${b}" step="${s}" value="${st[id]}"></label>`;
+    root.innerHTML = `<div class="sim fade">
+      <div class="sim-ctl">
+        <label>Situation<select id="sM"><option value="ohm">Conducteur ohmique et loi de Joule</option><option value="mai">Appareils d'une maison (230 V)</option><option value="lig">Ligne de transport</option></select></label>
+        ${sl('U', 'Tension U', 1, 24, 0.5)}${sl('R', 'Résistance R', 5, 100, 1)}${sl('t', 'Durée', 1, 60, 1)}
+        <label id="lcal">Calibre du disjoncteur<select id="sC"><option value="10">10 A</option><option value="16" selected>16 A</option><option value="25">25 A</option></select></label>
+        <div id="lon">${AP.map((a, i) => `<label style="display:flex;align-items:center;gap:8px;margin:7px 0"><input type="checkbox" data-a="${i}" style="width:18px;height:18px;flex:none"${st.on.includes(i) ? ' checked' : ''}><span>${a[0]} : ${a[1]} W, ${num(a[2], a[2] % 1 ? 1 : 0)} h par jour</span></label>`).join('')}</div>
+        ${sl('P', 'Puissance fournie', 5, 100, 5)}${sl('V', 'Tension de la ligne', 10, 400, 5)}${sl('r', 'Résistance de la ligne', 1, 20, 1)}
+      </div>
+      <div class="sim-out"><div><span id="n1"></span><br><b id="o1"></b></div><div><span id="n2"></span><br><b id="o2"></b></div><div><span id="n3"></span><br><b id="o3"></b></div></div>
+      <div class="sim-g"><div class="sim-gt" id="g1"></div><svg id="sv" viewBox="0 0 600 250"></svg></div>
+      <div class="sim-read" id="rd"></div>
+      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
+      <p class="sim-note">${fmt('Conducteur ohmique : P = R·I^{2} = {{U^{2}|R}} et W = P·Δt. Maison : les appareils sont en dérivation ; I = {{P|U}}. Prix supposé : 1,20 DH le kWh. Ligne : pertes r·I^{2}, avec I = {{P|U}}. Modèle simple en courant continu.')}</p>
+    </div>`;
+    const $ = id => root.querySelector('#' + id), out = a => a.forEach(([n, o], i) => { $('n' + (i + 1)).textContent = n; $('o' + (i + 1)).textContent = o; });
+    const axes = (xm, ym, nx, ny, xl, yl, d) => { let s = ''; for(let i = 0; i <= nx; i++){ const x = 60 + i/nx*500; s += `<line x1="${x}" x2="${x}" y1="30" y2="212" class="gl gm"/><text x="${x}" y="230" class="tk" text-anchor="middle">${num(xm*i/nx, xm/nx % 1 ? 1 : 0)}</text>`; } for(let i = 0; i <= ny; i++){ const y = 212 - i/ny*182; s += `<line x1="60" x2="560" y1="${y}" y2="${y}" class="gl gm"/><text x="54" y="${y + 4}" class="tk" text-anchor="end">${num(ym*i/ny, d)}</text>`; } return s + `<line x1="60" x2="560" y1="212" y2="212" class="ax"/><line x1="60" x2="60" y1="30" y2="212" class="ax"/><text x="66" y="22" class="tk">${yl}</text><text x="560" y="247" class="tk" text-anchor="end">${xl}</text>`; };
+    const nice = v => { const p = Math.pow(10, Math.floor(Math.log10(v))), m = v/p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10)*p; };
+    function draw(){
+      const M = st.mode;
+      Object.entries({U:'ohm', R:'ohm', t:'ohm', cal:'mai', on:'mai', P:'lig', V:'lig', r:'lig'}).forEach(([k, m]) => { $('l' + k).style.display = m === M ? '' : 'none'; });
+      Object.entries({U:' V', R:' Ω', t:' min', P:' MW', V:' kV', r:' Ω'}).forEach(([k, u]) => { $('v' + k).textContent = String(st[k]).replace('.', ',') + u; });
+      if(M === 'ohm'){
+        const c = ohm(), ym = nice(st.U*st.U/st.R*1.05), X = u => 60 + u/24*500, Y = p => 212 - p/ym*182, f = u => u*u/st.R, um = Math.min(24, Math.sqrt(ym*st.R));
+        out([['Intensité I', num(c.I, 3) + ' A'], ['Puissance P', num(c.P, 2) + ' W'], ['Énergie thermique', E(c.W)]]);
+        $('g1').textContent = 'Puissance en fonction de la tension, pour la résistance choisie';
+        let s = axes(24, ym, 6, 5, 'U (V)', 'P (W)', ym/5 >= 1 ? 0 : ym/5 >= 0.1 ? 1 : 2), d = ''; for(let i = 0; i <= 60; i++) d += (i ? 'L' : 'M') + X(um*i/60).toFixed(1) + ',' + Y(f(um*i/60)).toFixed(1);
+        s += `<path d="${d}" fill="none" stroke="#e5484d" stroke-width="3"/><line x1="${X(st.U)}" x2="${X(st.U)}" y1="${Y(c.P)}" y2="212" stroke="#f59e0b" stroke-dasharray="5 4"/><line x1="60" x2="${X(st.U)}" y1="${Y(c.P)}" y2="${Y(c.P)}" stroke="#f59e0b" stroke-dasharray="5 4"/><circle cx="${X(st.U)}" cy="${Y(c.P)}" r="7" fill="#f59e0b" stroke="#fff" stroke-width="2"/>`;
+        $('sv').innerHTML = s;
+        $('rd').innerHTML = `<span>U·I = <b>${num(c.P, 2)} W</b></span><span>R·I² = <b>${num(st.R*c.I*c.I, 2)} W</b></span><span>Si U double, P est multipliée par 4.</span>`;
+      } else if(M === 'mai'){
+        const c = mai();
+        out([['Puissance totale', num(c.P/1000, 2) + ' kW'], ['Intensité', num(c.I, 1) + ' A'], ['Énergie par jour', num(c.W, 2) + ' kWh']]);
+        $('g1').textContent = c.off ? 'Disjoncteur ouvert : intensité trop grande' : 'Intensité dans chaque appareil';
+        const sc = 420/45, x0 = 130, L = x0 + st.cal*sc; let s = '';
+        AP.forEach((a, i) => { const y = 14 + i*23, o = st.on.includes(i); s += `<text x="${x0 - 8}" y="${y + 13}" class="tk" text-anchor="end">${a[0]}</text>${o ? `<rect x="${x0}" y="${y}" width="${Math.max(2, a[1]/UM*sc)}" height="17" rx="3" fill="${c.off ? '#94a3b8' : '#2563eb'}"/>` : ''}<text x="${x0 + (o ? a[1]/UM*sc : 0) + 7}" y="${y + 13}" class="tk">${o ? num(a[1]/UM, 2) + ' A' : 'éteint'}</text>`; });
+        s += `<text x="${x0 - 8}" y="201" class="tk" text-anchor="end" style="font-weight:700">Total</text><rect x="${x0}" y="184" width="${Math.max(1, c.I*sc)}" height="24" rx="3" fill="${c.off ? '#e5484d' : '#16a34a'}"/><line x1="${L}" x2="${L}" y1="176" y2="216" stroke="#f59e0b" stroke-width="3"/><text x="${L}" y="234" class="tk" text-anchor="middle">calibre ${st.cal} A</text><line x1="${x0}" x2="${x0}" y1="8" y2="216" class="ax"/>`;
+        $('sv').innerHTML = s;
+        $('rd').innerHTML = `<span>${c.off ? '<b>Le disjoncteur coupe le circuit.</b>' : 'Il reste <b>' + num(st.cal - c.I, 1) + ' A</b> disponibles.'}</span><span>30 jours : <b>${num(c.W*30, 0)} kWh</b>, environ <b>${num(c.W*30*PX, 0)} DH</b></span>`;
+      } else {
+        const c = lig(), no = c.k >= 1, X = v => 60 + v/400*500, Y = k => 212 - Math.min(k, 0.5)/0.5*182;
+        out([['Intensité', num(c.I, 0) + ' A'], ['Puissance perdue', no ? '—' : num(c.pj, 2) + ' MW'], ['Pertes', no ? 'impossible' : num(c.k*100, c.k < 0.1 ? 2 : 1) + ' %']]);
+        $('g1').textContent = 'Pourcentage de puissance perdue en fonction de la tension';
+        let s = axes(400, 50, 8, 5, 'U (kV)', 'pertes (%)', 0), d = ''; const v0 = Math.sqrt(st.r*st.P/0.5); for(let i = 0; i <= 90; i++){ const v = v0 + (400 - v0)*i/90; d += (i ? 'L' : 'M') + X(v).toFixed(1) + ',' + Y(st.r*st.P/(v*v)).toFixed(1); }
+        s += `<path d="${d}" fill="none" stroke="#e5484d" stroke-width="3"/><circle cx="${X(st.V)}" cy="${Y(c.k)}" r="7" fill="#f59e0b" stroke="#fff" stroke-width="2"/>`;
+        $('sv').innerHTML = s;
+        $('rd').innerHTML = no ? '<span><b>Tension trop faible</b> : la ligne ne peut pas transporter cette puissance.</span>' : `<span>Puissance à l'arrivée : <b>${num(st.P - c.pj, 2)} MW</b></span><span>Si U est multipliée par 10, les pertes sont divisées par 100.</span>`;
+      }
+      DEF.forEach((d, i) => root.querySelector('#d' + i).classList.toggle('ok', d.ok()));
+    }
+    $('sM').onchange = e => { st.mode = e.target.value; draw(); };
+    $('sC').onchange = e => { st.cal = +e.target.value; draw(); };
+    root.querySelectorAll('input[data-k]').forEach(i => { i.oninput = () => { st[i.dataset.k] = +i.value; draw(); }; });
+    root.querySelectorAll('input[data-a]').forEach(i => { i.onchange = () => { st.on = [...root.querySelectorAll('input[data-a]:checked')].map(x => +x.dataset.a); draw(); }; });
+    draw();
+  }
+
+  // Comportement global d'un circuit : générateur (E, r), récepteur (E', r') et associations
+  function simPouillet(root){
+    const st = {mode:'gr', E:12, r:4, R:10, F:6, q:2, S:2, A:6, B:12};
+    const num = (v, d = 1) => (Math.abs(v) < 1e-9 ? 0 : v).toFixed(d).replace('.', ',');
+    const res = R => { const I = st.E/(R + st.r); return {I, U:R*I, P:R*I*I, k:R/(R + st.r)}; };
+    const mot = () => { const on = st.E > st.F, I = on ? (st.E - st.F)/(st.r + st.S + st.q) : 0; return {on, I, U:on ? st.F + st.q*I : st.E, k:on ? st.F/st.E : 0}; };
+    const aso = () => ({s:res(st.A + st.B), d:res(st.A*st.B/(st.A + st.B))});
+    const DEF = [
+      {q:'Générateur et conducteur ohmique : obtiens la puissance fournie maximale.', ok:() => st.mode === 'gr' && st.R === st.r},
+      {q:'Générateur et conducteur ohmique : obtiens un rendement d\'au moins 90 %.', ok:() => st.mode === 'gr' && res(st.R).k >= 0.9 - 1e-9},
+      {q:'Moteur : obtiens un rendement global d\'au moins 75 % avec une intensité d\'au moins 1 A.', ok:() => st.mode === 'mo' && mot().k >= 0.75 - 1e-9 && mot().I >= 1 - 1e-9},
+      {q:'Association : trouve un cas où le montage en série fournit plus de puissance que la dérivation.', ok:() => st.mode === 'as' && aso().s.P > aso().d.P + 1e-9}
+    ];
+    const sl = (id, lab, a, b, s) => `<label id="l${id}">${lab} = <b id="v${id}"></b><input type="range" data-k="${id}" min="${a}" max="${b}" step="${s}" value="${st[id]}"></label>`;
+    root.innerHTML = `<div class="sim fade">
+      <div class="sim-ctl">
+        <label>Situation<select id="sM"><option value="gr">Générateur et conducteur ohmique</option><option value="mo">Générateur et moteur</option><option value="as">Série ou dérivation</option></select></label>
+        ${sl('E', 'f.é.m. E', 2, 24, 0.5)}${sl('r', 'Résistance interne r', 0.5, 10, 0.5)}${sl('R', 'Résistance R', 0.5, 40, 0.5)}
+        ${sl('F', 'f.c.é.m. du moteur', 0, 24, 0.5)}${sl('q', 'Résistance interne du moteur', 0.5, 10, 0.5)}${sl('S', 'Résistance ajoutée en série', 0, 20, 0.5)}
+        ${sl('A', 'Résistance R₁', 1, 40, 0.5)}${sl('B', 'Résistance R₂', 1, 40, 0.5)}
+      </div>
+      <div class="sim-out"><div><span id="n1"></span><br><b id="o1"></b></div><div><span id="n2"></span><br><b id="o2"></b></div><div><span id="n3"></span><br><b id="o3"></b></div></div>
+      <div class="sim-g"><div class="sim-gt" id="g1"></div><svg id="sv" viewBox="0 0 600 250"></svg></div>
+      <div class="sim-read" id="rd"></div>
+      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
+      <p class="sim-note">${fmt("Loi de Pouillet : I = {{E − E'|R + r + r'}}. Rendement du générateur : {{U|E}} ; rendement global : {{E'|E}}. Modèle simple : E, r, E' et r' ne dépendent pas de l'intensité.")}</p>
+    </div>`;
+    const $ = id => root.querySelector('#' + id), out = a => a.forEach(([n, o], i) => { $('n' + (i + 1)).textContent = n; $('o' + (i + 1)).textContent = o; });
+    const nice = v => { const p = Math.pow(10, Math.floor(Math.log10(v))), m = v/p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10)*p; };
+    const dec = s => s >= 1 && Math.abs(s - Math.round(s)) < 1e-9 ? 0 : s >= 0.1 ? 1 : 2;
+    const axes = (xm, ym, nx, ny, xl, yl) => { let s = ''; for(let i = 0; i <= nx; i++){ const x = 60 + i/nx*500; s += `<line x1="${x}" x2="${x}" y1="30" y2="212" class="gl gm"/><text x="${x}" y="230" class="tk" text-anchor="middle">${num(xm*i/nx, dec(xm/nx))}</text>`; } for(let i = 0; i <= ny; i++){ const y = 212 - i/ny*182; s += `<line x1="60" x2="560" y1="${y}" y2="${y}" class="gl gm"/><text x="54" y="${y + 4}" class="tk" text-anchor="end">${num(ym*i/ny, dec(ym/ny))}</text>`; } return s + `<line x1="60" x2="560" y1="212" y2="212" class="ax"/><line x1="60" x2="60" y1="30" y2="212" class="ax"/><text x="66" y="22" class="tk">${yl}</text><text x="560" y="247" class="tk" text-anchor="end">${xl}</text>`; };
+    const dot = (x, y) => `<line x1="${x}" x2="${x}" y1="${y}" y2="212" stroke="#f59e0b" stroke-dasharray="5 4"/><line x1="60" x2="${x}" y1="${y}" y2="${y}" stroke="#f59e0b" stroke-dasharray="5 4"/><circle cx="${x}" cy="${y}" r="7" fill="#f59e0b" stroke="#fff" stroke-width="2"/>`;
+    function draw(){
+      const M = st.mode;
+      Object.entries({R:'gr', F:'mo', q:'mo', S:'mo', A:'as', B:'as'}).forEach(([k, m]) => { $('l' + k).style.display = m === M ? '' : 'none'; });
+      Object.entries({E:' V', r:' Ω', R:' Ω', F:' V', q:' Ω', S:' Ω', A:' Ω', B:' Ω'}).forEach(([k, u]) => { $('v' + k).textContent = num(st[k], 1) + u; });
+      if(M === 'gr'){
+        const c = res(st.R), pm = st.E*st.E/4/st.r, ym = nice(pm*1.02), X = R => 60 + R/40*500, Y = p => 212 - p/ym*182;
+        out([['Intensité I', num(c.I, 2) + ' A'], ['Puissance fournie', num(c.P, 2) + ' W'], ['Rendement', num(c.k*100, 1) + ' %']]);
+        $('g1').textContent = 'Puissance fournie en fonction de la résistance R';
+        let d = ''; for(let i = 0; i <= 160; i++){ const R = 40*Math.pow(i/160, 2); d += (i ? 'L' : 'M') + X(R).toFixed(1) + ',' + Y(res(R).P).toFixed(1); }
+        $('sv').innerHTML = axes(40, ym, 8, 5, 'R (Ω)', 'P (W)') + `<path d="${d}" fill="none" stroke="#e5484d" stroke-width="3"/><line x1="${X(st.r)}" x2="${X(st.r)}" y1="${Y(pm)}" y2="212" stroke="#16a34a" stroke-width="2"/><text x="${X(st.r) + 6}" y="205" class="tk">R = r</text>` + dot(X(st.R), Y(c.P));
+        $('rd').innerHTML = `<span>U = <b>${num(c.U, 2)} V</b></span><span>Dissipée dans le générateur : <b>${num(st.r*c.I*c.I, 2)} W</b></span><span>Puissance maximale : <b>${num(pm, 2)} W</b></span>`;
+      } else if(M === 'mo'){
+        const c = mot(), g = st.r + st.S, xm = nice(Math.max(c.I*1.5, 0.5)), ym = 5*Math.ceil(Math.max(st.E, st.F, 5)/5), X = i => 60 + i/xm*500, Y = u => 212 - u/ym*182;
+        out([['Intensité I', num(c.I, 2) + ' A'], ['Puissance utile', num(st.F*c.I, 2) + ' W'], ['Rendement global', c.on ? num(c.k*100, 1) + ' %' : '—']]);
+        $('g1').textContent = c.on ? "L'intersection des deux droites donne l'intensité et la tension du moteur" : 'Pas de courant : la f.é.m. doit être plus grande que la f.c.é.m.';
+        const ig = Math.min(xm, st.E/g), ir = Math.min(xm, (ym - st.F)/st.q);
+        $('sv').innerHTML = axes(xm, ym, 5, 5, 'I (A)', 'U (V)') + `<line x1="60" x2="${X(ig)}" y1="${Y(st.E)}" y2="${Y(st.E - g*ig)}" stroke="#2563eb" stroke-width="3"/><line x1="60" x2="${X(ir)}" y1="${Y(st.F)}" y2="${Y(st.F + st.q*ir)}" stroke="#e5484d" stroke-width="3"/>` + (c.on ? dot(X(c.I), Y(c.U)) : '') + '<text x="552" y="22" class="tk" text-anchor="end"><tspan fill="#2563eb">■</tspan> alimentation   <tspan fill="#e5484d">■</tspan> moteur</text>';
+        $('rd').innerHTML = c.on ? `<span>Totale : <b>${num(st.E*c.I, 2)} W</b></span><span>Effet Joule : <b>${num((g + st.q)*c.I*c.I, 2)} W</b></span><span>Tension du moteur : <b>${num(c.U, 2)} V</b></span>${st.F === 0 ? '<span><b>Moteur bloqué</b> : toute l’énergie chauffe le circuit.</span>' : ''}` : '<span>Augmente E ou diminue la f.c.é.m. du moteur.</span>';
+      } else {
+        const c = aso(), m = Math.max(c.s.P, c.d.P), w = p => Math.max(2, p/m*330), row = (y, t, o, col) => `<text x="122" y="${y + 24}" class="tk" text-anchor="end" style="font-weight:700">${t}</text><rect x="132" y="${y}" width="${w(o.P)}" height="38" rx="5" fill="${col}"/><text x="${140 + w(o.P)}" y="${y + 24}" class="tk">${num(o.P, 2)} W</text><text x="132" y="${y + 56}" class="tk">Req = ${num(o.U/o.I, 2)} Ω ; I = ${num(o.I, 2)} A ; rendement ${num(o.k*100, 1)} %</text>`;
+        out([['Série', num(c.s.P, 2) + ' W'], ['Dérivation', num(c.d.P, 2) + ' W'], ['Maximum possible', num(st.E*st.E/4/st.r, 2) + ' W']]);
+        $('g1').textContent = 'Puissance fournie dans chaque montage';
+        $('sv').innerHTML = row(36, 'Série', c.s, '#2563eb') + row(142, 'Dérivation', c.d, '#e5484d');
+        $('rd').innerHTML = `<span>R₁·R₂ = <b>${num(st.A*st.B, 2)}</b> et r² = <b>${num(st.r*st.r, 2)}</b></span><span>Le montage en série a toujours le meilleur rendement.</span>`;
+      }
+      DEF.forEach((d, i) => root.querySelector('#d' + i).classList.toggle('ok', d.ok()));
+    }
+    $('sM').onchange = e => { st.mode = e.target.value; draw(); };
+    root.querySelectorAll('input[data-k]').forEach(i => { i.oninput = () => { st[i.dataset.k] = +i.value; draw(); }; });
+    draw();
+  }
+
   /* ----- Simulation : travail et puissance (sol horizontal, plan incliné, rotation) ----- */
   function simTrav(root){
     const st = {mode:'hor', F:100, a:30, f:40, d:10, dt:10, m:40, al:20, L:6, M:10, N:300, tr:20}, G0 = 10, RD = Math.PI/180;
