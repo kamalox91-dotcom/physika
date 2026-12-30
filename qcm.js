@@ -1180,6 +1180,28 @@ const QCM = {
  {q:"2 mmol de Ba(OH)_{2} et 2 mmol de H_{2}SO_{4} donnent une solution qui conduit très peu car :", c:["l'acide est faible","BaSO_{4} est solide et H_{3}O^{+} et HO^{−} ont disparu","le baryum est un métal"], r:1, e:"Les quatre sortes d'ions ont quitté la solution."},
  {q:"On verse lentement un acide dans une solution de carbonate de sodium. Au début :", c:["le gaz se dégage aussitôt","un solide apparaît","aucun gaz ne se dégage"], r:2, e:"Le premier proton donne seulement HCO_{3}^{−}."}
 ],
+'1bac/sm/redox': [
+ {q:"Dans Cu + 2 Ag^{+} → Cu^{2+} + 2 Ag, l'espèce réduite est :", c:["Cu","Ag^{+}","Cu^{2+}"], r:1, e:"Ag^{+} capte un électron."},
+ {q:"Le nombre d'électrons de la demi-équation du couple Cr_{2}O_{7}^{2−} et Cr^{3+} est :", c:["3","5","6"], r:2, e:"La charge passe de +12 à +6."},
+ {q:"Vrai ou faux : un ion positif est toujours un oxydant.", c:["Vrai","Faux"], r:1, e:"Fe^{2+} est le réducteur du couple formé avec Fe^{3+}.", vf:true},
+ {q:"Fer et ions Fe^{3+} donnent :", c:["Fe^{2+} seulement","Fe et Fe^{2+}","aucune réaction"], r:0, e:"Fe + 2 Fe^{3+} → 3 Fe^{2+}."},
+ {q:"Une mole d'aluminium avec un excès d'acide donne :", c:["1 mol de H_{2}","3 mol de H_{2}","1,5 mol de H_{2}"], r:2, e:"Trois électrons par atome Al, deux par molécule H_{2}."},
+ {q:"Une dismutation est une réaction où :", c:["la même espèce est oxydée et réduite","aucun électron n'est échangé","un solide se forme"], r:0, e:"Exemple : 2 H_{2}O_{2} → O_{2} + 2 H_{2}O."},
+ {q:"Pour équilibrer l'oxygène en milieu acide, on ajoute :", c:["O_{2}","HO^{−}","H_{2}O"], r:2, e:"Puis on équilibre H avec H^{+}."},
+ {q:"Dans MnO_{2} + 4 H^{+} + 2 Cl^{−} → Mn^{2+} + Cl_{2} + 2 H_{2}O, le réducteur est :", c:["H^{+}","Cl^{−}","MnO_{2}"], r:1, e:"Cl^{−} cède un électron et donne Cl_{2}."},
+ {q:"Un solide se forme par Pb^{2+} + 2 I^{−} → PbI_{2}. C'est :", c:["une oxydo-réduction","une réaction acido-basique","une précipitation"], r:2, e:"Les ions gardent leur charge."},
+ {q:"SO_{2} réagit avec I_{2} : I_{2} + SO_{2} + 2 H_{2}O → 2 I^{−} + SO_{4}^{2−} + 4 H^{+}. La solution devient :", c:["plus acide","moins acide","neutre"], r:0, e:"La réaction forme des ions H^{+}."},
+ {q:"Une lame de zinc est plongée dans une solution d'ions Pb^{2+}. Sa masse :", c:["diminue","augmente","ne change pas"], r:1, e:"Un atome Pb (207) remplace un atome Zn (65,4)."},
+ {q:"10 mmol d'Al et 15 mmol de Cu^{2+} : que reste-t-il ?", c:["de l'aluminium","des ions Cu^{2+}","rien, les deux ont réagi"], r:2, e:"2 Al + 3 Cu^{2+} : {{10|2}} = {{15|3}} = 5."},
+ {q:"V(H_{2}) en fonction de la masse d'un métal est une droite de pente :", c:["{{z·V_{m}|2·M}}","{{2·M|z·V_{m}}}","z·M·V_{m}"], r:0, e:"n(H_{2}) = {{z|2}}·{{m|M}}."},
+ {q:"Vrai ou faux : une réaction qui consomme des ions H^{+} est toujours acido-basique.", c:["Vrai","Faux"], r:1, e:"Le zinc et l'acide font une oxydo-réduction.", vf:true},
+ {q:"1,00 mmol d'une espèce donne 2,00 mmol d'électrons. Elle réagit avec combien de Fe^{3+} ?", c:["1,00 mmol","0,50 mmol","2,00 mmol"], r:2, e:"Fe^{3+} capte un seul électron."},
+ {q:"H_{2}O_{2} et ClO^{−} donnent O_{2} et Cl^{−}. Ici H_{2}O_{2} est :", c:["l'oxydant","le réducteur","spectateur"], r:1, e:"Il cède deux électrons et devient O_{2}."},
+ {q:"Sur un graphe n(x), la pente de la droite d'un produit est :", c:["son coefficient","sa concentration","x_{max}"], r:0, e:"n = coefficient × x."},
+ {q:"Zinc et cuivre sont plongés dans une solution d'ions Ag^{+}. Le zinc réagit en premier parce que :", c:["il est plus lourd","il est gris","il est le réducteur le plus fort"], r:2, e:"Le réducteur le plus fort cède ses électrons en premier."},
+ {q:"Le fer réagit avec Cu^{2+}. On ne peut pas suivre avec la conductivité parce que :", c:["le fer est solide","Fe^{2+} et Cu^{2+} ont presque la même conductivité molaire","la solution ne conduit pas"], r:1, e:"Un ion remplace l'autre sans changer σ."},
+ {q:"Exactement 2,0 mmol de MnO_{4}^{−} réagissent avec n mmol de H_{2}O_{2} (2 électrons). n vaut :", c:["5,0","2,0","0,80"], r:0, e:"2,0 × 5 = n × 2."}
+],
 '1bac/sm/suivi': [
  {q:"Pour A + 3 B → C avec n₀(A) = 4,0 mmol et n₀(B) = 9,0 mmol, x_max vaut :", c:["3,0 mmol","4,0 mmol","1,3 mmol"], r:0, e:"A : 4,0/1 = 4,0 ; B : 9,0/3 = 3,0. La plus petite valeur : x_max = 3,0 mmol (B limitant)."},
  {q:"Le réactif limitant est celui qui :", c:["a la plus petite quantité initiale","donne la plus petite valeur de n₀/ν","a la plus petite masse molaire"], r:1, e:"On compare n₀/ν, pas n₀ : 2 mmol de A (ν = 1) et 3 mmol de B (ν = 3) → B est limitant."},

@@ -1307,7 +1307,13 @@
     const pg = (a, b) => b ? pg(b, a % b) : a, cf = v => v === 1 ? '' : v + ' ';
     const demi = () => { const d = DE[st.p], g = d[6] + st.h - st.n, r = d[2]*d[7], O = st.w === d[3], H = st.h === 2*st.w, C = g === r; return {d, g, r, O, H, C, ok:O && H && C}; };
     const mel = () => { const f = 0.1*st.F, m = 0.02*st.P, x = Math.min(m, f/5); return {f, m, x, rf:f - 5*x, rm:m - x, V:st.F + st.P}; };
-    const DEF = [
+    const SMF = location.hash.includes('/1bac/sm/');
+    const DEF = SMF ? [
+      {q:'Une lame : trouve un métal et un ion de deux couples différents qui ne réagissent pas.', ok:() => { const l = lame(); return st.mode === 'la' && l.a !== l.b && !l.ok; }},
+      {q:'Une demi-équation : établis celle du couple formé par NO_{3}^{−} et NO.', ok:() => st.mode === 'de' && st.p === 2 && demi().ok},
+      {q:'Le permanganate : avec 20 mL d\'ions Fe^{2+} ou plus, fais réagir exactement la moitié de ces ions.', ok:() => { const m = mel(); return st.mode === 'pe' && st.F >= 20 && Math.abs(m.rf - m.f/2) < 1e-6; }},
+      {q:'Le permanganate : à la fin, obtiens autant d\'ions MnO_{4}^{−} que d\'ions Mn^{2+}.', ok:() => { const m = mel(); return st.mode === 'pe' && m.x > 1e-6 && Math.abs(m.rm - m.x) < 1e-6; }}
+    ] : [
       {q:'Une lame : obtiens un dépôt d\'argent avec une lame de cuivre.', ok:() => { const l = lame(); return st.mode === 'la' && l.a === 2 && l.b === 3; }},
       {q:'Une demi-équation : équilibre le couple du dichromate Cr_{2}O_{7}^{2−}.', ok:() => st.mode === 'de' && st.p === 1 && demi().ok},
       {q:'Le permanganate : avec 10 mL d\'ions Fe^{2+}, fais réagir exactement les deux réactifs.', ok:() => { const m = mel(); return st.mode === 'pe' && st.F === 10 && m.rf < 1e-6 && m.rm < 1e-6; }},
