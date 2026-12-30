@@ -1441,6 +1441,166 @@ AIDES['1bac/se/champmag'] = {
 };
 SIMS['1bac/se/champmag'] = 'aimant';
 
+/* ===== 1ère Bac SM – Chimie – Grandeurs physiques liées aux quantités de matière ===== */
+FLASH['1bac/sm/grandeurs'] = [
+ {r:"Relation entre n, m et M ?", v:"n = {{m|M}}."},
+ {r:"Pourcentage en masse de A dans A_{x}B_{y} ?", v:"{{x·M_{A}|M}} × 100."},
+ {r:"Trouver x quand on connaît %A et M ?", v:"x = {{%A·M|100·M_{A}}}."},
+ {r:"Démontre n pour un liquide de volume V.", v:"m = d·ρ_{e}·V, donc n = {{d·ρ_{e}·V|M}}."},
+ {r:"Volume d'un atome dans un solide ?", v:"v = {{M|ρ·N_{A}}}."},
+ {r:"Quelles sont les variables d'état d'un gaz ?", v:"P, V, T et n."},
+ {r:"Loi de Boyle-Mariotte ?", v:"À T et n constants : P·V = constante."},
+ {r:"Comment linéariser cette loi ?", v:"Tracer P en fonction de {{1|V}}."},
+ {r:"Pourquoi pousser le piston lentement ?", v:"Pour garder la température constante."},
+ {r:"Zéro absolu ?", v:"0 K, soit −273 °C : la pression d'un gaz parfait y serait nulle."},
+ {r:"Équation d'état du gaz parfait ?", v:"P·V = n·R·T."},
+ {r:"Valeur de R en atm·L·K^{−1}·mol^{−1} ?", v:"Environ 0,082."},
+ {r:"À P et n constants, quelle relation ?", v:"{{V_{1}|T_{1}}} = {{V_{2}|T_{2}}}."},
+ {r:"Équation d'état d'un mélange ?", v:"P·V = (n_{1} + n_{2})·R·T."},
+ {r:"Pression sous un piston chargé ?", v:"P = P_{0} + {{mg|S}}."},
+ {r:"Démontre l'expression de V_{m}.", v:"On prend n = 1 mol dans PV = nRT : V_{m} = {{RT|P}}."},
+ {r:"Démontre d = {{M|29}}.", v:"Même n dans des volumes égaux : d = {{n·M|n·29}}."},
+ {r:"Masse volumique d'un gaz ?", v:"ρ = {{PM|RT}}, avec M en kg·mol^{−1}."},
+ {r:"Masse molaire d'une vapeur pesée ?", v:"M = {{mRT|PV}}."},
+ {r:"Masse d'une mole d'un mélange ?", v:"x_{1}M_{1} + x_{2}M_{2}, avec x_{1} + x_{2} = 1."},
+ {r:"Quand un gaz réel est-il presque parfait ?", v:"Quand sa pression est faible."},
+ {r:"Que reste-t-il dans une bouteille « vide » ?", v:"Du gaz à la pression extérieure."}
+];
+ESSENTIEL['1bac/sm/grandeurs'] = [
+ "n = {{m|M}} ; pour un liquide ou un solide : n = {{d·ρ_{e}·V|M}}.",
+ "Composition en masse : %A = {{x·M_{A}|M}} × 100.",
+ "Boyle-Mariotte : P·V constant à T et n constants ; P en fonction de {{1|V}} est une droite par l'origine.",
+ "Gaz parfait : PV = nRT, avec T = θ + 273 ; pour un mélange, n est la quantité totale.",
+ "Volume molaire : V_{m} = {{RT|P}}, le même pour tous les gaz.",
+ "Densité : d = {{M|29}} ; masse volumique : ρ = {{PM|RT}}."
+];
+METHODES['1bac/sm/grandeurs'] = [
+ {id:"mole", titre:"Passer entre masse, moles et entités", quand:"On donne une masse, une formule ou un graphe m(n).",
+  etapes:["Calculer M avec la formule.","n = {{m|M}} et N = n·N_{A}.","Les indices donnent les moles d'atomes ou d'ions.","Sur un graphe m(n), la pente est M."],
+  exemple:"0,010 mol de C_{6}H_{12}O_{6} : 0,12 mol d'atomes H.",
+  piege:"Mets la masse en grammes.", ex:"Application 1 : Ex 2, 3, 4 · Travail 1 : Ex 9"},
+ {id:"pct", titre:"Utiliser une composition en masse", quand:"On donne ou on cherche des pourcentages.",
+  etapes:["Prendre une mole : masse M.","Masse de l'élément : x·M_{A}.","%A = {{x·M_{A}|M}} × 100, ou l'inverse pour trouver x.","Mélange d'isotopes : moyenne pondérée."],
+  exemple:"40,0 % de C et M = 60 : x = {{40,0 × 60|1200}} = 2.",
+  piege:"Arrondis les indices à un nombre entier.", ex:"Application 1 : Ex 1 · Travail 1 : Ex 1, 2 · Entraînement 1 : Ex 3 · Entraînement 2 : Ex 8"},
+ {id:"liq", titre:"Volume d'un solide ou d'un liquide", quand:"On donne d ou ρ, ou les dimensions d'un cristal.",
+  etapes:["ρ = d·ρ_{e}.","m = ρ·V, puis n = {{m|M}}.","Volume d'une entité : {{M|ρ·N_{A}}}.","Isoler l'inconnue avant de calculer."],
+  exemple:"0,200 mol d'éther (M = 74, d = 0,71) : 20,8 mL.",
+  piege:"V_{m} = 24 L·mol^{−1} ne concerne que les gaz.", ex:"Application 1 : Ex 5, 6, 7 · Travail 1 : Ex 3 · Entraînement 1 : Ex 5, 7 · Entraînement 2 : Ex 4, 6"},
+ {id:"unit", titre:"Changer d'unités pour un gaz", quand:"Avant tout calcul avec R.",
+  etapes:["1 bar = 10^{5} Pa ; 1 atm = 1,013 × 10^{5} Pa ; 1 hPa = 100 Pa.","1 L = 10^{−3} m^{3}.","T = θ + 273.","La valeur de R dépend des unités choisies."],
+  exemple:"8,314 divisé par 101,3 donne 0,0821.",
+  piege:"Ne mélange pas atm et Pa.", ex:"Travail 2 : Ex 1"},
+ {id:"boyle", titre:"Appliquer Boyle-Mariotte", quand:"T et n constantes : seringue, tube, pompe.",
+  etapes:["Repérer le volume réel du gaz (tuyau, tube, poudre).","Écrire P_{1}V_{1} = P_{2}V_{2}.","Section constante : remplacer V par une longueur.","Isoler l'inconnue."],
+  exemple:"20 × 60 = p × 75 : p = 16 mmHg.",
+  piege:"Vérifie que rien ne sort et que la température ne change pas.", ex:"Application 2 : Ex 2 · Entraînement 1 : Ex 1, 2, 6 · Entraînement 2 : Ex 3, 12"},
+ {id:"abs", titre:"Exploiter une droite avec la température", quand:"Graphe de P, V, L ou PV en fonction de θ ou de T.",
+  etapes:["En fonction de θ : la droite coupe l'axe à −273 °C.","En fonction de T : elle passe par l'origine.","Identifier la pente : {{nR|V}}, {{nR|P}} ou nR.","En déduire n ou V."],
+  exemple:"PV : pente 0,417, donc n = {{0,417|8,314}} ≈ 0,050 mol.",
+  piege:"Prends deux points éloignés sur la droite.", ex:"Travail 1 : Ex 4 · Travail 2 : Ex 2 · Entraînement 1 : Ex 9"},
+ {id:"pvnrt", titre:"Utiliser PV = nRT", quand:"On connaît trois des quatre variables.",
+  etapes:["Convertir en Pa, m^{3} et K.","Isoler l'inconnue.","Calculer, puis comparer à l'ordre de grandeur.","Pour un gaz réel, calculer l'écart relatif."],
+  exemple:"10^{−5} Pa dans 1,0 L à 293 K : 4,1 × 10^{−12} mol.",
+  piege:"La pression est la pression totale, pas celle du manomètre de pneu.", ex:"Application 2 : Ex 6 · Entraînement 1 : Ex 4 · Entraînement 2 : Ex 7"},
+ {id:"etats", titre:"Comparer deux états", quand:"Le même gaz change d'état.",
+  etapes:["Écrire {{P_{1}V_{1}|T_{1}}} = {{P_{2}V_{2}|T_{2}}}.","Simplifier ce qui est constant.","Volume limité : vérifier s'il atteint son maximum.","Calculer en kelvins."],
+  exemple:"0,80 bar de 293 K à 473 K : 1,29 bar.",
+  piege:"Doubler θ ne double pas T.", ex:"Application 2 : Ex 1, 5, 7 · Travail 1 : Ex 6 · Entraînement 2 : Ex 1, 2"},
+ {id:"vm", titre:"Utiliser le volume molaire", quand:"On connaît le volume d'un gaz.",
+  etapes:["V_{m} = {{RT|P}} dans les conditions données.","n = {{V|V_{m}}}.","m = n·M."],
+  exemple:"À 100 °C : V_{m} ≈ 30,6 L·mol^{−1}.",
+  piege:"24 L·mol^{−1} : seulement à 20 °C sous 1,013 × 10^{5} Pa.", ex:"Application 2 : Ex 3 · Entraînement 1 : Ex 8"},
+ {id:"dgaz", titre:"Identifier un gaz", quand:"On donne d, ρ ou la masse d'un volume.",
+  etapes:["M = 29·d, ou M = {{mRT|PV}}.","Écrire M avec la formule générale.","Résoudre pour trouver l'indice.","Dire si le gaz monte ou descend."],
+  exemple:"d = 4,17 : M = 121, donc CCl_{2}F_{2}.",
+  piege:"Vérifie que l'indice trouvé est entier.", ex:"Application 2 : Ex 4 · Travail 2 : Ex 6, 9 · Entraînement 2 : Ex 10"},
+ {id:"rho", titre:"Masse volumique d'un gaz", quand:"Air chaud, air humide, autre planète.",
+  etapes:["ρ = {{PM|RT}}.","M en kg·mol^{−1}.","Mélange : calculer d'abord la masse d'une mole.","Comparer à l'air dans les mêmes conditions."],
+  exemple:"Mars : {{610 × 0,044|8,314 × 210}} ≈ 0,015 kg·m^{−3}.",
+  piege:"Plus T est grande, plus ρ est petite.", ex:"Travail 1 : Ex 7 · Entraînement 1 : Ex 11 · Entraînement 2 : Ex 5"},
+ {id:"melg", titre:"Mélanges, remplissages et fuites", quand:"Du gaz est ajouté, partagé ou retiré.",
+  etapes:["Écrire la conservation de la quantité de matière.","À T constante, ajouter les produits P·V.","Ne pas oublier le gaz qui reste.","Mélange : PV = (n_{1} + n_{2})RT."],
+  exemple:"20 L à 150 bar : {{149 × 20|3,0}} = 993 ballons.",
+  piege:"Une bouteille ouverte garde du gaz à la pression extérieure.", ex:"Travail 1 : Ex 5, 8 · Travail 2 : Ex 3, 5, 7, 8 · Entraînement 1 : Ex 12 · Entraînement 2 : Ex 9"},
+ {id:"pist", titre:"Piston, couvercle et force", quand:"Un gaz pousse une surface.",
+  etapes:["Bilan des forces sur le piston ou le couvercle.","Équilibre : P = P_{0} + {{mg|S}}.","Force résultante : (P − P_{ext})·S.","Butées : après le contact, V est constant."],
+  exemple:"10 kg sur 20 cm^{2} : P augmente de 0,50 bar.",
+  piege:"Convertis la surface en m^{2}.", ex:"Travail 2 : Ex 4 · Entraînement 1 : Ex 10 · Entraînement 2 : Ex 11"}
+];
+AIDES['1bac/sm/grandeurs'] = {
+ 'application-1': [
+  ["Composition en masse","Pourcentage : masse de l'élément dans une mole, divisée par M.","Vérifie que la somme fait 100 %.","pct"],
+  ["Le plus d'atomes d'hydrogène","Multiplie n par le nombre d'atomes H de la formule.","N = n·N_{A}.","mole"],
+  ["Une goutte d'eau","Volume, puis masse, puis moles.","Une molécule : {{M|N_{A}}}.","mole"],
+  ["Un comprimé effervescent","Calcule d'abord les trois masses molaires.","Une mole de NaHCO_{3} contient une mole de sodium.","mole"],
+  ["Du volume à la quantité de matière","Remplace m, puis ρ.","Isole V avant de calculer.","liq"],
+  ["Le mercure liquide","Pour une mole, m = M.","Mets les deux volumes dans la même unité.","liq"],
+  ["Un mélange équimolaire","La masse totale est la somme des deux masses.","V = {{m|ρ}} pour chaque liquide.","liq"]
+ ],
+ 'application-2': [
+  ["Vrai ou faux, avec justification","Les rapports de température se font en kelvins.","Écris V = {{nRT|P}}.","etats"],
+  ["Un graphe presque vide","Le produit P·V ne dépend que de n et de T.","Lis les ordonnées : elles sont en Pa·m^{3}.","boyle"],
+  ["Le volume molaire n'est pas toujours 24 L","Le volume molaire : volume d'une mole.","m = n·M avec n = {{V|V_{m}}}.","vm"],
+  ["Monter ou descendre dans l'air","Des volumes égaux contiennent la même quantité de matière.","29 g : masse d'une mole d'air.","dgaz"],
+  ["L'ampoule qui chauffe","Cherche les grandeurs qui ne changent pas.","Convertis les deux températures en kelvins.","etats"],
+  ["Un vide qui n'est pas vide","1,0 L = 1,0 × 10^{−3} m^{3}.","Multiplie par N_{A} = 6,02 × 10^{23}.","pvnrt"],
+  ["Un piston libre","P et n sont constantes : V est proportionnel à T.","Reviens en degrés Celsius à la fin.","etats"]
+ ],
+ 'travail-1': [
+  ["Le magnésium des feuilles","Un atome Mg par molécule.","Même quantité de matière de magnésium et de chlorophylle.","pct"],
+  ["Trouver une formule","Densité d'un gaz : d = {{M|29}}.","Écris la masse de carbone dans une mole de deux façons.","pct"],
+  ["La taille d'un atome","Divise le volume d'une mole par le nombre d'atomes.","Racine cubique : a^{3} = v.","liq"],
+  ["Une droite dans le plan (θ ; PV)","Remplace T par θ + 273.","Pente : différence des ordonnées sur différence des abscisses.","abs"],
+  ["Gonfler des ballons de fête","À T constante, raisonne avec les produits P·V.","La bouteille garde du gaz à la pression p.","melg"],
+  ["Le pain qui gonfle","P et n constantes : V proportionnel à T.","1 L = 10^{6} mm^{3}.","etats"],
+  ["L'air humide est-il plus lourd ?","Prends une mole de mélange : x mole d'eau et 1 − x mole d'air.","M en kg·mol^{−1} dans la formule.","rho"],
+  ["Le gaz caché du soda","La masse dissoute : concentration × volume.","Additionne les deux quantités avant de calculer V.","melg"],
+  ["Deux hydroxydes, deux droites","Choisis un point éloigné de l'origine.","Retire la masse de deux groupes OH.","mole"]
+ ],
+ 'travail-2': [
+  ["Les visages de la constante R","Convertis chaque unité séparément.","Divise 8,314 par la valeur d'une unité nouvelle.","unit"],
+  ["Deux récipients, la même quantité de gaz","Écris P en fonction de T.","Compare les pressions à la même température.","abs"],
+  ["L'autocuiseur","L'équation d'état s'applique à la quantité totale de gaz.","Force résultante : différence de pression × surface.","melg"],
+  ["Un piston que l'on charge","Fais le bilan des forces verticales sur le piston.","Prends l'inverse de V pour trouver une droite.","pist"],
+  ["La composition de l'air","Prends une mole d'air : 0,78 mol, 0,21 mol et 0,01 mol.","Pourcentage en masse : masse du gaz sur masse totale.","melg"],
+  ["Un ancien gaz de réfrigérateur","Il y a x atomes Cl et 4 − x atomes F.","M = 29·d.","dgaz"],
+  ["La cartouche du cycliste","Ajoute la quantité d'air et la quantité de CO_{2}, ou leurs pressions.","Fais le rapport des températures avec la pression totale.","melg"],
+  ["Compter les injections","La quantité totale est n_{0} + n_{i}.","Convertis les hPa et les mmol.","melg"],
+  ["Peser une vapeur","Remplace n par {{m|M}}.","Avec m en grammes, M est en g·mol^{−1}.","dgaz"]
+ ],
+ 'entrainement-1': [
+  ["Faire le vide, coup après coup","Applique Boyle-Mariotte pendant que le cylindre s'ouvre.","Recommence le raisonnement avec P_{1} à la place de P_{0}.","boyle"],
+  ["Le tube qui mesure la pression","Ouverture en haut : le mercure appuie sur l'air enfermé.","La section est la même : remplace les volumes par les longueurs.","boyle"],
+  ["Reconnaître un hydrocarbure","Compare les quantités d'atomes H et C dans 100 g.","La masse d'une mole de mélange de densité 1 est 29 g.","pct"],
+  ["Quand le gaz n'est plus parfait","Un gaz parfait donnerait une droite horizontale.","Pente : (2388 − 2602) divisé par 20.","pvnrt"],
+  ["Compter les atomes avec un cristal","Un sommet compte pour un huitième.","Écris la masse d'un cube de deux façons ; 1 nm = 10^{−7} cm.","liq"],
+  ["Remonter à la surface","La bouteille garde du gaz à la pression p.","Fais le bilan des produits P·V pour les deux bouteilles et le réservoir.","boyle"],
+  ["50 + 50 ne font pas 100","Additionne les masses, jamais les volumes ici.","Le volume du mélange est celui qu'on lit.","liq"],
+  ["Dix mille litres d'air par jour","Calcule d'abord le volume de O_{2} consommé : 21 % − 16 %.","Volume disponible : la différence entre 21 % et 17 %.","vm"],
+  ["L'index qui voyage","Écris l'équilibre de la goutte, sans frottement.","Fais le rapport de L et de L_{0}.","abs"],
+  ["Le pot de confiture","V et n constants.","Force : différence de pression × surface du disque.","pist"],
+  ["L'air de la planète Mars","M en kg·mol^{−1} pour trouver ρ en kg·m^{−3}.","Le volume aspiré est {{m|ρ}}.","rho"],
+  ["L'azote trop lourd de Lord Rayleigh","Masse d'un litre de mélange : somme des deux masses.","M = ρ·V_{m}.","melg"]
+ ],
+ 'entrainement-2': [
+  ["Un voyage dans le plan (T ; V)","Compare les rapports {{V|T}} en A et en B.","Sur un trajet vertical du graphe, T est constante.","etats"],
+  ["Le sachet qui gonfle dans l'avion","Teste d'abord le cas où la pression intérieure égale la pression extérieure.","Si le volume est bloqué, la pression intérieure est plus grande.","etats"],
+  ["Mesurer le volume d'une poudre","Le volume de l'air est V − x.","Développe, puis isole V − x.","boyle"],
+  ["La feuille d'or","Volume de la feuille : surface × épaisseur.","a est la racine cubique de v.","liq"],
+  ["La grotte où les chiens s'endorment","Compare les masses volumiques avec {{PM|RT}}.","Volume de la couche : S·h.","rho"],
+  ["Acheter l'essence le matin","La masse contenue dans la citerne ne change pas quand on chauffe.","Pour le gaz : V proportionnel à T.","liq"],
+  ["Retrouver R au laboratoire","500 mL = 5,00 × 10^{−4} m^{3} et 1 hPa = 100 Pa.","Divise chaque valeur de {{PV|T}} par n.","pvnrt"],
+  ["Deux sortes de chlore","La masse d'une mole d'atomes est la somme des deux parts.","Une molécule mixte peut se former de deux façons.","pct"],
+  ["Peser une bouteille de gaz","m est une fonction affine de P.","Convertis la pente : 1 bar = 10^{5} Pa.","melg"],
+  ["Le danger dans la mine","Compare la densité du méthane à 1.","En régime constant, tout le méthane qui arrive repart.","dgaz"],
+  ["Un piston arrêté par des butées","Le piston est libre tant qu'il ne touche pas les butées.","Pour chaque étape, écris ce qui est constant.","pist"],
+  ["Le baromètre qui ment","Pression atmosphérique = hauteur du mercure + pression de l'air enfermé.","Le tube a une section constante : utilise les longueurs.","boyle"]
+ ]
+};
+SIMS['1bac/sm/grandeurs'] = 'etat';
+/* fin 1bac/sm/grandeurs */
+
 /* ===== 1ère Bac SM – Chimie – Importance de la mesure en chimie ===== */
 FLASH['1bac/sm/importance'] = [
  {r:"Les trois buts de la mesure ?", v:"Informer, surveiller et protéger, agir."},

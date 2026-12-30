@@ -1070,6 +1070,28 @@ const QCM = {
  {q:"Vrai ou faux : 1 mg·L^{−1} est égal à 1 g·m^{−3}.", c:["Vrai","Faux"], r:0, e:"1 m³ = 1000 L et 1 g = 1000 mg.", vf:true},
  {q:"Un lait a une densité normale. On est sûr que :", c:["il est pur","rien : une seule mesure ne suffit pas","il est frais"], r:1, e:"Écrémer puis ajouter de l'eau peut redonner la même densité."}
 ],
+'1bac/sm/grandeurs': [
+ {q:"Le pourcentage en masse d'un élément A dans A_{x}B_{y} est :", c:["{{x·M_{A}|M}} × 100","{{x|x + y}} × 100","{{M|x·M_{A}}} × 100"], r:0, e:"Masse de A dans une mole, divisée par la masse d'une mole."},
+ {q:"Dans CO_{2}, le pourcentage en masse du carbone est :", c:["33,3 %","72,7 %","27,3 %"], r:2, e:"{{12|44}} = 0,273."},
+ {q:"Le volume occupé par un atome dans un solide est :", c:["{{M·N_{A}|ρ}}","{{M|ρ·N_{A}}}","{{ρ|M·N_{A}}}"], r:1, e:"Volume d'une mole divisé par le nombre d'atomes."},
+ {q:"n moles d'un liquide de densité d occupent le volume :", c:["{{n·M|d·ρ_{e}}}","{{d·ρ_{e}|n·M}}","n·V_{m}"], r:0, e:"V = {{m|ρ}} avec m = n·M."},
+ {q:"Vrai ou faux : 50 mL d'eau et 50 mL d'éthanol donnent toujours 100 mL de mélange.", c:["Vrai","Faux"], r:1, e:"Les masses s'ajoutent, pas toujours les volumes : on trouve environ 96 mL.", vf:true},
+ {q:"Pour vérifier la loi de Boyle-Mariotte par une droite, on trace P en fonction de :", c:["V","T","{{1|V}}"], r:2, e:"P = nRT × {{1|V}} : droite par l'origine."},
+ {q:"Dans ce cas, la pente de la droite est :", c:["nRT","{{nR|V}}","RT"], r:0, e:"Elle augmente avec la température et la quantité de gaz."},
+ {q:"Un gaz enfermé passe de 27 °C à 127 °C à volume constant. P est multipliée par :", c:["4,7","1,33","100"], r:1, e:"{{400|300}} = 1,33."},
+ {q:"Vrai ou faux : si T et V doublent, P ne change pas (n constante).", c:["Vrai","Faux"], r:0, e:"P = {{nRT|V}}.", vf:true},
+ {q:"Le graphe de V en fonction de T (en K) est une droite par l'origine si :", c:["V est constant","T est constante","P et n sont constantes"], r:2, e:"V = {{nR|P}}·T."},
+ {q:"R = 8,314 SI. En atm·L·K^{−1}·mol^{−1}, R vaut environ :", c:["0,082","8,2","831"], r:0, e:"1 atm·L = 101,3 Pa·m^{3}."},
+ {q:"Une bouteille de 10 L à 50 bar gonfle des ballons de 5,0 L à 1,0 bar. On en gonfle :", c:["100","98","10"], r:1, e:"{{(50 − 1) × 10|5,0}} = 98 : il reste du gaz à 1 bar."},
+ {q:"Un piston de section S porte une masse m. À l'équilibre, la pression du gaz est :", c:["P_{0} − {{mg|S}}","{{mg|S}}","P_{0} + {{mg|S}}"], r:2, e:"Le gaz équilibre l'air extérieur et le poids."},
+ {q:"On double n dans un récipient rigide à T constante. P :", c:["double","est divisée par 2","ne change pas"], r:0, e:"P est proportionnelle à n."},
+ {q:"La masse volumique d'un gaz est :", c:["{{RT|PM}}","{{PM|RT}}","{{PR|MT}}"], r:1, e:"On remplace n par {{m|M}} dans PV = nRT."},
+ {q:"L'air chaud monte parce que :", c:["sa masse molaire diminue","sa pression augmente","sa masse volumique est plus faible"], r:2, e:"À pression constante, ρ diminue quand T augmente."},
+ {q:"Vrai ou faux : l'air humide est plus lourd que l'air sec.", c:["Vrai","Faux"], r:1, e:"Une molécule d'eau (18) est plus légère que la moyenne de l'air (29).", vf:true},
+ {q:"Un gaz a une densité de 1,10 par rapport à l'air. Sa masse molaire est environ :", c:["32 g·mol^{−1}","26 g·mol^{−1}","1,1 g·mol^{−1}"], r:0, e:"29 × 1,10 ≈ 32 : par exemple O_{2}."},
+ {q:"Un gaz réel se comporte presque comme un gaz parfait quand :", c:["la pression est très forte","la pression est faible","il devient liquide"], r:1, e:"Les molécules sont alors très éloignées."},
+ {q:"Un manomètre de pneu affiche 2,0 bar au-dessus de la pression atmosphérique (1,0 bar). Dans PV = nRT, on utilise :", c:["2,0 bar","1,0 bar","3,0 bar"], r:2, e:"Il faut la pression totale du gaz."}
+],
 '1bac/sm/suivi': [
  {q:"Pour A + 3 B → C avec n₀(A) = 4,0 mmol et n₀(B) = 9,0 mmol, x_max vaut :", c:["3,0 mmol","4,0 mmol","1,3 mmol"], r:0, e:"A : 4,0/1 = 4,0 ; B : 9,0/3 = 3,0. La plus petite valeur : x_max = 3,0 mmol (B limitant)."},
  {q:"Le réactif limitant est celui qui :", c:["a la plus petite quantité initiale","donne la plus petite valeur de n₀/ν","a la plus petite masse molaire"], r:1, e:"On compare n₀/ν, pas n₀ : 2 mmol de A (ν = 1) et 3 mmol de B (ν = 3) → B est limitant."},

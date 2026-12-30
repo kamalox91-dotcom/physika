@@ -1,0 +1,22 @@
+const { F, r } = require('../h');
+const tb = x => `<table class="tb">${x.map((l, i) => `<tr>${l.map((c, j) => i && j ? `<td>${c}</td>` : `<th>${c}</th>`).join('')}</tr>`).join('')}</table>`;
+const { tx } = require('../lib'), T = x => tb(x.map(l => l.map(tx)));
+const fg = (a, b, c, d) => `<div class="du"><figure class="fig">${a}<figcaption>${b}</figcaption></figure><figure class="fig">${c}<figcaption>${d}</figcaption></figure></div>`;
+const C = [
+ ['#7e22ce', 'Masse et moles', r`[[$n=\dfrac{m}{M}=\dfrac{N}{\mathcal{N}_A}$]]|[[$\%A=\dfrac{x\cdot M_A}{M}\times100$]]`],
+ ['#0f766e', 'Solide ou liquide', r`$\rho=\dfrac{m}{V}$ ; $d=\dfrac{\rho}{\rho_e}$|[[$n=\dfrac{d\cdot\rho_e\cdot V}{M}$]]`],
+ ['#1d4ed8', 'Boyle-Mariotte', r`$T$ et $n$ constants : [[$P_1V_1=P_2V_2$]]|Droite : $P$ en fonction de $\dfrac{1}{V}$`],
+ ['#0369a1', 'Échelle absolue', r`[[$T(\mathrm{K})=\theta(^\circ\mathrm{C})+273$]]|Zéro absolu : $-273\dC$`],
+ ['#be123c', 'Gaz parfait', r`[[$P\cdot V=n\cdot R\cdot T$]]|Pa, $\mathrm{m^3}$, K ; $R=8,314\Rgp$`],
+ ['#b45309', 'Deux états, même gaz', r`[[$\dfrac{P_1V_1}{T_1}=\dfrac{P_2V_2}{T_2}$]]|On simplifie ce qui est constant`],
+ ['#15803d', 'Volume molaire', r`[[$V_m=\dfrac{RT}{P}$]] ; $n=\dfrac{V}{V_m}$|$22,4\Lmol$ à $0\dC$ ; $24,0$ à $20\dC$`],
+ ['#a21caf', "Densité et masse volumique", r`[[$d=\dfrac{M}{29}$]] ; [[$\rho=\dfrac{PM}{RT}$]]|Gaz chaud : plus léger`]];
+const FO = [[r`$n=\dfrac{m}{M}$`, 'à partir de la masse'], [r`$\%A=\dfrac{xM_A}{M}\times100$`, 'composition en masse'], [r`$n=\dfrac{d\cdot\rho_e\cdot V}{M}$`, "volume d'un liquide"], [r`$PV=nRT$`, 'gaz parfait'], [r`$P_1V_1=P_2V_2$`, 'T et n constants'], [r`$\dfrac{P_1V_1}{T_1}=\dfrac{P_2V_2}{T_2}$`, 'n constante'], [r`$V_m=\dfrac{RT}{P}$`, 'volume molaire'], [r`$d=\dfrac{M}{29}$`, "densité d'un gaz"], [r`$\rho=\dfrac{PM}{RT}$`, "masse volumique d'un gaz"]];
+const map = [['#7e22ce', 'Masse', 'formule, pourcentages'], ['#0f766e', 'Volume', 'solides et liquides'], ['#1d4ed8', 'Boyle-Mariotte', 'T constante'], ['#0369a1', 'Zéro absolu', 'P proportionnelle à T'], ['#be123c', 'Gaz parfait', 'PV = nRT, mélanges'], ['#15803d', 'Volume molaire', 'densité, masse volumique']];
+const blocs = [
+ ['Deux droites à reconnaître', fg(F.gr({ xmax: .04, ymax: 2400, xt: .01, yt: 400, mx: .002, my: 80, xdec: 2, xlab: '1/V (mL⁻¹)', ylab: 'P (hPa)', se: [{ p: [[0, 0], [.0125, 750]], dash: '4 3' }, { p: [[.0125, 750], [.0333, 2000]] }] }), 'T et n constants : droite par l’origine, pente nRT', F.gr({ W: 262, pw: 200, xmin: -300, xmax: 150, ymax: 1500, xt: 50, yt: 300, mx: 10, my: 60, xlab: 'θ (°C)', ylab: 'P (hPa)', se: [{ p: [[-273, 0], [-50, 1000 * 223 / 273]], dash: '4 3' }, { p: [[-50, 1000 * 223 / 273], [120, 1000 * 393 / 273]] }] }), 'V et n constants : droite qui passe par −273 °C')],
+ ['Quelle droite tracer ?', T([['On cherche', 'On trace', 'Pente'], [r`la masse molaire d'un solide`, r`$m$ en fonction de $n$`, r`$M$`], [r`la quantité de gaz`, r`$P$ en fonction de $\dfrac{1}{V}$`, r`$nRT$`], [r`un volume inconnu`, r`$P$ en fonction de $T$`, r`$\dfrac{nR}{V}$`], [r`la masse molaire d'un gaz`, r`$m$ en fonction de $P$`, r`$\dfrac{MV}{RT}$`]])],
+ ['Trois raisonnements classiques', T([['Situation', 'Idée', 'Relation'], ['bouteille qui remplit des ballons', r`il reste du gaz à la pression $p$`, r`$N=\dfrac{(P_0-p)V_0}{p\cdot v}$`], ['piston chargé', 'équilibre du piston', r`$P=P_0+\dfrac{mg}{S}$`], ['mélange de gaz', 'on ajoute les moles', r`$PV=(n_1+n_2)RT$`]])]];
+const EX = [r`$\ce{Na2CO3}$ : $\dfrac{46}{106}$ ⇒ [[$43,4\,\%$ de sodium]]`, r`Bouteille de $20\L$ à $150\bar$, ballons de $3,0\L$ à $1,0\bar$ : $\dfrac{149\times20}{3,0}$ ⇒ [[$993$ ballons]]`, r`Air du pot : $90\dC$ puis $20\dC$ : $1,0\times\dfrac{293}{363}$ ⇒ [[$\approx0,81\bar$]]`, r`$V_m$ à $100\dC$ sous $1,013\times10^5\Pa$ : $\dfrac{8,314\times373}{1,013\times10^5}$ ⇒ [[$\approx30,6\Lmol$]]`, r`Vapeur : $0,376\g$ dans $250\mL$ à $100\dC$ : $M=\dfrac{mRT}{PV}$ ⇒ [[$\approx46\gmol$]]`];
+const pieges = [r`Faire un rapport de températures en degrés Celsius.`, r`Oublier le gaz qui reste dans la bouteille.`, r`Oublier la pression atmosphérique avec un manomètre.`, r`Mettre $M$ en $\gmol$ dans $\rho=\dfrac{PM}{RT}$ pour des $\kgm$.`, r`Ajouter les volumes de deux liquides sans vérifier.`];
+module.exports = { C, FO, EX, map, blocs, pieges, ctr: ['Quantité', 'de matière'], A: '#7e22ce', B: '#0f766e', col: { d: '#581c87', s: '#faf5ff', t: '#f3e8ff', l: '#d8b4fe' } };

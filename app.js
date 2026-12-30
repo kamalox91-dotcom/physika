@@ -1132,7 +1132,13 @@
     const pBo = (V, t) => 60000/V*(t + 273)/293;
     const pVo = t => st.n*1e-3*R*(t + 273)/2e-3/100;
     const pGp = () => st.a*R*(st.k + 273)/(st.W*1e-3)/1e5;
-    const DEF = [
+    const SMF = location.hash.includes('/1bac/sm/');
+    const DEF = SMF ? [
+      {q:'Seringue : chauffe l\'air à 100 °C, puis change le volume pour retrouver 1000 hPa, à 10 hPa près.', ok:() => st.mode === 'bo' && st.t === 100 && Math.abs(pBo(st.V, 100) - 1000) <= 10},
+      {q:'Récipient rigide de 2,0 L : avec 100 mmol de gaz, trouve la température où P = 1500 hPa, à 5 hPa près.', ok:() => st.mode === 'vo' && st.n === 100 && Math.abs(pVo(st.u) - 1500) <= 5},
+      {q:'Gaz parfait : obtiens un volume molaire de 22,4 L·mol^{−1} à 0 °C. Lis la pression.', ok:() => st.mode === 'gp' && st.k === 0 && Math.abs(st.W/st.a - 22.4) < 1e-6},
+      {q:'Gaz parfait : donne au dioxyde de carbone une masse volumique de 2,0 g·L^{−1}.', ok:() => st.mode === 'gp' && GAZ[st.g][1] === 44 && Math.abs(44*st.a/st.W - 2) < 1e-6}
+    ] : [
       {q:'Seringue à 20 °C : double la pression de départ (1000 hPa).', ok:() => st.mode === 'bo' && st.t === 20 && st.V === 30},
       {q:'Récipient rigide : trouve la température, à 1 °C près, où la pression est la moitié de celle à 0 °C.', ok:() => st.mode === 'vo' && Math.abs(st.u + 136.5) <= 1},
       {q:'Gaz parfait à 20 °C : obtiens un volume molaire de 24 L·mol^{−1}.', ok:() => st.mode === 'gp' && st.k === 20 && Math.abs(st.W/st.a - 24) < 1e-6},
