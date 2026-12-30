@@ -198,6 +198,28 @@ const QCM = {
  {q:"L'énergie mécanique perdue à cause des frottements devient :", c:["de l'énergie potentielle", "de l'énergie thermique (chaleur)", "rien : elle disparaît"], r:1, e:"Q = |ΔE_m| ; l'énergie totale se conserve."},
  {q:"Un ascenseur monte à vitesse constante. Son énergie mécanique :", c:["augmente", "reste constante", "diminue"], r:0, e:"E_c constante mais E_pp augmente : le câble fournit un travail moteur."}
 ],
+'1bac/se/importance': [
+ {q:"Une étiquette sur une bouteille d'eau sert d'abord à :", c:["agir","informer","détruire l'échantillon"], r:1, e:"Elle informe le consommateur de la composition."},
+ {q:"Un médecin change un traitement après une analyse. On a mesuré pour :", c:["informer","décorer","agir"], r:2, e:"Une décision suit la mesure."},
+ {q:"Une station mesure la qualité de l'air. Le but est de :", c:["surveiller et protéger","vendre","agir sur le malade"], r:0, e:"Elle permet de prévenir la population."},
+ {q:"L'unité de la concentration massique est :", c:["mol·L^{−1}","g·L^{−1}","g·mol^{−1}"], r:1, e:"C_{m} = {{m|V}} avec m en g et V en L."},
+ {q:"La relation entre C_{m} et C est :", c:["C_{m} = C·M","C_{m} = {{C|M}}","C_{m} = C + M"], r:0, e:"m = n·M, on divise par V."},
+ {q:"On dissout 5,0 g de sel dans 250 mL de solution. C_{m} vaut :", c:["1,25 g·L^{−1}","0,020 g·L^{−1}","20 g·L^{−1}"], r:2, e:"{{5,0|0,250}} = 20 g·L^{−1}."},
+ {q:"C = 0,10 mol·L^{−1} et M = 180 g·mol^{−1}. C_{m} vaut :", c:["1800 g·L^{−1}","18 g·L^{−1}","1,8 g·L^{−1}"], r:1, e:"0,10 × 180 = 18."},
+ {q:"Vrai ou faux : la densité s'exprime en g·mL^{−1}.", c:["Vrai","Faux"], r:1, e:"La densité n'a pas d'unité.", vf:true},
+ {q:"50 mL d'un liquide pèsent 46 g. Sa densité est :", c:["0,92","1,09","46"], r:0, e:"{{46|50}} = 0,92."},
+ {q:"Un lait de densité 1,022 (normale : 1,030 à 1,034) :", c:["est pur","contient trop de sel","a sans doute reçu de l'eau"], r:2, e:"L'eau ajoutée rapproche la densité de 1."},
+ {q:"Un lait frais a un pH compris entre :", c:["6,5 et 6,7","2 et 3","9 et 10"], r:0, e:"Un pH plus faible montre que le lait a tourné."},
+ {q:"Une solution de pH = 9 est :", c:["acide","neutre","basique"], r:2, e:"Son pH est supérieur à 7."},
+ {q:"Le papier pH est une technique :", c:["précise","approximative","en continu"], r:1, e:"On compare une couleur à une échelle."},
+ {q:"Pour mesurer exactement 100 mL, on choisit :", c:["un bécher","une fiole jaugée","un verre"], r:1, e:"Son col étroit porte un trait de jauge."},
+ {q:"Vrai ou faux : un détecteur de monoxyde de carbone doit mesurer en continu.", c:["Vrai","Faux"], r:0, e:"Le danger peut apparaître à tout moment.", vf:true},
+ {q:"On broie un comprimé pour l'analyser. La technique est :", c:["non destructive","en continu","destructive"], r:2, e:"Le comprimé ne peut plus être utilisé."},
+ {q:"La norme choisie est 50 mg·L^{−1} de nitrate. Une eau à 0,062 g·L^{−1} :", c:["est conforme","dépasse la norme","ne contient pas de nitrate"], r:1, e:"0,062 g·L^{−1} = 62 mg·L^{−1}."},
+ {q:"On mélange 1 L à 60 mg·L^{−1} et 1 L d'eau pure. On obtient :", c:["30 mg·L^{−1}","60 mg·L^{−1}","120 mg·L^{−1}"], r:0, e:"La même masse occupe un volume double."},
+ {q:"Une valeur mesurée est 95, la référence est 100. L'écart relatif vaut :", c:["95 %","0,5 %","5 %"], r:2, e:"{{100 − 95|100}} = 0,05."},
+ {q:"Vrai ou faux : 1 m³ = 100 L.", c:["Vrai","Faux"], r:1, e:"1 m³ = 1000 L.", vf:true}
+],
 '1bac/se/suivi': [
  {q:"Pour la réaction Zn + 2 H₃O⁺ → Zn²⁺ + H₂ + 2 H₂O, avec n₀(Zn) = 6,0 mmol et n₀(H₃O⁺) = 10 mmol, x_max vaut :", c:["6,0 mmol","5,0 mmol","10 mmol"], r:1, e:"Zn : 6,0 ; H₃O⁺ : 10/2 = 5,0. La plus petite valeur est x_max = 5,0 mmol (H₃O⁺ limitant)."},
  {q:"Le réactif limitant est celui qui :", c:["a la plus petite quantité initiale","donne la plus petite valeur de n₀/coefficient","a la plus grande masse molaire"], r:1, e:"C'est le premier réactif entièrement consommé : celui qui donne le plus petit x."},

@@ -1441,6 +1441,111 @@ AIDES['1bac/se/champmag'] = {
 };
 SIMS['1bac/se/champmag'] = 'aimant';
 
+/* ===== 1ère Bac SE – Chimie – Importance de la mesure en chimie ===== */
+FLASH['1bac/se/importance'] = [
+ {r:"Quels sont les trois buts de la mesure en chimie ?", v:"Informer, surveiller et protéger, agir."},
+ {r:"À quoi sert une étiquette ?", v:"À informer le consommateur."},
+ {r:"Donne un exemple de mesure pour agir.", v:"Une analyse de sang suivie d'un traitement."},
+ {r:"Qu'est-ce qu'une norme ?", v:"Une valeur limite ou un intervalle à respecter."},
+ {r:"Définition de la concentration massique ?", v:"C_{m} = {{m|V}}, en g·L^{−1}."},
+ {r:"Définition de la concentration molaire ?", v:"C = {{n|V}}, en mol·L^{−1}."},
+ {r:"Relation entre les deux concentrations ?", v:"C_{m} = C·M."},
+ {r:"Comment calculer la masse d'un ion dans une bouteille ?", v:"m = C_{m} × V, avec V en litres."},
+ {r:"Définition de la densité d'un liquide ?", v:"d = {{m|m_{e}}} : masses de volumes égaux du liquide et d'eau."},
+ {r:"Unité de la densité ?", v:"Aucune."},
+ {r:"Densité d'un lait entier pur ?", v:"Entre 1,030 et 1,034."},
+ {r:"pH d'un lait frais ?", v:"Entre 6,5 et 6,7."},
+ {r:"Que devient la densité d'un lait si l'on ajoute de l'eau ?", v:"Elle diminue et se rapproche de 1."},
+ {r:"Limite en ions nitrate dans l'eau potable ?", v:"50 mg·L^{−1}."},
+ {r:"Glycémie normale à jeun ?", v:"Entre 0,70 et 1,10 g·L^{−1}."},
+ {r:"Papier pH ou pH-mètre : lequel est précis ?", v:"Le pH-mètre."},
+ {r:"Technique destructive : que veut dire ce mot ?", v:"L'échantillon est transformé, il ne peut plus servir."},
+ {r:"Avantage de la mesure en continu ?", v:"On voit toutes les variations et l'alerte est immédiate."},
+ {r:"Pourquoi contrôler seulement quelques comprimés d'un lot ?", v:"Parce que l'analyse les détruit."},
+ {r:"Écart relatif ?", v:"Différence avec la référence, divisée par la référence."},
+ {r:"Que se conserve-t-il pendant une dilution ?", v:"La masse et la quantité de matière du soluté."},
+ {r:"1 m³ correspond à combien de litres ?", v:"1000 L."}
+];
+ESSENTIEL['1bac/se/importance'] = [
+ "On mesure pour informer, pour surveiller et protéger, et pour agir.",
+ "C_{m} = {{m|V}} en g·L^{−1} ; C = {{n|V}} en mol·L^{−1} ; C_{m} = C·M.",
+ "Densité : d = {{m|m_{e}}} pour des volumes égaux ; elle n'a pas d'unité.",
+ "Un résultat s'interprète en le comparant à une norme, dans la même unité.",
+ "Une technique est approximative ou précise, en continu ou par prélèvement, destructive ou non destructive.",
+ "Écart relatif : différence avec la référence, divisée par la référence."
+];
+METHODES['1bac/se/importance'] = [
+ {id:"but", titre:"Trouver le but d'une mesure", quand:"On décrit une situation de la vie courante.",
+  etapes:["Chercher qui utilise le résultat.","Composition affichée : informer.","Comparaison régulière à une norme : surveiller et protéger.","Décision ou traitement : agir."],
+  exemple:"Test de l'eau d'une piscine puis ajout de chlore : surveiller, puis agir.",
+  piege:"Une même mesure peut avoir deux buts.", ex:"Application 1 : Ex 2"},
+ {id:"cm", titre:"Calculer une concentration ou une masse", quand:"On connaît une masse, un volume ou une étiquette.",
+  etapes:["Convertir le volume en litres.","C_{m} = {{m|V}}, ou m = C_{m}·V.","Pour la concentration molaire : C = {{C_{m}|M}}."],
+  exemple:"9,0 g dans 0,500 L : C_{m} = 18 g·L^{−1}.",
+  piege:"Ne laisse pas V en mL.", ex:"Application 1 : Ex 1, 3 · Travail 1 : Ex 1, 4 · Entraînement 1 : Ex 7"},
+ {id:"dens", titre:"Utiliser la densité", quand:"On donne une masse et un volume, ou une densité.",
+  etapes:["Retirer la masse du récipient vide.","Masse du même volume d'eau : 1,00 g par mL.","d = {{m|m_{e}}} ; un litre pèse d·1000 grammes.","Comparer à la valeur attendue."],
+  exemple:"50,0 mL pèsent 51,6 g : d = 1,032.",
+  piege:"Les masses s'ajoutent, pas toujours les volumes.", ex:"Application 1 : Ex 4 · Travail 1 : Ex 2, 8 · Entraînement 1 : Ex 1, 8, 9"},
+ {id:"norme", titre:"Interpréter une analyse", quand:"On donne un résultat et un intervalle normal.",
+  etapes:["Mettre les valeurs dans la même unité.","Placer le résultat par rapport à l'intervalle.","Conclure : normal, trop faible ou trop élevé.","Proposer la suite : agir, puis mesurer à nouveau."],
+  exemple:"1,35 g·L^{−1} dépasse 1,10 g·L^{−1} : trop élevé.",
+  piege:"Vérifie l'unité : g·L^{−1} ou mmol·L^{−1}.", ex:"Application 1 : Ex 6 · Travail 1 : Ex 5 · Entraînement 1 : Ex 5, 10"},
+ {id:"melange", titre:"Mélanger pour respecter une norme", quand:"On mélange deux eaux, ou on ajoute de l'eau pure.",
+  etapes:["Calculer la masse apportée par chaque solution.","Additionner les masses et les volumes.","Diviser la masse totale par le volume total.","Imposer la norme et résoudre."],
+  exemple:"744 mg dans 15 L : 49,6 mg·L^{−1}.",
+  piege:"On n'additionne jamais des concentrations.", ex:"Travail 1 : Ex 3 · Entraînement 1 : Ex 2, 4"},
+ {id:"dilu", titre:"Diluer une solution", quand:"On prépare des solutions à partir d'une solution mère.",
+  etapes:["Écrire la conservation : C_{0}·V_{0} = C_{1}·V_{1}.","Isoler le volume à prélever.","Volume d'eau : V_{1} − V_{0}."],
+  exemple:"200 mg·L^{−1} vers 80 mg·L^{−1}, 10 mL : V_{0} = 4,0 mL.",
+  piege:"Garde la même unité de volume des deux côtés.", ex:"Entraînement 1 : Ex 6"},
+ {id:"tech", titre:"Choisir une technique de mesure", quand:"On compare deux techniques.",
+  etapes:["Chercher la précision nécessaire.","Chercher si le résultat peut changer vite.","Demander si l'échantillon doit rester intact.","Calculer l'écart relatif si les deux valeurs sont connues."],
+  exemple:"Un détecteur de gaz doit mesurer en continu.",
+  piege:"La technique la plus précise n'est pas toujours la plus utile.", ex:"Application 1 : Ex 5 · Travail 1 : Ex 6, 9"},
+ {id:"graph", titre:"Exploiter un graphe ou un histogramme", quand:"Le résultat est donné par une courbe ou des barres.",
+  etapes:["Lire les titres et les unités des axes.","Tracer la ligne de la norme.","Lire les points demandés.","Conclure avec une durée, un maximum ou un dépassement."],
+  exemple:"Rivière : moins de 5 mg·L^{−1} pendant 4 h environ.",
+  piege:"Compte bien la valeur d'une petite graduation.", ex:"Application 1 : Ex 7 · Travail 1 : Ex 7 · Entraînement 1 : Ex 3, 11, 12"}
+];
+AIDES['1bac/se/importance'] = {
+ 'application-1': [
+  ["L'étiquette d'une eau minérale","Compare les valeurs de la dernière colonne.","La masse est la concentration massique multipliée par le volume en litres.","cm"],
+  ["Pourquoi mesure-t-on ?","Demande-toi ce que l'on fait du résultat.","Agir : une décision suit la mesure.","but"],
+  ["Préparer une boisson sucrée","Convertis d'abord le volume en litres.","C_{m} = C·M, donc C = {{C_{m}|M}}.","cm"],
+  ["Contrôler un lait","La balance pèse aussi la fiole : soustrais sa masse.","Le même volume d'eau, 100 mL, a une masse de 100 g.","dens"],
+  ["Choisir une technique de mesure","Lis la plus petite différence que chaque technique peut montrer.","Compare cette différence à la largeur de l'intervalle.","tech"],
+  ["Lire une analyse de sang","Place la valeur sur la barre et regarde la zone verte.","C = {{C_{m}|M}}, puis multiplie par 1000 pour passer en mmol.","norme"],
+  ["La qualité de l'air","Cherche les barres qui dépassent la ligne rouge.","Moyenne : somme des cinq valeurs divisée par 5.","graph"]
+ ],
+ 'travail-1': [
+  ["Deux eaux, deux consommateurs","Compare ligne par ligne les deux étiquettes.","Pour C, mets la concentration massique en g par litre avant de diviser par M.","cm"],
+  ["Un lait mouillé","La densité s'obtient avec la masse et le volume mesurés.","La masse du mélange est la somme des masses de lait pur et d'eau.","dens"],
+  ["L'eau du puits","C_{m} = C·M ; pense à passer de mmol à mol.","Quand on ajoute de l'eau pure, la masse de nitrate ne change pas.","melange"],
+  ["L'eau de la piscine","Convertis le volume en litres : 1 m³ = 1000 L.","Raisonne par proportionnalité pour le pH, en deux étapes.","cm"],
+  ["Un ionogramme","Place chaque valeur par rapport à la zone verte.","m = ΔC·V·M avec C en mol par litre.","norme"],
+  ["Bandelette ou appareil ?","Regarde les cases voisines sur l'échelle.","Écart relatif : différence divisée par la valeur la plus précise.","tech"],
+  ["L'oxygène de la rivière","Lis les points extrêmes de la courbe.","Trace la droite horizontale 5 et lis les deux heures d'intersection.","graph"],
+  ["L'étiquette d'un vinaigre","Un litre de vinaigre pèse d·1000 grammes.","Prends 6 % de cette masse, puis divise par M.","dens"],
+  ["Contrôle de comprimés","Calcule la moyenne, puis vérifie chaque valeur séparément.","Pense à ce que devient le comprimé après la mesure.","tech"]
+ ],
+ 'entrainement-1': [
+  ["Trois verreries pour une densité","Même volume d'eau : 50 mL, donc 50 g.","Écart relatif : différence avec la référence, divisée par la référence.","dens"],
+  ["Dessaler l'eau de mer","C = {{C_{m}|M}} avec M(NaCl) = 58,5.","Conserve la masse de sel : ce qui entre est égal à ce qui sort.","melange"],
+  ["Le détecteur de monoxyde de carbone","Lis l'intersection avec la ligne rouge, puis le sommet de la courbe.","La masse est la concentration multipliée par le volume de la pièce ; travaille d'abord pour 1 m³.","graph"],
+  ["Deux puits et une norme","Cherche d'abord la masse de nitrate apportée par chaque puits.","Écris V_{2} = 1000 − V_{1} et résous l'équation.","melange"],
+  ["Le sucre dans le sang","Lis les deux courbes à t = 0 et à t = 2 h.","Applique séparément le repère à jeun et le repère à 2 heures.","norme"],
+  ["Une échelle de teintes","La masse prélevée dans la solution mère est celle que l'on retrouve dans le tube.","Un facteur de dilution 50 multiplie la concentration par 50 quand on revient au produit.","dilu"],
+  ["Le sirop du petit frère","2,4 g pour 100 mL : convertis en mg par mL.","Calcule d'abord la masse par prise, puis divise par la concentration massique.","cm"],
+  ["L'huile d'olive","L'échantillon pèse 10 g et l'acidité se rapporte à 100 g.","Raisonne sur un litre d'huile, dont la masse vaut 916 g.","dens"],
+  ["L'alcool désinfectant","Conserve les masses, jamais les volumes.","Compare la densité à celle de l'eau et à celle de l'éthanol pur.","dens"],
+  ["Le fer dans l'assiette","100 mL est un dixième de litre : multiplie par 10.","Raisonne par étapes : masse d'hémoglobine, puis masse de fer.","norme"],
+  ["Mesurer sans détruire","Repère le point de la droite pour une concentration nulle.","Isole C_{m} : C_{m} = {{d − 1|a}}.","graph"],
+  ["Le lac est-il en bonne santé ?","Compare les deux séries de barres à la ligne du seuil.","Augmentation relative : différence divisée par la valeur de départ.","graph"]
+ ]
+};
+/* fin 1bac/se/importance */
+
 
 /* ===== 2ème Bac PC – Chimie – Transformations liées aux réactions acido-basiques ===== */
 FLASH['2bac/pc/acidobase'] = [

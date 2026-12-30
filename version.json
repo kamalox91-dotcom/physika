@@ -1,8 +1,8 @@
 {
-"v": "e52b15a4",
+"v": "f0481e01",
 "apk": "2.5",
 "apkUrl": "https://kamalox91-dotcom.github.io/physika/apk/PhysiKa.apk",
-"n": 1085,
+"n": 1095,
 "files": {
 "docs/1bac/rotation-resume.pdf": "fb40bca21e87",
 "docs/1bac/se/suivi/application-1-correction.pdf": "4f468a435592",
@@ -1088,6 +1088,16 @@
 "docs/1bac/se/champmag/travail-1-correction.pdf": "43e4af68cc48",
 "docs/1bac/se/champmag/travail-1.pdf": "85aae27e2858",
 "docs/1bac/se/champmag/travail-2-correction.pdf": "aebc4a655aa2",
-"docs/1bac/se/champmag/travail-2.pdf": "b6ad618e96c5"
+"docs/1bac/se/champmag/travail-2.pdf": "b6ad618e96c5",
+"docs/1bac/se/importance/application-1-correction.pdf": "3bd2249227c0",
+"docs/1bac/se/importance/application-1.pdf": "b5a7d5090c3c",
+"docs/1bac/se/importance/cours-1.pdf": "c838fea96bf6",
+"docs/1bac/se/importance/cours-2.pdf": "b4ee06fa4293",
+"docs/1bac/se/importance/entrainement-1-correction.pdf": "860e6795924c",
+"docs/1bac/se/importance/entrainement-1.pdf": "8e25cd7c4554",
+"docs/1bac/se/importance/resume-1.pdf": "174780e93f2c",
+"docs/1bac/se/importance/resume-2.pdf": "0bcdf86448b7",
+"docs/1bac/se/importance/travail-1-correction.pdf": "5fb925d14c1f",
+"docs/1bac/se/importance/travail-1.pdf": "e28a469268ae"
 }
 }

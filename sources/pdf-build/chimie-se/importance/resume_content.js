@@ -1,0 +1,22 @@
+const { F, r } = require('../h');
+const tb = x => `<table class="tb">${x.map((l, i) => `<tr>${l.map((c, j) => i && j ? `<td>${c}</td>` : `<th>${c}</th>`).join('')}</tr>`).join('')}</table>`;
+const { tx } = require('../lib'), T = x => tb(x.map(l => l.map(tx)));
+const fg = (a, b, c, d) => `<div class="du"><figure class="fig">${a}<figcaption>${b}</figcaption></figure><figure class="fig">${c}<figcaption>${d}</figcaption></figure></div>`;
+const C = [
+ ['#0f766e', 'Trois buts', r`**Informer** : étiquettes|**Surveiller et protéger** : air, eau, aliments|**Agir** : analyse de sang puis traitement`],
+ ['#b45309', 'Concentration massique', r`[[$C_m=\dfrac{m}{V}$]] en $\gL$|$m=C_m\times V$`, F.SC(150, 50, F.BAL(34, 46, '9,0 g', { w: 56 }) + F.A(66, 34, 84, 34) + F.FIO(112, 48, .58, 1, '#fef3c7', { v: '' })), 40],
+ ['#1d4ed8', 'Concentration molaire', r`[[$C=\dfrac{n}{V}$]] en $\molL$|[[$C_m=C\cdot M$]]`],
+ ['#7c3aed', 'Densité', r`[[$d=\dfrac{m}{m_e}=\dfrac{\rho}{\rho_e}$]]|**Même volume** d'eau ; pas d'unité|Lait pur : de $1,030$ à $1,034$`],
+ ['#be185d', 'pH', r`Acide : $pH<7$ ; neutre : $pH=7$ ; basique : $pH>7$`, F.SC(236, 44, F.PH(14, 16, 208, [[6.6, 'lait']])), 60],
+ ['#0369a1', 'Normes', r`Nitrate dans l'eau potable : $50\mgL$ au maximum|Glycémie à jeun : de $0,70$ à $1,10\gL$|Lait frais : pH de $6,5$ à $6,7$`],
+ ['#4d7c0f', 'Techniques', r`Approximative ou **précise**|En continu ou **par prélèvement**|Destructive ou **non destructive**`],
+ ['#a16207', 'Écart relatif', r`Écart entre la mesure et la référence, divisé par la référence.|Exemple : $\dfrac{31-25}{31}\approx19\,\%$`]];
+const FO = [[r`$n=\dfrac{m}{M}$`, 'quantité de matière'], [r`$C_m=\dfrac{m}{V}$`, 'concentration massique'], [r`$C=\dfrac{n}{V}$`, 'concentration molaire'], [r`$C_m=C\cdot M$`, 'relation entre les deux'], [r`$d=\dfrac{m}{m_e}$`, "même volume d'eau"], [r`$\rho=d\cdot\rho_e$`, 'masse volumique'], [r`$C_0V_0=C_1V_1$`, 'dilution'], [r`$\dfrac{C_1V_1+C_2V_2}{V_1+V_2}$`, 'mélange de deux solutions du même soluté'], [r`$\dfrac{|x-x_0|}{x_0}$`, 'écart relatif']];
+const map = [['#0f766e', 'Informer', 'étiquettes, composition'], ['#0369a1', 'Surveiller', 'eau, air, aliments : normes'], ['#be185d', 'Agir', 'analyse médicale, traitement'], ['#b45309', 'Concentrations', 'massique et molaire'], ['#7c3aed', 'Densité et pH', 'grandeurs sans unité'], ['#4d7c0f', 'Techniques', 'précise, continue, destructive']];
+const blocs = [
+ ['Préparer et contrôler', fg(F.SC(280, 86, F.BAL(40, 74, '9,0 g') + F.A(78, 58, 100, 58) + F.FIO(130, 80, .95, .35, '#fde68a') + F.A(156, 58, 178, 58) + F.FIO(206, 80, .95, 1, '#fef3c7', { v: '500 mL', j: 1 })), 'Préparer une solution de concentration connue', F.SC(270, 100, F.JAU(60, 20, 150, .4, 1.8, .7, 1.1, 1.52, 'glucose', 'g·L^{−1}') + F.JAU(60, 70, 150, 2.5, 6.5, 3.5, 5, 4.3, 'potassium', 'mmol·L^{−1}')), 'Comparer un résultat à l’intervalle normal')],
+ ['Choisir une technique', T([['Question', 'Technique', 'Exemples'], ['Réponse rapide sur le terrain ?', 'approximative', 'papier pH, bandelette'], ['Valeur exacte ?', 'précise', 'pH-mètre, balance, fiole jaugée'], ['Danger possible à tout moment ?', 'en continu', 'détecteur, sonde'], ['Contrôle d’un grand lot ?', 'par prélèvement', 'quelques comprimés sur 2000'], ['Échantillon à garder ?', 'non destructive', 'masse, densité, pH']])],
+ ['Conversions utiles', T([['Grandeur', 'Conversion', 'Exemple'], ['volume', r`$1\mc=1000\L$ ; $1\L=1000\mL$`, r`$75\mc=75\,000\L$`], ['masse', r`$1\g=1000\mg$ ; $1\mg=1000\ug$`, r`$0,18\g=180\mg$`], ['concentration', r`$1\molL=1000\mmolL$`, r`$7,5\times10^{-3}\molL=7,5\mmolL$`]])]];
+const EX = [r`$17,1\g$ de saccharose ($M=342\gmol$) dans $500\mL$ : $C_m$ ⇒ [[$34,2\gL$]] ; $C$ ⇒ [[$0,100\molL$]]`, r`$C_m(\ce{Ca^2+})=160\mgL$, $M=40\gmol$ : $\dfrac{0,160}{40}$ ⇒ [[$4,0\mmolL$]]`, r`$100\mL$ de lait pèsent $103,2\g$ ⇒ [[$d=1,032$ : conforme]]`, r`$10\L$ d'eau à $74,4\mgL$ de nitrate et $5,0\L$ d'eau pure : $\dfrac{744}{15}$ ⇒ [[$49,6\mgL$]]`, r`Glycémie $1,35\gL$ à jeun : supérieure à $1,10\gL$ ⇒ [[trop élevée]] ; $\dfrac{1,35}{180}$ ⇒ [[$7,5\mmolL$]]`];
+const pieges = [r`Laisser $V$ en mL dans $C_m=\dfrac{m}{V}$.`, r`Donner une unité à la densité ou au pH.`, r`Oublier la masse du récipient vide.`, r`Comparer deux valeurs dans des unités différentes.`, r`Ajouter les concentrations de deux solutions mélangées.`];
+module.exports = { C, FO, EX, map, blocs, pieges, ctr: ['Mesurer', 'en chimie'], A: '#0f766e', B: '#b45309', col: { d: '#134e4a', s: '#f0fdfa', t: '#ccfbf1', l: '#5eead4' } };

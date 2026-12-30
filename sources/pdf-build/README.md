@@ -50,3 +50,9 @@ Corrections SM : `corr1.js` / `corr2.js` + `build_corr.js` (+ `frame.py` pour le
 - Même moteur et mêmes commandes que `comportement-se/`. Dans `figs.js`, les lignes de champ (`F.spD`, `F.sp2`, `F.terre`) sont calculées ; aimants, aiguilles et vecteurs : `F.MAG`, `F.NDL`, `F.VC`.
 - Hors de cette leçon (leçons suivantes) : champ d'un fil, d'une spire, d'un solénoïde, et loi de Laplace. Un courant n'intervient que qualitativement ou avec un champ donné.
 - Simulation de l'app : `aimant` (`simAimant` dans `app.js`) : deux aimants, boussole déviée, champ terrestre.
+
+## Chimie (1ère Bac SE) : `chimie-se/`
+- Moteur commun à toutes les leçons de chimie (`lib`, `engine`, `svglib`, `figs`, `series`, `cours`, `resume`, `gen_app`) ; chaque leçon a son dossier (`importance/`, …) avec `conf.js` (titre, numéro, couleurs), les séries, le cours, le résumé et le contenu de l'app.
+- Commandes : `L=<dossier> node series.js app1,trav1,ent1` ; `L=<dossier> node cours.js 12` ; `L=<dossier> node resume.js` ; `L=<dossier> node gen_app.js`. Créer d'abord `<dossier>/out/`.
+- `figs.js` : verrerie, balance, étiquettes, seringue et manomètre, piston, ions hydratés, échelle de pH, cellule conductimétrique, graphes et histogrammes.
+- Leçon 1 (`importance/`) volontairement légère : une seule série par niveau, pas de simulation.
