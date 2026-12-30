@@ -110,6 +110,28 @@ const QCM = {
  {q:"Un conducteur ohmique porte « 100 Ω ; 1,0 W ». Son intensité maximale est :", c:["0,010 A","0,10 A","10 A"], r:1, e:"√(0,010) = 0,10 A, car I^{2} = {{P|R}} = 0,010."},
  {q:"Une batterie (E = 12 V ; r = 0,10 Ω) est rechargée avec 10 A. La tension à ses bornes est :", c:["11 V","12 V","13 V"], r:2, e:"Elle est réceptrice : U = 12 + 0,10 × 10 = 13 V."}
 ],
+'1bac/se/champmag': [
+ {q:"Quand on approche deux pôles nord :", c:["ils se repoussent","ils s'attirent","il ne se passe rien"], r:0, e:"Deux pôles de même nom se repoussent."},
+ {q:"On coupe un aimant droit en deux. On obtient :", c:["un pôle nord seul et un pôle sud seul","deux morceaux non aimantés","deux aimants complets"], r:2, e:"Les pôles d'un aimant sont inséparables."},
+ {q:"L'unité du champ magnétique est :", c:["le newton","le tesla","l'ampère"], r:1, e:"Le tesla, de symbole T."},
+ {q:"Le vecteur champ magnétique a le sens :", c:["nord vers sud de l'aiguille","sud vers nord de l'aiguille","de l'est vers l'ouest"], r:1, e:"Il va du pôle sud vers le pôle nord de l'aiguille aimantée."},
+ {q:"Vrai ou faux : un aimant attire tous les métaux.", c:["Vrai","Faux"], r:1, e:"Le cuivre et l'aluminium, par exemple, ne sont pas attirés.", vf:true},
+ {q:"L'expérience d'Œrsted montre que :", c:["un aimant crée un courant continu","un courant crée un champ magnétique","la Terre est chargée"], r:1, e:"L'aiguille dévie près d'un fil parcouru par un courant."},
+ {q:"À l'extérieur d'un aimant, les lignes de champ vont :", c:["du nord vers le sud","du sud vers le nord","dans les deux sens"], r:0, e:"Elles sortent par le pôle nord et entrent par le pôle sud."},
+ {q:"Là où les lignes de champ sont serrées, le champ est :", c:["nul","faible","intense"], r:2, e:"C'est le cas près des pôles."},
+ {q:"Vrai ou faux : deux lignes de champ ne se coupent jamais.", c:["Vrai","Faux"], r:0, e:"En un point, le champ a une seule direction.", vf:true},
+ {q:"Entre les branches d'un aimant en U, le champ est :", c:["nul","uniforme","circulaire"], r:1, e:"Même direction, même sens et même valeur en tout point."},
+ {q:"B_{1} = 5 mT et B_{2} = 3 mT, même direction et même sens. Le champ résultant vaut :", c:["2 mT","15 mT","8 mT"], r:2, e:"On ajoute les valeurs : 5 + 3 = 8 mT."},
+ {q:"B_{1} = 5 mT et B_{2} = 3 mT, sens contraires. Le champ résultant vaut :", c:["2 mT","8 mT","4 mT"], r:0, e:"5 − 3 = 2 mT, dans le sens de B_{1}."},
+ {q:"Deux champs perpendiculaires valent 6 mT et 8 mT. Le champ résultant vaut :", c:["14 mT","2 mT","10 mT"], r:2, e:"√(36 + 64) = 10 mT."},
+ {q:"Deux champs de même valeur B_{0} font un angle de 120°. Le champ résultant vaut :", c:["2·B_{0}","B_{0}","0"], r:1, e:"2·B_{0}·cos 60° = B_{0}."},
+ {q:"Une valeur de 50 µT est égale à :", c:["5,0 × 10^{−5} T","5,0 × 10^{−2} T","5,0 × 10^{−8} T"], r:0, e:"50 × 10^{−6} T = 5,0 × 10^{−5} T."},
+ {q:"Près du nord géographique se trouve :", c:["un pôle nord magnétique","l'équateur magnétique","un pôle sud magnétique"], r:2, e:"Il attire le pôle nord de la boussole."},
+ {q:"L'inclinaison est l'angle entre :", c:["les deux nords","l'horizontale et le champ terrestre","la verticale et l'axe de la Terre"], r:1, e:"Dans le plan du méridien magnétique."},
+ {q:"La composante horizontale du champ terrestre est :", c:["B_{T}·cos I","B_{T}·sin I","B_{T}·tan I"], r:0, e:"Côté adjacent à l'angle I."},
+ {q:"Une boussole horizontale s'oriente suivant :", c:["la composante verticale","la composante horizontale","l'axe de rotation de la Terre"], r:1, e:"Son aiguille tourne dans un plan horizontal."},
+ {q:"Un aimant crée un champ égal à B_{H} et perpendiculaire à B_{H}. La boussole dévie de :", c:["90°","30°","45°"], r:2, e:"tan α = {{B_{H}|B_{H}}} = 1."}
+],
 '1bac/se/travail': [
  {q:"Une force constante de 20 N agit dans le sens du déplacement sur 5,0 m. Son travail vaut :", c:["4,0 J","100 J","25 J"], r:1, e:"W = F·AB·cos 0° = 20 × 5,0 = 100 J."},
  {q:"Le travail d'une force est nul si cette force est :", c:["parallèle au déplacement","opposée au déplacement","perpendiculaire au déplacement"], r:2, e:"cos 90° = 0."},

@@ -45,3 +45,8 @@ Corrections SM : `corr1.js` / `corr2.js` + `build_corr.js` (+ `frame.py` pour le
 - Même moteur et mêmes commandes que `transfert-se/` ; `F.mod` dans `figs.js` dessine les modèles (E, r) et (E′, r′).
 - Contenu : lois d'Ohm d'un générateur et d'un récepteur, bilans, rendements, loi de Pouillet, puissance maximale, associations, limites de fonctionnement.
 - Simulation de l'app : `pouillet` (`simPouillet` dans `app.js`) : conducteur ohmique, moteur, série ou dérivation.
+
+## Leçon « Champ magnétique » (1ère Bac SE) : `champmag-se/`
+- Même moteur et mêmes commandes que `comportement-se/`. Dans `figs.js`, les lignes de champ (`F.spD`, `F.sp2`, `F.terre`) sont calculées ; aimants, aiguilles et vecteurs : `F.MAG`, `F.NDL`, `F.VC`.
+- Hors de cette leçon (leçons suivantes) : champ d'un fil, d'une spire, d'un solénoïde, et loi de Laplace. Un courant n'intervient que qualitativement ou avec un champ donné.
+- Simulation de l'app : `aimant` (`simAimant` dans `app.js`) : deux aimants, boussole déviée, champ terrestre.

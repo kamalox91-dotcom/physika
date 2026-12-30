@@ -1,8 +1,8 @@
 {
-"v": "f50bf8bc",
+"v": "e52b15a4",
 "apk": "2.5",
 "apkUrl": "https://kamalox91-dotcom.github.io/physika/apk/PhysiKa.apk",
-"n": 1069,
+"n": 1085,
 "files": {
 "docs/1bac/rotation-resume.pdf": "fb40bca21e87",
 "docs/1bac/se/suivi/application-1-correction.pdf": "4f468a435592",
@@ -1072,6 +1072,22 @@
 "docs/1bac/se/comportement/travail-1-correction.pdf": "ad3bbd0a1571",
 "docs/1bac/se/comportement/travail-1.pdf": "73281d2e49a0",
 "docs/1bac/se/comportement/travail-2-correction.pdf": "296319e67552",
-"docs/1bac/se/comportement/travail-2.pdf": "e64db180b092"
+"docs/1bac/se/comportement/travail-2.pdf": "e64db180b092",
+"docs/1bac/se/champmag/application-1-correction.pdf": "1318b5facbf8",
+"docs/1bac/se/champmag/application-1.pdf": "1f15218517c9",
+"docs/1bac/se/champmag/application-2-correction.pdf": "8b5806d171bd",
+"docs/1bac/se/champmag/application-2.pdf": "b6d5051f6c1b",
+"docs/1bac/se/champmag/cours-1.pdf": "aaae8aacfd28",
+"docs/1bac/se/champmag/cours-2.pdf": "1be9adac8b91",
+"docs/1bac/se/champmag/entrainement-1-correction.pdf": "03f7d5985d66",
+"docs/1bac/se/champmag/entrainement-1.pdf": "a0c327486847",
+"docs/1bac/se/champmag/entrainement-2-correction.pdf": "e8b9e7ddc74c",
+"docs/1bac/se/champmag/entrainement-2.pdf": "272937bb898e",
+"docs/1bac/se/champmag/resume-1.pdf": "abd2148effe2",
+"docs/1bac/se/champmag/resume-2.pdf": "2f63fd0b8057",
+"docs/1bac/se/champmag/travail-1-correction.pdf": "43e4af68cc48",
+"docs/1bac/se/champmag/travail-1.pdf": "85aae27e2858",
+"docs/1bac/se/champmag/travail-2-correction.pdf": "aebc4a655aa2",
+"docs/1bac/se/champmag/travail-2.pdf": "b6ad618e96c5"
 }
 }

@@ -265,7 +265,7 @@
      ico:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>'},
     {id:'flash', title:'Flashcards', sub:'Retourne la carte, vérifie ta mémoire', color:'#d946ef', has:k => FL(k),
      ico:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>'},
-    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({deu:'Pars des réactifs ou des produits : observe les vitesses v₁ et v₂ et le taux d’avancement final', cin:'Choisis la grandeur mesurée et la température : observe la courbe, la tangente et t½', cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', pouillet:'Générateur, moteur, association : suis l’intensité, la puissance et le rendement', joule:'Loi de Joule, maison, ligne électrique : observe la puissance et l’énergie', trav:'Change la force, l’angle ou la pente : observe les travaux et la puissance', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', am:'Change U₀, S_m, les fréquences et τ : observe la tension modulée, le trapèze et la détection', rlc:'Change R, L, C et k : observe les régimes, la tension et les énergies', rlcf:'Change la fréquence du GBF : observe la résonance, la phase et la bande passante', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', lum:'Change λ, a et D : observe la diffraction, puis le prisme', per:'Change N, v et la position de M : observe λ, la phase, puis la diffraction', onde:'Change la tension, la masse de la corde et la position de M : observe la corde, v et le retard τ', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, énergie de liaison et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU', calo:'Mélange dans un calorimètre ou chauffage de la glace : observe la température finale, les chaleurs et les paliers'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
+    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({aimant:'Deux aimants, boussole, champ terrestre : change les champs et observe le résultat', deu:'Pars des réactifs ou des produits : observe les vitesses v₁ et v₂ et le taux d’avancement final', cin:'Choisis la grandeur mesurée et la température : observe la courbe, la tangente et t½', cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', pouillet:'Générateur, moteur, association : suis l’intensité, la puissance et le rendement', joule:'Loi de Joule, maison, ligne électrique : observe la puissance et l’énergie', trav:'Change la force, l’angle ou la pente : observe les travaux et la puissance', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', am:'Change U₀, S_m, les fréquences et τ : observe la tension modulée, le trapèze et la détection', rlc:'Change R, L, C et k : observe les régimes, la tension et les énergies', rlcf:'Change la fréquence du GBF : observe la résonance, la phase et la bande passante', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', lum:'Change λ, a et D : observe la diffraction, puis le prisme', per:'Change N, v et la position de M : observe λ, la phase, puis la diffraction', onde:'Change la tension, la masse de la corde et la position de M : observe la corde, v et le retard τ', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, énergie de liaison et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU', calo:'Mélange dans un calorimètre ou chauffage de la glace : observe la température finale, les chaleurs et les paliers'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M3 20h18M4 18c3-12 6-12 8-6s5 6 8-6"/></svg>'},
     {id:'methodes', title:'Fiches méthode', sub:'Comment résoudre chaque type de question', color:'#f97316', has:k => MT(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>'}
@@ -285,7 +285,7 @@
     if(tid === 'flash') flashDeck(root, FL(k));
     else if(tid === 'revision') revision(root, k, base);
     else if(tid === 'methodes') methodes(root, MT(k));
-    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, onde:simOnde, per:simPer, lum:simLum, eqx:simEq, deu:simDeux, cin:simCin, rl:simRL, rlc:simRLC, rlcf:simRLCF, am:simAM, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz, calo:simCalo, trav:simTrav, joule:simJoule, pouillet:simPouillet}[SM(k)] || simRC)(root);
+    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, onde:simOnde, per:simPer, lum:simLum, eqx:simEq, deu:simDeux, cin:simCin, rl:simRL, rlc:simRLC, rlcf:simRLCF, am:simAM, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz, calo:simCalo, trav:simTrav, joule:simJoule, pouillet:simPouillet, aimant:simAimant}[SM(k)] || simRC)(root);
   }
 
   /* ----- Flashcards ----- */
@@ -1063,6 +1063,68 @@
   }
 
   // Comportement global d'un circuit : générateur (E, r), récepteur (E', r') et associations
+  function simAimant(root){
+    const st = {mode:'so', a:5, b:3, t:60, h:25, x:15, l:30}, D = Math.PI/180;
+    const num = (v, d = 1) => (Math.abs(v) < 1e-9 ? 0 : v).toFixed(d).replace('.', ',');
+    const som = () => { const x = st.a + st.b*Math.cos(st.t*D), y = st.b*Math.sin(st.t*D), B = Math.hypot(x, y); return {x, y, B, k:B < 1e-6 ? null : Math.atan2(y, x)/D}; };
+    const bou = () => ({k:Math.atan2(st.x, st.h)/D, B:Math.hypot(st.x, st.h)});
+    const ter = () => { const h = 31*Math.cos(st.l*D), v = 62*Math.sin(st.l*D); return {h, v, B:Math.hypot(h, v), I:Math.atan2(v, h)/D}; };
+    const DEF = [
+      {q:'Deux aimants : annule le champ au point M.', ok:() => st.mode === 'so' && st.a > 0 && st.b > 0 && som().B < 1e-6},
+      {q:'Deux aimants : obtiens B = B_{1} = B_{2}, sans annuler les champs.', ok:() => st.mode === 'so' && st.a > 0 && st.a === st.b && Math.abs(som().B - st.a) < 1e-6},
+      {q:'Boussole : fais dévier l\'aiguille de 45°.', ok:() => st.mode === 'bo' && st.x === st.h},
+      {q:'Champ terrestre : trouve la latitude magnétique où l\'inclinaison vaut 60°, à 0,5° près.', ok:() => st.mode === 'te' && Math.abs(ter().I - 60) <= 0.5}
+    ];
+    const sl = (id, lab, a, b, s) => `<label id="l${id}">${lab} = <b id="v${id}"></b><input type="range" data-k="${id}" min="${a}" max="${b}" step="${s}" value="${st[id]}"></label>`;
+    root.innerHTML = `<div class="sim fade">
+      <div class="sim-ctl">
+        <label>Situation<select id="sM"><option value="so">Champs de deux aimants</option><option value="bo">Boussole et aimant</option><option value="te">Champ magnétique terrestre</option></select></label>
+        ${sl('a', 'Champ B₁', 0, 10, 0.5)}${sl('b', 'Champ B₂', 0, 10, 0.5)}${sl('t', 'Angle entre les deux champs', 0, 180, 5)}
+        ${sl('h', 'Composante horizontale terrestre', 5, 40, 1)}${sl('x', "Champ de l'aimant", 0, 80, 1)}${sl('l', 'Latitude magnétique nord', 0, 90, 0.5)}
+      </div>
+      <div class="sim-out"><div><span id="n1"></span><br><b id="o1"></b></div><div><span id="n2"></span><br><b id="o2"></b></div><div><span id="n3"></span><br><b id="o3"></b></div></div>
+      <div class="sim-g"><div class="sim-gt" id="g1"></div><svg id="sv" viewBox="0 0 600 270"></svg></div>
+      <div class="sim-read" id="rd"></div>
+      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
+      <p class="sim-note">${fmt("Le champ résultant est la somme vectorielle des champs. Boussole : tan α = {{B_{a}|B_{H}}}. Champ terrestre : modèle simple où la Terre se comporte comme un aimant droit ; les valeurs réelles sont un peu différentes.")}</p>
+    </div>`;
+    const $ = id => root.querySelector('#' + id), out = a => a.forEach(([n, o], i) => { $('n' + (i + 1)).textContent = n; $('o' + (i + 1)).textContent = o; });
+    const ar = (x, y, k, L, c, t, w = 4) => { if(L < 2) return ''; const h = Math.min(14, L*0.6), u = Math.cos(k*D), v = -Math.sin(k*D), X = x + u*L, Y = y + v*L, a = X - u*h, b = Y - v*h; return `<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="${c}" stroke-width="${w}"/><path d="M${X},${Y}L${a - v*h*0.45},${b + u*h*0.45}L${a + v*h*0.45},${b - u*h*0.45}Z" fill="${c}"/>` + (t ? `<text x="${X + u*16}" y="${Y + v*16 + 5}" class="tk" text-anchor="middle" style="fill:${c};font-weight:800;font-size:15px">${t}</text>` : ''); };
+    const ndl = (x, y, k, s) => `<g transform="translate(${x} ${y}) rotate(${-k})"><path d="M0,-${s*0.22}L${s},0L0,${s*0.22}Z" fill="#dc2626"/><path d="M0,-${s*0.22}L-${s},0L0,${s*0.22}Z" fill="#cbd5e1" stroke="#64748b"/><circle r="4" fill="#fff" stroke="#475569" stroke-width="2"/></g>`;
+    const mag = (x, y, k) => `<g transform="translate(${x} ${y}) rotate(${-k})"><rect x="-40" y="-13" width="40" height="26" fill="#93c5fd" stroke="#334155"/><rect y="-13" width="40" height="26" fill="#fca5a5" stroke="#334155"/></g><text x="${x + 20*Math.cos(k*D)}" y="${y - 20*Math.sin(k*D) + 5}" text-anchor="middle" style="font-weight:800;font-size:14px;fill:#1f2937">N</text><text x="${x - 20*Math.cos(k*D)}" y="${y + 20*Math.sin(k*D) + 5}" text-anchor="middle" style="font-weight:800;font-size:14px;fill:#1f2937">S</text>`;
+    const arc = (x, y, r, a, b, c) => Math.abs(b - a) < 2 ? '' : `<path d="M${x + r*Math.cos(a*D)},${y - r*Math.sin(a*D)}A${r},${r} 0 ${Math.abs(b - a) > 180 ? 1 : 0} ${b > a ? 0 : 1} ${x + r*Math.cos(b*D)},${y - r*Math.sin(b*D)}" fill="none" stroke="${c}" stroke-width="2"/>`;
+    const ln = (x, y, X, Y) => `<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="#94a3b8" stroke-dasharray="5 4" stroke-width="1.5"/>`;
+    const tx = (x, y, s, a = 'middle') => `<text x="${x}" y="${y}" class="tk" text-anchor="${a}">${s}</text>`;
+    function draw(){
+      const M = st.mode;
+      Object.entries({a:'so', b:'so', t:'so', h:'bo', x:'bo', l:'te'}).forEach(([k, m]) => { $('l' + k).style.display = m === M ? '' : 'none'; });
+      Object.entries({a:' mT', b:' mT', t:'°', h:' µT', x:' µT', l:'°'}).forEach(([k, u]) => { $('v' + k).textContent = num(st[k], 'abl'.includes(k) ? 1 : 0) + u; });
+      if(M === 'so'){
+        const c = som(), x = 250, y = 232, e = 14.5, p = x + c.x*e, q = y - c.y*e;
+        out([['Champ résultant B', num(c.B, 2) + ' mT'], ['Angle avec B₁', c.k === null ? '—' : num(c.k, 1) + '°'], ['B₁ + B₂ (valeurs)', num(st.a + st.b, 1) + ' mT']]);
+        $('g1').textContent = c.k === null ? 'Champ nul en M : les deux champs se compensent' : "L'aiguille en M prend la direction du champ résultant";
+        $('sv').innerHTML = ln(40, y, 560, y) + mag(70, y, 0) + ln(x + st.a*e, y, p, q) + ln(x + st.b*e*Math.cos(st.t*D), y - st.b*e*Math.sin(st.t*D), p, q) + (c.k === null ? '' : ndl(x, y, c.k, 26)) + ar(x, y, 0, st.a*e, '#2563eb', 'B₁') + ar(x, y, st.t, st.b*e, '#16a34a', 'B₂') + ar(x, y, c.k || 0, c.B*e, '#e5484d', 'B', 5) + arc(x, y, 40, 0, st.t, '#7c3aed') + `<circle cx="${x}" cy="${y}" r="4" fill="#1f2937"/>` + tx(x, y + 24, 'M');
+        $('rd').innerHTML = `<span>Composante suivant B₁ : <b>${num(c.x, 2)} mT</b></span><span>Composante perpendiculaire : <b>${num(c.y, 2)} mT</b></span><span>Angle : <b>${st.t}°</b>${st.t === 0 ? ', même sens' : st.t === 180 ? ', sens contraires' : st.t === 90 ? ', perpendiculaires' : ''}</span>`;
+      } else if(M === 'bo'){
+        const c = bou(), x = 330, y = 150, e = 100/Math.max(st.h, st.x, 25);
+        out([['Déviation α', num(c.k, 1) + '°'], ['Champ horizontal total', num(c.B, 1) + ' µT'], ['tan α', num(st.x/st.h, 2)]]);
+        $('g1').textContent = 'Boussole vue de dessus : le champ de l’aimant est dirigé vers l’est';
+        $('sv').innerHTML = `<circle cx="${x}" cy="${y}" r="108" class="gl" style="fill:#f59e0b1c;stroke:#b45309;stroke-width:4"/>` + tx(x + 62, 36, 'nord magnétique', 'start') + tx(x + 128, y + 30, 'E') + tx(x - 122, y + 5, 'O') + (st.x ? mag(174 - 110*(1 - st.x/80), y, 0) : '') + ndl(x, y, 90 - c.k, 88) + ln(x, y - st.h*e, x + st.x*e, y - st.h*e) + ln(x + st.x*e, y, x + st.x*e, y - st.h*e) + ar(x, y, 90, st.h*e, '#16a34a', 'B<tspan font-size="11" dy="4">H</tspan>') + ar(x, y, 0, st.x*e, '#2563eb', 'B<tspan font-size="11" dy="4">a</tspan>') + arc(x, y, 34, 90, 90 - c.k, '#7c3aed');
+        $('rd').innerHTML = `<span>Terre : <b>${st.h} µT</b> vers le nord magnétique</span><span>Aimant : <b>${st.x} µT</b> vers l’est</span>${st.x > 5*st.h ? '<span>L’angle se rapproche de 90° sans l’atteindre.</span>' : ''}`;
+      } else {
+        const c = ter(), x = 150, y = 140, r = 92, k = st.l, X = x + r*Math.cos(k*D), Y = y - r*Math.sin(k*D), u = 390, v = 60, e = 2.6;
+        out([['Inclinaison I', num(c.I, 1) + '°'], ['Champ terrestre', num(c.B, 1) + ' µT'], ['Composante horizontale', num(c.h, 1) + ' µT']]);
+        $('g1').textContent = 'À gauche : le lieu choisi ; à droite : le champ dans le plan vertical du lieu';
+        $('sv').innerHTML = `<circle cx="${x}" cy="${y}" r="${r}" fill="#3b82f622" stroke="#2563eb" stroke-width="2.5"/>` + mag(x, y, -90) + ln(x - 110, y, x + 110, y) + tx(x - 60, y - 6, 'équateur') + tx(x, 30, 'pôle sud magnétique') + ar(X, Y, k + 90 + c.I, c.B*0.95, '#e5484d', '') + `<circle cx="${X}" cy="${Y}" r="6" fill="#f59e0b" stroke="#fff" stroke-width="2"/>`
+          + ln(u - 60, v, u + 170, v) + tx(u + 170, v - 10, 'horizontale, vers le nord', 'end') + ln(u + c.h*e, v, u + c.h*e, v + c.v*e) + ln(u, v + c.v*e, u + c.h*e, v + c.v*e) + ar(u, v, 0, c.h*e, '#16a34a', 'B<tspan font-size="11" dy="4">H</tspan>') + ar(u, v, -90, c.v*e, '#2563eb', c.h < 6 ? '' : 'B<tspan font-size="11" dy="4">V</tspan>') + ar(u, v, -c.I, c.B*e, '#e5484d', 'B', 5) + arc(u, v, 30, 0, -c.I, '#7c3aed');
+        $('rd').innerHTML = `<span>Composante verticale : <b>${num(c.v, 1)} µT</b></span><span>${c.h < 6 ? 'La boussole est <b>presque inutilisable</b> ici.' : st.l === 0 ? 'Équateur magnétique : le champ est <b>horizontal</b>.' : 'La boussole suit seulement la composante horizontale.'}</span>`;
+      }
+      DEF.forEach((d, i) => root.querySelector('#d' + i).classList.toggle('ok', d.ok()));
+    }
+    $('sM').onchange = e => { st.mode = e.target.value; draw(); };
+    root.querySelectorAll('input[data-k]').forEach(i => { i.oninput = () => { st[i.dataset.k] = +i.value; draw(); }; });
+    draw();
+  }
   function simPouillet(root){
     const st = {mode:'gr', E:12, r:4, R:10, F:6, q:2, S:2, A:6, B:12};
     const num = (v, d = 1) => (Math.abs(v) < 1e-9 ? 0 : v).toFixed(d).replace('.', ',');

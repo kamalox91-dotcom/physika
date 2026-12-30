@@ -427,6 +427,15 @@ const CONTENT = {
     travail:[ {enonce:'docs/1bac/se/comportement/travail-1.pdf', correction:'docs/1bac/se/comportement/travail-1-correction.pdf'}, {enonce:'docs/1bac/se/comportement/travail-2.pdf', correction:'docs/1bac/se/comportement/travail-2-correction.pdf'} ],
     entrainement:[ {enonce:'docs/1bac/se/comportement/entrainement-1.pdf', correction:'docs/1bac/se/comportement/entrainement-1-correction.pdf'}, {enonce:'docs/1bac/se/comportement/entrainement-2.pdf', correction:'docs/1bac/se/comportement/entrainement-2-correction.pdf'} ]
   },
+  '1bac/se/champmag': {
+    cours:[ {enonce:'docs/1bac/se/champmag/cours-1.pdf', titre:'version illustrée'},
+            {enonce:'docs/1bac/se/champmag/cours-2.pdf', titre:'version cahier'} ],
+    resume:[ {enonce:'docs/1bac/se/champmag/resume-1.pdf', titre:'manuscrit'},
+             {enonce:'docs/1bac/se/champmag/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/1bac/se/champmag/application-1.pdf', correction:'docs/1bac/se/champmag/application-1-correction.pdf'}, {enonce:'docs/1bac/se/champmag/application-2.pdf', correction:'docs/1bac/se/champmag/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/1bac/se/champmag/travail-1.pdf', correction:'docs/1bac/se/champmag/travail-1-correction.pdf'}, {enonce:'docs/1bac/se/champmag/travail-2.pdf', correction:'docs/1bac/se/champmag/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/1bac/se/champmag/entrainement-1.pdf', correction:'docs/1bac/se/champmag/entrainement-1-correction.pdf'}, {enonce:'docs/1bac/se/champmag/entrainement-2.pdf', correction:'docs/1bac/se/champmag/entrainement-2-correction.pdf'} ]
+  },
   '1bac/se/rotation': {
     cours:[ {enonce:'docs/1bac/se/rotation/cours-1.pdf', titre:'version illustrée'},
             {enonce:'docs/1bac/se/rotation/cours-2.pdf', titre:'version cahier'} ],

@@ -1301,6 +1301,146 @@ AIDES['1bac/se/comportement'] = {
 };
 SIMS['1bac/se/comportement'] = 'pouillet';
 
+/* ===== 1ère Bac SE – Physique – Champ magnétique ===== */
+FLASH['1bac/se/champmag'] = [
+ {r:"Quels corps un aimant attire-t-il ?", v:"Le fer, l'acier, le nickel et le cobalt."},
+ {r:"Que font deux pôles de même nom ?", v:"Ils se repoussent."},
+ {r:"Peut-on isoler un pôle nord ?", v:"Non : les pôles sont inséparables."},
+ {r:"Comment met-on en évidence un champ magnétique ?", v:"Avec une aiguille aimantée : elle dévie."},
+ {r:"Que montre l'expérience d'Œrsted ?", v:"Un courant électrique crée un champ magnétique."},
+ {r:"Direction du vecteur champ magnétique ?", v:"Celle de l'aiguille aimantée placée au point étudié."},
+ {r:"Sens du vecteur champ magnétique ?", v:"Du pôle sud vers le pôle nord de l'aiguille."},
+ {r:"Unité et appareil de mesure ?", v:"Le tesla (T) ; le teslamètre."},
+ {r:"Qu'est-ce qu'une ligne de champ ?", v:"Une courbe tangente en chaque point au vecteur champ, orientée dans son sens."},
+ {r:"Qu'est-ce qu'un spectre magnétique ?", v:"L'ensemble des lignes de champ, dessiné par la limaille de fer."},
+ {r:"Sens des lignes à l'extérieur d'un aimant ?", v:"Du pôle nord vers le pôle sud."},
+ {r:"Où le champ d'un aimant droit est-il le plus intense ?", v:"Près des pôles : les lignes y sont serrées."},
+ {r:"Qu'est-ce qu'un champ uniforme ?", v:"Même direction, même sens, même valeur en tout point ; lignes parallèles."},
+ {r:"Où trouve-t-on un champ uniforme ?", v:"Entre les branches d'un aimant en U."},
+ {r:"Principe de superposition ?", v:"Le champ résultant est la somme vectorielle des champs."},
+ {r:"Deux champs perpendiculaires ?", v:"B = √(B_{1}^{2} + B_{2}^{2}) ; tan α = {{B_{2}|B_{1}}}."},
+ {r:"Ordre de grandeur du champ terrestre ?", v:"Environ 50 µT, soit 5 × 10^{−5} T."},
+ {r:"Quel pôle magnétique est près du nord géographique ?", v:"Un pôle sud magnétique."},
+ {r:"Qu'est-ce que l'inclinaison I ?", v:"L'angle entre l'horizontale et le champ terrestre."},
+ {r:"Qu'est-ce que la déclinaison D ?", v:"L'angle entre le nord géographique et le nord magnétique."},
+ {r:"Composantes du champ terrestre ?", v:"B_{H} = B_{T}·cos I ; B_{V} = B_{T}·sin I."},
+ {r:"Déviation d'une boussole ?", v:"tan α = {{B_{a}|B_{H}}} si les deux champs sont perpendiculaires."}
+];
+ESSENTIEL['1bac/se/champmag'] = [
+ "Un aimant a deux pôles inséparables ; même nom : répulsion ; noms différents : attraction.",
+ "Le champ magnétique en M : direction de l'aiguille aimantée, sens sud vers nord de l'aiguille, valeur en tesla.",
+ "Les lignes de champ sortent du pôle nord et entrent par le pôle sud ; plus elles sont serrées, plus le champ est intense.",
+ "Champ uniforme : même direction, même sens, même valeur ; exemple : entre les branches d'un aimant en U.",
+ "Superposition : somme vectorielle ; champs perpendiculaires : B = √(B_{1}^{2} + B_{2}^{2}).",
+ "Champ terrestre : B_{H} = B_{T}·cos I et B_{V} = B_{T}·sin I ; boussole déviée : tan α = {{B_{a}|B_{H}}}."
+];
+METHODES['1bac/se/champmag'] = [
+ {id:"pole", titre:"Trouver les pôles d'un aimant", quand:"Les pôles ne sont pas marqués.",
+  etapes:["Observer une aiguille aimantée ou un second aimant.","Son nord s'éloigne de l'aimant : la face est un pôle nord.","Son nord pointe vers l'aimant : la face est un pôle sud.","Seule la répulsion prouve qu'il y a deux aimants."],
+  exemple:"Sur l'axe, le nord de l'aiguille pointe vers l'aimant : cette face est un pôle sud.",
+  piege:"Croire que l'attraction suffit pour reconnaître un aimant.", ex:"Application 1 : Ex 1 · Application 2 : Ex 2 · Travail 1 : Ex 9 · Entraînement 2 : Ex 1"},
+ {id:"vect", titre:"Décrire et représenter un champ", quand:"On donne l'aiguille et la valeur du champ.",
+  etapes:["Origine : le point M.","Direction : l'axe de l'aiguille.","Sens : du sud vers le nord de l'aiguille.","Longueur : valeur divisée par l'échelle."],
+  exemple:"B = 6,0 mT, échelle 1 cm pour 2,0 mT : vecteur de 3,0 cm.",
+  piege:"Dessiner le vecteur du nord vers le sud de l'aiguille.", ex:"Application 1 : Ex 2 · Application 2 : Ex 4"},
+ {id:"conv", titre:"Convertir, comparer et lire un graphe", quand:"On donne des valeurs en mT, en µT ou une courbe.",
+  etapes:["1 mT = 10^{−3} T et 1 µT = 10^{−6} T.","Mettre les valeurs dans la même unité.","Comparer par un quotient.","Sur un graphe : tracer les traits de lecture."],
+  exemple:"0,10 T divisé par 50 µT : {{0,10|5,0 × 10^{−5}}} = 2 000.",
+  piege:"Comparer des mT et des µT sans convertir.", ex:"Application 1 : Ex 3 · Application 2 : Ex 3 · Travail 1 : Ex 2 · Entraînement 1 : Ex 7 · Entraînement 2 : Ex 5, 7"},
+ {id:"lign", titre:"Exploiter un spectre", quand:"On donne des lignes de champ.",
+  etapes:["Orienter les lignes : du nord vers le sud à l'extérieur.","Tracer le champ tangent à la ligne.","Comparer l'écartement des lignes.","Lignes parallèles : champ uniforme."],
+  exemple:"Des lignes qui s'écartent entre deux aimants : pôles de même nom, donc répulsion.",
+  piege:"Dessiner deux lignes qui se coupent.", ex:"Application 1 : Ex 4 · Application 2 : Ex 1 · Travail 1 : Ex 1 · Travail 2 : Ex 1 · Entraînement 2 : Ex 2"},
+ {id:"unif", titre:"Étudier un aimant en U", quand:"Le point est entre les branches.",
+  etapes:["Repérer les pôles.","Tracer des droites parallèles du nord vers le sud.","Donner le même vecteur en tout point.","Ajouter les autres champs s'il y en a."],
+  exemple:"80 mT en M : 80 mT aussi 1 cm plus loin, entre les branches.",
+  piege:"Appliquer l'uniformité à l'extérieur de l'aimant.", ex:"Application 1 : Ex 5 · Travail 1 : Ex 7"},
+ {id:"supe", titre:"Additionner deux champs", quand:"Deux sources agissent au même point.",
+  etapes:["Tracer chaque champ avec son sens.","Même sens : ajouter ; sens contraires : soustraire.","Perpendiculaires : Pythagore, puis tangente.","L'aiguille s'oriente suivant la somme."],
+  exemple:"6,0 et 2,5 mT perpendiculaires : B = 6,5 mT et tan α = {{2,5|6,0}}, soit 22,6°.",
+  piege:"Ajouter les valeurs de deux champs perpendiculaires.", ex:"Application 1 : Ex 6, 7 · Application 2 : Ex 7 · Travail 1 : Ex 3, 4, 8 · Travail 2 : Ex 2, 7, 9 · Entraînement 1 : Ex 2, 9 · Entraînement 2 : Ex 8"},
+ {id:"proj", titre:"Additionner par projection", quand:"L'angle entre les champs n'est ni 0°, ni 90°, ni 180°.",
+  etapes:["Choisir deux axes perpendiculaires.","Projeter chaque champ : cosinus et sinus.","Additionner les composantes avec leur signe.","Calculer √(B_{x}^{2} + B_{y}^{2}) et l'angle."],
+  exemple:"4,0 et 3,0 mT à 60° : B_{x} = 5,5, B_{y} = 2,6, donc B ≈ 6,1 mT.",
+  piege:"Oublier le signe d'une composante.", ex:"Travail 2 : Ex 3 · Entraînement 1 : Ex 1, 5, 8 · Entraînement 2 : Ex 3, 11"},
+ {id:"devi", titre:"Étudier une boussole déviée", quand:"Un champ perpendiculaire s'ajoute à B_{H}.",
+  etapes:["Tracer B_{H} et le champ ajouté.","Écrire tan α = {{B_{a}|B_{H}}}.","Calculer l'angle ou le champ inconnu.","Indiquer le côté de la déviation."],
+  exemple:"B_{H} = 20 µT et B_{a} = 15 µT : tan α = 0,75, donc α ≈ 36,9°.",
+  piege:"Dire que l'angle double quand le champ double.", ex:"Travail 1 : Ex 5 · Travail 2 : Ex 4, 6, 8 · Entraînement 1 : Ex 3, 10 · Entraînement 2 : Ex 4, 9, 10"},
+ {id:"terre", titre:"Étudier le champ terrestre", quand:"On parle d'inclinaison ou de déclinaison.",
+  etapes:["Dessiner le plan vertical du méridien magnétique.","B_{H} = B_{T}·cos I ; B_{V} = B_{T}·sin I.","tan I = {{B_{V}|B_{H}}}.","Déclinaison : corriger la direction de la boussole."],
+  exemple:"B_{T} = 44 µT et I = 50° : B_{H} ≈ 28,3 µT et B_{V} ≈ 33,7 µT.",
+  piege:"Confondre l'inclinaison et la déclinaison.", ex:"Application 2 : Ex 5, 6 · Travail 1 : Ex 6 · Travail 2 : Ex 5 · Entraînement 1 : Ex 4, 6 · Entraînement 2 : Ex 6"}
+];
+AIDES['1bac/se/champmag'] = {
+ 'application-1': [
+  ["Attraction ou répulsion ?","Compare les deux pôles qui sont en face l'un de l'autre.","Les pôles d'un aimant sont inséparables.","pole"],
+  ["Décrire un vecteur champ magnétique","L'aiguille donne la direction et le sens ; le teslamètre donne la valeur.","Longueur = valeur divisée par échelle.","vect"],
+  ["Convertir et comparer","1 mT = 10^{−3} T et 1 µT = 10^{−6} T.","Divise deux valeurs exprimées dans la même unité.","conv"],
+  ["Le spectre d'un aimant droit","Les lignes sortent d'un pôle et entrent par l'autre.","L'aiguille se place le long de la ligne qui passe par le point.","lign"],
+  ["L'aimant en U","Observe les lignes entre les deux branches.","Champ uniforme : même direction, même sens, même valeur en tout point.","unif"],
+  ["Deux champs de même direction","Ajoute les vecteurs avant de calculer les valeurs.","Sens contraires : on soustrait la plus petite valeur.","supe"],
+  ["Deux champs perpendiculaires","Le champ s'éloigne du pôle nord de chaque aimant.","Triangle rectangle : théorème de Pythagore et tangente.","supe"]
+ ],
+ 'application-2': [
+  ["Vrai ou faux","Pense à une canette en aluminium.","Relis la définition d'une ligne de champ et celle d'un champ uniforme.","lign"],
+  ["Trouver les pôles","La pointe rouge est le nord de l'aiguille.","À l'extérieur, le champ va du pôle nord vers le pôle sud.","pole"],
+  ["Le champ diminue avec la distance","Calcule le produit B·d pour chaque colonne.","Calcule la valeur cherchée, puis situe-la dans le tableau.","conv"],
+  ["L'expérience d'Œrsted","Quelles sont les deux sources de champ magnétique ?","Observe les trois schémas.","vect"],
+  ["Le champ magnétique terrestre","L'angle I est entre l'horizontale et B_{T}.","Cosinus pour le côté adjacent, sinus pour le côté opposé.","terre"],
+  ["Corriger une boussole","Fais un schéma vu de dessus avec les deux nords.","Triangle rectangle : écart = distance × sin D.","terre"],
+  ["Deux aimants identiques","B sort du pôle nord et entre par le pôle sud.","Deux valeurs égales : la résultante est la bissectrice.","supe"]
+ ],
+ 'travail-1': [
+  ["Cartographier le champ d'un aimant","Commence par l'aiguille placée sur l'axe.","En chaque point, le champ a une seule direction.","lign"],
+  ["B en fonction de la distance","Lis le graphe avec soin : trace des traits horizontaux et verticaux.","Négliger = comparer les deux valeurs par un quotient.","conv"],
+  ["Deux aimants sur le même axe","Pour chaque aimant, demande-toi : le pôle tourné vers M est-il nord ou sud ?","Les vecteurs ont la même direction : on ajoute ou on soustrait.","supe"],
+  ["Deux aimants perpendiculaires","B_{2} s'éloigne du pôle nord de A_{2}.","Sans A_{2}, il ne reste que B_{1}.","supe"],
+  ["Un aimant près de la boussole","L'aiguille s'aligne toujours sur le champ résultant.","Tangente = côté opposé sur côté adjacent.","devi"],
+  ["Mesurer le champ terrestre","Projette B_{T} sur l'horizontale et sur la verticale.","Que vaut cos 90° ?","terre"],
+  ["Un aimant droit et un aimant en U","Repère le pôle nord de chaque aimant.","L'angle est mesuré depuis la verticale : le côté adjacent est B_{1}.","unif"],
+  ["Retrouver un champ inconnu","B_{2} est un côté de l'angle droit ; B est l'hypoténuse.","Le champ entre dans l'aimant par son pôle sud.","supe"],
+  ["Trois barres qui se ressemblent","Quels métaux sont attirés par un aimant ?","Où sont les pôles d'un aimant droit ?","pole"]
+ ],
+ 'travail-2': [
+  ["Deux spectres à comparer","Cherche des lignes qui passent d'un aimant à l'autre.","Somme de deux vecteurs opposés.","lign"],
+  ["Une sonde à deux axes","B est l'hypoténuse d'un triangle rectangle.","Soustrais le décalage avant de refaire le calcul.","supe"],
+  ["Deux champs qui forment un angle de 60°","Construis un parallélogramme.","Projette B_{2} : cosinus sur l'axe (Mx), sinus sur l'axe (My).","proj"],
+  ["La boussole du navire","La boussole s'aligne sur la somme des deux champs horizontaux.","Pour annuler un champ, il faut un champ opposé.","devi"],
+  ["Le champ terrestre en trois lieux","La boussole ne sent que B_{H}.","Plus on est près du pôle, plus l'inclinaison est grande.","terre"],
+  ["Un courant fait tourner la boussole","Deux champs perpendiculaires : utilise la tangente.","Si les deux champs sont parallèles et de même sens, la direction ne change pas.","devi"],
+  ["Le détecteur d'ouverture d'une porte","Compare chaque valeur au seuil.","Même direction : ajoute ou soustrais les champs.","supe"],
+  ["Mesurer la composante horizontale","Dessine le triangle rectangle formé par B_{H} et B.","La pente se calcule avec deux points de la droite.","devi"],
+  ["Annuler un champ","Un champ nul demande une somme vectorielle nulle.","Le champ sort du pôle nord : place l'aimant du côté opposé au sens de B_{3}.","supe"]
+ ],
+ 'entrainement-1': [
+  ["L'angle entre deux champs égaux","Un parallélogramme dont deux côtés consécutifs sont égaux est un losange.","Coupe le losange en triangles rectangles.","proj"],
+  ["Le champ entre deux aimants","Le second aimant est à la distance 10 − x du point.","Deux pôles nord en regard : les champs ont des sens contraires.","supe"],
+  ["Le téléphone du randonneur","La déclinaison et la déviation sont du même côté.","Déviation : tan α = champ perpendiculaire divisé par B_{H}.","devi"],
+  ["Le champ terrestre complet","Trouve d'abord B_{H} avec la boussole.","L'aiguille ne peut tourner que dans son plan : garde seulement la composante contenue dans ce plan.","terre"],
+  ["L'orientation de la sonde","Projette le vecteur B sur l'axe de la sonde.","Deux mesures perpendiculaires donnent les deux composantes.","proj"],
+  ["La tortue et l'inclinaison","Calcule d'abord la tangente, puis l'angle.","Distance = différence de latitude × 111 km.","terre"],
+  ["Le compteur de vitesse d'un vélo","Cherche d tel que B = 4,0 mT.","Une impulsion par tour : la durée entre deux impulsions est la période.","conv"],
+  ["Valeur maximale et valeur minimale","Somme et différence des valeurs donnent un système simple.","Développe le carré, puis utilise cos^{2} θ + sin^{2} θ = 1.","proj"],
+  ["Une canalisation sous le sol","Le champ mesuré est la somme des deux champs.","Même direction et même sens : on soustrait les valeurs pour trouver l'inconnue.","supe"],
+  ["Synthèse : la boussole de laboratoire","Pour chaque aimant, cherche le sens du champ en O.","Perpendiculaire à B_{H} : tangente. Parallèle à B_{H} : addition ou soustraction.","devi"]
+ ],
+ 'entrainement-2': [
+  ["Cinq questions « Pourquoi ? »","Compare les pôles géographiques et les pôles magnétiques.","Appuie-toi sur la définition du vecteur champ.","pole"],
+  ["Quatre pôles à trouver","À l'extérieur d'un aimant, le champ va du nord vers le sud.","En P, fais un schéma : les deux champs sont symétriques par rapport à la verticale.","lign"],
+  ["Lire des champs sur un quadrillage","Compte les carreaux horizontaux et verticaux avec leur signe.","Additionne séparément les composantes.","proj"],
+  ["La boussole d'une voiture","Le champ de la voiture tourne avec elle.","Pour le nord-est, projette le champ de la voiture sur les deux axes.","devi"],
+  ["Vérifier une loi par un graphe","Compare la loi avec y = a·x.","La pente est le quotient de B par {{1|d^{3}}}.","conv"],
+  ["L'aiguille d'inclinaison","Une composante perpendiculaire au plan ne fait pas tourner l'aiguille dans ce plan.","Remplace B_{H} par sa projection dans le plan de l'aiguille.","terre"],
+  ["La sécurité autour d'un appareil IRM","Trace une droite horizontale à la valeur limite.","Exprime les deux valeurs en tesla avant de diviser.","conv"],
+  ["Trois aimants à 120°","Additionne d'abord B_{2} et B_{3}.","Utilise la relation B_{2} + B_{3} = −B_{1} (vecteurs) dans toutes les questions.","supe"],
+  ["Une boussole pour mesurer un courant","Pente = variation de tan α divisée par variation de I.","B_{f} = B_{H}·tan α.","devi"],
+  ["Un aimant et deux écrans","L'aiguille s'aligne sur la somme de deux champs perpendiculaires.","Champ arrêté = champ initial − champ restant.","devi"],
+  ["Synthèse : la boussole électronique du drone","Commence par le plan horizontal (x, y).","Le champ parasite tourne avec le drone, pas le champ terrestre.","proj"]
+ ]
+};
+SIMS['1bac/se/champmag'] = 'aimant';
+
 
 /* ===== 2ème Bac PC – Chimie – Transformations liées aux réactions acido-basiques ===== */
 FLASH['2bac/pc/acidobase'] = [
