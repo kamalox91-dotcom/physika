@@ -308,6 +308,28 @@ const QCM = {
  {q:"Vrai ou faux : l'ion Na^{+} est un ion spectateur dans l'action de la soude sur un acide.", c:["Vrai","Faux"], r:0, e:"Il ne cède et ne capte aucun proton.", vf:true},
  {q:"On fait réagir 420 mg de NaHCO_{3} (M = 84 g·mol^{−1}) avec un acide en excès. Avec V_{m} = 24 L·mol^{−1}, le volume de CO_{2} est :", c:["60 mL","240 mL","120 mL"], r:2, e:"n = 5,0 mmol, puis 5,0 × 24 = 120 mL."}
 ],
+'1bac/se/redox': [
+ {q:"Un oxydant est une espèce capable de :", c:["céder des électrons","capter des électrons","céder un proton"], r:1, e:"Le réducteur, lui, cède des électrons."},
+ {q:"Une oxydation est :", c:["un gain d'électrons","un gain de protons","une perte d'électrons"], r:2, e:"Exemple : Fe devient Fe^{2+} et perd deux électrons."},
+ {q:"Vrai ou faux : dans un couple, on écrit l'oxydant en premier.", c:["Vrai","Faux"], r:0, e:"Exemple : Cu^{2+}, puis Cu.", vf:true},
+ {q:"Dans Fe + Cu^{2+} → Fe^{2+} + Cu, le réducteur est :", c:["Fe","Cu^{2+}","Cu"], r:0, e:"Fe cède deux électrons."},
+ {q:"Dans cette même réaction, l'espèce réduite est :", c:["Fe","Fe^{2+}","Cu^{2+}"], r:2, e:"Cu^{2+} gagne deux électrons : l'oxydant est réduit."},
+ {q:"Combien d'électrons faut-il dans Al^{3+} + … e^{−} ⇌ Al ?", c:["deux","trois","un"], r:1, e:"La charge passe de 3+ à 0."},
+ {q:"La demi-équation du couple formé par H^{+} et H_{2} est :", c:["H^{+} + e^{−} ⇌ H_{2}","2 H^{+} + 2 e^{−} ⇌ H_{2}","2 H^{+} ⇌ H_{2} + 2 e^{−}"], r:1, e:"Deux atomes H et deux charges à équilibrer."},
+ {q:"Un clou en fer plongé dans une solution de Cu^{2+} se couvre :", c:["d'argent","de cuivre","de rouille"], r:1, e:"Les ions Cu^{2+} sont réduits en cuivre rouge."},
+ {q:"Avec la soude, les ions Fe^{2+} donnent un précipité :", c:["vert","bleu","rouille"], r:0, e:"Bleu : Cu^{2+} ; rouille : Fe^{3+}."},
+ {q:"Vrai ou faux : les électrons apparaissent dans l'équation finale.", c:["Vrai","Faux"], r:1, e:"Tous les électrons cédés sont captés.", vf:true},
+ {q:"En milieu acide, on équilibre l'élément oxygène avec :", c:["H_{2}O","O_{2}","HO^{−}"], r:0, e:"Ensuite H avec H^{+}, puis la charge avec e^{−}."},
+ {q:"Dans MnO_{4}^{−} + 8 H^{+} + n e^{−} ⇌ Mn^{2+} + 4 H_{2}O, n vaut :", c:["3","7","5"], r:2, e:"Charges : +7 à gauche, +2 à droite."},
+ {q:"Quand l'ion Cr_{2}O_{7}^{2−} est réduit, il donne :", c:["1 ion Cr^{3+}","2 ions Cr^{3+}","7 ions Cr^{3+}"], r:1, e:"Il contient deux atomes Cr."},
+ {q:"Quelle équation est correcte ?", c:["Cu + Ag^{+} → Cu^{2+} + Ag","Cu + 2 Ag^{+} → Cu^{2+} + 2 Ag","2 Cu + Ag^{+} → 2 Cu^{2+} + Ag"], r:1, e:"Cu cède deux électrons, chaque Ag^{+} en capte un."},
+ {q:"Quelle réaction est une réaction d'oxydo-réduction ?", c:["NH_{4}^{+} + HO^{−} → NH_{3} + H_{2}O","Ag^{+} + Cl^{−} → AgCl","Zn + 2 H^{+} → Zn^{2+} + H_{2}"], r:2, e:"Le zinc cède deux électrons aux ions H^{+}."},
+ {q:"Le gaz formé par l'action d'un acide sur le zinc est :", c:["le dihydrogène","le dioxygène","le dioxyde de carbone"], r:0, e:"Il donne une petite détonation avec une flamme."},
+ {q:"Vrai ou faux : l'ion Fe^{2+} peut être oxydant ou réducteur.", c:["Vrai","Faux"], r:0, e:"Il peut donner Fe ou Fe^{3+}.", vf:true},
+ {q:"10 mmol de Mg et 10 mmol de H^{+} réagissent : Mg + 2 H^{+} → Mg^{2+} + H_{2}. L'avancement maximal est :", c:["10 mmol","20 mmol","5 mmol"], r:2, e:"H^{+} est limitant : {{10|2}} = 5 mmol."},
+ {q:"Pour faire réagir 2,0 mmol de Fe^{2+}, il faut une quantité de MnO_{4}^{−} égale à :", c:["0,40 mmol","2,0 mmol","10 mmol"], r:0, e:"Un ion MnO_{4}^{−} réagit avec cinq ions Fe^{2+}."},
+ {q:"On mélange de l'eau de Javel et un acide. Le gaz toxique formé est :", c:["H_{2}","Cl_{2}","O_{2}"], r:1, e:"Ne fais jamais ce mélange."}
+],
 '1bac/se/suivi': [
  {q:"Pour la réaction Zn + 2 H₃O⁺ → Zn²⁺ + H₂ + 2 H₂O, avec n₀(Zn) = 6,0 mmol et n₀(H₃O⁺) = 10 mmol, x_max vaut :", c:["6,0 mmol","5,0 mmol","10 mmol"], r:1, e:"Zn : 6,0 ; H₃O⁺ : 10/2 = 5,0. La plus petite valeur est x_max = 5,0 mmol (H₃O⁺ limitant)."},
  {q:"Le réactif limitant est celui qui :", c:["a la plus petite quantité initiale","donne la plus petite valeur de n₀/coefficient","a la plus grande masse molaire"], r:1, e:"C'est le premier réactif entièrement consommé : celui qui donne le plus petit x."},

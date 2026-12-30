@@ -1,8 +1,8 @@
 {
-"v": "31ad32b2",
+"v": "93583c9b",
 "apk": "2.5",
 "apkUrl": "https://kamalox91-dotcom.github.io/physika/apk/PhysiKa.apk",
-"n": 1201,
+"n": 1217,
 "files": {
 "docs/1bac/rotation-resume.pdf": "fb40bca21e87",
 "docs/1bac/se/suivi/application-1-correction.pdf": "4f468a435592",
@@ -1204,6 +1204,22 @@
 "docs/1bac/se/acidobase/travail-1-correction.pdf": "134f92f74735",
 "docs/1bac/se/acidobase/travail-1.pdf": "71731d266951",
 "docs/1bac/se/acidobase/travail-2-correction.pdf": "11184ee111a2",
-"docs/1bac/se/acidobase/travail-2.pdf": "003d9a05a425"
+"docs/1bac/se/acidobase/travail-2.pdf": "003d9a05a425",
+"docs/1bac/se/redox/application-1-correction.pdf": "c8eac93b5156",
+"docs/1bac/se/redox/application-1.pdf": "b7a82b92b95c",
+"docs/1bac/se/redox/application-2-correction.pdf": "2e6ced51cf42",
+"docs/1bac/se/redox/application-2.pdf": "74ce93753e22",
+"docs/1bac/se/redox/cours-1.pdf": "b7a77e01a999",
+"docs/1bac/se/redox/cours-2.pdf": "168642dcc82c",
+"docs/1bac/se/redox/entrainement-1-correction.pdf": "9dc4a4ac70ce",
+"docs/1bac/se/redox/entrainement-1.pdf": "5a82a186706e",
+"docs/1bac/se/redox/entrainement-2-correction.pdf": "27efdf9c3191",
+"docs/1bac/se/redox/entrainement-2.pdf": "e2d9ae87ca1a",
+"docs/1bac/se/redox/resume-1.pdf": "6c22158e6003",
+"docs/1bac/se/redox/resume-2.pdf": "8d2c12b622f7",
+"docs/1bac/se/redox/travail-1-correction.pdf": "39257df555d0",
+"docs/1bac/se/redox/travail-1.pdf": "c678205a0376",
+"docs/1bac/se/redox/travail-2-correction.pdf": "eaba0c08f6ff",
+"docs/1bac/se/redox/travail-2.pdf": "df6615df8140"
 }
 }
