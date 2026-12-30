@@ -1,8 +1,8 @@
 {
-"v": "ff1fa397",
+"v": "7a931ff9",
 "apk": "2.5",
 "apkUrl": "https://kamalox91-dotcom.github.io/physika/apk/PhysiKa.apk",
-"n": 1127,
+"n": 1143,
 "files": {
 "docs/1bac/rotation-resume.pdf": "fb40bca21e87",
 "docs/1bac/se/suivi/application-1-correction.pdf": "4f468a435592",
@@ -1130,6 +1130,22 @@
 "docs/1bac/se/solutions/travail-1-correction.pdf": "41ba1d1d32f5",
 "docs/1bac/se/solutions/travail-1.pdf": "8acccb0f5c71",
 "docs/1bac/se/solutions/travail-2-correction.pdf": "a1a58a0e6ea4",
-"docs/1bac/se/solutions/travail-2.pdf": "658b4972fb42"
+"docs/1bac/se/solutions/travail-2.pdf": "658b4972fb42",
+"docs/1bac/se/conductimetrie/application-1-correction.pdf": "708d4961d871",
+"docs/1bac/se/conductimetrie/application-1.pdf": "8d2d4a966c70",
+"docs/1bac/se/conductimetrie/application-2-correction.pdf": "5af8be7dd164",
+"docs/1bac/se/conductimetrie/application-2.pdf": "2a3b9f57c902",
+"docs/1bac/se/conductimetrie/cours-1.pdf": "3acf481b9918",
+"docs/1bac/se/conductimetrie/cours-2.pdf": "461ca1fe2db6",
+"docs/1bac/se/conductimetrie/entrainement-1-correction.pdf": "1e7e15720a8a",
+"docs/1bac/se/conductimetrie/entrainement-1.pdf": "789d6f01ae43",
+"docs/1bac/se/conductimetrie/entrainement-2-correction.pdf": "b1c32d3251a0",
+"docs/1bac/se/conductimetrie/entrainement-2.pdf": "c1017db26a96",
+"docs/1bac/se/conductimetrie/resume-1.pdf": "c978a5178b11",
+"docs/1bac/se/conductimetrie/resume-2.pdf": "5ac5e61294a5",
+"docs/1bac/se/conductimetrie/travail-1-correction.pdf": "385da618d39d",
+"docs/1bac/se/conductimetrie/travail-1.pdf": "3ed21b0806d9",
+"docs/1bac/se/conductimetrie/travail-2-correction.pdf": "e628d53d1903",
+"docs/1bac/se/conductimetrie/travail-2.pdf": "ef6b8e7c0123"
 }
 }

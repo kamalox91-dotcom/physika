@@ -1441,6 +1441,166 @@ AIDES['1bac/se/champmag'] = {
 };
 SIMS['1bac/se/champmag'] = 'aimant';
 
+/* ===== 1ère Bac SE – Chimie – Mesure des quantités de matière en solution par conductimétrie ===== */
+FLASH['1bac/se/conductimetrie'] = [
+ {r:"Qui transporte le courant dans une solution ?", v:"Les ions : cations et anions."},
+ {r:"Où vont les anions ?", v:"Vers la plaque reliée à la borne +."},
+ {r:"Définition de la conductance ?", v:"G = {{I|U}} = {{1|R}}."},
+ {r:"Unité de la conductance ?", v:"Le siemens (S)."},
+ {r:"Pourquoi une tension alternative ?", v:"Pour ne pas transformer la solution ni les plaques."},
+ {r:"Comment brancher l'ampèremètre et le voltmètre ?", v:"L'ampèremètre en série, le voltmètre aux bornes des plaques."},
+ {r:"Effet de S sur G ?", v:"G est proportionnelle à S."},
+ {r:"Effet de L sur G ?", v:"G est inversement proportionnelle à L."},
+ {r:"Effet de la température ?", v:"G et σ augmentent quand la température augmente."},
+ {r:"Qu'est-ce qu'une courbe d'étalonnage ?", v:"Le graphe de G en fonction de C pour des solutions connues."},
+ {r:"Quand G est-elle proportionnelle à C ?", v:"Quand la solution est diluée : C ≤ 10^{−2} mol·L^{−1}."},
+ {r:"Relation entre G et σ ?", v:"G = σ·{{S|L}}."},
+ {r:"Unité de la conductivité ?", v:"S·m^{−1}."},
+ {r:"De quoi dépend σ ?", v:"Des ions, de leurs concentrations et de la température."},
+ {r:"Que vaut k ?", v:"k = {{S|L}}, en mètres."},
+ {r:"Expression de σ avec les ions ?", v:"σ = λ_{1}[X_{1}] + λ_{2}[X_{2}] + …"},
+ {r:"Unité de [X] dans cette relation ?", v:"mol·m^{−3}."},
+ {r:"Convertir 1 mmol·L^{−1} ?", v:"1 mol·m^{−3}."},
+ {r:"Convertir 1 mS·cm^{−1} ?", v:"0,1 S·m^{−1}."},
+ {r:"Quels ions conduisent le mieux dans l'eau ?", v:"H_{3}O^{+}, puis HO^{−}."},
+ {r:"Que faire si la solution est trop concentrée ?", v:"La diluer, puis multiplier par le facteur de dilution."},
+ {r:"Que faire entre deux mesures ?", v:"Rincer la cellule à l'eau distillée et l'essuyer."}
+];
+ESSENTIEL['1bac/se/conductimetrie'] = [
+ "Dans une solution, le courant est dû aux ions : cations vers la borne −, anions vers la borne +.",
+ "Conductance : G = {{I|U}} = {{1|R}}, en siemens, mesurée en tension alternative.",
+ "G augmente avec S, C et la température ; elle diminue quand L augmente.",
+ "Étalonnage : pour une solution diluée, G = a·C ; même cellule et même température.",
+ "Conductivité : G = σ·{{S|L}} ; σ dépend de la solution, pas de la cellule.",
+ "σ = λ_{1}[X_{1}] + λ_{2}[X_{2}] + …, avec [X] en mol·m^{−3}."
+];
+METHODES['1bac/se/conductimetrie'] = [
+ {id:"migr", titre:"Trouver le sens de déplacement des ions", quand:"On donne un circuit avec deux plaques et une solution.",
+  etapes:["Repérer les bornes + et − du générateur.","Lister les cations et les anions de la solution.","Cations vers la borne −, anions vers la borne +.","Dans les fils, parler d'électrons."],
+  exemple:"Solution de CuSO_{4} : Cu^{2+} va vers −, SO_{4}^{2−} vers +.",
+  piege:"Aucun électron libre ne traverse la solution.", ex:"Application 1 : Ex 1 · Travail 1 : Ex 1 · Entraînement 2 : Ex 11"},
+ {id:"gui", titre:"Calculer une conductance", quand:"On donne U et I, ou un tableau de mesures.",
+  etapes:["Convertir I en ampères.","G = {{I|U}}.","R = {{1|G}} si on la demande.","Avec un graphe I = f(U), G est le coefficient directeur."],
+  exemple:"2,0 V et 5,0 mA : G = 2,5 mS et R = 400 Ω.",
+  piege:"Ne calcule pas {{U|I}} : c'est la résistance.", ex:"Application 1 : Ex 2 · Application 2 : Ex 1 · Travail 1 : Ex 2 · Travail 2 : Ex 1 · Entraînement 2 : Ex 1"},
+ {id:"fact", titre:"Prévoir l'effet d'un facteur", quand:"On modifie la cellule, la concentration ou la température.",
+  etapes:["Chercher ce qui change et ce qui reste constant.","Cellule : utiliser G = σ·{{S|L}}.","Solution : utiliser G proportionnelle à C.","Température : G augmente avec elle."],
+  exemple:"S divisée par 2 : G est divisée par 2, σ ne change pas.",
+  piege:"G et σ ne réagissent pas de la même façon.", ex:"Application 1 : Ex 3 · Application 2 : Ex 2 · Travail 1 : Ex 8 · Entraînement 1 : Ex 9 · Entraînement 2 : Ex 8"},
+ {id:"cell", titre:"Utiliser la constante de cellule", quand:"On donne S et L, ou G et σ.",
+  etapes:["Convertir S en m^{2} et L en m.","k = {{S|L}}, en mètres.","G = σ·k, donc σ = {{G|k}}.","Avec une autre solution, k reste la même."],
+  exemple:"S = 2,0 cm^{2}, L = 1,0 cm : k = 2,0 × 10^{−2} m.",
+  piege:"Certains exercices appellent constante l'inverse {{L|S}} : regarde l'unité.", ex:"Application 1 : Ex 4 · Application 2 : Ex 3 · Travail 1 : Ex 3 · Travail 2 : Ex 2 · Entraînement 1 : Ex 6 · Entraînement 2 : Ex 9, 12"},
+ {id:"unit", titre:"Convertir les unités", quand:"Les données sont en cm^{2}, mS·cm^{−1} ou mol·L^{−1}.",
+  etapes:["1 cm^{2} = 10^{−4} m^{2}.","1 mS·cm^{−1} = 0,1 S·m^{−1} ; 1 µS·cm^{−1} = 10^{−4} S·m^{−1}.","1 mol·L^{−1} = 1000 mol·m^{−3}.","Astuce : λ en mS·m^{2}·mol^{−1} et C en mmol·L^{−1} donnent σ en mS·m^{−1}."],
+  exemple:"600 µS·cm^{−1} = 0,060 S·m^{−1}.",
+  piege:"Ne mélange pas mS et S dans un même calcul.", ex:"Application 1 : Ex 5 · Travail 1 : Ex 5"},
+ {id:"sig", titre:"Calculer une conductivité", quand:"On connaît le soluté, C et les λ.",
+  etapes:["Écrire l'équation de dissolution.","Donner les concentrations des ions en mol·m^{−3}.","Écrire σ comme la somme des λ·[X].","Remplacer et vérifier l'unité."],
+  exemple:"NaCl à 10 mmol·L^{−1} : σ = 12,64 × 10 = 126 mS·m^{−1}.",
+  piege:"Oublier le 2 de [Cl^{−}] = 2C dans CaCl_{2}.", ex:"Application 1 : Ex 6 · Application 2 : Ex 4 · Travail 1 : Ex 6, 9 · Travail 2 : Ex 4 · Entraînement 1 : Ex 2"},
+ {id:"csig", titre:"Trouver une concentration à partir de σ", quand:"On donne σ, ou bien G et la cellule.",
+  etapes:["Si on donne G : σ = {{G|k}}.","Écrire σ = (somme des λ)·C.","C = {{σ|somme des λ}}, en mol·m^{−3}.","Continuer avec n = C·V et m = n·M."],
+  exemple:"NaCl, σ = 0,0632 S·m^{−1} : C = 5,0 mmol·L^{−1}.",
+  piege:"La somme des λ tient compte des indices de la formule.", ex:"Application 2 : Ex 6 · Travail 2 : Ex 3, 8 · Entraînement 1 : Ex 7, 12 · Entraînement 2 : Ex 2, 5, 6, 7, 10"},
+ {id:"etal", titre:"Exploiter une courbe d'étalonnage", quand:"On donne G = f(C) et la conductance d'une solution inconnue.",
+  etapes:["Vérifier : même soluté, même cellule, même température.","Placer G sur l'axe vertical et lire C.","Le coefficient directeur vaut k·(somme des λ).","Multiplier par le facteur de dilution si la solution a été diluée."],
+  exemple:"G = 0,82 mS donne C ≈ 6,5 mmol·L^{−1}.",
+  piege:"Ne prolonge pas la droite vers les grandes concentrations.", ex:"Application 1 : Ex 7 · Travail 1 : Ex 4 · Travail 2 : Ex 5 · Entraînement 1 : Ex 1, 10"},
+ {id:"dilu", titre:"Tenir compte d'une dilution", quand:"On ajoute de l'eau ou on dilue avant de mesurer.",
+  etapes:["La quantité de soluté ne change pas.","Facteur F = {{volume final|volume prélevé}}.","C, G et σ sont divisées par F (solution diluée).","Pour revenir au départ : C_{0} = F·C_{1}."],
+  exemple:"Dilué 20 fois, C_{1} = 7,7 mmol·L^{−1} : C_{0} = 0,154 mol·L^{−1}.",
+  piege:"La cellule doit rester immergée de la même façon.", ex:"Application 2 : Ex 7 · Entraînement 1 : Ex 5 · Entraînement 2 : Ex 3"},
+ {id:"ident", titre:"Identifier un ion ou une solution", quand:"On donne σ et C pour un soluté inconnu.",
+  etapes:["Calculer la somme des λ : {{σ|C}}.","Enlever le λ de l'ion connu.","Comparer avec les valeurs du tableau.","Vérifier avec une autre donnée : masse ou test."],
+  exemple:"KX : 15,15 − 7,35 = 7,8, donc X^{−} est Br^{−}.",
+  piege:"Cl^{−}, Br^{−} et I^{−} ont presque la même valeur.", ex:"Application 2 : Ex 5 · Travail 1 : Ex 7 · Travail 2 : Ex 7 · Entraînement 1 : Ex 4"},
+ {id:"melc", titre:"Conductivité d'un mélange", quand:"On réunit deux solutions sans réaction.",
+  etapes:["Calculer la quantité de chaque ion.","Diviser par le volume total.","Ajouter tous les λ·[X].","Contrôle : σ est entre les deux valeurs de départ."],
+  exemple:"200 mL de KCl à 3,0 et 300 mL de NaNO_{3} à 2,0 mmol·L^{−1} : σ ≈ 32,6 mS·m^{−1}.",
+  piege:"N'ajoute pas les conductivités des deux solutions.", ex:"Travail 2 : Ex 9 · Entraînement 1 : Ex 3 · Entraînement 2 : Ex 4"},
+ {id:"neutc", titre:"Deux inconnues : σ et la neutralité", quand:"Une solution contient deux solutés et on cherche deux concentrations.",
+  etapes:["Écrire la neutralité électrique.","Écrire σ avec les λ.","Remplacer une inconnue par l'autre.","Calculer, puis vérifier dans σ."],
+  exemple:"x + y = 5,00 et 5,01x + 7,35y = 32,05 : y ≈ 3,0 et x ≈ 2,0.",
+  piege:"Garde les mêmes unités dans les deux relations.", ex:"Entraînement 1 : Ex 8"},
+ {id:"limi", titre:"Discuter la validité de la méthode", quand:"On demande si le résultat est fiable.",
+  etapes:["La solution est-elle diluée (C ≤ 10^{−2} mol·L^{−1}) ?","Le soluté est-il connu et seul ?","La température est-elle celle de l'étalonnage ?","Sinon : diluer, corriger ou changer de méthode."],
+  exemple:"L'eau de mer est trop concentrée : on la dilue 100 fois.",
+  piege:"Une valeur calculée n'est pas forcément une valeur correcte.", ex:"Travail 2 : Ex 6 · Entraînement 1 : Ex 11"}
+];
+AIDES['1bac/se/conductimetrie'] = {
+ 'application-1': [
+  ["Le courant dans une solution","Une solution ne contient pas d'électrons libres.","Des charges de signes contraires s'attirent.","migr"],
+  ["Calculer une conductance","Mets l'intensité en ampères.","R est l'inverse de G.","gui"],
+  ["Augmente ou diminue ?","G dépend de la cellule et de la solution.","σ dépend seulement de la solution et de la température.","fact"],
+  ["De la conductivité à la conductance","1 cm^{2} = 10^{−4} m^{2} et 1 cm = 10^{−2} m.","G = σ·k.","cell"],
+  ["Convertir","1 mS·cm^{−1} = 0,1 S·m^{−1}.","1 mol·L^{−1} = 1000 mol·m^{−3}.","unit"],
+  ["La conductivité de l'eau salée","1 mmol·L^{−1} = 1 mol·m^{−3}.","Ajoute les contributions des deux ions.","sig"],
+  ["Lire une courbe d'étalonnage","Une droite par l'origine traduit une proportionnalité.","Pars de 1,0 mS sur l'axe vertical.","etal"]
+ ],
+ 'application-2': [
+  ["La loi d'Ohm dans une solution","Regarde la forme du graphe.","I = G·U : la pente vaut G.","gui"],
+  ["Changer la cellule","G est proportionnelle à S.","G est inversement proportionnelle à L.","fact"],
+  ["Retrouver la conductivité","Convertis S en m^{2} et L en m.","σ = {{G|k}}.","cell"],
+  ["Une solution de chlorure de calcium","Un ion calcium pour deux ions chlorure.","Multiplie chaque λ par la concentration de son ion.","sig"],
+  ["Quel ion conduit le mieux ?","Compare les hauteurs des barres.","Ajoute les λ des deux ions de chaque solution.","ident"],
+  ["Trouver une concentration","Les deux ions ont la même concentration.","Divise σ par la somme des λ en S·m^{2}·mol^{−1}.","csig"],
+  ["Diluer avant de mesurer","La dilution divise la concentration par 10.","C_{0}V_{0} = C_{1}V_{1}.","dilu"]
+ ],
+ 'travail-1': [
+  ["Deux taches en mouvement","Un cation va vers la borne négative.","Le papier contient aussi les ions du nitrate de potassium.","migr"],
+  ["Quatre mesures, une seule valeur","Calcule le rapport {{I|U}} pour chaque mesure.","σ ne change pas quand on change de cellule.","gui"],
+  ["Des plaques plus ou moins plongées","G = σ{{S|L}}.","1 cm^{2} = 10^{−4} m^{2}.","cell"],
+  ["L'eau de cuisson des pâtes","La courbe s'arrête à 10 mmol·L^{−1}.","Multiplie par le facteur de dilution.","etal"],
+  ["Quatre eaux très différentes","1 µS·cm^{−1} = 10^{−4} S·m^{−1}.","G = σ·k.","unit"],
+  ["Un engrais en solution","M(KNO_{3}) = 101 g·mol^{−1}.","σ = (λ_{K^{+}} + λ_{NO_{3}^{−}})·C.","sig"],
+  ["Trois béchers à identifier","Compare seulement les sommes des λ.","Écris σ_{KCl} = 85,3 mS·m^{−1}.","ident"],
+  ["La mesure et la température","Utilise le quadrillage.","À 25 °C, G = 1,50 mS correspond à 10 mmol·L^{−1}.","fact"],
+  ["Le chlorure de magnésium","Un ion Mg^{2+} pour deux ions Cl^{−}.","Avec λ en mS·m^{2}·mol^{−1} et [X] en mol·m^{−3}, σ est en mS·m^{−1}.","sig"]
+ ],
+ 'travail-2': [
+  ["Le montage de mesure","G = {{I|U}}.","G est proportionnelle à la surface immergée.","gui"],
+  ["Deux cellules, une solution","La conductivité est la même pour les deux cellules.","S = k·L avec L en mètres.","cell"],
+  ["De la conductivité à la masse","Écris σ en mS·m^{−1} : 45,5.","Le volume final est 750 mL.","csig"],
+  ["L'eau de chaux","Deux ions HO^{−} par formule.","Pour CaCl_{2} : σ = (λ_{Ca^{2+}} + 2λ_{Cl^{−}})·C.","sig"],
+  ["Le sérum est-il conforme ?","Facteur 20 : 5 mL dans 100 mL.","C_{m} = C·M.","etal"],
+  ["Quand la droite devient une courbe","500 mol·m^{−3} = 0,50 mol·L^{−1}.","Lis la courbe pleine, pas les pointillés.","limi"],
+  ["L'ion mystère","Divise σ par C, avec C en mol·m^{−3}.","Retire λ_{K^{+}} de la somme.","ident"],
+  ["Un rejet dans la rivière","1 µS·cm^{−1} = 0,1 mS·m^{−1}.","Divise l'augmentation par λ_{Na^{+}} + λ_{Cl^{−}}.","csig"],
+  ["Mélanger, puis mesurer","Travaille en mS·m^{−1} et en mol·m^{−3}.","Les quatre quantités de matière sont égales.","melc"]
+ ],
+ 'entrainement-1': [
+  ["L'ampoule de l'hôpital","200 = 10 × 20.","Une droite par l'origine : G = a·C, et a = (λ_{K^{+}} + λ_{Cl^{−}})·k.","etal"],
+  ["À masse égale","Une masse n'est pas une quantité de matière.","Pour CaCl_{2}, compte deux fois λ_{Cl^{−}}.","sig"],
+  ["L'adoucisseur d'eau","La solution doit rester électriquement neutre.","Fais une somme pour l'entrée et une autre pour la sortie.","melc"],
+  ["Prévoir sans mesurer","Écris chaque σ comme une somme de deux termes.","KCl et NaCl ont le même anion : leur différence ne dépend que des cations.","ident"],
+  ["De l'eau ajoutée dans le bécher","La quantité de KCl ne change pas.","Convertis V en litres avant de calculer l'inverse.","dilu"],
+  ["Un capteur de niveau","La surface immergée est un rectangle.","Ici, I est proportionnelle à h.","cell"],
+  ["Préparer une solution étalon","σ et C sont proportionnelles.","Après l'évaporation, la même quantité de sel est dans 90 % du volume.","csig"],
+  ["Le sel de régime","Les seuls ions sont Na^{+}, K^{+} et Cl^{−}.","Remplace x par 5,00 − y.","neutc"],
+  ["Trois erreurs de manipulation","G est proportionnelle à la surface utile.","C est proportionnelle à G : utilise le rapport {{12,0|1,50}}.","fact"],
+  ["Trois droites, une cellule","Pour CaCl_{2}, [Cl^{−}] = 2C.","Teste chaque sel : calcule C à partir de la masse, puis G.","etal"],
+  ["Dessaler l'eau de mer","1 mS·cm^{−1} = 0,1 S·m^{−1}.","La relation σ = ΣλC demande une solution diluée.","limi"],
+  ["Un comprimé de sel dans un bécher","G est proportionnelle à la quantité de sel déjà dissoute.","La moitié du comprimé donne la moitié de la conductance finale.","csig"]
+ ],
+ 'entrainement-2': [
+  ["Une cellule dans un circuit","Loi d'Ohm aux bornes de R_{0}.","Additivité des tensions dans le circuit en série.","gui"],
+  ["Le lait et la santé des vaches","1 mS·cm^{−1} = 0,1 S·m^{−1}.","Divise l'augmentation par λ_{Na^{+}} + λ_{Cl^{−}}.","csig"],
+  ["Le sel perdu pendant un marathon","σ en mS·m^{−1} et C en mol·m^{−3}.","La masse perdue dépend du volume de sueur.","dilu"],
+  ["Mélanger pour régler la conductivité","Pour un mélange, ajoute les quantités d'ions et divise par 100 mL.","Écris [K^{+}] et [Na^{+}] en fonction de V_{A}.","melc"],
+  ["La solubilité de l'hydroxyde de calcium","Deux ions HO^{−} par formule.","La solution saturée est 10 fois plus concentrée que la solution diluée.","csig"],
+  ["Combien d'eau dans le cristal ?","Somme : λ_{Ca^{2+}} + 2λ_{Cl^{−}} = 27,16 mS·m^{2}·mol^{−1}.","M(hydraté) = 111 + 18x.","csig"],
+  ["Un sol trop salé ?","Convertis d'abord 1,2 mS·cm^{−1}.","Le liquide a un volume de 100 mL.","csig"],
+  ["Corriger la température","Remplace θ par sa valeur dans la relation.","Les λ du tableau sont valables à 25 °C.","fact"],
+  ["Choisir la bonne cellule","k = {{S|L}} avec S en m^{2} et L en m.","Calcule G = σ·k pour chaque cellule.","cell"],
+  ["Mesurer le volume d'un bassin","Les ions déjà présents gardent leur contribution.","Avec λ en mS·m^{2}·mol^{−1} et n en mol, V est en m³.","csig"],
+  ["Des ions qui avancent","Un anion va vers la borne positive.","Vitesse = distance divisée par durée.","migr"],
+  ["L'électricité et l'eau","G = σ{{S|L}} avec S en m^{2}.","I = G·U.","cell"]
+ ]
+};
+SIMS['1bac/se/conductimetrie'] = 'cond';
+/* fin 1bac/se/conductimetrie */
+
 /* ===== 1ère Bac SE – Chimie – Concentration et solutions électrolytiques ===== */
 FLASH['1bac/se/solutions'] = [
  {r:"Qu'est-ce qu'un solide ionique ?", v:"Un solide neutre formé d'anions et de cations bien rangés."},

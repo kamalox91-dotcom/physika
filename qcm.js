@@ -264,6 +264,28 @@ const QCM = {
  {q:"Le nitrate d'argent donne un précipité blanc avec :", c:["les ions Na^{+}","les ions Cl^{−}","le saccharose"], r:1, e:"Le précipité noircit à la lumière."},
  {q:"Vrai ou faux : quand on mélange deux solutions, on ajoute leurs concentrations.", c:["Vrai","Faux"], r:1, e:"On ajoute les quantités de matière, puis on divise par le volume total.", vf:true}
 ],
+'1bac/se/conductimetrie': [
+ {q:"Dans une solution, le courant électrique est dû au déplacement :", c:["des électrons","des ions","des molécules d'eau"], r:1, e:"Les électrons se déplacent dans les fils et les plaques."},
+ {q:"Les cations se déplacent vers la plaque reliée :", c:["à la borne −","à la borne +","au voltmètre"], r:0, e:"Ils sont positifs : la borne − les attire."},
+ {q:"Vrai ou faux : l'eau sucrée conduit bien le courant.", c:["Vrai","Faux"], r:1, e:"Le saccharose ne donne pas d'ions.", vf:true},
+ {q:"La conductance d'une portion de solution est :", c:["G = {{U|I}}","G = U·I","G = {{I|U}}"], r:2, e:"C'est l'inverse de la résistance."},
+ {q:"L'unité de la conductance est :", c:["le siemens","l'ohm","le siemens par mètre"], r:0, e:"S·m^{−1} est l'unité de la conductivité."},
+ {q:"On mesure U = 2,0 V et I = 3,0 mA. G vaut :", c:["6,0 mS","1,5 mS","0,67 mS"], r:1, e:"{{3,0|2,0}} = 1,5, avec I en mA et U en V."},
+ {q:"Pour mesurer une conductance, on applique une tension :", c:["alternative","continue","nulle"], r:0, e:"On évite de transformer la solution et les plaques."},
+ {q:"Quand on éloigne les deux plaques, la conductance :", c:["augmente","ne change pas","diminue"], r:2, e:"G est inversement proportionnelle à L."},
+ {q:"Quand on double la surface immergée des plaques, la conductance :", c:["est divisée par 2","est multipliée par 2","ne change pas"], r:1, e:"G est proportionnelle à S."},
+ {q:"Vrai ou faux : la conductivité σ dépend de la distance entre les plaques.", c:["Vrai","Faux"], r:1, e:"σ dépend de la solution et de la température, pas de la cellule.", vf:true},
+ {q:"La relation entre G et σ est :", c:["G = σ·{{S|L}}","G = σ·{{L|S}}","G = {{σ|S·L}}"], r:0, e:"k = {{S|L}} est la constante de cellule, en mètres."},
+ {q:"Une surface de 2,0 cm^{2} vaut :", c:["2,0 × 10^{−2} m^{2}","2,0 × 10^{−6} m^{2}","2,0 × 10^{−4} m^{2}"], r:2, e:"1 cm^{2} = (10^{−2} m)^{2} = 10^{−4} m^{2}."},
+ {q:"1 mS·cm^{−1} est égal à :", c:["10 S·m^{−1}","0,1 S·m^{−1}","0,001 S·m^{−1}"], r:1, e:"10^{−3} S divisé par 10^{−2} m."},
+ {q:"Pour une solution diluée, la courbe d'étalonnage G = f(C) est :", c:["une droite qui passe par l'origine","une droite horizontale","une courbe qui descend"], r:0, e:"G est proportionnelle à C."},
+ {q:"Une solution est trop concentrée pour la courbe d'étalonnage. Il faut :", c:["la chauffer","rapprocher les plaques","la diluer"], r:2, e:"On multiplie ensuite le résultat par le facteur de dilution."},
+ {q:"Dans σ = λ_{1}[X_{1}] + λ_{2}[X_{2}], avec λ en S·m^{2}·mol^{−1}, les concentrations sont en :", c:["mol·L^{−1}","mol·m^{−3}","g·L^{−1}"], r:1, e:"1 mol·L^{−1} = 1000 mol·m^{−3}."},
+ {q:"Pour une solution de CaCl_{2} de concentration C, σ est égale à :", c:["(λ_{Ca^{2+}} + λ_{Cl^{−}})·C","(2λ_{Ca^{2+}} + λ_{Cl^{−}})·C","(λ_{Ca^{2+}} + 2λ_{Cl^{−}})·C"], r:2, e:"[Cl^{−}] = 2C."},
+ {q:"À la même concentration, la solution la plus conductrice est :", c:["l'acide chlorhydrique","la solution de NaCl","la solution de KCl"], r:0, e:"λ_{H_{3}O^{+}} est beaucoup plus grande que les autres."},
+ {q:"Vrai ou faux : quand la température augmente, la conductivité augmente.", c:["Vrai","Faux"], r:0, e:"Les ions se déplacent plus facilement.", vf:true},
+ {q:"Avec une seule mesure de σ sur une eau minérale, on peut trouver :", c:["la concentration de Ca^{2+}","la quantité de chaque ion","une idée de la quantité totale d'ions"], r:2, e:"Tous les ions participent à la conduction."}
+],
 '1bac/se/suivi': [
  {q:"Pour la réaction Zn + 2 H₃O⁺ → Zn²⁺ + H₂ + 2 H₂O, avec n₀(Zn) = 6,0 mmol et n₀(H₃O⁺) = 10 mmol, x_max vaut :", c:["6,0 mmol","5,0 mmol","10 mmol"], r:1, e:"Zn : 6,0 ; H₃O⁺ : 10/2 = 5,0. La plus petite valeur est x_max = 5,0 mmol (H₃O⁺ limitant)."},
  {q:"Le réactif limitant est celui qui :", c:["a la plus petite quantité initiale","donne la plus petite valeur de n₀/coefficient","a la plus grande masse molaire"], r:1, e:"C'est le premier réactif entièrement consommé : celui qui donne le plus petit x."},

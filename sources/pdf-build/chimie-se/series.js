@@ -4,7 +4,7 @@ const CF = require('./' + process.env.L + '/conf');
 const TH = Object.fromEntries(Object.entries(CF.pal).map(([k, [a, b, d, soft, d2]]) => [k, { a, b, bg: `linear-gradient(100deg,${d2 || d},${a} 56%,${b})`, soft, d }]));
 const TITRE = CF.T, sun = CF.icon;
 const banner = (l, sub, bg) => `<header class="hd" style="background:${bg}"><div>${sun}</div><div class="ht"><span class="pill">${l}</span><h1>${TITRE}</h1></div><div class="hr">1ère Bac SE<br>Chimie • Leçon ${CF.num}<br>${sub}</div></header>`;
-const CSSH = `.hd{display:flex;align-items:center;gap:4mm;color:#fff;border-radius:4mm;padding:2.6mm 5mm;font-size:10pt;line-height:1.35}.ht{flex:1}.hd h1{font:800 ${CF.h1 || 15}pt PP;margin:1.4mm 0 0;line-height:1.2;white-space:nowrap;letter-spacing:-.2px}.pill{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.55);border-radius:9mm;padding:.4mm 3mm;font-weight:700;font-size:9.4pt}.hr{text-align:right;font-size:8.4pt;opacity:.97}`;
+const CSSH = `.hd{display:flex;align-items:center;gap:4mm;color:#fff;border-radius:4mm;padding:2.6mm 5mm;font-size:10pt;line-height:1.35}.ht{flex:1}.hd h1{font:800 ${CF.h1 || 15}pt PP;margin:1.4mm 0 0;line-height:1.2;white-space:${CF.wrap ? 'normal' : 'nowrap'};letter-spacing:-.2px}.pill{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.55);border-radius:9mm;padding:.4mm 3mm;font-weight:700;font-size:9.4pt}.hr{white-space:nowrap;text-align:right;font-size:8.4pt;opacity:.97}`;
 const table = t => `<table class="tb">${t.map((r, i) => `<tr>${r.map((c, j) => i && j ? `<td>${tx(c)}</td>` : `<th>${tx(c)}</th>`).join('')}</tr>`).join('')}</table>`;
 const star = s => `<span class="st">${'●'.repeat(s)}<i>${'●'.repeat(5 - s)}</i></span>`;
 function enonce(C, key) {
