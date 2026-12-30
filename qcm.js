@@ -1158,6 +1158,28 @@ const QCM = {
  {q:"On ajoute du sel dans une solution déjà saturée. [Na^{+}] :", c:["ne change pas","augmente","diminue"], r:0, e:"Le solide ajouté reste au fond."},
  {q:"De l'eau s'évapore d'une solution non saturée. [Na^{+}] :", c:["diminue","ne change pas","augmente"], r:2, e:"La quantité d'ions reste la même dans un volume plus petit."}
 ],
+'1bac/sm/acidobase': [
+ {q:"Le couple formé avec l'ion hydroxyde comme acide est :", c:["H_{2}O avec HO^{−}","HO^{−} avec O^{2−}","H_{3}O^{+} avec HO^{−}"], r:1, e:"HO^{−} ⇌ O^{2−} + H^{+}."},
+ {q:"H_{2}S et S^{2−} ne forment pas un couple parce que :", c:["deux protons les séparent","S^{2−} n'est pas une base","H_{2}S est un gaz"], r:0, e:"HS^{−} se trouve entre les deux."},
+ {q:"Vrai ou faux : la base conjuguée d'un acide porte toujours une charge négative.", c:["Vrai","Faux"], r:1, e:"NH_{3} est la base conjuguée de NH_{4}^{+}.", vf:true},
+ {q:"Dans la chaîne H_{3}PO_{4}, H_{2}PO_{4}^{−}, HPO_{4}^{2−}, PO_{4}^{3−}, les ampholytes sont :", c:["tous les ions","H_{3}PO_{4} et PO_{4}^{3−}","H_{2}PO_{4}^{−} et HPO_{4}^{2−}"], r:2, e:"Seules les espèces du milieu ont un voisin de chaque côté."},
+ {q:"CO_{2}, H_{2}O et CO_{3}^{2−} mélangés donnent :", c:["HCO_{3}^{−}","H_{2}CO_{3} et O_{2}","aucune réaction"], r:0, e:"Un proton passe d'une extrémité à l'autre : CO_{2} + H_{2}O + CO_{3}^{2−} → 2 HCO_{3}^{−}."},
+ {q:"Dans l'ammoniac liquide, deux molécules NH_{3} réagissent et donnent :", c:["N_{2} et H_{2}","NH_{4}^{+} et NH_{2}^{−}","NH_{4}^{+} et HO^{−}"], r:1, e:"L'une cède H^{+}, l'autre le capte."},
+ {q:"Laquelle de ces réactions est acido-basique ?", c:["Ba^{2+} + SO_{4}^{2−} → BaSO_{4}","Cl_{2} + 2 I^{−} → 2 Cl^{−} + I_{2}","O^{2−} + H_{2}O → 2 HO^{−}"], r:2, e:"L'eau cède un proton à l'ion oxyde."},
+ {q:"Vrai ou faux : HCl et NH_{3} gazeux peuvent réagir sans eau.", c:["Vrai","Faux"], r:0, e:"Ils donnent une fumée blanche de NH_{4}Cl.", vf:true},
+ {q:"L'équation de H_{2}C_{2}O_{4} avec un excès de soude est :", c:["H_{2}C_{2}O_{4} + HO^{−} → HC_{2}O_{4}^{−} + H_{2}O","H_{2}C_{2}O_{4} + 2 HO^{−} → C_{2}O_{4}^{2−} + 2 H_{2}O","H_{2}C_{2}O_{4} + 2 HO^{−} → 2 CO_{2} + 2 H_{2}O"], r:1, e:"En excès de base, les deux protons sont cédés."},
+ {q:"On mélange C_{A}V_{A} d'acide chlorhydrique et C_{B}V_{B} de soude, avec C_{A}V_{A} > C_{B}V_{B}. Alors [H_{3}O^{+}] est égale à :", c:["{{C_{A}V_{A} − C_{B}V_{B}|V_{A} + V_{B}}}","{{C_{A}V_{A} − C_{B}V_{B}|V_{A}}}","C_{A} − C_{B}"], r:0, e:"Quantité restante divisée par le volume total."},
+ {q:"On ajoute 6 mmol de H_{3}O^{+} à 4 mmol de CO_{3}^{2−}. La quantité de CO_{2} formée est :", c:["4 mmol","3 mmol","2 mmol"], r:2, e:"4 mmol servent à former HCO_{3}^{−}, il reste 2 mmol pour former CO_{2}."},
+ {q:"Dans le mélange précédent, il reste :", c:["2 mmol de CO_{3}^{2−}","2 mmol de HCO_{3}^{−}","aucun ion HCO_{3}^{−}"], r:1, e:"4 − 2 = 2 mmol."},
+ {q:"Une solution de Ca(OH)_{2} a une concentration C. Pour V litres, la quantité d'ions H_{3}O^{+} nécessaire est :", c:["2·C·V","C·V","{{C·V|2}}"], r:0, e:"Chaque Ca(OH)_{2} donne deux ions HO^{−}."},
+ {q:"Un hydroxyde M(OH)_{2} a une masse molaire de 171 g·mol^{−1}. Le métal M est :", c:["le calcium (40)","le magnésium (24)","le baryum (137)"], r:2, e:"171 − 2 × 17 = 137."},
+ {q:"Une ammoniaque a une densité 0,90 et contient 25 % de NH_{3} (17 g·mol^{−1}). Sa concentration est environ :", c:["1,3 mol·L^{−1}","13 mol·L^{−1}","53 mol·L^{−1}"], r:1, e:"900 × 0,25 = 225 g par litre, divisés par 17."},
+ {q:"On ajoute de la soude solide à de l'acide chlorhydrique. Avant l'égalité des quantités, la conductivité :", c:["augmente","reste constante","diminue"], r:2, e:"Na^{+} remplace H_{3}O^{+}, bien plus conducteur."},
+ {q:"Vrai ou faux : la conductivité d'un mélange d'acide et de soude est la moyenne des deux conductivités, pour des volumes égaux.", c:["Vrai","Faux"], r:1, e:"Une réaction consomme H_{3}O^{+} et HO^{−}.", vf:true},
+ {q:"Un ion spectateur, après un mélange, garde :", c:["sa quantité de matière","sa concentration","les deux"], r:0, e:"Le volume augmente, donc la concentration diminue."},
+ {q:"2 mmol de Ba(OH)_{2} et 2 mmol de H_{2}SO_{4} donnent une solution qui conduit très peu car :", c:["l'acide est faible","BaSO_{4} est solide et H_{3}O^{+} et HO^{−} ont disparu","le baryum est un métal"], r:1, e:"Les quatre sortes d'ions ont quitté la solution."},
+ {q:"On verse lentement un acide dans une solution de carbonate de sodium. Au début :", c:["le gaz se dégage aussitôt","un solide apparaît","aucun gaz ne se dégage"], r:2, e:"Le premier proton donne seulement HCO_{3}^{−}."}
+],
 '1bac/sm/suivi': [
  {q:"Pour A + 3 B → C avec n₀(A) = 4,0 mmol et n₀(B) = 9,0 mmol, x_max vaut :", c:["3,0 mmol","4,0 mmol","1,3 mmol"], r:0, e:"A : 4,0/1 = 4,0 ; B : 9,0/3 = 3,0. La plus petite valeur : x_max = 3,0 mmol (B limitant)."},
  {q:"Le réactif limitant est celui qui :", c:["a la plus petite quantité initiale","donne la plus petite valeur de n₀/ν","a la plus petite masse molaire"], r:1, e:"On compare n₀/ν, pas n₀ : 2 mmol de A (ν = 1) et 3 mmol de B (ν = 3) → B est limitant."},
