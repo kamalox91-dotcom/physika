@@ -1,0 +1,31 @@
+const { F, n, r, serie } = require('../h'); const { ex, X } = serie();
+const data = r`**À retenir.** Un solide ionique est neutre. L'eau est un solvant polaire. Dissolution : dissociation, solvatation, dispersion. Une équation de dissolution conserve les éléments et la charge. Électronégativité : H : 2,2 ; C : 2,5 ; N : 3,0 ; O : 3,4 ; Cl : 3,2.`;
+X('Croiser les ions', 1, r`On associe un cation de la première colonne et un anion de la première ligne pour former un solide ionique.`,
+  [r`Recopier le tableau et écrire les neuf formules.`, r`Nommer les trois solides de la dernière ligne.`],
+  [r`[[$\ce{MgF2}$, $\ce{MgSO4}$, $\ce{Mg3(PO4)2}$]] ; [[$\ce{NH4F}$, $\ce{(NH4)2SO4}$, $\ce{(NH4)3PO4}$]] ; [[$\ce{FeF3}$, $\ce{Fe2(SO4)3}$, $\ce{FePO4}$]]`, r`[[Fluorure, sulfate et phosphate de fer (III)]].`],
+  ["La somme des charges de la formule est nulle.", "Dis l'anion d'abord, puis le cation.", 'formule'], { table: [['', r`$\ce{F-}$`, r`$\ce{SO4^2-}$`, r`$\ce{PO4^3-}$`], [r`$\ce{Mg^2+}$`, '…', '…', '…'], [r`$\ce{NH4+}$`, '…', '…', '…'], [r`$\ce{Fe^3+}$`, '…', '…', '…']] });
+X("Le cristal de fluorine", 2, r`Dans la fluorine, solide formé d'ions $\ce{Ca^2+}$ et $\ce{F-}$, on trouve dans un cube élémentaire : un ion calcium à chaque sommet (partagé entre 8 cubes), un au centre de chaque face (partagé entre 2 cubes) et huit ions fluorure à l'intérieur.`,
+  [r`Compter les ions de chaque sorte dans un cube.`, r`En déduire la formule de la fluorine et vérifier que le cube est neutre.`],
+  [r`$\ce{Ca^2+}$ : $8\times\dfrac{1}{8}+6\times\dfrac{1}{2}$ ⇒ [[$4$]] ; $\ce{F-}$ : [[$8$]]`, r`$4$ pour $8$ ⇒ [[$\ce{CaF2}$]] ; charge : $4\times2-8\times1=0$ ⇒ [[neutre]]`],
+  ["Un sommet compte pour {{1|8}}, une face pour {{1|2}}.", "Simplifie le rapport des nombres d'ions.", 'formule']);
+X('Vrai ou faux, avec justification', 2, r`Corriger les affirmations fausses.`,
+  [r`« Une molécule qui contient des liaisons polarisées est toujours polaire. »`, r`« Un solide ionique conduit le courant puisqu'il contient des ions. »`, r`« Quand on dissout du sel, l'équation s'écrit $\ce{NaCl(s) -> Na(aq) + Cl(aq)}$. »`],
+  [r`[[Faux]] : $\ce{CO2}$ est linéaire et symétrique ; ses charges ont le même centre.`, r`[[Faux]] : dans le solide, les ions ne peuvent pas se déplacer.`, r`[[Faux]] : ce sont des ions : $\ce{NaCl(s) -> Na+(aq) + Cl-(aq)}$.`],
+  ["Pense à la forme de la molécule.", "Le courant dans une solution : un déplacement d'ions.", 'polaire']);
+X("L'ammoniac et le méthane", 2, r`À $20\dC$, un litre d'eau dissout environ $700\L$ d'ammoniac $\ce{NH3}$ (molécule en pyramide, azote au sommet), mais seulement $0,035\L$ de méthane $\ce{CH4}$ (molécule symétrique).`,
+  [r`Quel atome porte la charge partielle négative dans $\ce{NH3}$ ? La molécule est-elle polaire ?`, r`Expliquer la grande différence de solubilité.`],
+  [r`L'azote, plus électronégatif : [[N porte $\delta^-$]] ; les trois H sont du même côté ⇒ [[molécule polaire]].`, r`[[L'eau, polaire, attire les molécules polaires]] ; $\ce{CH4}$ est symétrique, non polaire, donc peu attiré.`],
+  ["Compare les électronégativités de N et de H.", "Un solvant polaire dissout bien les corps polaires ou ioniques.", 'polaire'], { w: 74, fig: F.SC(240, 74, F.L(60, 26, 34, 46, { w: 2.2 }) + F.L(60, 26, 60, 52, { w: 2.2 }) + F.L(60, 26, 86, 46, { w: 2.2 }) + F.ION(60, 24, 13, '#93c5fd', 'N', { s: 10 }) + [[34, 46], [60, 54], [86, 46]].map(([x, y]) => F.ION(x, y, 8, '#f8fafc', 'H', { s: 8.6 })).join('') + F.CT(60, 73, 'NH_{3}', { size: 9.6, bold: true }) + F.L(180, 34, 154, 24, { w: 2.2 }) + F.L(180, 34, 206, 24, { w: 2.2 }) + F.L(180, 34, 164, 54, { w: 2.2 }) + F.L(180, 34, 196, 54, { w: 2.2 }) + F.ION(180, 34, 12, '#94a3b8', 'C', { s: 10 }) + [[154, 24], [206, 24], [164, 54], [196, 54]].map(([x, y]) => F.ION(x, y, 8, '#f8fafc', 'H', { s: 8.6 })).join('') + F.CT(180, 73, 'CH_{4}', { size: 9.6, bold: true })) });
+X('Équations à compléter', 2, r`Écrire l'équation de la dissolution dans l'eau de chaque corps.`,
+  [r`Solides : nitrate de magnésium $\ce{Mg(NO3)2}$ ; phosphate de potassium $\ce{K3PO4}$ ; sulfate d'ammonium $\ce{(NH4)2SO4}$.`, r`Liquide : acide sulfurique $\ce{H2SO4}$. Vérifier la conservation de la charge dans ce cas.`],
+  [r`[[$\ce{Mg(NO3)2(s) -> Mg^2+(aq) + 2 NO3-(aq)}$]] ; [[$\ce{K3PO4(s) -> 3 K+(aq) + PO4^3-(aq)}$]] ; [[$\ce{(NH4)2SO4(s) -> 2 NH4+(aq) + SO4^2-(aq)}$]]`, r`[[$\ce{H2SO4(l) -> 2 H+(aq) + SO4^2-(aq)}$]] ; $0=2\times(+1)+(-2)$`],
+  ["Les ions polyatomiques restent entiers.", "Additionne les charges de chaque côté de la flèche.", 'equa']);
+X('Deux ions masqués', 2, r`Le schéma montre deux ions A et B entourés de molécules d'eau. La boule rouge est l'oxygène. Les deux ions viennent de la dissolution du bromure de potassium.`,
+  [r`Identifier A et B. Justifier avec la polarité de l'eau.`, r`Comment appelle-t-on ce phénomène ? Pourquoi les ions ne reforment-ils pas le cristal ?`],
+  [r`A : l'oxygène ($\delta^-$) est tourné vers l'ion ⇒ [[cation $\ce{K+}$]] ; B : les hydrogènes ($\delta^+$) ⇒ [[anion $\ce{Br-}$]]`, r`[[Solvatation, ou hydratation]] : les molécules d'eau forment un écran entre les ions.`],
+  ["Un ion attire la partie de l'eau de signe contraire.", "Regarde quel atome touche l'ion.", 'solv'], { w: 82, fig: F.SC(260, 92, F.HYD(64, 46, 1, 'A') + F.HYD(194, 46, 0, 'B', { d: 28 })) });
+X("Qui laisse passer le courant ?", 2, r`On teste le chlorure de sodium et le saccharose avec un générateur et une lampe.`,
+  [r`Expliquer les quatre résultats du chlorure de sodium et de l'eau distillée.`, r`Le saccharose se dissout très bien, mais sa solution ne conduit pas. Que peut-on dire de l'espèce dissoute ?`],
+  [r`Solide : [[ions immobiles]] ; fondu et en solution : [[ions mobiles]] ; eau distillée : [[presque pas d'ions]].`, r`Elle reste [[sous forme de molécules]] : le saccharose n'est pas un électrolyte.`],
+  ["Il faut des charges, et qu'elles puissent bouger.", "Soluble ne veut pas dire électrolyte.", 'solv'], { table: [['Échantillon', r`$\ce{NaCl}$ solide`, r`$\ce{NaCl}$ fondu ($850\dC$)`, r`$\ce{NaCl}$ en solution`, 'eau distillée'], ['Lampe', 'éteinte', 'allumée', 'allumée', 'éteinte']] });
+module.exports = { n: 1, theme: 'app', label: "Série d'application n°1", N: 2, data, ex };

@@ -1092,6 +1092,28 @@ const QCM = {
  {q:"Un gaz réel se comporte presque comme un gaz parfait quand :", c:["la pression est très forte","la pression est faible","il devient liquide"], r:1, e:"Les molécules sont alors très éloignées."},
  {q:"Un manomètre de pneu affiche 2,0 bar au-dessus de la pression atmosphérique (1,0 bar). Dans PV = nRT, on utilise :", c:["2,0 bar","1,0 bar","3,0 bar"], r:2, e:"Il faut la pression totale du gaz."}
 ],
+'1bac/sm/solutions': [
+ {q:"La formule du phosphate de magnésium (Mg^{2+} et PO_{4}^{3−}) est :", c:["Mg_{2}(PO_{4})_{3}","Mg_{3}(PO_{4})_{2}","MgPO_{4}"], r:1, e:"3 × 2 = 2 × 3 : le solide est neutre."},
+ {q:"Un ion placé au sommet d'un cube élémentaire compte pour :", c:["{{1|8}}","{{1|2}}","1"], r:0, e:"Un sommet est partagé entre 8 cubes."},
+ {q:"Entre Mg^{2+} et O^{2−}, à la même distance qu'entre Na^{+} et Cl^{−}, la force est :", c:["la même","2 fois plus grande","4 fois plus grande"], r:2, e:"Le produit des charges est 2 × 2 = 4."},
+ {q:"Vrai ou faux : une molécule qui a des liaisons polarisées est toujours polaire.", c:["Vrai","Faux"], r:1, e:"CO_{2} est symétrique : non polaire.", vf:true},
+ {q:"Laquelle de ces molécules est polaire ?", c:["NH_{3}","CH_{4}","CO_{2}"], r:0, e:"NH_{3} est une pyramide : les centres des charges sont différents."},
+ {q:"Autour d'un anion hydraté, les molécules d'eau tournent vers l'ion :", c:["leur oxygène","leurs hydrogènes","au hasard"], r:1, e:"Les hydrogènes portent δ^{+}."},
+ {q:"Entre deux ions entourés d'eau, la force électrique est environ :", c:["80 fois plus grande","la même que dans le vide","80 fois plus petite"], r:2, e:"C'est une raison de la dissolution des solides ioniques."},
+ {q:"Le diiode I_{2} se dissout mieux dans :", c:["le cyclohexane","l'eau","l'eau salée"], r:0, e:"I_{2} et le cyclohexane sont non polaires."},
+ {q:"Vrai ou faux : le chlorure de sodium fondu conduit le courant.", c:["Vrai","Faux"], r:0, e:"Dans le liquide, les ions peuvent se déplacer.", vf:true},
+ {q:"L'équation correcte est :", c:["K_{2}SO_{4} → K_{2}^{+} + SO_{4}^{2−}","K_{2}SO_{4} → 2 K^{+} + SO_{4}^{2−}","K_{2}SO_{4} → 2 K^{+} + S^{2−} + 4 O"], r:1, e:"Les ions sulfate restent entiers et la charge est nulle."},
+ {q:"Dans une solution de Fe_{2}(SO_{4})_{3} de concentration C, [SO_{4}^{2−}] vaut :", c:["2C","C","3C"], r:2, e:"Une mole de solide donne trois moles d'ions sulfate."},
+ {q:"[Y] en fonction de [X] est une droite de pente 1,5. La formule peut être :", c:["Al_{2}(SO_{4})_{3}","CaCl_{2}","Na_{3}PO_{4}"], r:0, e:"Pente = {{q|p}} = {{3|2}}."},
+ {q:"[Mg^{2+}] = 0,10 et [Na^{+}] = 0,20 mol·L^{−1}, seul anion Cl^{−}. Alors [Cl^{−}] =", c:["0,30 mol·L^{−1}","0,40 mol·L^{−1}","0,20 mol·L^{−1}"], r:1, e:"2 × 0,10 + 0,20 = 0,40."},
+ {q:"Une solution à 20 % en masse, de densité 1,20, contient par litre :", c:["200 g de soluté","20 g de soluté","240 g de soluté"], r:2, e:"10·p·d = 10 × 20 × 1,20."},
+ {q:"On prélève 10 mL d'une solution à 0,50 mol·L^{−1}. La concentration du prélèvement est :", c:["0,50 mol·L^{−1}","0,0050 mol·L^{−1}","0,050 mol·L^{−1}"], r:0, e:"Prélever ne change pas la concentration."},
+ {q:"Pour diluer 12,5 fois, on choisit :", c:["10 mL dans 100 mL","20 mL dans 250 mL","5 mL dans 50 mL"], r:1, e:"{{250|20}} = 12,5."},
+ {q:"On dilue 10 fois puis 20 fois. Le facteur total est :", c:["30","2","200"], r:2, e:"Les facteurs se multiplient."},
+ {q:"Vrai ou faux : la concentration d'un mélange est la somme des concentrations.", c:["Vrai","Faux"], r:1, e:"On ajoute les quantités, puis on divise par le volume total.", vf:true},
+ {q:"On ajoute du sel dans une solution déjà saturée. [Na^{+}] :", c:["ne change pas","augmente","diminue"], r:0, e:"Le solide ajouté reste au fond."},
+ {q:"De l'eau s'évapore d'une solution non saturée. [Na^{+}] :", c:["diminue","ne change pas","augmente"], r:2, e:"La quantité d'ions reste la même dans un volume plus petit."}
+],
 '1bac/sm/suivi': [
  {q:"Pour A + 3 B → C avec n₀(A) = 4,0 mmol et n₀(B) = 9,0 mmol, x_max vaut :", c:["3,0 mmol","4,0 mmol","1,3 mmol"], r:0, e:"A : 4,0/1 = 4,0 ; B : 9,0/3 = 3,0. La plus petite valeur : x_max = 3,0 mmol (B limitant)."},
  {q:"Le réactif limitant est celui qui :", c:["a la plus petite quantité initiale","donne la plus petite valeur de n₀/ν","a la plus petite masse molaire"], r:1, e:"On compare n₀/ν, pas n₀ : 2 mmol de A (ν = 1) et 3 mmol de B (ν = 3) → B est limitant."},

@@ -59,4 +59,4 @@ Corrections SM : `corr1.js` / `corr2.js` + `build_corr.js` (+ `frame.py` pour le
 - Leçon 2 (`grandeurs/`) : dossier complet ; simulation `etat` (`simEtat` dans `app.js` : seringue, récipient rigide, gaz parfait).
 - Leçon 3 (`solutions/`) : dossier complet ; simulation `dissol` (`simDissol` dans `app.js`) : dissoudre, diluer, mélanger.
 - Leçon 5 (`conductimetrie/`) : dossier complet ; simulation `cond` existante (`simCond`) réutilisée. Le long titre passe sur deux lignes (`wrap: 1` dans `conf.js`).
-- 1ère Bac SM : sous-dossiers `sm-<clé>/` (mêmes scripts, `fil: 'sm'` dans `conf.js`) ; `sm-importance/` : leçon 1 (version légère) ; `sm-grandeurs/` : leçon 2 (dossier complet, simulation `etat` avec défis propres au SM).
+- 1ère Bac SM : sous-dossiers `sm-<clé>/` (mêmes scripts, `fil: 'sm'` dans `conf.js`) ; `sm-importance/` : leçon 1 (version légère) ; `sm-grandeurs/` : leçon 2 (dossier complet, simulation `etat` avec défis propres au SM) ; `sm-solutions/` : leçon 3 (dossier complet, simulation `dissol` avec défis propres au SM).

@@ -1214,7 +1214,13 @@
     const Na = n => ['Na⁺', n, 1, '#a78bfa'], Cl = n => ['Cl⁻', n, -1, '#22c55e'], Su = n => ['SO₄²⁻', n, -2, '#f59e0b'], Al = n => ['Al³⁺', n, 3, '#e5484d'];
     const SEL = [['Chlorure de sodium NaCl', 58.5, [Na(1), Cl(1)]], ['Chlorure de calcium CaCl₂', 111, [['Ca²⁺', 1, 2, '#0ea5e9'], Cl(2)]], ["Chlorure d'aluminium AlCl₃", 133.5, [Al(1), Cl(3)]], ['Sulfate de sodium Na₂SO₄', 142, [Na(2), Su(1)]], ["Sulfate d'aluminium Al₂(SO₄)₃", 342, [Al(2), Su(3)]], ['Saccharose C₁₂H₂₂O₁₁', 342, [['sucre', 1, 0, '#cbd5e1']]]];
     const cDis = () => st.m/SEL[st.s][1]/(st.V/1000);
-    const DEF = [
+    const SMF = location.hash.includes('/1bac/sm/');
+    const DEF = SMF ? [
+      {q:'Dissolution : avec le sulfate d\'aluminium, obtiens [SO_{4}^{2−}] = 0,30 mol·L^{−1}, à 0,005 près.', ok:() => st.mode === 'dis' && st.s === 4 && Math.abs(3*cDis() - 0.3) <= 0.005},
+      {q:'Dissolution : avec le sulfate de sodium, obtiens 0,60 mol d\'ions au total par litre, à 0,01 près.', ok:() => st.mode === 'dis' && st.s === 3 && Math.abs(3*cDis() - 0.6) <= 0.01},
+      {q:'Dilution : choisis un prélèvement et une fiole pour un facteur de dilution égal à 12,5.', ok:() => st.mode === 'dil' && Math.abs(st.b/st.a - 12.5) < 1e-9},
+      {q:'Mélange : obtiens [Na^{+}] cinq fois plus grande que [SO_{4}^{2−}].', ok:() => st.mode === 'mel' && 2*st.B === 3*st.A}
+    ] : [
       {q:'Dissolution : avec le chlorure de calcium, obtiens [Cl^{−}] = 0,40 mol·L^{−1}, à 0,01 près.', ok:() => st.mode === 'dis' && st.s === 1 && Math.abs(2*cDis() - 0.4) <= 0.01},
       {q:'Dissolution : dissous au moins 20 g d\'un corps en laissant la lampe éteinte.', ok:() => st.mode === 'dis' && st.s === 5 && st.m >= 20},
       {q:'Dilution : prépare une solution fille exactement 10 fois moins concentrée.', ok:() => st.mode === 'dil' && Math.abs(st.b/st.a - 10) < 1e-9},

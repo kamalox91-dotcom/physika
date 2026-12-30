@@ -1,8 +1,8 @@
 {
-"v": "b993a3bf",
+"v": "45600e4a",
 "apk": "2.5",
 "apkUrl": "https://kamalox91-dotcom.github.io/physika/apk/PhysiKa.apk",
-"n": 1169,
+"n": 1185,
 "files": {
 "docs/1bac/rotation-resume.pdf": "fb40bca21e87",
 "docs/1bac/se/suivi/application-1-correction.pdf": "4f468a435592",
@@ -1172,6 +1172,22 @@
 "docs/1bac/sm/grandeurs/travail-1-correction.pdf": "ba5b3a5fbca7",
 "docs/1bac/sm/grandeurs/travail-1.pdf": "17771f07746c",
 "docs/1bac/sm/grandeurs/travail-2-correction.pdf": "25ef42294063",
-"docs/1bac/sm/grandeurs/travail-2.pdf": "e4452f9f32a7"
+"docs/1bac/sm/grandeurs/travail-2.pdf": "e4452f9f32a7",
+"docs/1bac/sm/solutions/application-1-correction.pdf": "e6b0987f1938",
+"docs/1bac/sm/solutions/application-1.pdf": "e75b995e8af1",
+"docs/1bac/sm/solutions/application-2-correction.pdf": "0f1892a93036",
+"docs/1bac/sm/solutions/application-2.pdf": "739da918cc97",
+"docs/1bac/sm/solutions/cours-1.pdf": "d5363b4d79e7",
+"docs/1bac/sm/solutions/cours-2.pdf": "c4e3e0060f33",
+"docs/1bac/sm/solutions/entrainement-1-correction.pdf": "e5fb98f3526b",
+"docs/1bac/sm/solutions/entrainement-1.pdf": "dfbf139f1e18",
+"docs/1bac/sm/solutions/entrainement-2-correction.pdf": "fc52f4773e02",
+"docs/1bac/sm/solutions/entrainement-2.pdf": "23b4f1b1081d",
+"docs/1bac/sm/solutions/resume-1.pdf": "f00a5b39d7e1",
+"docs/1bac/sm/solutions/resume-2.pdf": "dcf2085fa2d9",
+"docs/1bac/sm/solutions/travail-1-correction.pdf": "e2fdaa7a44c9",
+"docs/1bac/sm/solutions/travail-1.pdf": "b28ae809981b",
+"docs/1bac/sm/solutions/travail-2-correction.pdf": "a48f42de2e4b",
+"docs/1bac/sm/solutions/travail-2.pdf": "9a4d7d381c38"
 }
 }
