@@ -12,6 +12,7 @@ async function build(spec, out, browser) {
 .ft{position:absolute;left:${pl}mm;right:${pr}mm;bottom:5.4mm;display:flex;justify-content:space-between;font:6.6pt Inter;color:#555}
 #m{position:absolute;left:0;top:0;width:${210 - pl - pr}mm;visibility:hidden}.at{display:flow-root}
 p{margin:0}.nw{white-space:nowrap}.fig svg{width:100%;height:auto;display:block}.fig{margin:0 auto;text-align:center}.fig figcaption{font-size:.68em;color:#6b7280;line-height:1.25;margin-top:1px}.katex{font-size:1.05em}.bx{white-space:nowrap}
+.tav{border-collapse:collapse;table-layout:fixed;width:100%;font-size:.86em;margin:1mm 0;background:#fff}.tav th,.tav td{border:1px solid currentColor;padding:.5mm .4mm;text-align:center;font-weight:400}.tav th{font-weight:700;font-size:.93em}.tav td.e,.tav td.o{border-left:0;border-right:0;padding-left:0;padding-right:0}.tav tr:first-child td:last-child{border-right:1px solid currentColor}.tav .katex{font-size:1em;white-space:nowrap}
 ${spec.css}</style></head><body><div id="m"></div></body></html>`;
   const file = path.join(__dirname, 'tmp_' + (process.env.L || '') + '_' + path.basename(out, '.pdf') + '.html'); fs.writeFileSync(file, html);
   const p = await browser.newPage(); await p.goto('file://' + file); 

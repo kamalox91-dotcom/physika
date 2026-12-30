@@ -11,6 +11,7 @@ function atoms(b, v) {
   if (b.ex) return box('xm', 'Exemple', '', b.ex); if (b.warn) return box('wa', 'Attention', '', b.warn);
   if (b.list) return [{ h: `<ul>${b.list.map(x => `<li>${tx(x)}</li>`).join('')}</ul>` }];
   if (b.tab) return [{ h: tab(b.tab) }]; if (b.html) return [{ h: b.html.replace(/>(\$.*\$)</, (_, m) => '>' + tx(m) + '<') }];
+  if (b.tav) return [{ h: `<div>${tx(b.tav)}</div>` }];
   if (b.exr) return [{ h: `<div class="xr"><div class="xt">Exemple résolu : ${b.exr}</div><div class="xb"><p><b>Énoncé.</b> ${tx(b.q)}</p>${b.s.map(x => `<p class="sl">${tx(x)}</p>`).join('')}</div></div>` }];
 }
 const base = (A, B, dk) => `body{--lh:1.5}p{margin:0}h3{margin:0;font-size:1.12em;color:${B}}ul{margin:0;padding-left:5mm}li+li{margin-top:1.4mm}

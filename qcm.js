@@ -286,6 +286,28 @@ const QCM = {
  {q:"Vrai ou faux : quand la température augmente, la conductivité augmente.", c:["Vrai","Faux"], r:0, e:"Les ions se déplacent plus facilement.", vf:true},
  {q:"Avec une seule mesure de σ sur une eau minérale, on peut trouver :", c:["la concentration de Ca^{2+}","la quantité de chaque ion","une idée de la quantité totale d'ions"], r:2, e:"Tous les ions participent à la conduction."}
 ],
+'1bac/se/acidobase': [
+ {q:"Selon Brønsted, un acide est une espèce capable de :", c:["céder un proton H^{+}","capter un proton H^{+}","céder un électron"], r:0, e:"Une base, elle, capte un proton."},
+ {q:"La base conjuguée de l'acide nitreux HNO_{2} est :", c:["H_{2}NO_{2}^{+}","NO_{3}^{−}","NO_{2}^{−}"], r:2, e:"On enlève H^{+} : un H de moins et une charge + de moins."},
+ {q:"Vrai ou faux : dans un couple, on écrit l'acide en premier.", c:["Vrai","Faux"], r:0, e:"Exemple : NH_{4}^{+} puis NH_{3}.", vf:true},
+ {q:"L'acide conjugué de l'ammoniac NH_{3} est :", c:["NH_{2}^{−}","NH_{4}^{+}","HNO_{3}"], r:1, e:"NH_{3} capte H^{+} et devient l'ion ammonium."},
+ {q:"Quand l'eau capte un proton, elle devient :", c:["HO^{−}","H_{2}","H_{3}O^{+}"], r:2, e:"C'est l'ion oxonium."},
+ {q:"L'ion HO^{−} est :", c:["la base du couple dont l'acide est H_{2}O","l'acide du couple dont la base est H_{2}O","un ampholyte de cette leçon"], r:0, e:"H_{2}O ⇌ HO^{−} + H^{+}."},
+ {q:"Une espèce qui est acide dans un couple et base dans un autre est :", c:["un indicateur coloré","un ampholyte","un ion spectateur"], r:1, e:"L'eau en est un exemple."},
+ {q:"Lequel de ces ions est un ampholyte ?", c:["HCO_{3}^{−}","CO_{3}^{2−}","Na^{+}"], r:0, e:"HCO_{3}^{−} peut donner CO_{3}^{2−} ou CO_{2} et H_{2}O."},
+ {q:"La demi-équation de l'ion HSO_{4}^{−} jouant le rôle d'acide est :", c:["HSO_{4}^{−} + H^{+} ⇌ H_{2}SO_{4}","HSO_{4}^{−} ⇌ SO_{4}^{−} + H^{+}","HSO_{4}^{−} ⇌ SO_{4}^{2−} + H^{+}"], r:2, e:"La charge passe de 1− à 2− quand un proton part."},
+ {q:"Une réaction acido-basique met en jeu :", c:["un seul couple","deux couples","trois couples au moins"], r:1, e:"L'acide de l'un réagit avec la base de l'autre."},
+ {q:"Vrai ou faux : Ag^{+} + Cl^{−} → AgCl est une réaction acido-basique.", c:["Vrai","Faux"], r:1, e:"Aucun proton n'est échangé : c'est une précipitation.", vf:true},
+ {q:"La réaction entre l'acide chlorhydrique et la soude s'écrit :", c:["H_{3}O^{+} + HO^{−} → 2 H_{2}O","Na^{+} + Cl^{−} → NaCl","HCl + H_{2}O → H_{3}O^{+} + Cl^{−}"], r:0, e:"Na^{+} et Cl^{−} sont spectateurs."},
+ {q:"L'acide éthanoïque et l'ammoniac donnent :", c:["CH_{3}COO^{−} et NH_{2}^{−}","CH_{3}COO^{−} et NH_{4}^{+}","CH_{3}COOH_{2}^{+} et NH_{4}^{+}"], r:1, e:"L'acide cède H^{+} à NH_{3}."},
+ {q:"Le gaz formé par l'action d'un acide sur HCO_{3}^{−} est :", c:["le dihydrogène","l'ammoniac","le dioxyde de carbone"], r:2, e:"HCO_{3}^{−} + H_{3}O^{+} → CO_{2} + 2 H_{2}O."},
+ {q:"Combien d'ions H_{3}O^{+} faut-il pour transformer un ion CO_{3}^{2−} en CO_{2} ?", c:["un","deux","trois"], r:1, e:"Le carbonate capte deux protons."},
+ {q:"On mélange 2,0 mmol de H_{3}O^{+} et 3,0 mmol de HO^{−}. Il reste :", c:["1,0 mmol de HO^{−}","1,0 mmol de H_{3}O^{+}","5,0 mmol d'ions"], r:0, e:"x_{max} = 2,0 mmol, donc 3,0 − 2,0 = 1,0 mmol."},
+ {q:"Dans le mélange précédent, quelques gouttes de BBT donnent la couleur :", c:["jaune","verte","bleue"], r:2, e:"HO^{−} est en excès : le milieu est basique."},
+ {q:"On mélange 20 mL d'une solution à 0,10 mol·L^{−1} et 30 mL d'une autre solution. Un ion spectateur de la première a pour concentration :", c:["0,10 mol·L^{−1}","0,040 mol·L^{−1}","0,067 mol·L^{−1}"], r:1, e:"2,0 mmol dans 50 mL."},
+ {q:"Vrai ou faux : l'ion Na^{+} est un ion spectateur dans l'action de la soude sur un acide.", c:["Vrai","Faux"], r:0, e:"Il ne cède et ne capte aucun proton.", vf:true},
+ {q:"On fait réagir 420 mg de NaHCO_{3} (M = 84 g·mol^{−1}) avec un acide en excès. Avec V_{m} = 24 L·mol^{−1}, le volume de CO_{2} est :", c:["60 mL","240 mL","120 mL"], r:2, e:"n = 5,0 mmol, puis 5,0 × 24 = 120 mL."}
+],
 '1bac/se/suivi': [
  {q:"Pour la réaction Zn + 2 H₃O⁺ → Zn²⁺ + H₂ + 2 H₂O, avec n₀(Zn) = 6,0 mmol et n₀(H₃O⁺) = 10 mmol, x_max vaut :", c:["6,0 mmol","5,0 mmol","10 mmol"], r:1, e:"Zn : 6,0 ; H₃O⁺ : 10/2 = 5,0. La plus petite valeur est x_max = 5,0 mmol (H₃O⁺ limitant)."},
  {q:"Le réactif limitant est celui qui :", c:["a la plus petite quantité initiale","donne la plus petite valeur de n₀/coefficient","a la plus grande masse molaire"], r:1, e:"C'est le premier réactif entièrement consommé : celui qui donne le plus petit x."},

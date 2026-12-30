@@ -52,6 +52,7 @@ Corrections SM : `corr1.js` / `corr2.js` + `build_corr.js` (+ `frame.py` pour le
 - Simulation de l'app : `aimant` (`simAimant` dans `app.js`) : deux aimants, boussole déviée, champ terrestre.
 
 ## Chimie (1ère Bac SE) : `chimie-se/`
+- `acidobase/fg.js` : figures propres à la leçon (transfert de proton, chaînes de couples, mélanges) ; `TAV` dans `h.js` fabrique les tableaux d'avancement selon la règle du professeur.
 - Moteur commun à toutes les leçons de chimie (`lib`, `engine`, `svglib`, `figs`, `series`, `cours`, `resume`, `gen_app`) ; chaque leçon a son dossier (`importance/`, …) avec `conf.js` (titre, numéro, couleurs), les séries, le cours, le résumé et le contenu de l'app.
 - Commandes : `L=<dossier> node series.js app1,trav1,ent1` ; `L=<dossier> node cours.js 12` ; `L=<dossier> node resume.js` ; `L=<dossier> node gen_app.js`. Créer d'abord `<dossier>/out/`.
 - `figs.js` : verrerie, balance, étiquettes, seringue et manomètre, piston, ions hydratés, échelle de pH, cellule conductimétrique, graphes et histogrammes.

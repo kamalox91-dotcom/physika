@@ -13,6 +13,7 @@ function enonce(C, key) {
     const at = [{ h: `<div class="xh"><b>Ex ${i + 1}</b><span>${e.t}</span>${star(e.s)}</div><p class="in">${tx(e.intro)}</p>`, keep: true }];
     if (e.fig) at.push({ h: `<figure class="fig" style="width:calc(${e.w}mm * var(--fig))">${e.fig}${e.cap ? `<figcaption>${e.cap}</figcaption>` : ''}</figure>`, keep: true });
     if (e.table) at.push({ h: table(e.table), keep: true });
+    if (e.html) at.push({ h: `<div>${tx(e.html)}</div>`, keep: true });
     let k = 0; e.parts.forEach(p => { if (p.h) at.push({ h: `<div class="pt">${tx(p.h)}</div>`, keep: true }); if (p.cols) at.push({ h: `<div class="q2">${p.qs.map(q => `<div class="q"><b>${++k}.</b><div>${tx(q)}</div></div>`).join('')}</div>`, gap: 3 }); else p.qs.forEach(q => at.push({ h: `<div class="q"><b>${++k}.</b><div>${tx(q)}</div></div>`, gap: 3 })); });
     groups.push({ cls: 'ex', atoms: at });
   });

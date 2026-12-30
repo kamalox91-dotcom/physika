@@ -1441,6 +1441,170 @@ AIDES['1bac/se/champmag'] = {
 };
 SIMS['1bac/se/champmag'] = 'aimant';
 
+/* ===== 1ère Bac SE – Chimie – Réactions acido-basiques ===== */
+FLASH['1bac/se/acidobase'] = [
+ {r:"Acide selon Brønsted ?", v:"Espèce qui peut céder un proton H^{+}."},
+ {r:"Base selon Brønsted ?", v:"Espèce qui peut capter un proton H^{+}."},
+ {r:"Demi-équation d'un couple ?", v:"acide ⇌ base + H^{+}."},
+ {r:"Que signifie « conjuguées » ?", v:"Les deux espèces diffèrent d'un seul proton H^{+}."},
+ {r:"Base conjuguée de CH_{3}COOH ?", v:"CH_{3}COO^{−}, l'ion éthanoate."},
+ {r:"Acide conjugué de NH_{3} ?", v:"NH_{4}^{+}, l'ion ammonium."},
+ {r:"Base conjuguée de HCl ?", v:"Cl^{−}."},
+ {r:"Acide conjugué de CO_{3}^{2−} ?", v:"HCO_{3}^{−}."},
+ {r:"Couple où l'eau est une base ?", v:"H_{3}O^{+} avec H_{2}O."},
+ {r:"Couple où l'eau est un acide ?", v:"H_{2}O avec HO^{−}."},
+ {r:"Ampholyte ?", v:"Acide d'un couple et base d'un autre couple."},
+ {r:"Deux exemples d'ampholytes ?", v:"H_{2}O et HCO_{3}^{−}."},
+ {r:"Diacide ?", v:"Acide qui peut céder deux protons, comme H_{2}SO_{4}."},
+ {r:"Réaction acido-basique ?", v:"Transfert de H^{+} de l'acide d'un couple à la base d'un autre."},
+ {r:"Acide chlorhydrique et soude ?", v:"H_{3}O^{+} + HO^{−} → 2 H_{2}O."},
+ {r:"NH_{4}^{+} et HO^{−} ?", v:"NH_{4}^{+} + HO^{−} → NH_{3} + H_{2}O."},
+ {r:"HCO_{3}^{−} et H_{3}O^{+} ?", v:"HCO_{3}^{−} + H_{3}O^{+} → CO_{2} + 2 H_{2}O."},
+ {r:"Calcaire et acide ?", v:"CaCO_{3} + 2 H_{3}O^{+} → Ca^{2+} + CO_{2} + 3 H_{2}O."},
+ {r:"Ion spectateur ?", v:"Ion présent qui ne réagit pas, comme Na^{+} ou Cl^{−}."},
+ {r:"Indicateur coloré ?", v:"Couple dont les deux formes n'ont pas la même couleur."},
+ {r:"Couleurs du BBT ?", v:"Jaune en milieu acide, vert en milieu neutre, bleu en milieu basique."},
+ {r:"Volume à utiliser après un mélange ?", v:"La somme des volumes : V = V_{1} + V_{2}."}
+];
+ESSENTIEL['1bac/se/acidobase'] = [
+ "Un acide cède un proton H^{+} ; une base capte un proton H^{+}.",
+ "Un couple s'écrit avec l'acide en premier ; sa demi-équation est acide ⇌ base + H^{+}.",
+ "L'eau est la base de H_{3}O^{+} et l'acide conjugué de HO^{−} : c'est un ampholyte.",
+ "Une réaction acido-basique transfère H^{+} de l'acide d'un couple à la base d'un autre couple ; H^{+} n'apparaît pas dans l'équation finale.",
+ "Bilan : quantités initiales, réactif limitant, x_{max}, puis division par le volume du mélange.",
+ "BBT : jaune si H_{3}O^{+} est en excès, bleu si HO^{−} est en excès, vert si le milieu est neutre."
+];
+METHODES['1bac/se/acidobase'] = [
+ {id:"def", titre:"Reconnaître un acide ou une base", quand:"On donne une espèce ou une transformation.",
+  etapes:["Chercher si l'espèce perd ou gagne H^{+}.","Elle perd H^{+} : acide.","Elle gagne H^{+} : base.","Un ion comme Na^{+} n'est ni l'un ni l'autre."],
+  exemple:"NH_{4}^{+} devient NH_{3} : il a cédé H^{+}, c'est un acide.",
+  piege:"Une charge + ne suffit pas pour être un acide.", ex:"Application 1 : Ex 1 · Application 2 : Ex 1"},
+ {id:"demi", titre:"Écrire une demi-équation", quand:"On donne un acide ou un couple.",
+  etapes:["Écrire l'acide à gauche.","Enlever un H et baisser la charge de 1 pour trouver la base.","Ajouter H^{+} à droite.","Vérifier la charge totale."],
+  exemple:"HSO_{4}^{−} ⇌ SO_{4}^{2−} + H^{+} : 1− des deux côtés.",
+  piege:"La charge change toujours quand un proton part.", ex:"Application 2 : Ex 2"},
+ {id:"conj", titre:"Trouver l'espèce conjuguée", quand:"On demande la base conjuguée d'un acide ou l'acide conjugué d'une base.",
+  etapes:["Base conjuguée : enlever H^{+}.","Acide conjugué : ajouter H^{+}.","Écrire le couple avec l'acide en premier."],
+  exemple:"ClO^{−} + H^{+} donne HClO.",
+  piege:"On ajoute ou on enlève un seul proton.", ex:"Application 1 : Ex 2 · Travail 1 : Ex 2 · Travail 2 : Ex 1"},
+ {id:"eau", titre:"Montrer qu'une espèce est un ampholyte", quand:"L'espèce apparaît dans deux couples.",
+  etapes:["Écrire la demi-équation où elle cède H^{+}.","Écrire la demi-équation où elle capte H^{+}.","Conclure : les deux rôles sont possibles."],
+  exemple:"HS^{−} donne S^{2−} ou H_{2}S.",
+  piege:"Dans une chaîne, seules les espèces du milieu sont des ampholytes.", ex:"Application 1 : Ex 3 · Application 2 : Ex 4 · Travail 2 : Ex 2 · Entraînement 1 : Ex 1 · Entraînement 2 : Ex 7"},
+ {id:"reco", titre:"Reconnaître une réaction acido-basique", quand:"On donne une équation ou un mélange.",
+  etapes:["Chercher un acide et une base de deux couples différents.","Vérifier qu'un proton passe de l'un à l'autre.","Citer les deux couples."],
+  exemple:"HCOOH + NH_{3} → HCOO^{−} + NH_{4}^{+}.",
+  piege:"Deux bases ensemble ne donnent pas de réaction acido-basique.", ex:"Application 1 : Ex 5 · Travail 1 : Ex 9"},
+ {id:"eqab", titre:"Écrire l'équation de la réaction", quand:"On connaît l'acide et la base qui réagissent.",
+  etapes:["Écrire la demi-équation de l'acide.","Écrire celle de la base, dans l'autre sens.","Égaliser le nombre de H^{+}.","Additionner et vérifier."],
+  exemple:"CH_{3}COOH + HO^{−} → CH_{3}COO^{−} + H_{2}O.",
+  piege:"H^{+} ne doit pas rester dans l'équation finale.", ex:"Application 1 : Ex 4 · Application 2 : Ex 5 · Travail 1 : Ex 3"},
+ {id:"bila", titre:"Faire un bilan de matière", quand:"On mélange deux réactifs en quantités connues.",
+  etapes:["Calculer les quantités initiales.","Construire le tableau d'avancement.","Annuler chaque réactif : x_{max} est la plus petite valeur.","Calculer les quantités finales."],
+  exemple:"8,0 mmol de H_{3}O^{+} et 5,0 mmol de HCO_{3}^{−} : x_{max} = 5,0 mmol.",
+  piege:"Compare les quantités, pas les volumes ni les concentrations.", ex:"Application 1 : Ex 7 · Application 2 : Ex 7 · Travail 1 : Ex 1, 5 · Travail 2 : Ex 5 · Entraînement 1 : Ex 12 · Entraînement 2 : Ex 3, 8, 10"},
+ {id:"conc", titre:"Calculer une concentration après un mélange", quand:"On demande la concentration d'un ion à la fin.",
+  etapes:["Trouver la quantité finale de l'ion.","Ajouter les volumes mélangés.","[X] = {{n|V_{1} + V_{2}}}.","Contrôler avec la neutralité électrique."],
+  exemple:"1,0 mmol de HO^{−} dans 70 mL : 1,4 × 10^{−2} mol·L^{−1}.",
+  piege:"Un ion spectateur garde sa quantité, mais sa concentration change.", ex:"Travail 1 : Ex 6 · Travail 2 : Ex 7 · Entraînement 1 : Ex 3, 6 · Entraînement 2 : Ex 5"},
+ {id:"gaz", titre:"Calculer un volume de gaz", quand:"La réaction dégage CO_{2} ou NH_{3}.",
+  etapes:["Écrire l'équation.","Trouver x_{max} avec le réactif limitant.","En déduire la quantité de gaz.","V = n·V_{m}."],
+  exemple:"0,025 mol de CO_{2} : 0,025 × 24 = 0,60 L.",
+  piege:"Vérifie le coefficient du gaz dans l'équation.", ex:"Application 1 : Ex 6 · Application 2 : Ex 6 · Travail 1 : Ex 7 · Travail 2 : Ex 3"},
+ {id:"indi", titre:"Prévoir la couleur d'un indicateur", quand:"On ajoute du BBT à un mélange.",
+  etapes:["Trouver l'ion en excès.","H_{3}O^{+} en excès : milieu acide.","HO^{−} en excès : milieu basique.","Aucun excès entre acide chlorhydrique et soude : milieu neutre."],
+  exemple:"2,5 mmol de HO^{−} et 1,0 mmol de H_{3}O^{+} : BBT bleu.",
+  piege:"Les couleurs changent d'un indicateur à l'autre.", ex:"Application 2 : Ex 3 · Travail 2 : Ex 4"},
+ {id:"poly", titre:"Traiter une espèce qui échange plusieurs protons", quand:"On a un diacide, un triacide, un carbonate ou un hydroxyde.",
+  etapes:["Écrire les étapes une par une.","Compter le nombre total de H^{+} échangés.","Multiplier la quantité par ce nombre.","Si la quantité est insuffisante, la première étape se fait d'abord."],
+  exemple:"1,10 mmol de H_{2}T demande 2,20 mmol de HO^{−}.",
+  piege:"Un ion CO_{3}^{2−} capte deux protons, un ion HCO_{3}^{−} un seul.", ex:"Travail 1 : Ex 4 · Travail 2 : Ex 8, 9 · Entraînement 1 : Ex 2, 5, 11 · Entraînement 2 : Ex 1, 6, 11"},
+ {id:"pure", titre:"Trouver une masse, une pureté ou une masse molaire", quand:"On connaît la quantité de réactif ou de gaz qui correspond exactement.",
+  etapes:["Calculer la quantité connue.","Utiliser les coefficients de l'équation.","m = n·M, ou M = {{m|n}}.","Pourcentage = {{masse pure|masse de l'échantillon}}."],
+  exemple:"15,0 mmol de NaHSO_{4} : 1,80 g sur 2,00 g, soit 90 %.",
+  piege:"Ne confonds pas la masse pure et la masse de l'échantillon.", ex:"Travail 2 : Ex 6 · Entraînement 1 : Ex 8, 9, 10 · Entraînement 2 : Ex 2"},
+ {id:"grap", titre:"Exploiter un graphe avec un point de rupture", quand:"On suit une quantité ou un volume de gaz pendant un ajout.",
+  etapes:["Lire la valeur de départ.","Repérer le point où la droite change.","En ce point, un réactif est juste épuisé.","Écrire l'égalité des quantités avec les coefficients."],
+  exemple:"n(HO^{−}) s'annule pour 20 mL d'acide : 4,0 mmol dans 20 mL, donc 0,20 mol·L^{−1}.",
+  piege:"Après la rupture, le réactif limitant n'est plus le même.", ex:"Travail 1 : Ex 8 · Entraînement 1 : Ex 4 · Entraînement 2 : Ex 4, 12"},
+ {id:"cond", titre:"Utiliser la conductivité", quand:"On donne les conductivités molaires des ions.",
+  etapes:["Trouver les ions présents après la réaction.","Calculer leurs concentrations en mol·m^{−3}.","Ajouter les produits λ·[X].","Comparer avant et après."],
+  exemple:"Acide et soude en quantités égales : il reste Na^{+} et Cl^{−}, σ diminue.",
+  piege:"Ne fais pas la moyenne des deux conductivités.", ex:"Entraînement 1 : Ex 7 · Entraînement 2 : Ex 9"}
+];
+AIDES['1bac/se/acidobase'] = {
+ 'application-1': [
+  ["Céder ou capter","Suis la flèche rouge.","Un acide cède H^{+}, une base capte H^{+}.","def"],
+  ["Les partenaires","La base a un H et une charge + de moins que l'acide.","Pour trouver l'acide, ajoute H^{+} à la base.","conj"],
+  ["L'eau change de rôle","Cherche les deux couples de l'eau dans les données.","Acide : elle perd H^{+} ; base : elle gagne H^{+}.","eau"],
+  ["Une réaction, deux couples","L'acide est CH_{3}COOH et la base est HO^{−}.","Ajoute les deux demi-équations : H^{+} disparaît.","eqab"],
+  ["Acido-basique ou non ?","Cherche si H^{+} passe d'une espèce à l'autre.","Une réaction acido-basique met en jeu deux couples.","reco"],
+  ["Des bulles dans le vinaigre","Couple CO_{2},H_{2}O avec HCO_{3}^{−}.","Une mole de HCO_{3}^{−} donne une mole de CO_{2}.","gaz"],
+  ["Un premier bilan","mol·L^{−1} × mL donne des mmol.","Le volume du mélange est 50 mL.","bila"]
+ ],
+ 'application-2': [
+  ["Vrai ou faux ?","Reviens aux définitions de Brønsted.","Pour céder H^{+}, il faut contenir l'élément hydrogène.","def"],
+  ["De l'acide à la base","Enlève un H et baisse la charge de 1.","− devient 2−, + devient 0, 0 devient −.","demi"],
+  ["Le bleu de bromothymol","La soude contient des ions HO^{−}.","En milieu acide, la forme acide est la plus présente.","indi"],
+  ["Un ion à double visage","Il apparaît dans deux couples des données.","Base : il capte H^{+}.","eau"],
+  ["Écrire l'équation","L'acide perd un H^{+}, la base le gagne.","Contrôle les charges des deux côtés.","eqab"],
+  ["Une odeur piquante","NH_{4}^{+} cède un proton à HO^{−}.","M(NH_{4}Cl) = 53,5 g·mol^{−1}.","gaz"],
+  ["L'acide lactique du lait","Les coefficients sont tous égaux à 1.","Compare 1,5 mmol et la quantité de HO^{−}.","bila"]
+ ],
+ 'travail-1': [
+  ["Des boules pour comprendre","Compte les boules de chaque sorte.","Une boule AH réagit avec une boule B.","bila"],
+  ["L'eau de Javel et l'acide","Ajoute H^{+} à ClO^{−}.","L'eau est un acide dans le couple H_{2}O avec HO^{−}.","conj"],
+  ["L'odeur du poisson","L'azote de la base fixe le proton.","Une mole d'acide pour une mole de base.","eqab"],
+  ["La bouilloire entartrée","CO_{3}^{2−} devient HCO_{3}^{−}, puis CO_{2} et H_{2}O.","Il faut deux ions H_{3}O^{+} pour un CaCO_{3}.","poly"],
+  ["Un comprimé contre l'acidité","M(NaHCO_{3}) = 84 g·mol^{−1}, donc 84 mg par mmol.","On garde 100 mL comme volume de la solution.","bila"],
+  ["Le détartrant en poudre","M = 97 g·mol^{−1}.","Calcule les deux quantités en mmol.","conc"],
+  ["La fumée blanche","Le solide est ionique : NH_{4}^{+} et Cl^{−}.","Les coefficients valent 1.","gaz"],
+  ["Une droite qui descend","Au départ, V = 0.","Quand la droite touche l'axe, les quantités apportées sont égales.","grap"],
+  ["Quatre flacons au laboratoire","Une réaction acido-basique demande un acide et une base.","Le volume du mélange est 50 mL.","reco"]
+ ],
+ 'travail-2': [
+  ["La piqûre de fourmi","Le proton part de l'acide et arrive sur la base.","M(HCOOH) = 46 ; M(NaHCO_{3}) = 84 g·mol^{−1}.","conj"],
+  ["Le dioxyde de carbone et l'océan","L'espèce du milieu appartient aux deux couples.","L'acide CO_{2},H_{2}O cède un proton à CO_{3}^{2−}.","eau"],
+  ["Un mélange interdit au jardin","Chaque formule apporte deux ions NH_{4}^{+} ou deux ions HO^{−}.","M = 132 et 74 g·mol^{−1}.","gaz"],
+  ["Prévoir une couleur","Compare les quantités, pas seulement les volumes.","Divise par le volume du mélange.","indi"],
+  ["L'aspirine effervescente","mg divisé par g·mol^{−1} donne des mmol.","Le réactif limitant est celui qui donne le plus petit avancement.","bila"],
+  ["Le produit « pH moins » de la piscine","Dans l'eau, le solide donne Na^{+} et HSO_{4}^{−}.","Une mole de HO^{−} pour une mole de HSO_{4}^{−}.","pure"],
+  ["Un gaz très soluble","HCl cède son proton à l'eau.","L'eau joue le rôle de base.","conc"],
+  ["L'acide d'une boisson au cola","À chaque flèche, un H^{+} part et la charge baisse de 1.","M(H_{3}PO_{4}) = 98 g·mol^{−1}.","poly"],
+  ["Un camion-citerne accidenté","Une mole de H_{2}SO_{4} donne deux moles de H_{3}O^{+}.","M(Na_{2}CO_{3}) = 106 g·mol^{−1}.","poly"]
+ ],
+ 'entrainement-1': [
+  ["Chacun son rôle","Relie deux espèces qui diffèrent par un seul H^{+}.","Un ampholyte peut jouer les deux rôles dans la même réaction.","eau"],
+  ["Deux médicaments à comparer","Un ion HO^{−} capte un proton : compte les HO^{−} de chaque formule.","Additionne 2n(Mg(OH)_{2}) et 3n(Al(OH)_{3}).","poly"],
+  ["Trois solutions dans un bécher","Les deux acides apportent le même ion H_{3}O^{+}.","Cl^{−}, NO_{3}^{−} et K^{+} sont spectateurs : leur quantité ne change pas.","conc"],
+  ["Une montée, puis un palier","Sur le palier, ajouter du solide ne donne plus de gaz : l'acide est épuisé.","Au point de rupture, les quantités sont égales.","grap"],
+  ["L'acide de la rhubarbe","La masse molaire comprend les deux molécules d'eau : 126 g·mol^{−1}.","La deuxième étape commence quand la première est finie.","poly"],
+  ["Un déboucheur très concentré","Commence par la masse de 1 L de produit.","Un ion HO^{−} réagit avec une molécule d'acide.","conc"],
+  ["Quand la conductivité chute","1 mmol·L^{−1} = 1 mol·m^{−3}.","Cherche d'abord les ions présents après la réaction.","cond"],
+  ["Contrôler l'étiquette d'un engrais","Un NH_{4}^{+} donne un NH_{3}.","Chaque formule NH_{4}NO_{3} contient deux atomes N.","pure"],
+  ["La pression dénonce la craie","PV = nRT, avec P en Pa, V en m^{3} et T en K.","Une mole de CO_{2} consomme deux moles de H_{3}O^{+}.","pure"],
+  ["Qui est cette amine ?","Une mole de H_{3}O^{+} pour une mole d'amine.","M = 14n + 17.","pure"],
+  ["Respirer dans l'espace","CO_{2},H_{2}O cède deux protons.","M(LiOH) = 24 g·mol^{−1}.","poly"],
+  ["Sauver un lac","1 m^{3} = 1000 L.","Deux H_{3}O^{+} pour un CaCO_{3}, un seul pour un HO^{−}.","bila"]
+ ],
+ 'entrainement-2': [
+  ["Deux sels dans une poudre","Chaque ion donne une molécule de CO_{2}.","Remplace y par 20,0 − x dans la relation de la masse.","poly"],
+  ["Retrouver un acide","Une mole de HO^{−} pour une mole de AH.","Avec deux protons, la quantité d'acide est deux fois plus petite.","pure"],
+  ["La coquille d'œuf","Quantité consommée = quantité de départ − quantité restante.","Deux H_{3}O^{+} pour un CaCO_{3}.","bila"],
+  ["Quatre courbes à identifier","Deux ions sont spectateurs : l'un était déjà là, l'autre arrive avec la soude.","Le volume total est 20 + V.","grap"],
+  ["L'acide d'une batterie","Commence par la masse de 1 L de solution.","Le volume de soude est proportionnel à la quantité d'acide.","conc"],
+  ["Le jus de raisin","Deux ions HO^{−} par molécule H_{2}T.","L'anion du dépôt est l'espèce du milieu de la chaîne.","poly"],
+  ["Un acide aminé","Cherche la partie positive et la partie négative.","Compare les deux quantités en mmol.","eau"],
+  ["Nettoyer l'air d'un élevage","M(NH_{3}) = 17 g·mol^{−1}.","Une mole de (NH_{4})_{2}SO_{4} contient deux moles de NH_{4}^{+}.","bila"],
+  ["Soude ou potasse ?","0,273 S·m^{−1} = 273 mS·m^{−1}.","Calcule C avant d'utiliser σ.","cond"],
+  ["Le tube qui saute","Annule chaque réactif : 5,00 − x = 0 et 20,0 − 3x = 0.","100 mL = 1,00 × 10^{−4} m^{3}.","bila"],
+  ["Choisir la bonne base","1 m^{3} = 1000 L.","Une mole de Ca(OH)_{2} apporte deux moles de HO^{−}.","poly"],
+  ["Deux flacons sans étiquette","Le carbonate capte un premier proton sans former de gaz.","Sur le graphe, le gaz commence quand tout CO_{3}^{2−} est devenu HCO_{3}^{−}.","grap"]
+ ]
+};
+SIMS['1bac/se/acidobase'] = 'proton';
+/* fin 1bac/se/acidobase */
+
 /* ===== 1ère Bac SM – Chimie – Concentration et solutions électrolytiques ===== */
 FLASH['1bac/sm/solutions'] = [
  {r:"Comment trouver p et q dans X_{p}Y_{q} ?", v:"Neutralité : p·a = q·b, avec les plus petits entiers."},
