@@ -66,6 +66,28 @@ const QCM = {
  {q:"Un ascenseur monte à vitesse constante. Dans le référentiel de la cabine, le travail du poids d'un passager est :", c:["négatif","nul","positif"], r:1, e:"Dans ce référentiel, le passager ne se déplace pas."},
  {q:"On trace F en fonction de sin α pour un chariot tiré à vitesse constante. L'ordonnée à l'origine est :", c:["m·g","la vitesse","le frottement f"], r:2, e:"F = m·g·sin α + f."}
 ],
+'1bac/se/transfert': [
+ {q:"Un récepteur électrique :", c:["fournit de l'énergie électrique au circuit","reçoit de l'énergie électrique et la convertit","crée de l'énergie"], r:1, e:"Il convertit l'énergie électrique reçue en une autre forme."},
+ {q:"En convention récepteur, la flèche de U_{AB} et celle du courant I ont :", c:["des sens contraires","le même sens","des directions perpendiculaires"], r:0, e:"Le courant va de A vers B ; la flèche de U_{AB} est dirigée vers A."},
+ {q:"Une lampe reçoit 0,50 A sous 6,0 V. Sa puissance est :", c:["12 W","0,083 W","3,0 W"], r:2, e:"P = U·I = 6,0 × 0,50 = 3,0 W."},
+ {q:"L'énergie électrique reçue pendant Δt s'écrit :", c:["W = {{U·I|Δt}}","W = U·I·Δt","W = {{U|I}}·Δt"], r:1, e:"Énergie = puissance × durée."},
+ {q:"Vrai ou faux : le kilowattheure est une unité de puissance.", c:["Vrai","Faux"], r:1, e:"C'est une énergie : 1 kWh = 3,6 × 10^{6} J.", vf:true},
+ {q:"Un four de 2 000 W fonctionne pendant 30 min. L'énergie reçue est :", c:["1,0 kWh","60 kWh","4,0 kWh"], r:0, e:"2,0 kW × 0,50 h = 1,0 kWh."},
+ {q:"1 Wh est égal à :", c:["1 000 J","60 J","3 600 J"], r:2, e:"1 W pendant 3 600 s."},
+ {q:"Pour un conducteur ohmique, la puissance dissipée par effet Joule est :", c:["R·I","R·I^{2}","R^{2}·I"], r:1, e:"P = U·I avec U = R·I."},
+ {q:"L'intensité dans un conducteur ohmique est multipliée par 3. La puissance est multipliée par :", c:["9","3","6"], r:0, e:"La puissance est proportionnelle à I^{2}."},
+ {q:"Un conducteur ohmique de 100 Ω est soumis à 20 V. Il dissipe :", c:["5,0 W","2 000 W","4,0 W"], r:2, e:"P = {{U^{2}|R}} = {{400|100}} = 4,0 W."},
+ {q:"Vrai ou faux : on peut calculer la puissance reçue par un moteur avec {{U^{2}|R_{b}}}.", c:["Vrai","Faux"], r:1, e:"Un moteur qui tourne ne suit pas la loi d'Ohm ; on utilise U·I.", vf:true},
+ {q:"Un moteur reçoit 20 W et dissipe 4 W par effet Joule. Sans autre perte, sa puissance mécanique est :", c:["16 W","24 W","5 W"], r:0, e:"20 − 4 = 16 W."},
+ {q:"En convention générateur, le courant :", c:["entre par la borne positive","est nul","sort par la borne positive"], r:2, e:"Il sort par P et revient par N."},
+ {q:"Une pile de tension 4,5 V débite 0,20 A pendant 10 s. Elle fournit :", c:["0,90 J","9,0 J","90 J"], r:1, e:"4,5 × 0,20 × 10 = 9,0 J."},
+ {q:"Dans un circuit en série, la puissance fournie par le générateur est :", c:["la somme des puissances reçues","la plus grande des puissances reçues","le produit des puissances reçues"], r:0, e:"L'énergie se conserve."},
+ {q:"Deux résistances R_{1} < R_{2} sont en série. Celle qui chauffe le plus est :", c:["R_{1}","les deux de la même façon","R_{2}"], r:2, e:"Même intensité : la puissance R·I^{2} est plus grande pour R_{2}."},
+ {q:"Les mêmes résistances R_{1} < R_{2} sont en dérivation. Celle qui chauffe le plus est :", c:["R_{2}","R_{1}","les deux de la même façon"], r:1, e:"Même tension : {{U^{2}|R}} est plus grande pour la plus petite résistance."},
+ {q:"On transporte une même puissance sous une tension 10 fois plus grande. Les pertes dans la ligne sont :", c:["divisées par 10","multipliées par 10","divisées par 100"], r:2, e:"L'intensité est divisée par 10 et les pertes varient comme I^{2}."},
+ {q:"Des appareils de puissance totale 2 300 W sont branchés sous 230 V. L'intensité totale est :", c:["10 A","0,10 A","23 A"], r:0, e:"I = {{P|U}} = {{2 300|230}} = 10 A."},
+ {q:"Un fusible protège une installation parce que :", c:["il augmente la tension","il fond par effet Joule quand le courant est trop grand","il fournit de l'énergie"], r:1, e:"Le circuit s'ouvre et les fils ne surchauffent pas."}
+],
 '1bac/se/travail': [
  {q:"Une force constante de 20 N agit dans le sens du déplacement sur 5,0 m. Son travail vaut :", c:["4,0 J","100 J","25 J"], r:1, e:"W = F·AB·cos 0° = 20 × 5,0 = 100 J."},
  {q:"Le travail d'une force est nul si cette force est :", c:["parallèle au déplacement","opposée au déplacement","perpendiculaire au déplacement"], r:2, e:"cos 90° = 0."},
