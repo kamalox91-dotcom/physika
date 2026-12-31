@@ -1215,11 +1215,18 @@
     const ES = CH.flatMap((c, i) => c.map((n, j) => ({n, i, j, ac:c[j + 1], ba:c[j - 1]})));
     st.e = ES.findIndex(e => e.n === 'NH₃'); st.r = 'ce';
     const AC = ['H₃O⁺', 'CH₃COOH', 'NH₄⁺', 'HSO₄⁻', 'H₂S'], BA = ['HO⁻', 'NH₃', 'HCO₃⁻', 'CO₃²⁻', 'CH₃COO⁻'];
+    const gz = () => [0, 1, 3].includes(st.a); // acides assez forts pour libérer le gaz
     const f = n => ES.find(e => e.n === n), txt = n => n.replace('CO₂,H₂O', 'CO₂ + H₂O');
     const mel = () => { const h = 0.1*st.A, o = 0.1*st.B, V = st.A + st.B; return {h, o, V, d:h - o, x:Math.min(h, o)}; };
-    const DEF = [
+    const SMF = location.hash.includes('/1bac/sm/');
+    const DEF = SMF ? [
+      {q:'Une espèce : fais céder un proton à un ampholyte chargé négativement.', ok:() => { const e = ES[st.e]; return st.mode === 'es' && st.r === 'ce' && !!e.ac && !!e.ba && e.n.endsWith('⁻'); }},
+      {q:'Une réaction : fais réagir deux ions négatifs qui donnent un dégagement de CO_{2}.', ok:() => st.mode === 're' && AC[st.a] === 'HSO₄⁻' && BA[st.b] === 'HCO₃⁻'},
+      {q:'Un mélange : obtiens [H_{3}O^{+}] = 0,025 mol·L^{−1} dans 40 mL exactement.', ok:() => { const m = mel(); return st.mode === 'me' && m.V === 40 && Math.abs(m.d/m.V - 0.025) < 1e-6; }},
+      {q:'Un mélange de 50 mL au moins : obtiens [Na^{+}] = 2 [H_{3}O^{+}].', ok:() => { const m = mel(); return st.mode === 'me' && m.V >= 50 && m.d > 0 && Math.abs(m.o - 2*m.d) < 1e-6; }}
+    ] : [
       {q:'Une espèce : fais jouer à l\'ion HCO_{3}^{−} le rôle d\'une base.', ok:() => st.mode === 'es' && ES[st.e].n === 'HCO₃⁻' && st.r === 'ca'},
-      {q:'Une réaction : choisis un acide et une base qui donnent un dégagement de CO_{2}.', ok:() => st.mode === 're' && BA[st.b] === 'HCO₃⁻' && st.a < 2},
+      {q:'Une réaction : choisis un acide et une base qui donnent un dégagement de CO_{2}.', ok:() => st.mode === 're' && BA[st.b] === 'HCO₃⁻' && gz()},
       {q:'Un mélange : obtiens un BBT vert avec au moins 60 mL de mélange.', ok:() => st.mode === 'me' && st.A === st.B && st.A + st.B >= 60},
       {q:'Un mélange : obtiens [HO^{−}] = 0,020 mol·L^{−1}, à 0,001 près.', ok:() => { const m = mel(); return st.mode === 'me' && Math.abs(-m.d/m.V - 0.02) <= 0.001; }}
     ];
@@ -1263,7 +1270,7 @@
         $('rd').innerHTML = `<span><b style="color:${RO}">Rouge</b> : seulement acide</span><span><b style="color:${BL}">Bleu</b> : seulement base</span><span><b style="color:${VI}">Violet</b> : ampholyte</span>`;
       } else if(M === 're'){
         const a = f(AC[st.a]), b = f(BA[st.b]), same = a.ac === b.n, eq = `${txt(a.n)} + ${txt(b.n)} → ${txt(a.ac)} + ${txt(b.ba)}`, gaz = b.ba === 'CO₂,H₂O' ? 'CO₂' : b.ba === 'H₂S' ? 'H₂S' : '';
-        out([['Acide 1 et base 1', a.n + ' et ' + a.ac], ['Acide 2 et base 2', b.ba + ' et ' + b.n], ['Observation', same ? 'aucun changement' : gaz && st.a < 2 ? 'bulles de ' + gaz : 'pas de gaz']]);
+        out([['Acide 1 et base 1', a.n + ' et ' + a.ac], ['Acide 2 et base 2', b.ba + ' et ' + b.n], ['Observation', same ? 'aucun changement' : gaz && gz() ? 'bulles de ' + gaz : 'pas de gaz']]);
         $('g1').textContent = same ? 'Les deux espèces sont du même couple : le mélange ne change pas' : 'Équation : ' + (a.ac === b.ba ? `${txt(a.n)} + ${txt(b.n)} → 2 ${a.ac}` : eq);
         $('sv').innerHTML = box(160, 100, a.n, RO, 150) + box(440, 100, b.n, BL, 150) + `<path d="M185,68Q300,-6 410,58" fill="none" stroke="${RO}" stroke-width="3"/><path d="M418,70L401,62L413,51Z" fill="${RO}"/>` + pro(300, 31) + ar(160, 132, 160, 176, '#94a3b8') + ar(440, 132, 440, 176, '#94a3b8') + box(160, 208, a.ac, BL, 150) + box(440, 208, b.ba, RO, 150) + tx(174, 160, 'a cédé H⁺', 'start') + tx(454, 160, 'a capté H⁺', 'start') + tx(300, 106, '+', 'middle', '#64748b', 24) + tx(300, 214, '+', 'middle', '#64748b', 24) + tx(160, 256, 'base 1') + tx(440, 256, 'acide 2');
         $('rd').innerHTML = `<span>${a.n} ⇌ ${txt(a.ac)} + <b>H⁺</b></span><span>${b.n} + <b>H⁺</b> ⇌ ${txt(b.ba)}</span>`;
@@ -1300,7 +1307,13 @@
     const pg = (a, b) => b ? pg(b, a % b) : a, cf = v => v === 1 ? '' : v + ' ';
     const demi = () => { const d = DE[st.p], g = d[6] + st.h - st.n, r = d[2]*d[7], O = st.w === d[3], H = st.h === 2*st.w, C = g === r; return {d, g, r, O, H, C, ok:O && H && C}; };
     const mel = () => { const f = 0.1*st.F, m = 0.02*st.P, x = Math.min(m, f/5); return {f, m, x, rf:f - 5*x, rm:m - x, V:st.F + st.P}; };
-    const DEF = [
+    const SMF = location.hash.includes('/1bac/sm/');
+    const DEF = SMF ? [
+      {q:'Une lame : trouve un métal et un ion de deux couples différents qui ne réagissent pas.', ok:() => { const l = lame(); return st.mode === 'la' && l.a !== l.b && !l.ok; }},
+      {q:'Une demi-équation : établis celle du couple formé par NO_{3}^{−} et NO.', ok:() => st.mode === 'de' && st.p === 2 && demi().ok},
+      {q:'Le permanganate : avec 20 mL d\'ions Fe^{2+} ou plus, fais réagir exactement la moitié de ces ions.', ok:() => { const m = mel(); return st.mode === 'pe' && st.F >= 20 && Math.abs(m.rf - m.f/2) < 1e-6; }},
+      {q:'Le permanganate : à la fin, obtiens autant d\'ions MnO_{4}^{−} que d\'ions Mn^{2+}.', ok:() => { const m = mel(); return st.mode === 'pe' && m.x > 1e-6 && Math.abs(m.rm - m.x) < 1e-6; }}
+    ] : [
       {q:'Une lame : obtiens un dépôt d\'argent avec une lame de cuivre.', ok:() => { const l = lame(); return st.mode === 'la' && l.a === 2 && l.b === 3; }},
       {q:'Une demi-équation : équilibre le couple du dichromate Cr_{2}O_{7}^{2−}.', ok:() => st.mode === 'de' && st.p === 1 && demi().ok},
       {q:'Le permanganate : avec 10 mL d\'ions Fe^{2+}, fais réagir exactement les deux réactifs.', ok:() => { const m = mel(); return st.mode === 'pe' && st.F === 10 && m.rf < 1e-6 && m.rm < 1e-6; }},
