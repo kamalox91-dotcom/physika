@@ -1246,6 +1246,28 @@ const QCM = {
  {q:"Le fer réagit avec Cu^{2+}. On ne peut pas suivre avec la conductivité parce que :", c:["le fer est solide","Fe^{2+} et Cu^{2+} ont presque la même conductivité molaire","la solution ne conduit pas"], r:1, e:"Un ion remplace l'autre sans changer σ."},
  {q:"Exactement 2,0 mmol de MnO_{4}^{−} réagissent avec n mmol de H_{2}O_{2} (2 électrons). n vaut :", c:["5,0","2,0","0,80"], r:0, e:"2,0 × 5 = n × 2."}
 ],
+'1bac/sm/champelec': [
+ {q:"Une règle frottée porte une charge négative. Elle a :", c:["perdu des protons","gagné des électrons","perdu des électrons"], r:1, e:"Seuls les électrons passent d'un corps à l'autre."},
+ {q:"La charge d'un corps est toujours :", c:["un multiple entier de e","positive","inférieure à e"], r:0, e:"q = ± N·e."},
+ {q:"Vrai ou faux : lors d'une électrisation par influence, la charge totale du corps reste nulle.", c:["Vrai","Faux"], r:0, e:"Les électrons se déplacent seulement dans le corps.", vf:true},
+ {q:"Deux sphères identiques de charges +6 nC et −2 nC se touchent. Chacune porte ensuite :", c:["+4 nC","+8 nC","+2 nC"], r:2, e:"La charge totale +4 nC se partage en deux."},
+ {q:"La loi de Coulomb s'écrit :", c:["{{k·∣q_{A}·q_{B}∣|d}}","{{k·∣q_{A}·q_{B}∣|d²}}","k·∣q_{A}·q_{B}∣·d²"], r:1, e:"La force varie comme l'inverse du carré de la distance."},
+ {q:"La distance entre deux charges est multipliée par 3. La force est :", c:["divisée par 9","divisée par 3","multipliée par 9"], r:0, e:"3² = 9."},
+ {q:"q_{A} = +1 µC et q_{B} = +5 µC. La force subie par A est :", c:["5 fois plus petite que celle subie par B","5 fois plus grande que celle subie par B","égale à celle subie par B"], r:2, e:"Ce sont deux actions réciproques."},
+ {q:"Vrai ou faux : deux charges négatives s'attirent.", c:["Vrai","Faux"], r:1, e:"Deux charges de même signe se repoussent.", vf:true},
+ {q:"Le vecteur champ est défini par :", c:["E = q·F","E = {{F|q}}","E = {{q|F}}"], r:1, e:"C'est la force divisée par la charge qui la subit."},
+ {q:"Le champ créé par une charge négative est dirigé :", c:["vers la charge","vers l'extérieur","perpendiculairement au rayon"], r:0, e:"On dit que le champ est centripète."},
+ {q:"q = 2,0 nC. À 3,0 cm, le champ vaut :", c:["6,0 × 10² N·C^{−1}","2,0 × 10^{4} N·C^{−1}","6,0 × 10^{4} N·C^{−1}"], r:1, e:"{{9,0 × 10^{9} × 2,0 × 10^{−9}|(0,030)²}} = 2,0 × 10^{4}."},
+ {q:"On place une charge q' en M, puis on la double. Le champ en M créé par les autres charges :", c:["double","est divisé par 2","ne change pas"], r:2, e:"Le champ ne dépend pas de la charge qui le détecte."},
+ {q:"Un électron est dans un champ dirigé vers le haut. La force est dirigée :", c:["vers le bas","vers le haut","horizontalement"], r:0, e:"Charge négative : F et E sont de sens contraires."},
+ {q:"Deux champs perpendiculaires valent 3 et 4 kN·C^{−1}. Le champ total vaut :", c:["7 kN·C^{−1}","1 kN·C^{−1}","5 kN·C^{−1}"], r:2, e:"Théorème de Pythagore."},
+ {q:"Au milieu de deux charges égales, le champ total est :", c:["maximal","nul","dirigé vers la plus proche"], r:1, e:"Les deux champs sont opposés."},
+ {q:"Vrai ou faux : deux lignes de champ peuvent se couper.", c:["Vrai","Faux"], r:1, e:"Le champ aurait deux directions au même point.", vf:true},
+ {q:"Entre deux plaques parallèles chargées, les lignes de champ sont :", c:["des cercles","des droites qui se coupent","des droites parallèles, de la plaque + vers la plaque −"], r:2, e:"Le champ est uniforme."},
+ {q:"Pendule à l'équilibre dans un champ horizontal : tan θ =", c:["{{∣q∣·E|m·g}}","{{m·g|q·E}}","q·E·m·g"], r:0, e:"Force électrostatique divisée par le poids."},
+ {q:"Une goutte négative reste immobile entre deux plaques horizontales. Le champ est dirigé :", c:["vers le haut","vers le bas","vers la droite"], r:1, e:"La force est vers le haut et la charge est négative."},
+ {q:"Charges +8 nC et −2 nC : le champ est nul sur la droite des charges", c:["entre les deux charges","à l'extérieur, du côté de la charge +8 nC","à l'extérieur, du côté de la charge −2 nC"], r:2, e:"Il faut être plus près de la plus petite charge."}
+],
 '1bac/sm/suivi': [
  {q:"Pour A + 3 B → C avec n₀(A) = 4,0 mmol et n₀(B) = 9,0 mmol, x_max vaut :", c:["3,0 mmol","4,0 mmol","1,3 mmol"], r:0, e:"A : 4,0/1 = 4,0 ; B : 9,0/3 = 3,0. La plus petite valeur : x_max = 3,0 mmol (B limitant)."},
  {q:"Le réactif limitant est celui qui :", c:["a la plus petite quantité initiale","donne la plus petite valeur de n₀/ν","a la plus petite masse molaire"], r:1, e:"On compare n₀/ν, pas n₀ : 2 mmol de A (ν = 1) et 3 mmol de B (ν = 3) → B est limitant."},

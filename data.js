@@ -582,6 +582,13 @@ const CONTENT = {
     travail:[ {enonce:'docs/1bac/sm/redox/travail-1.pdf', correction:'docs/1bac/sm/redox/travail-1-correction.pdf'}, {enonce:'docs/1bac/sm/redox/travail-2.pdf', correction:'docs/1bac/sm/redox/travail-2-correction.pdf'} ],
     entrainement:[ {enonce:'docs/1bac/sm/redox/entrainement-1.pdf', correction:'docs/1bac/sm/redox/entrainement-1-correction.pdf'}, {enonce:'docs/1bac/sm/redox/entrainement-2.pdf', correction:'docs/1bac/sm/redox/entrainement-2-correction.pdf'} ]
   },
+  '1bac/sm/champelec': {
+    cours:[ {enonce:'docs/1bac/sm/champelec/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/1bac/sm/champelec/cours-2.pdf', titre:'version cahier'} ],
+    resume:[ {enonce:'docs/1bac/sm/champelec/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/1bac/sm/champelec/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/1bac/sm/champelec/application-1.pdf', correction:'docs/1bac/sm/champelec/application-1-correction.pdf'}, {enonce:'docs/1bac/sm/champelec/application-2.pdf', correction:'docs/1bac/sm/champelec/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/1bac/sm/champelec/travail-1.pdf', correction:'docs/1bac/sm/champelec/travail-1-correction.pdf'}, {enonce:'docs/1bac/sm/champelec/travail-2.pdf', correction:'docs/1bac/sm/champelec/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/1bac/sm/champelec/entrainement-1.pdf', correction:'docs/1bac/sm/champelec/entrainement-1-correction.pdf'}, {enonce:'docs/1bac/sm/champelec/entrainement-2.pdf', correction:'docs/1bac/sm/champelec/entrainement-2-correction.pdf'} ]
+  },
   '1bac/sm/suivi': {
     cours:[ {enonce:'docs/1bac/sm/suivi/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/1bac/sm/suivi/cours-2.pdf', titre:'version cahier'} ],
     resume:[ {enonce:'docs/1bac/sm/suivi/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/1bac/sm/suivi/resume-2.pdf', titre:'imprimé'} ],

@@ -58,6 +58,11 @@ Corrections SM : `corr1.js` / `corr2.js` + `build_corr.js` (+ `frame.py` pour le
 - Leçon 8 (`champcourant/`) : sans matériau magnétique et sans force de Laplace (leçon 9) ; simulation `courant` (`simCourant` dans `app.js`).
 - Leçon 9 (`laplace/`) : loi de Laplace, équilibres, travail, haut-parleur, moteur, couplage électromécanique. L'aimant tournant devant une bobine reste qualitatif ; pas de dynamique (énergie cinétique seulement). Dans `figs.js`, `F.lap` calcule le sens de la force ; montages : `F.cas`, `F.rails`, `F.bal`, `F.pend`, `F.inc`, `F.cot`, `F.cadre`, `F.mot`, `F.bar`, `F.hp`. Simulation `laplace` (`simLaplace` dans `app.js`) : rails, tige suspendue, angle, moteur.
 
+## Électrostatique (1ère Bac SM) : `electrostatique-sm/`
+- Mêmes scripts que les autres leçons ; variable `L` = dossier de la leçon (dans le dépôt : `champelec`). Créer d'abord `<dossier>/out/`.
+- `figs.js` : les spectres (`F.sp`) et les vecteurs champs (`F.dir`, `F.val`) sont calculés à partir des charges ; `F.plq` : plaques, `F.pen`/`F.pen2` : pendules, `F.eles` : électroscopes, `F.poly` : charges aux sommets d'un polygone.
+- Leçon 7 (`champelec/`) : électrisation, loi de Coulomb, champ, superposition, spectres, champ uniforme. La relation entre E et la tension, le potentiel et le travail sont réservés à la leçon 8. Simulation `champe` (`simChampE` dans `app.js`) : deux charges, champ de deux charges, pendule, goutte.
+
 ## Chimie (1ère Bac SE) : `chimie-se/`
 - `acidobase/fg.js`, `redox/fg.js` : figures propres à la leçon (transfert de proton, chaînes de couples, mélanges) ; `TAV` dans `h.js` fabrique les tableaux d'avancement selon la règle du professeur.
 - Moteur commun à toutes les leçons de chimie (`lib`, `engine`, `svglib`, `figs`, `series`, `cours`, `resume`, `gen_app`) ; chaque leçon a son dossier (`importance/`, …) avec `conf.js` (titre, numéro, couleurs), les séries, le cours, le résumé et le contenu de l'app.

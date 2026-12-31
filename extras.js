@@ -1441,6 +1441,164 @@ AIDES['1bac/se/champmag'] = {
 };
 SIMS['1bac/se/champmag'] = 'aimant';
 
+/* ===== 1ère Bac SM – Physique – Champ électrostatique ===== */
+FLASH['1bac/sm/champelec'] = [
+ {r:"Que se passe-t-il pendant un frottement ?", v:"Des électrons passent d'un corps à l'autre."},
+ {r:"Charge élémentaire ?", v:"e = 1,6 × 10^{−19} C"},
+ {r:"Charge d'un corps ?", v:"q = ± N·e"},
+ {r:"Trois façons d'électriser ?", v:"Frottement, contact, influence."},
+ {r:"Deux sphères identiques se touchent ?", v:"Chacune prend q = {{q_{A} + q_{B}|2}}."},
+ {r:"Loi de Coulomb ?", v:"F = {{k·∣q_{A}·q_{B}∣|d²}}"},
+ {r:"Valeur de k ?", v:"9,0 × 10^{9} N·m²·C^{−2}"},
+ {r:"Charges de même signe ?", v:"Répulsion."},
+ {r:"Distance doublée ?", v:"La force est divisée par 4."},
+ {r:"Définition du vecteur champ ?", v:"E = {{F|q}}"},
+ {r:"Unités du champ ?", v:"N·C^{−1} ou V·m^{−1}."},
+ {r:"Champ d'une charge ponctuelle ?", v:"E = {{k·∣q∣|d²}}"},
+ {r:"Sens du champ d'une charge positive ?", v:"Il s'éloigne de la charge."},
+ {r:"Force sur une charge négative ?", v:"De sens contraire à E."},
+ {r:"Superposition ?", v:"Le champ total est la somme vectorielle des champs."},
+ {r:"Ligne de champ ?", v:"Courbe tangente à E en chaque point, orientée comme E."},
+ {r:"Départ et arrivée des lignes ?", v:"Des charges + vers les charges −."},
+ {r:"Champ uniforme ?", v:"Même direction, même sens, même valeur partout."},
+ {r:"Champ entre deux plaques ?", v:"Uniforme, de la plaque + vers la plaque −."},
+ {r:"Pendule dans un champ horizontal ?", v:"tan θ = {{∣q∣·E|m·g}}"},
+ {r:"Goutte immobile ?", v:"∣q∣·E = m·g"},
+ {r:"Champ nul, charges de même signe ?", v:"Entre les deux charges, plus près de la plus petite."}
+];
+ESSENTIEL['1bac/sm/champelec'] = [
+ "Électriser un corps, c'est lui faire gagner ou perdre des électrons : q = ± N·e.",
+ "Loi de Coulomb : F = {{k·∣q_{A}·q_{B}∣|d²}}. Même signe : répulsion ; signes contraires : attraction.",
+ "Vecteur champ : E = {{F|q}}. Une charge négative subit une force de sens contraire à E.",
+ "Charge ponctuelle : E = {{k·∣q∣|d²}}. Le champ s'éloigne d'une charge + et va vers une charge −.",
+ "Plusieurs charges : on additionne les vecteurs champs, pas leurs valeurs.",
+ "Champ uniforme entre deux plaques : pendule, tan θ = {{∣q∣·E|m·g}} ; goutte immobile, ∣q∣·E = m·g."
+];
+METHODES['1bac/sm/champelec'] = [
+ {id:"elec", titre:"Expliquer une électrisation", quand:"Frottement, influence, nombre d'électrons.",
+  etapes:["Dire quel corps a gagné les électrons.","Donner le signe des charges.","Calculer N = {{∣q∣|e}}.","Vérifier que la charge totale est conservée."],
+  exemple:"−4,8 nC : 3,0 × 10^{10} électrons en excès.",
+  piege:"Les protons ne se déplacent pas.", ex:"Application 1 : Ex 1 · Application 2 : Ex 7 · Entraînement 1 : Ex 7 · Entraînement 2 : Ex 10"},
+ {id:"cont", titre:"Étudier un contact entre deux sphères", quand:"Deux sphères métalliques identiques se touchent.",
+  etapes:["Additionner les charges avec leurs signes.","Diviser par 2.","Appliquer la loi de Coulomb avec les nouvelles charges."],
+  exemple:"+8 nC et −2 nC : +3 nC chacune.",
+  piege:"Garder les signes dans l'addition.", ex:"Application 2 : Ex 3 · Travail 2 : Ex 1 · Entraînement 2 : Ex 1"},
+ {id:"coul", titre:"Utiliser la loi de Coulomb", quand:"On cherche une force, une charge ou une distance.",
+  etapes:["Trouver le sens : attraction ou répulsion.","Écrire la loi et isoler l'inconnue.","Convertir en coulombs et en mètres.","Si la charge est en équilibre, relier F aux autres forces."],
+  exemple:"40 nC et 60 nC à 3,0 cm : 24 mN.",
+  piege:"Mettre la distance au carré après la conversion.", ex:"Application 1 : Ex 2, 3 · Application 2 : Ex 2 · Travail 1 : Ex 1, 10 · Travail 2 : Ex 2, 8, 9 · Entraînement 1 : Ex 6 · Entraînement 2 : Ex 5, 7"},
+ {id:"champ", titre:"Calculer un champ ou une force", quand:"Une charge ponctuelle crée un champ en M.",
+  etapes:["Tracer E : il s'éloigne d'une charge +, va vers une charge −.","Calculer E = {{k·∣q∣|d²}}.","Force sur q' : F = ∣q'∣·E.","Inverser le sens si q' est négative."],
+  exemple:"5,0 nC à 3,0 cm : 5,0 × 10^{4} N·C^{−1}.",
+  piege:"Ne pas confondre la charge source et la charge qui subit.", ex:"Application 1 : Ex 4, 7 · Travail 2 : Ex 10 · Entraînement 2 : Ex 6"},
+ {id:"super", titre:"Additionner deux champs", quand:"Deux charges ou deux sources agissent au même point.",
+  etapes:["Tracer chaque champ au point étudié.","Calculer les deux valeurs.","Même sens : ajouter. Sens contraires : soustraire.","Perpendiculaires : Pythagore."],
+  exemple:"4,0 et 3,0 × 10^{4} perpendiculaires : 5,0 × 10^{4} N·C^{−1}.",
+  piege:"Ne jamais ajouter les valeurs sans regarder les directions.", ex:"Application 2 : Ex 4 · Travail 1 : Ex 2, 4 · Travail 2 : Ex 5 · Entraînement 1 : Ex 4 · Entraînement 2 : Ex 4"},
+ {id:"nul", titre:"Trouver un point de champ nul", quand:"On cherche où les champs se compensent.",
+  etapes:["Chercher la région où les deux champs sont de sens contraires.","Écrire l'égalité des valeurs.","Prendre la racine carrée.","Vérifier que le point est dans la bonne région."],
+  exemple:"9 nC et 4 nC à 10 cm : 6 cm de la première.",
+  piege:"Signes contraires : le point est à l'extérieur.", ex:"Travail 1 : Ex 3 · Travail 2 : Ex 4 · Entraînement 1 : Ex 8"},
+ {id:"geo", titre:"Utiliser une symétrie", quand:"Triangle, carré, rectangle, médiatrice.",
+  etapes:["Repérer les distances égales.","Tracer tous les vecteurs champs.","Regrouper ceux qui se compensent.","Projeter les autres sur l'axe de symétrie."],
+  exemple:"Centre d'un triangle équilatéral, charges égales : champ nul.",
+  piege:"Prendre l'angle entre le vecteur et l'axe choisi.", ex:"Travail 2 : Ex 3 · Entraînement 1 : Ex 1, 11 · Entraînement 2 : Ex 3, 9"},
+ {id:"spec", titre:"Lire un spectre", quand:"On donne un dessin de lignes de champ.",
+  etapes:["Regarder si les lignes sortent ou arrivent.","En déduire les signes.","Tracer E tangent à la ligne.","Lignes serrées : champ intense."],
+  exemple:"Lignes de A vers B : A positive, B négative.",
+  piege:"Une ligne de champ n'est pas la trajectoire d'une charge.", ex:"Application 1 : Ex 5 · Application 2 : Ex 1 · Travail 1 : Ex 9 · Entraînement 2 : Ex 12"},
+ {id:"unif", titre:"Étudier une charge dans un champ uniforme", quand:"Une charge est entre deux plaques.",
+  etapes:["Tracer E de la plaque + vers la plaque −.","F = ∣q∣·E, la même partout.","Donner le sens selon le signe de q.","Comparer au poids."],
+  exemple:"3,0 nC dans 2,0 × 10^{4} N·C^{−1} : 6,0 × 10^{−5} N.",
+  piege:"Le poids d'un électron est négligeable, pas celui d'une boule.", ex:"Application 1 : Ex 6 · Application 2 : Ex 6 · Entraînement 1 : Ex 10 · Entraînement 2 : Ex 8"},
+ {id:"pend", titre:"Étudier un pendule ou une bille en équilibre", quand:"Une boule chargée est immobile sous trois forces.",
+  etapes:["Faire le bilan : poids, tension ou réaction, force électrostatique.","Écrire que la somme est nulle.","Projeter sur l'horizontale et la verticale.","Diviser : tan θ = {{F|P}} si F est horizontale."],
+  exemple:"50 nC, 2,0 × 10^{5} N·C^{−1}, 2,0 g : 27°.",
+  piege:"C'est tan θ qui est proportionnelle à E, pas θ.", ex:"Travail 1 : Ex 5, 6 · Travail 2 : Ex 6, 7 · Entraînement 1 : Ex 2, 5 · Entraînement 2 : Ex 11"},
+ {id:"goutte", titre:"Étudier une goutte immobile", quand:"Une goutte chargée flotte entre deux plaques horizontales.",
+  etapes:["Calculer la masse si elle n'est pas donnée.","Écrire ∣q∣·E = m·g.","La force est vers le haut : trouver le signe de q.","Diviser ∣q∣ par e : on doit trouver un entier."],
+  exemple:"q = −4,8 × 10^{−19} C : 3 électrons.",
+  piege:"Arrondir le nombre d'électrons à un entier.", ex:"Travail 1 : Ex 7 · Entraînement 1 : Ex 3"},
+ {id:"pente", titre:"Exploiter une droite ou une courbe", quand:"On donne F, E ou tan θ sur un graphe.",
+  etapes:["Écrire la loi théorique.","Choisir la grandeur qui donne une droite.","Calculer la pente en unités SI.","Identifier la pente et isoler l'inconnue."],
+  exemple:"E en fonction de {{1|d²}} : pente = k·∣q∣.",
+  piege:"Convertir les cm et les nC avant de calculer la pente.", ex:"Application 2 : Ex 5 · Travail 1 : Ex 8 · Entraînement 1 : Ex 9, 12 · Entraînement 2 : Ex 2"}
+];
+AIDES['1bac/sm/champelec'] = {
+ 'application-1': [
+  ["Qui gagne, qui perd ?","Seuls les électrons peuvent passer d'un corps à l'autre.","Une charge est un multiple entier de la charge élémentaire.","elec"],
+  ["Calculer une force","Convertis les charges en coulombs et la distance en mètres.","La force varie comme l'inverse du carré de la distance.","coul"],
+  ["Représenter les forces","Les deux forces sont portées par la droite (AB).","Utilise le principe des actions réciproques.","coul"],
+  ["Champ créé par une charge","Une charge positive crée un champ qui s'éloigne d'elle.","La force et le champ sont opposés si la charge est négative.","champ"],
+  ["Reconnaître un spectre","Une ligne de champ sort d'une charge positive.","En un point, E est tangent à la ligne qui y passe.","spec"],
+  ["Une charge entre deux plaques","Le champ va du plus vers le moins.","Uniforme : même direction, même sens, même valeur partout.","unif"],
+  ["Vers la charge inconnue","Le champ est le rapport de la force à la charge.","Le champ ne dépend pas de la charge qui le détecte.","champ"]
+ ],
+ 'application-2': [
+  ["Vrai ou faux ?","Pense aux échanges d'électrons et au carré de la distance.","En un point, le champ a une seule direction.","spec"],
+  ["À quelle distance ?","Isole d au carré, puis prends la racine.","Le microcoulomb vaut un millionième de coulomb.","coul"],
+  ["Le contact de deux boules","La charge totale se conserve.","Deux boules identiques se partagent la charge en deux parts égales.","cont"],
+  ["Le champ au milieu","Dessine chaque champ comme si l'autre charge n'existait pas.","Ensuite, fais la somme vectorielle.","super"],
+  ["Une droite qui donne le champ","Convertis les nanocoulombs et les micronewtons avant de calculer.","Compare la droite à la relation entre F, q et E.","pente"],
+  ["L'électron et son poids","La charge de l'électron est négative.","Pour comparer deux forces, calcule leur rapport.","unif"],
+  ["Lire un électroscope","Le métal laisse circuler les électrons.","Influence : la charge totale reste nulle. Contact : elle change.","elec"]
+ ],
+ 'travail-1': [
+  ["L'atome d'hydrogène","Écris les deux lois avec le même r.","Dans le rapport, simplifie avant de calculer.","coul"],
+  ["Trois charges sur une droite","Étudie l'action de A seule, puis celle de B seule.","Deux forces de même sens s'ajoutent.","super"],
+  ["Où le champ s'annule-t-il ?","Compare les sens des deux champs dans chaque région.","Le point est plus proche de la petite charge.","nul"],
+  ["Deux champs perpendiculaires","Place les deux vecteurs en M, pas sur les charges.","Les deux champs forment un angle droit : utilise Pythagore.","super"],
+  ["Un pendule entre deux plaques","La boule va vers la plaque qui l'attire.","Projette sur l'horizontale et sur la verticale, puis divise.","pend"],
+  ["Deux pendules identiques","Fais le bilan des forces sur une seule boule.","La distance entre les boules est le double du côté opposé à α.","pend"],
+  ["La goutte d'huile","La force électrostatique compense le poids.","Une charge est un nombre entier de fois e.","goutte"],
+  ["Vérifier la loi en inverse du carré","Convertis d en mètres avant de prendre l'inverse du carré.","Compare la pente à la formule du champ d'une charge.","pente"],
+  ["Lire une carte de champ","Compte les lignes qui touchent chaque charge.","Lignes serrées : champ intense.","spec"],
+  ["La copie à corriger","Vérifie les unités, le carré et le signe.","Ne confonds pas le champ créé et la force subie.","coul"]
+ ],
+ 'travail-2': [
+  ["Trois sphères et deux contacts","À chaque contact, la charge totale des deux sphères se partage en deux.","Perdre une charge positive, c'est gagner des électrons.","cont"],
+  ["La bille en lévitation","À l'équilibre, les deux forces verticales ont la même valeur.","La distance est proportionnelle à l'inverse de la racine de la masse.","coul"],
+  ["Le champ d'un dipôle sur la médiatrice","Les deux champs ont la même valeur : la figure est symétrique.","Projette les deux vecteurs sur la direction (AB).","geo"],
+  ["Un point nul à l'extérieur","Étudie les trois régions de la droite.","Prends la racine carrée des deux membres.","nul"],
+  ["Deux champs uniformes croisés","Les deux champs sont perpendiculaires.","La force est opposée à E pour une charge négative.","super"],
+  ["Trouver le champ avec un pendule","La boule s'écarte dans le sens de la force.","C'est la tangente de l'angle qui est proportionnelle au champ.","pend"],
+  ["Bille sur un plan incliné","Sans frottement, la réaction est perpendiculaire au plan.","Projette sur l'horizontale et sur la verticale.","pend"],
+  ["Les ions du sel","Un nanomètre vaut un milliardième de mètre.","Utilise la symétrie avant de calculer.","coul"],
+  ["La balance de cuisine","La balance convertit une force verticale en masse.","Change en unités SI : grammes, centimètres, nanocoulombs.","coul"],
+  ["Avant l'étincelle","Le champ est le plus grand à la surface de la sphère.","Utilise la proportionnalité avec le carré du rayon.","champ"]
+ ],
+ 'entrainement-1': [
+  ["Quatre charges sur un carré","Le centre est à la même distance des quatre sommets.","Regroupe les charges deux par deux, sur chaque diagonale.","geo"],
+  ["Deux pendules qui s'attirent","Chaque boule est tirée vers l'autre.","Ajoute les deux écarts horizontaux à la distance des boules.","pend"],
+  ["Mesurer la charge élémentaire","Cherche un diviseur commun à toutes les charges.","Seule la charge ajoutée crée le déséquilibre.","goutte"],
+  ["Le champ sur l'axe de deux charges opposées","Écris les deux distances en fonction de x et de a.","Réduis au même dénominateur et développe les carrés.","super"],
+  ["Un champ oblique","La force a une composante vers le haut qui allège la boule.","Divise les deux équations projetées.","pend"],
+  ["Retenue par une charge fixe","Projette sur la direction de la pente.","À 90°, on retrouve la bille en lévitation.","coul"],
+  ["Une pièce de cuivre chargée","Quantité de matière d'abord, puis nombre d'atomes.","Compare les ordres de grandeur.","elec"],
+  ["Une troisième charge pour tout équilibrer","Commence par l'équilibre de Q : sa charge se simplifie.","Puis écris l'équilibre de A pour trouver la valeur de Q.","nul"],
+  ["Exploiter une courbe","Choisis un point de la courbe qui tombe sur le quadrillage.","Le produit E × d² est constant.","pente"],
+  ["Le dépoussiéreur électrostatique","Le poids et la force électrostatique sont perpendiculaires.","La force est proportionnelle au nombre d'électrons.","unif"],
+  ["Au centre et au sommet du triangle","Une figure qui ne change pas quand on la tourne de 120° ne peut pas avoir de champ au centre.","Projette sur la hauteur issue de C.","geo"],
+  ["La balance de Coulomb","Identifie la pente avec la loi de Coulomb.","Après le contact, une seule des deux charges change.","pente"]
+ ],
+ 'entrainement-2': [
+  ["Retrouver deux charges","Deux nombres connus par leur somme et leur produit sont les solutions d'une équation du second degré.","Travaille en nanocoulombs pour l'équation.","cont"],
+  ["L'angle en fonction du champ","La pente contient q, m et g.","Lis un point éloigné de l'origine pour calculer la pente.","pente"],
+  ["Le quatrième sommet du rectangle","Le champ de B a deux composantes.","Le cosinus et le sinus se lisent dans le triangle rectangle.","geo"],
+  ["Une charge dans un champ uniforme","Compare en chaque point le sens du champ de Q à celui du champ uniforme.","Au point nul, les deux valeurs sont égales.","super"],
+  ["Deux billes et un ressort","Chaque bille est soumise à deux forces horizontales opposées.","La distance entre les billes est la longueur totale du ressort.","coul"],
+  ["Près d'un noyau d'or","Le champ se calcule sans utiliser la charge du noyau d'hélium.","Le carré de la distance donne la réponse sans refaire le calcul.","champ"],
+  ["La boule suspendue à un dynamomètre","La première colonne donne l'effet du poids seul.","Si un produit reste constant, les grandeurs sont inversement proportionnelles.","coul"],
+  ["Un fil sous tension","Le fil tire toujours la boule vers le point d'attache.","Compare la tension avec et sans champ.","unif"],
+  ["Le champ sur la médiatrice","Utilise la symétrie pour trouver la direction.","Le sinus de l'angle en A vaut y divisé par AM.","geo"],
+  ["Charger sans toucher","Dans un métal, les électrons sont libres de se déplacer.","La loi de Coulomb dépend de la distance.","elec"],
+  ["Un pendule remis à la verticale","Le fil est vertical si la somme des forces horizontales est nulle.","La charge q se simplifie dans la dernière égalité.","pend"],
+  ["Le vrai du faux sur les lignes de champ","Commence par calculer le champ au milieu.","Reviens toujours à la relation entre F, q et E.","spec"]
+ ]
+};
+SIMS['1bac/sm/champelec'] = 'champe';
+/* fin 1bac/sm/champelec */
+
 /* ===== 1ère Bac SE – Physique – Forces électromagnétiques – Loi de Laplace ===== */
 FLASH['1bac/se/laplace'] = [
  {r:"Force de Laplace ?", v:"Force subie par un conducteur parcouru par un courant dans un champ magnétique."},

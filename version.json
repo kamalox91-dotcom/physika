@@ -1,8 +1,8 @@
 {
-"v": "60db5567",
+"v": "47f9f485",
 "apk": "2.5",
 "apkUrl": "https://kamalox91-dotcom.github.io/physika/apk/PhysiKa.apk",
-"n": 1305,
+"n": 1321,
 "files": {
 "docs/1bac/rotation-resume.pdf": "fb40bca21e87",
 "docs/1bac/se/travail/application-1-correction.pdf": "db969f438462",
@@ -1308,6 +1308,22 @@
 "docs/1bac/se/laplace/travail-1-correction.pdf": "b85e0f4e465d",
 "docs/1bac/se/laplace/travail-1.pdf": "32b7b1a2adfc",
 "docs/1bac/se/laplace/travail-2-correction.pdf": "4bf536c5be27",
-"docs/1bac/se/laplace/travail-2.pdf": "91f9b33a94ba"
+"docs/1bac/se/laplace/travail-2.pdf": "91f9b33a94ba",
+"docs/1bac/sm/champelec/application-1-correction.pdf": "7fae9a5a94bd",
+"docs/1bac/sm/champelec/application-1.pdf": "2df7b2355f5b",
+"docs/1bac/sm/champelec/application-2-correction.pdf": "595797c3c8b3",
+"docs/1bac/sm/champelec/application-2.pdf": "ae44b52de07f",
+"docs/1bac/sm/champelec/cours-1.pdf": "d196081e44cc",
+"docs/1bac/sm/champelec/cours-2.pdf": "bcbd3978a64c",
+"docs/1bac/sm/champelec/entrainement-1-correction.pdf": "9d626684dbb5",
+"docs/1bac/sm/champelec/entrainement-1.pdf": "2222193fd0f5",
+"docs/1bac/sm/champelec/entrainement-2-correction.pdf": "164adc0644bc",
+"docs/1bac/sm/champelec/entrainement-2.pdf": "dec13df3372a",
+"docs/1bac/sm/champelec/resume-1.pdf": "c244f5c9b132",
+"docs/1bac/sm/champelec/resume-2.pdf": "cfdc2016a49c",
+"docs/1bac/sm/champelec/travail-1-correction.pdf": "5023b3c760f7",
+"docs/1bac/sm/champelec/travail-1.pdf": "06c567e78345",
+"docs/1bac/sm/champelec/travail-2-correction.pdf": "55b19cdff456",
+"docs/1bac/sm/champelec/travail-2.pdf": "d2dd938947a4"
 }
 }
