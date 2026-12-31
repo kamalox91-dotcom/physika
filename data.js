@@ -450,6 +450,13 @@ const CONTENT = {
     travail:[ {enonce:'docs/1bac/se/champcourant/travail-1.pdf', correction:'docs/1bac/se/champcourant/travail-1-correction.pdf'}, {enonce:'docs/1bac/se/champcourant/travail-2.pdf', correction:'docs/1bac/se/champcourant/travail-2-correction.pdf'} ],
     entrainement:[ {enonce:'docs/1bac/se/champcourant/entrainement-1.pdf', correction:'docs/1bac/se/champcourant/entrainement-1-correction.pdf'}, {enonce:'docs/1bac/se/champcourant/entrainement-2.pdf', correction:'docs/1bac/se/champcourant/entrainement-2-correction.pdf'} ]
   },
+  '1bac/se/laplace': {
+    cours:[ {enonce:'docs/1bac/se/laplace/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/1bac/se/laplace/cours-2.pdf', titre:'version cahier'} ],
+    resume:[ {enonce:'docs/1bac/se/laplace/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/1bac/se/laplace/resume-2.pdf', titre:'imprimé'} ],
+    application:[ {enonce:'docs/1bac/se/laplace/application-1.pdf', correction:'docs/1bac/se/laplace/application-1-correction.pdf'}, {enonce:'docs/1bac/se/laplace/application-2.pdf', correction:'docs/1bac/se/laplace/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/1bac/se/laplace/travail-1.pdf', correction:'docs/1bac/se/laplace/travail-1-correction.pdf'}, {enonce:'docs/1bac/se/laplace/travail-2.pdf', correction:'docs/1bac/se/laplace/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/1bac/se/laplace/entrainement-1.pdf', correction:'docs/1bac/se/laplace/entrainement-1-correction.pdf'}, {enonce:'docs/1bac/se/laplace/entrainement-2.pdf', correction:'docs/1bac/se/laplace/entrainement-2-correction.pdf'} ]
+  },
   '1bac/se/champmag': {
     cours:[ {enonce:'docs/1bac/se/champmag/cours-1.pdf', titre:'version illustrée'},
             {enonce:'docs/1bac/se/champmag/cours-2.pdf', titre:'version cahier'} ],

@@ -19,4 +19,5 @@ function serie() {
 // champs créés par un courant (tesla)
 const mu = 4e-7 * pi, Bf = (I, d) => 2e-7 * I / d, Bb = (N, I, R) => mu * N * I / 2 / R, Bs = (N, I, L) => mu * N * I / L;
 const mT = (x, k) => n(x * 1e3, k) + '\\mT', uT = (x, k) => n(x * 1e6, k) + '\\uT';
-module.exports = { mu, Bf, Bb, Bs, mT, uT, F, n, r, pi, D, w, sin, cos, RED, BLUE, GRN, VIO, serie, TAV };
+const mN = (x, k) => n(x * 1e3, k) + '\\mN', tan = a => Math.tan(a * D), atan = x => Math.atan(x) / D, asin = x => Math.asin(x) / D;
+module.exports = { mN, tan, atan, asin, mu, Bf, Bb, Bs, mT, uT, F, n, r, pi, D, w, sin, cos, RED, BLUE, GRN, VIO, serie, TAV };

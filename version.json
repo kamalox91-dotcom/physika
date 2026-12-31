@@ -1,8 +1,8 @@
 {
-"v": "bcfbb27c",
+"v": "60db5567",
 "apk": "2.5",
 "apkUrl": "https://kamalox91-dotcom.github.io/physika/apk/PhysiKa.apk",
-"n": 1289,
+"n": 1305,
 "files": {
 "docs/1bac/rotation-resume.pdf": "fb40bca21e87",
 "docs/1bac/se/travail/application-1-correction.pdf": "db969f438462",
@@ -1292,6 +1292,22 @@
 "docs/1bac/se/champcourant/travail-1-correction.pdf": "534126f06471",
 "docs/1bac/se/champcourant/travail-1.pdf": "8717fa4279b6",
 "docs/1bac/se/champcourant/travail-2-correction.pdf": "b9a79863e719",
-"docs/1bac/se/champcourant/travail-2.pdf": "050be73446e9"
+"docs/1bac/se/champcourant/travail-2.pdf": "050be73446e9",
+"docs/1bac/se/laplace/application-1-correction.pdf": "7d49187dcb33",
+"docs/1bac/se/laplace/application-1.pdf": "139495fc927d",
+"docs/1bac/se/laplace/application-2-correction.pdf": "da009b1f1d34",
+"docs/1bac/se/laplace/application-2.pdf": "653a4e23a68c",
+"docs/1bac/se/laplace/cours-1.pdf": "09e54db013c4",
+"docs/1bac/se/laplace/cours-2.pdf": "8562d96f1d4c",
+"docs/1bac/se/laplace/entrainement-1-correction.pdf": "5e0346a0faab",
+"docs/1bac/se/laplace/entrainement-1.pdf": "41b316c5d09a",
+"docs/1bac/se/laplace/entrainement-2-correction.pdf": "5da1c95b23d9",
+"docs/1bac/se/laplace/entrainement-2.pdf": "3ecc174e1ab2",
+"docs/1bac/se/laplace/resume-1.pdf": "b825f238b060",
+"docs/1bac/se/laplace/resume-2.pdf": "460ae30242a0",
+"docs/1bac/se/laplace/travail-1-correction.pdf": "b85e0f4e465d",
+"docs/1bac/se/laplace/travail-1.pdf": "32b7b1a2adfc",
+"docs/1bac/se/laplace/travail-2-correction.pdf": "4bf536c5be27",
+"docs/1bac/se/laplace/travail-2.pdf": "91f9b33a94ba"
 }
 }

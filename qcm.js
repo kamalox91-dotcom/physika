@@ -132,6 +132,28 @@ const QCM = {
  {q:"Une aiguille est au centre d'une bobine dont l'axe est perpendiculaire à B_{H}. Elle dévie de 45°. Alors :", c:["B_{b} = 2B_{H}","B_{b} = 0","B_{b} = B_{H}"], r:2, e:"tan 45° = 1."},
  {q:"Vrai ou faux : deux bobines parcourues dans le même sens, face à face sur le même axe, s'attirent.", c:["Vrai","Faux"], r:0, e:"La face nord de l'une regarde la face sud de l'autre.", vf:true}
 ],
+'1bac/se/laplace': [
+ {q:"La force de Laplace agit sur :", c:["un conducteur parcouru par un courant dans un champ magnétique","tout conducteur placé dans un champ, même sans courant","un aimant seul"], r:0, e:"Il faut à la fois un courant et un champ."},
+ {q:"La valeur de la force de Laplace est :", c:["{{I·B|L}}","I·L·B·sin α","I·L·B·tan α"], r:1, e:"α est l'angle entre le conducteur et B."},
+ {q:"Dans la formule, L est :", c:["la longueur totale du fil","la distance entre les pôles","la longueur du conducteur placée dans le champ"], r:2, e:"Le reste du fil ne subit aucune force."},
+ {q:"Vrai ou faux : la force de Laplace est parallèle à B.", c:["Vrai","Faux"], r:1, e:"Elle est perpendiculaire à B et au conducteur.", vf:true},
+ {q:"Un conducteur est parallèle à B. La force vaut :", c:["0","I·L·B","{{I·L·B|2}}"], r:0, e:"sin 0° = 0."},
+ {q:"Main droite : le majeur donne le sens", c:["du courant","du champ","de la force"], r:2, e:"Pouce : courant ; index : champ."},
+ {q:"I = 2,0 A, L = 10 cm, B = 0,30 T, α = 90°. F vaut :", c:["6,0 N","60 mN","0,60 N"], r:1, e:"2,0 × 0,10 × 0,30 = 0,060 N."},
+ {q:"Courant vers la droite, B vers nous (⊙). La force est dirigée :", c:["vers le bas","vers le haut","vers nous"], r:0, e:"Pouce à droite, index vers soi : le majeur pointe vers le bas."},
+ {q:"Courant vers le haut, B vers l'arrière (⊗). La force est dirigée :", c:["vers la droite","vers l'arrière","vers la gauche"], r:2, e:"Vérifie avec les trois doigts de la main droite."},
+ {q:"On inverse à la fois le courant et le champ. La force :", c:["change de sens","garde le même sens","devient nulle"], r:1, e:"Les deux inversions se compensent."},
+ {q:"Vrai ou faux : si on double I, la force double.", c:["Vrai","Faux"], r:0, e:"F est proportionnelle à I.", vf:true},
+ {q:"F est maximale quand le conducteur fait avec B un angle de :", c:["0°","45°","90°"], r:2, e:"sin 90° = 1."},
+ {q:"Une bobine de N spires a un côté L dans le champ. La force totale sur ce côté est :", c:["N·I·L·B","I·L·B","{{I·L·B|N}}"], r:0, e:"Les forces des N conducteurs s'ajoutent."},
+ {q:"Une tige suspendue est en équilibre, F horizontale. Alors tan θ =", c:["{{mg|F}}","{{F|mg}}","F·mg"], r:1, e:"F est le côté opposé à θ, mg est le côté adjacent."},
+ {q:"Dans la balance de Cotton, on écrit l'égalité :", c:["des vitesses","des masses","des moments par rapport à l'axe"], r:2, e:"F·d = mg·d'."},
+ {q:"Travail de F = 0,20 N sur 50 cm, dans le sens du mouvement :", c:["0,10 J","10 J","0,40 J"], r:0, e:"0,20 × 0,50 = 0,10 J."},
+ {q:"Un haut-parleur convertit surtout l'énergie :", c:["mécanique en énergie électrique","chimique en énergie électrique","électrique en énergie mécanique"], r:2, e:"La membrane vibre et produit le son."},
+ {q:"Dans un moteur, le collecteur sert à :", c:["créer le champ","inverser le courant dans la bobine à chaque demi-tour","refroidir la bobine"], r:1, e:"Le couple garde ainsi le même sens."},
+ {q:"Vrai ou faux : un aimant qui tourne devant une bobine transforme l'énergie mécanique en énergie électrique.", c:["Vrai","Faux"], r:0, e:"C'est le principe de la dynamo.", vf:true},
+ {q:"Sur des rails, F = 0,30 N, L = 10 cm, B = 0,50 T. L'intensité vaut :", c:["1,5 A","6,0 A","0,015 A"], r:1, e:"I = {{0,30|0,10 × 0,50}}."}
+],
 '1bac/se/champmag': [
  {q:"Quand on approche deux pôles nord :", c:["ils se repoussent","ils s'attirent","il ne se passe rien"], r:0, e:"Deux pôles de même nom se repoussent."},
  {q:"On coupe un aimant droit en deux. On obtient :", c:["un pôle nord seul et un pôle sud seul","deux morceaux non aimantés","deux aimants complets"], r:2, e:"Les pôles d'un aimant sont inséparables."},
