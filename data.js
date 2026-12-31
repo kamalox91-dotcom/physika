@@ -233,6 +233,14 @@ const CONTROLES = {
   {titre:'Identifier un sel d\'alcalin (deux droites) · méthanoate d\'éthyle et soude · énergies le long d\'un parcours (graphe) · tige en rotation', enonce:'docs/1bac/sm/controles/s1c3-m5.pdf', correction:'docs/1bac/sm/controles/s1c3-m5-corr.pdf'},
   {titre:'Sel de régime (mélange NaCl–KCl) · acier et acide, σ = f(V(H₂)) · montagnes russes : treuil, bosse, freinage et volant', enonce:'docs/1bac/sm/controles/s1c3-m6.pdf', correction:'docs/1bac/sm/controles/s1c3-m6-corr.pdf'}
  ],
+ '2bac/sm/s1c1': [
+  {titre:'Hydrolyse et conductimétrie · Deux cordes en série · Laser dans l\'éthanol', enonce:'docs/2bac/sm/controles/s1c1-m1.pdf', correction:'docs/2bac/sm/controles/s1c1-m1-corr.pdf'},
+  {titre:'Saponification d\'ordre 2 · Contrôle d\'une poutre · Lame de verre', enonce:'docs/2bac/sm/controles/s1c1-m2.pdf', correction:'docs/2bac/sm/controles/s1c1-m2-corr.pdf'},
+  {titre:'Peroxodisulfate et iodure · Corde et ultrasons · Profil d\'intensité', enonce:'docs/2bac/sm/controles/s1c1-m3.pdf', correction:'docs/2bac/sm/controles/s1c1-m3-corr.pdf'},
+  {titre:'Magnésium et acide · Gaz inconnu · Barreau transparent', enonce:'docs/2bac/sm/controles/s1c1-m4.pdf', correction:'docs/2bac/sm/controles/s1c1-m4-corr.pdf'},
+  {titre:'Dibrome et acide · Sous la mer · Deux lasers et un verre', enonce:'docs/2bac/sm/controles/s1c1-m5.pdf', correction:'docs/2bac/sm/controles/s1c1-m5-corr.pdf'},
+  {titre:'Ruban de magnésium · Son et vent · Prisme', enonce:'docs/2bac/sm/controles/s1c1-m6.pdf', correction:'docs/2bac/sm/controles/s1c1-m6-corr.pdf'}
+ ],
  '2bac/sm/s1c2': [
   {titre:'Acide méthanoïque (conductimétrie, dilution) · I-131 · courbe d\'Aston et fission', enonce:'docs/2bac/sm/controles/s1c2-m1.pdf', correction:'docs/2bac/sm/controles/s1c2-m1-corr.pdf'},
   {titre:'Ag⁺/Fe²⁺ (Qr, évolution) · datation C-14 (ln(a₀/a)) · fusion D–T', enonce:'docs/2bac/sm/controles/s1c2-m2.pdf', correction:'docs/2bac/sm/controles/s1c2-m2-corr.pdf'},
@@ -250,6 +258,14 @@ const CONTROLES = {
   {titre:'pH(−log C) & méthylamine · puissance RC · énergie RL', enonce:'docs/2bac/sm/controles/s1c3-m6.pdf', correction:'docs/2bac/sm/controles/s1c3-m6-corr.pdf'},
   {titre:'Deux couples (discriminant Δ) · lben · RC préchargé · RL en série', enonce:'docs/2bac/sm/controles/s1c3-m7.pdf', correction:'docs/2bac/sm/controles/s1c3-m7-corr.pdf'},
   {titre:'Loi d\'Ostwald · ammoniaque ménagère · RC courant · RL plan de phase', enonce:'docs/2bac/sm/controles/s1c3-m8.pdf', correction:'docs/2bac/sm/controles/s1c3-m8-corr.pdf'}
+ ],
+ '2bac/pc/s1c1': [
+  {titre:'Fer et acide · Onde sur une corde · Laser et verre', enonce:'docs/2bac/pc/controles/s1c1-m1.pdf', correction:'docs/2bac/pc/controles/s1c1-m1-corr.pdf'},
+  {titre:'Saponification · Couches du sous-sol · Diamètre d\'un fil', enonce:'docs/2bac/pc/controles/s1c1-m2.pdf', correction:'docs/2bac/pc/controles/s1c1-m2-corr.pdf'},
+  {titre:'Levure chimique · Séisme et ultrasons · Verre flint', enonce:'docs/2bac/pc/controles/s1c1-m3.pdf', correction:'docs/2bac/pc/controles/s1c1-m3-corr.pdf'},
+  {titre:'Éthanol et dichromate · Digue d\'un port · Fibre optique', enonce:'docs/2bac/pc/controles/s1c1-m4.pdf', correction:'docs/2bac/pc/controles/s1c1-m4-corr.pdf'},
+  {titre:'Eau de Javel · Tir de carrière · Deux lasers', enonce:'docs/2bac/pc/controles/s1c1-m5.pdf', correction:'docs/2bac/pc/controles/s1c1-m5-corr.pdf'},
+  {titre:'Facteurs cinétiques · Niveau d\'une cuve · Cuve à ondes', enonce:'docs/2bac/pc/controles/s1c1-m6.pdf', correction:'docs/2bac/pc/controles/s1c1-m6-corr.pdf'}
  ],
  '2bac/pc/s1c2': [
   {titre:'Acide méthanoïque (dilution, Qr) · iode 131 : ln(a₀/a) · fission de l\'uranium 235', enonce:'docs/2bac/pc/controles/s1c2-m1.pdf', correction:'docs/2bac/pc/controles/s1c2-m1-corr.pdf'},
