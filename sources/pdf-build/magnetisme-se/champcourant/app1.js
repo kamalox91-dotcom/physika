@@ -1,0 +1,31 @@
+const { F, n, r, serie, mu, Bf, Bb, Bs, mT, uT } = require('../h'); const { ex, X } = serie(); const { SC, PT, T } = F;
+const data = r`**Données.** $\mu_0=4\pi\times10^{-7}$ SI. Fil rectiligne : $B=\dfrac{\mu_0 I}{2\pi d}$ ; centre d'une bobine plate : $B=\dfrac{\mu_0NI}{2R}$ ; intérieur d'un solénoïde : $B=\mu_0\dfrac{N}{L}I$. Le champ terrestre est négligé, sauf indication.`;
+X("Autour d'un fil", 1, r`Un long fil vertical est parcouru par un courant $I=5,0\A$ dirigé vers le haut. Le point $M$ est à $d=2,0\cm$ du fil.`,
+  [r`Calculer la valeur du champ magnétique en $M$.`, r`Que devient cette valeur à $4,0\cm$ du fil ?`, r`Quelle est la forme des lignes de champ ? Dans quel plan sont-elles ?`],
+  [r`$B=\dfrac{4\pi\times10^{-7}\times5,0}{2\pi\times2,0\times10^{-2}}$ ⇒ [[$B=${n(Bf(5, .02), 2)}\T=${uT(Bf(5, .02), 2)}$]]`, r`La distance double, $B$ est divisé par $2$ ⇒ [[$${uT(Bf(5, .04), 2)}$]]`, r`Ce sont des [[cercles centrés sur le fil]], dans des plans [[perpendiculaires au fil]] (ici horizontaux).`],
+  ["Convertis la distance en mètres avant de calculer.", "Pour un fil, B est inversement proportionnel à la distance.", 'fil'], { w: 62, fig: F.filv({ d: 1, noar: 1 }) });
+X("Le sens du champ autour d'un fil", 2, r`Deux fils perpendiculaires à la feuille sont vus en coupe. $\odot$ : le courant vient vers nous ; $\otimes$ : il s'éloigne de nous.`,
+  [r`Dans quel sens tournent les lignes de champ autour de chaque fil ?`, r`Recopier le schéma et représenter $\B$ aux points $P$ et $Q$.`, r`Quelle règle as-tu utilisée ?`],
+  [r`Fil 1 ($\odot$) : [[sens inverse des aiguilles d'une montre]] ; fil 2 ($\otimes$) : [[sens des aiguilles d'une montre]].`, r`En $P$ (à droite du fil 1) : [[vers le haut]] ; en $Q$ (au-dessus du fil 2) : [[vers la droite]]. Chaque vecteur est tangent au cercle.`, r`La [[main droite]] : le pouce dans le sens du courant, les doigts s'enroulent dans le sens de $\B$.`],
+  ["Main droite : le pouce suit le courant.", "B est tangent au cercle, jamais dirigé vers le fil.", 'sens'], { w: 86, fig: SC(270, 108, F.cer(66, 48, { i: 1, r: [18, 38], noar: 1, l: 'fil 1', lx: 0, ly: 48, pt: [{ r: 38, a: 0, l: 'P' }] }) + F.cer(200, 52, { i: -1, r: [18, 38], noar: 1, l: 'fil 2', lx: 0, ly: 48, pt: [{ r: 38, a: 90, l: 'Q', dy: -5 }] })) });
+X("Au centre d'une spire", 1, r`Une spire circulaire de rayon $R=6,0\cm$ est parcourue par un courant $I=3,0\A$ dans le sens indiqué.`,
+  [r`Calculer la valeur du champ au centre $C$.`, r`Donner la direction et le sens de $\B$ en $C$.`, r`La face que nous voyons est-elle une face nord ou une face sud ?`],
+  [r`$B=\dfrac{4\pi\times10^{-7}\times3,0}{2\times6,0\times10^{-2}}$ ⇒ [[$B\approx${uT(Bb(1, 3, .06), 2)}$]]`, r`Direction : l'[[axe de la spire]] (perpendiculaire à la feuille). Sens : [[vers nous $\odot$]]`, r`$\B$ sort de cette face vers nous ⇒ [[face nord]]`],
+  ["Une spire est une bobine plate avec N = 1.", "Enroule les doigts de la main droite dans le sens du courant : le pouce donne B.", 'plate'], { w: 34, fig: SC(120, 112, F.spire(60, 50, 36, { r: 1 })) });
+X('Une bobine plate', 1, r`Une bobine plate comporte $N=50$ spires de rayon $R=10\cm$. Elle est parcourue par un courant $I=0,80\A$.`,
+  [r`Calculer la valeur du champ en son centre.`, r`Quelle intensité donnerait un champ de $1,0\mT$ ?`, r`On inverse le sens du courant. Qu'est-ce qui change pour $\B$ ? Qu'est-ce qui ne change pas ?`],
+  [r`$B=\dfrac{4\pi\times10^{-7}\times50\times0,80}{2\times0,10}$ ⇒ [[$B\approx${mT(Bb(50, .8, .1), 2)}$]]`, r`$I=\dfrac{2RB}{\mu_0N}=\dfrac{2\times0,10\times1,0\times10^{-3}}{4\pi\times10^{-7}\times50}$ ⇒ [[$I\approx${n(1e-3 * .2 / mu / 50, 2)}\A$]]`, r`Le [[sens]] de $\B$ s'inverse. La [[direction et la valeur]] ne changent pas.`],
+  ["R est le rayon, en mètres.", "Isole I dans la formule avant de remplacer.", 'plate']);
+X('Un solénoïde', 1, r`Un solénoïde de longueur $L=50\cm$ comporte $N=400$ spires. Il est parcouru par un courant $I=2,0\A$.`,
+  [r`Calculer le nombre $n$ de spires par mètre.`, r`Calculer la valeur du champ au centre.`, r`Que peut-on dire du champ à l'intérieur, loin des extrémités ?`],
+  [r`$n=\dfrac{N}{L}=\dfrac{400}{0,50}$ ⇒ [[$n=800$ spires par mètre]]`, r`$B=\mu_0nI=4\pi\times10^{-7}\times800\times2,0$ ⇒ [[$B\approx${mT(Bs(400, 2, .5), 2)}$]]`, r`Il est [[uniforme]] : même direction (l'axe), même sens, même valeur.`],
+  ["Le nombre n se calcule avec L en mètres.", "B ne dépend pas du rayon du solénoïde.", 'sol'], { w: 74, fig: SC(230, 84, F.sol(115, 34, { i: 0, leg: 14 }) + F.A(50, 76, 180, 76, { w: 1 }) + F.A(180, 76, 50, 76, { w: 1 }) + F.M(115, 74, 'L', { size: 10 })) });
+X("Les faces d'un solénoïde", 2, r`Le schéma montre un solénoïde. Les flèches donnent le sens du courant sur la partie visible des spires.`,
+  [r`Donner le sens de $\B$ à l'intérieur du solénoïde.`, r`Laquelle des faces $A$ et $B$ est la face nord ?`, r`Une aiguille aimantée est placée sur l'axe, à droite de $B$. De quel côté est son pôle nord ?`],
+  [r`Main droite, doigts vers le bas sur la partie visible : le pouce pointe [[vers la droite]].`, r`Le champ sort par $B$ ⇒ [[$B$ : face nord ; $A$ : face sud]]`, r`L'aiguille a le sens de $\B$, dirigé vers la droite ⇒ son pôle nord est [[à droite]].`],
+  ["Pose la main droite sur les spires, les doigts dans le sens du courant.", "Le champ sort toujours par la face nord.", 'face'], { w: 74, fig: SC(230, 74, F.sol(115, 34, { f: ['A', 'B'], leg: 14, noI: 1 })) });
+X("Le champ est proportionnel à l'intensité", 1, r`Un teslamètre placé au centre d'une bobine indique $1,5\mT$ quand l'intensité vaut $0,60\A$.`,
+  [r`Recopier et compléter le tableau.`, r`Quelle est l'allure de la courbe $B=f(I)$ ?`, r`Que mesure le teslamètre si on ouvre le circuit ?`],
+  [r`$\dfrac{B}{I}=\dfrac{1,5}{0,60}=2,5\,\mathrm{mT\cdot A^{-1}}$ ⇒ [[$0,20\A\to0,50\mT$]] ; [[$1,2\A\to3,0\mT$]] ; [[$5,0\mT\to2,0\A$]]`, r`C'est une [[droite qui passe par l'origine]].`, r`$I=0$ ⇒ [[$B=0$]] (si on néglige le champ terrestre)`],
+  ["Calcule d'abord le quotient de B par I.", "Une situation de proportionnalité donne une droite.", 'prop'], { table: [['$I$ ($\\mathrm A$)', '0,20', '0,60', '1,2', '…'], ['$B$ ($\\mathrm{mT}$)', '…', '1,5', '…', '5,0']] });
+module.exports = { theme: 'app', n: 1, N: 2, label: "Série d'application n°1", data, ex };

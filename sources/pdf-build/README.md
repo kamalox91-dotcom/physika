@@ -51,6 +51,13 @@ Corrections SM : `corr1.js` / `corr2.js` + `build_corr.js` (+ `frame.py` pour le
 - Hors de cette leçon (leçons suivantes) : champ d'un fil, d'une spire, d'un solénoïde, et loi de Laplace. Un courant n'intervient que qualitativement ou avec un champ donné.
 - Simulation de l'app : `aimant` (`simAimant` dans `app.js`) : deux aimants, boussole déviée, champ terrestre.
 
+## Leçons « Champ d'un courant » et « Loi de Laplace » (1ère Bac SE) : `magnetisme-se/`
+- Moteur commun aux deux leçons, même organisation que `chimie-se/` : un dossier par leçon avec `conf.js`, les séries, le cours, le résumé et le contenu de l'app. Mêmes commandes (`L=<dossier> node series.js …`).
+- `figs.js` : `F.filv`, `F.cer` (fil), `F.spire`, `F.sol` (solénoïde ; `i: 1` = courant vers le bas sur les spires visibles, champ vers la droite), `F.coupe` (lignes de champ calculées par les intégrales elliptiques), `F.OUT`, `F.IN` (⊙, ⊗).
+- `h.js` : `Bf`, `Bb`, `Bs` calculent le champ d'un fil, d'une bobine plate, d'un solénoïde.
+- Leçon 8 (`champcourant/`) : sans matériau magnétique et sans force de Laplace (leçon 9) ; simulation `courant` (`simCourant` dans `app.js`).
+- Leçon 9 (`laplace/`) : loi de Laplace, équilibres, travail, haut-parleur, moteur, couplage électromécanique. L'aimant tournant devant une bobine reste qualitatif ; pas de dynamique (énergie cinétique seulement). Dans `figs.js`, `F.lap` calcule le sens de la force ; montages : `F.cas`, `F.rails`, `F.bal`, `F.pend`, `F.inc`, `F.cot`, `F.cadre`, `F.mot`, `F.bar`, `F.hp`. Simulation `laplace` (`simLaplace` dans `app.js`) : rails, tige suspendue, angle, moteur.
+
 ## Chimie (1ère Bac SE) : `chimie-se/`
 - `acidobase/fg.js`, `redox/fg.js` : figures propres à la leçon (transfert de proton, chaînes de couples, mélanges) ; `TAV` dans `h.js` fabrique les tableaux d'avancement selon la règle du professeur.
 - Moteur commun à toutes les leçons de chimie (`lib`, `engine`, `svglib`, `figs`, `series`, `cours`, `resume`, `gen_app`) ; chaque leçon a son dossier (`importance/`, …) avec `conf.js` (titre, numéro, couleurs), les séries, le cours, le résumé et le contenu de l'app.
