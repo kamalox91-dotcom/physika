@@ -59,9 +59,10 @@ Corrections SM : `corr1.js` / `corr2.js` + `build_corr.js` (+ `frame.py` pour le
 - Leçon 9 (`laplace/`) : loi de Laplace, équilibres, travail, haut-parleur, moteur, couplage électromécanique. L'aimant tournant devant une bobine reste qualitatif ; pas de dynamique (énergie cinétique seulement). Dans `figs.js`, `F.lap` calcule le sens de la force ; montages : `F.cas`, `F.rails`, `F.bal`, `F.pend`, `F.inc`, `F.cot`, `F.cadre`, `F.mot`, `F.bar`, `F.hp`. Simulation `laplace` (`simLaplace` dans `app.js`) : rails, tige suspendue, angle, moteur.
 
 ## Électrostatique (1ère Bac SM) : `electrostatique-sm/`
-- Mêmes scripts que les autres leçons ; variable `L` = dossier de la leçon (dans le dépôt : `champelec`). Créer d'abord `<dossier>/out/`.
+- Mêmes scripts que les autres leçons ; variable `L` = dossier de la leçon (dans le dépôt : `champelec`, `epelec`). Créer d'abord `<dossier>/out/`.
 - `figs.js` : les spectres (`F.sp`) et les vecteurs champs (`F.dir`, `F.val`) sont calculés à partir des charges ; `F.plq` : plaques, `F.pen`/`F.pen2` : pendules, `F.eles` : électroscopes, `F.poly` : charges aux sommets d'un polygone.
 - Leçon 7 (`champelec/`) : électrisation, loi de Coulomb, champ, superposition, spectres, champ uniforme. La relation entre E et la tension, le potentiel et le travail sont réservés à la leçon 8. Simulation `champe` (`simChampE` dans `app.js`) : deux charges, champ de deux charges, pendule, goutte.
+- Leçon 8 (`epelec/`) : travail, potentiel, équipotentielles, énergie potentielle, conservation, électronvolt. Conventions : `U_AB = V_A − V_B`, axe x de la plaque − vers la plaque +. Figures `F.cd` (plaques verticales), `F.gs` (graphe avec ordonnées négatives), `F.pc` (points dans un champ), `F.dev` (faisceau dévié), `F.multi` (plaques successives). L'équation de la trajectoire n'est pas étudiée. Simulation `accel` (`simAccel` dans `app.js`).
 
 ## Chimie (1ère Bac SE) : `chimie-se/`
 - `acidobase/fg.js`, `redox/fg.js` : figures propres à la leçon (transfert de proton, chaînes de couples, mélanges) ; `TAV` dans `h.js` fabrique les tableaux d'avancement selon la règle du professeur.

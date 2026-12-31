@@ -1441,6 +1441,160 @@ AIDES['1bac/se/champmag'] = {
 };
 SIMS['1bac/se/champmag'] = 'aimant';
 
+/* ===== 1ère Bac SM – Physique – Énergie potentielle d'une charge électrique dans un champ électrostatique uniforme ===== */
+FLASH['1bac/sm/epelec'] = [
+ {r:"Travail dans un champ uniforme ?", v:"W = q·E·AB·cos α"},
+ {r:"Travail et tension ?", v:"W_{A→B} = q·U_{AB} = q·(V_{A} − V_{B})"},
+ {r:"Le travail dépend-il du chemin ?", v:"Non : seulement du départ et de l'arrivée."},
+ {r:"Définition de U_{AB} ?", v:"U_{AB} = V_{A} − V_{B}, en volts."},
+ {r:"Champ entre deux plaques ?", v:"E = {{U|d}}"},
+ {r:"Sens du champ ?", v:"Vers les potentiels décroissants."},
+ {r:"Potentiel à la distance x de la plaque − ?", v:"V = E·x, si V = 0 sur la plaque −."},
+ {r:"Équipotentielle ?", v:"Ensemble des points de même potentiel."},
+ {r:"Équipotentielles d'un champ uniforme ?", v:"Des plans perpendiculaires au champ."},
+ {r:"Travail sur une équipotentielle ?", v:"Nul."},
+ {r:"Énergie potentielle ?", v:"E_{p} = q·V + C"},
+ {r:"Variation d'énergie potentielle ?", v:"ΔE_{p} = −W = q·(V_{B} − V_{A})"},
+ {r:"Où va un proton lâché ?", v:"Vers les potentiels bas."},
+ {r:"Où va un électron lâché ?", v:"Vers les potentiels élevés."},
+ {r:"Énergie mécanique ?", v:"{{1|2}}·m·v² + q·V : constante si seule la force électrostatique travaille."},
+ {r:"Un électronvolt ?", v:"1,6 × 10^{−19} J"},
+ {r:"Énergie d'une charge e sous 1 kV ?", v:"1 keV"},
+ {r:"Vitesse depuis le repos ?", v:"v = racine carrée de {{2·∣q∣·U|m}}"},
+ {r:"Tension multipliée par 9 ?", v:"Vitesse finale multipliée par 3."},
+ {r:"Quand une particule freinée atteint-elle la plaque ?", v:"Si son énergie cinétique de départ est au moins ∣q∣·U."},
+ {r:"Pente de V(x) ?", v:"Valeur du champ E."},
+ {r:"Point commun avec la pesanteur ?", v:"Force constante, travail indépendant du chemin, énergie potentielle."}
+];
+ESSENTIEL['1bac/sm/epelec'] = [
+ "Champ uniforme : W = q·E·AB·cos α. Ce travail ne dépend pas du chemin suivi.",
+ "Tension : U_{AB} = V_{A} − V_{B} et W_{A→B} = q·U_{AB}, avec le signe de q.",
+ "Entre deux plaques : E = {{U|d}}. Le champ va vers les potentiels décroissants.",
+ "Les équipotentielles sont perpendiculaires au champ ; la force n'y travaille pas.",
+ "Énergie potentielle : E_{p} = q·V + C et ΔE_{p} = −W.",
+ "Seule la force électrostatique agit : E_{c} + E_{p} est constante. 1 eV = 1,6 × 10^{−19} J."
+];
+METHODES['1bac/sm/epelec'] = [
+ {id:"trav", titre:"Calculer un travail avec le champ", quand:"On connaît le champ et le déplacement.",
+  etapes:["Tracer le champ et la force.","Projeter le déplacement sur le champ.","W = q·E·AB·cos α, avec le signe de q.","Conclure : moteur ou résistant."],
+  exemple:"4,0 nC, 5,0 × 10^{4} V·m^{−1}, 6,0 cm : 1,2 × 10^{−5} J.",
+  piege:"Perpendiculaire au champ : travail nul.", ex:"Application 1 : Ex 1, 3 · Travail 1 : Ex 4"},
+ {id:"pot", titre:"Utiliser les potentiels", quand:"On connaît des potentiels ou des tensions.",
+  etapes:["Écrire U_{AB} = V_{A} − V_{B}.","W_{A→B} = q·U_{AB}.","Garder tous les signes.","Vérifier avec le sens de la force."],
+  exemple:"V_{A} = 80 V, V_{B} = −20 V : U_{AB} = 100 V.",
+  piege:"L'ordre des indices compte.", ex:"Application 1 : Ex 4 · Entraînement 1 : Ex 1"},
+ {id:"plaq", titre:"Relier champ et tension", quand:"Deux plaques parallèles sont sous tension.",
+  etapes:["Repérer la plaque de potentiel élevé.","Le champ va vers l'autre plaque.","E = {{U|d}} avec d en mètres.","V = E·x si V = 0 sur la plaque −."],
+  exemple:"600 V et 4,0 cm : 1,5 × 10^{4} V·m^{−1}.",
+  piege:"Pas de tension entre deux plaques : pas de champ.", ex:"Application 1 : Ex 2 · Travail 1 : Ex 2 · Travail 2 : Ex 3, 9"},
+ {id:"equi", titre:"Exploiter des équipotentielles", quand:"La figure donne des lignes de même potentiel.",
+  etapes:["Lire le potentiel de chaque point.","Le champ est perpendiculaire aux lignes.","Son sens : potentiels décroissants.","E = écart de potentiel divisé par la distance."],
+  exemple:"100 V d'écart pour 1,0 cm : 1,0 × 10^{4} V·m^{−1}.",
+  piege:"Prendre la distance perpendiculaire aux lignes.", ex:"Application 1 : Ex 6 · Application 2 : Ex 1, 6 · Travail 1 : Ex 9 · Entraînement 1 : Ex 8 · Entraînement 2 : Ex 7"},
+ {id:"ep", titre:"Calculer une énergie potentielle", quand:"On demande E_{p} ou sa variation.",
+  etapes:["Choisir l'origine.","E_{p} = q·V + C.","ΔE_{p} = q·(V_{B} − V_{A}).","Relier au travail : ΔE_{p} = −W."],
+  exemple:"−5,0 nC à 300 V : −1,5 × 10^{−6} J.",
+  piege:"Une énergie potentielle peut être négative.", ex:"Application 1 : Ex 7 · Application 2 : Ex 4 · Travail 1 : Ex 10 · Travail 2 : Ex 5, 10"},
+ {id:"acc", titre:"Trouver la vitesse d'une particule accélérée", quand:"Une particule part du repos sous une tension U.",
+  etapes:["Vérifier qu'elle est accélérée.","Énergie gagnée : E_{c} = ∣q∣·U.","Convertir en joules.","v = racine carrée de {{2·E_{c}|m}}."],
+  exemple:"Électron sous 200 V : 8,4 × 10^{6} m·s^{−1}.",
+  piege:"Ne pas garder les électronvolts dans le calcul de v.", ex:"Application 2 : Ex 2 · Travail 1 : Ex 1, 3, 5 · Travail 2 : Ex 1, 6 · Entraînement 1 : Ex 12 · Entraînement 2 : Ex 4"},
+ {id:"cons", titre:"Appliquer la conservation de l'énergie", quand:"La particule passe d'un point à un autre, accélérée ou freinée.",
+  etapes:["Écrire E_{c} + E_{p} aux deux points.","Remplacer E_{p} par q·V.","Isoler l'énergie cinétique cherchée.","Si elle est négative, le point n'est pas atteint."],
+  exemple:"Proton de 500 eV freiné par 300 V : il reste 200 eV.",
+  piege:"Avec des frottements, l'énergie mécanique diminue.", ex:"Application 2 : Ex 5, 7 · Travail 1 : Ex 8 · Travail 2 : Ex 4 · Entraînement 1 : Ex 3, 7 · Entraînement 2 : Ex 2, 10"},
+ {id:"ev", titre:"Travailler en électronvolts", quand:"Les énergies de particules sont petites.",
+  etapes:["Énergie en eV = nombre de charges e × tension en volts.","Vers les joules : multiplier par 1,6 × 10^{−19}.","Vers les eV : diviser.","Plusieurs étapes : additionner les énergies."],
+  exemple:"Charge 2e sous 250 V : 500 eV.",
+  piege:"1 keV = 1000 eV ; 1 MeV = 10^{6} eV.", ex:"Application 1 : Ex 5 · Entraînement 1 : Ex 5, 9 · Entraînement 2 : Ex 8, 11"},
+ {id:"graph", titre:"Exploiter un graphe", quand:"On donne V(x), E_{p}(x), E_{c}(U) ou v²(U).",
+  etapes:["Écrire la relation théorique.","Calculer la pente en unités SI.","V(x) : la pente donne E.","E_{c}(U) : la pente donne la charge ; v²(U) : elle donne aussi la masse."],
+  exemple:"250 V sur 5,0 cm : 5,0 × 10^{3} V·m^{−1}.",
+  piege:"Le champ va dans le sens où V diminue.", ex:"Application 2 : Ex 3 · Travail 1 : Ex 7 · Travail 2 : Ex 7 · Entraînement 1 : Ex 4, 11 · Entraînement 2 : Ex 1"},
+ {id:"dev", titre:"Étudier un faisceau dévié", quand:"Des particules traversent des plaques et sortent déviées.",
+  etapes:["Projeter la sortie sur l'axe d'entrée.","La tension utile est E × déviation.","Énergie gagnée = charge × cette tension.","Comparer à l'énergie d'entrée."],
+  exemple:"400 V, 4,0 cm, déviation 1,0 cm : 100 eV gagnés.",
+  piege:"La tension utile n'est pas la tension entre les plaques.", ex:"Travail 2 : Ex 8 · Entraînement 2 : Ex 5, 9"},
+ {id:"pes", titre:"Tenir compte du poids", quand:"Bille, goutte ou pendule : le poids n'est plus négligeable.",
+  etapes:["Faire le bilan des forces.","Calculer le travail du poids et celui de la force électrostatique.","Théorème de l'énergie cinétique avec les deux travaux.","Équilibre : la somme des forces est nulle."],
+  exemple:"Bille de 1,0 g, 1,0 µC, 10 cm, E = 5,0 × 10^{3} vers le bas : 1,7 m·s^{−1}.",
+  piege:"Hauteur pour le poids, déplacement suivant E pour l'autre force.", ex:"Travail 1 : Ex 6 · Travail 2 : Ex 2 · Entraînement 1 : Ex 2, 6, 10 · Entraînement 2 : Ex 3, 6, 12"}
+];
+AIDES['1bac/sm/epelec'] = {
+ 'application-1': [
+  ["Un déplacement le long du champ","La force est constante : utilise le produit scalaire.","Convertis AB en mètres.","trav"],
+  ["Entre deux plaques","Le champ va des grands potentiels vers les petits.","Le champ est la tension divisée par la distance.","plaq"],
+  ["Trois chemins","Un travail est nul si la force est perpendiculaire au déplacement.","Force constante : seul le point de départ et le point d'arrivée comptent.","trav"],
+  ["Potentiels et tensions","Attention au signe de chaque potentiel.","Le travail est le produit de la charge, avec son signe, par la tension.","pot"],
+  ["L'électronvolt","De eV vers J : multiplie par e.","Énergie en eV = nombre de charges e × tension en volts.","ev"],
+  ["Lire des équipotentielles","Tous les points d'une équipotentielle ont le même potentiel.","Divise l'écart de potentiel par la distance entre les lignes.","equi"],
+  ["L'énergie potentielle","Garde le signe de la charge.","Le travail est l'opposé de la variation d'énergie potentielle.","ep"]
+ ],
+ 'application-2': [
+  ["Vrai ou faux ?","Dans un condensateur, le champ va de + vers −.","La force est constante dans un champ uniforme.","equi"],
+  ["Un électron accéléré","Applique le théorème de l'énergie cinétique.","Dans la formule de la vitesse, l'énergie est en joules.","acc"],
+  ["Le potentiel sur un graphe","Convertis les centimètres en mètres avant de calculer la pente.","Le potentiel diminue dans le sens du champ.","graph"],
+  ["Le signe du travail","Trouve d'abord le sens de la force.","Le travail et la variation d'énergie potentielle sont opposés.","ep"],
+  ["Un proton freiné","Une charge positive est freinée quand elle va vers les potentiels élevés.","Travaille directement en électronvolts.","cons"],
+  ["Trois points dans un champ","Projette le déplacement sur la direction du champ.","Les équipotentielles sont perpendiculaires au champ.","equi"],
+  ["Un bilan en électronvolts","La somme des deux énergies reste constante.","Le travail en eV est le nombre de charges fois la tension.","cons"]
+ ],
+ 'travail-1': [
+  ["L'ion hélium accéléré","Le produit scalaire du champ et du déplacement est la tension.","Le théorème de l'énergie cinétique donne la vitesse.","acc"],
+  ["Choisir une origine des potentiels","Le potentiel est défini à une constante près.","Une tension ne dépend pas de l'origine choisie.","plaq"],
+  ["Le canon à électrons","La force sur un électron est contraire au champ.","La distance n'apparaît pas dans l'expression de la vitesse.","acc"],
+  ["Le tour du triangle","Projette chaque côté sur la direction du champ.","Sur un trajet fermé, l'énergie potentielle reprend sa valeur.","trav"],
+  ["Les deux isotopes du lithium","Même charge et même tension : même énergie.","Écris l'égalité des énergies cinétiques.","acc"],
+  ["Déplacer une goutte en équilibre","La force électrostatique compense le poids.","Le travail est l'opposé de la variation d'énergie potentielle.","pes"],
+  ["L'énergie d'un proton sur un graphe","Au départ, l'énergie cinétique est nulle.","À chaque abscisse, la somme Ec + Ep est la même.","graph"],
+  ["Un proton lancé contre le champ","À l'arrêt, toute l'énergie cinétique est devenue potentielle.","Compare l'état initial et le retour au même point.","cons"],
+  ["Une carte de potentiels","Le champ est perpendiculaire aux équipotentielles.","Une charge négative va d'elle-même vers les potentiels élevés.","equi"],
+  ["La copie à corriger","Le signe de la charge compte partout.","Un travail positif augmente l'énergie cinétique.","ep"]
+ ],
+ 'travail-2': [
+  ["Vitesse au milieu du parcours","L'énergie cinétique est proportionnelle à la distance parcourue.","La vitesse varie comme la racine carrée de l'énergie.","acc"],
+  ["Écarter un pendule chargé","Le déplacement horizontal de la boule est ℓ·sin θ.","Lentement : la variation d'énergie cinétique est nulle.","pes"],
+  ["Deux accélérations et un repos","Pas de tension, pas de champ.","Dans un champ uniforme, le potentiel varie comme une droite.","plaq"],
+  ["Accélérer puis freiner","Chaque champ va vers les potentiels décroissants.","L'énergie cinétique dépend seulement du potentiel du point.","cons"],
+  ["L'origine de l'énergie potentielle","Le travail de M vers l'origine donne directement l'énergie potentielle en M.","Calcule Ep en N avec chaque choix, puis soustrais.","ep"],
+  ["Proton contre particule alpha","L'énergie dépend de la charge, pas de la masse.","Écris le rapport avant de remplacer par des nombres.","acc"],
+  ["Identifier des ions","Une énergie en eV divisée par une tension en V donne un nombre de charges e.","La pente contient seulement la charge.","graph"],
+  ["Le faisceau dévié","O et K sont sur la même équipotentielle.","Seule la tension entre O et M compte pour l'énergie.","dev"],
+  ["Le champ de l'orage","Le potentiel diminue dans le sens du champ.","Un kWh vaut 3,6 millions de joules.","plaq"],
+  ["Vrai ou faux, avec une preuve","Le champ est lié à la variation du potentiel, pas à sa valeur.","Pense au signe de la charge.","ep"]
+ ],
+ 'entrainement-1': [
+  ["Du travail au potentiel","Le produit scalaire garde seulement la composante suivant x.","Un joule par coulomb est un volt.","pot"],
+  ["Une chute modifiée","Deux forces travaillent : le poids et la force électrostatique.","Applique le théorème de l'énergie cinétique dans chaque cas.","pes"],
+  ["L'électron atteindra-t-il la plaque ?","Compare l'énergie cinétique initiale à e·U.","L'énergie perdue est proportionnelle à la distance.","cons"],
+  ["Une énergie potentielle négative","Une énergie potentielle peut être négative : l'origine est choisie.","Ici, Ec et Ep sont opposées.","graph"],
+  ["L'accélérateur en étapes","L'énergie augmente de la même quantité à chaque espace.","Le nombre d'espaces est un entier : arrondis au-dessus.","ev"],
+  ["Un pendule lâché dans un champ","Le fil ne travaille pas : il reste perpendiculaire au mouvement.","À l'angle maximal, la vitesse est nulle.","pes"],
+  ["Trier des ions avec une tension","En eV, l'énergie perdue est z × U.","Compare la tension d'arrêt de chaque ion avec U.","cons"],
+  ["Trois potentiels pour un champ","Cherche deux points de même potentiel.","L'aire du triangle s'écrit de deux façons.","equi"],
+  ["Le tube à rayons X","Une puissance est une énergie par seconde.","La chaleur reçue élève la température de la cible.","ev"],
+  ["Une bille retenue par un champ","Projette chaque force sur la direction de la pente.","Le champ freine la descente : son travail est négatif.","pes"],
+  ["Peser un ion avec une droite","Écris le théorème de l'énergie cinétique et isole v².","La pente contient la charge et la masse.","graph"],
+  ["Un proton et un électron face à face","Deux signes changent à la fois : la charge et le sens du trajet.","Même énergie, masses différentes.","acc"]
+ ],
+ 'entrainement-2': [
+  ["Lire un profil de potentiel","La pente du graphe donne la valeur du champ.","Le champ va vers les potentiels décroissants.","graph"],
+  ["Démontrer la conservation","Mets les termes de A d'un côté et ceux de B de l'autre.","Garde le signe de la tension.","cons"],
+  ["L'ascenseur électrostatique","Compare la force électrostatique au poids.","Après la coupure, seul le poids agit.","pes"],
+  ["Le spectromètre à temps de vol","Deux étapes : accélération, puis mouvement uniforme.","La durée varie comme la racine carrée de la masse.","acc"],
+  ["L'oscilloscope","La tension est proportionnelle à la distance suivant le champ.","En eV, ajoute la tension traversée.","dev"],
+  ["La goutte et les deux énergies","À l'équilibre, les deux forces ont la même valeur.","Écris les deux énergies potentielles en fonction de z.","pes"],
+  ["Des points sur un cercle","Projette chaque rayon sur la direction du champ.","Le chemin le long du cercle n'a pas d'importance.","equi"],
+  ["Un ion traverse une membrane","Le champ va du potentiel le plus élevé au plus bas.","Le travail change de signe avec la charge et avec le sens.","ev"],
+  ["L'imprimante à jet d'encre","Convertis les millimètres en mètres.","Compare le travail à l'énergie cinétique de départ.","dev"],
+  ["Une poussière à vitesse constante","Vitesse constante en ligne droite : la somme des forces est nulle.","Les frottements dissipent l'énergie.","cons"],
+  ["Accélérer deux fois avec la même tension","Le changement de signe de la charge permet la deuxième accélération.","Chaque étape apporte |q| × U.","ev"],
+  ["Une perle sur un rail","Chaque force a son déplacement utile : h pour le poids, ℓ pour l'autre.","Sans vitesse à l'arrivée : la somme des travaux est nulle.","pes"]
+ ]
+};
+SIMS['1bac/sm/epelec'] = 'accel';
+/* fin 1bac/sm/epelec */
+
 /* ===== 1ère Bac SM – Physique – Champ électrostatique ===== */
 FLASH['1bac/sm/champelec'] = [
  {r:"Que se passe-t-il pendant un frottement ?", v:"Des électrons passent d'un corps à l'autre."},

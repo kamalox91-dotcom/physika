@@ -1268,6 +1268,28 @@ const QCM = {
  {q:"Une goutte négative reste immobile entre deux plaques horizontales. Le champ est dirigé :", c:["vers le haut","vers le bas","vers la droite"], r:1, e:"La force est vers le haut et la charge est négative."},
  {q:"Charges +8 nC et −2 nC : le champ est nul sur la droite des charges", c:["entre les deux charges","à l'extérieur, du côté de la charge +8 nC","à l'extérieur, du côté de la charge −2 nC"], r:2, e:"Il faut être plus près de la plus petite charge."}
 ],
+'1bac/sm/epelec': [
+ {q:"Le travail de la force électrostatique de A à B dans un champ uniforme est :", c:["q·E·AB dans tous les cas","q·(V_{A} − V_{B})","q·(V_{B} − V_{A})"], r:1, e:"W = q·U_{AB} avec U_{AB} = V_{A} − V_{B}."},
+ {q:"Vrai ou faux : ce travail dépend du chemin suivi.", c:["Vrai","Faux"], r:1, e:"La force est constante : seuls A et B comptent.", vf:true},
+ {q:"Le champ électrostatique est dirigé vers les potentiels :", c:["décroissants","croissants","constants"], r:0, e:"Par exemple de la plaque + vers la plaque −."},
+ {q:"U = 500 V et d = 2,0 cm. Le champ vaut :", c:["250 V·m^{−1}","1000 V·m^{−1}","2,5 × 10^{4} V·m^{−1}"], r:2, e:"{{500|0,020}} = 2,5 × 10^{4}."},
+ {q:"Une unité du champ électrostatique est :", c:["V·m^{−1}","V·m","J·C^{−1}"], r:0, e:"V·m^{−1} est équivalent à N·C^{−1}."},
+ {q:"V_{A} = 50 V et V_{B} = −30 V. La tension U_{AB} vaut :", c:["20 V","80 V","−80 V"], r:1, e:"50 − (−30) = 80 V."},
+ {q:"Les équipotentielles d'un champ uniforme sont :", c:["des plans parallèles au champ","des sphères","des plans perpendiculaires au champ"], r:2, e:"Le potentiel ne change pas si on se déplace perpendiculairement au champ."},
+ {q:"Une charge se déplace sur une équipotentielle. Le travail de la force électrostatique est :", c:["nul","maximal","négatif"], r:0, e:"La tension entre les deux points est nulle."},
+ {q:"L'énergie potentielle d'une charge q en un point de potentiel V est :", c:["{{V|q}} + C","q·V² + C","q·V + C"], r:2, e:"C dépend de l'origine choisie."},
+ {q:"Un électron va de V = 0 à V = 100 V. Son énergie potentielle :", c:["augmente de 100 eV","diminue de 100 eV","ne change pas"], r:1, e:"ΔE_{p} = −e × 100 V."},
+ {q:"Vrai ou faux : lâché sans vitesse, un proton va vers les potentiels décroissants.", c:["Vrai","Faux"], r:0, e:"La force sur le proton a le sens du champ.", vf:true},
+ {q:"1 eV est égal à :", c:["1,6 × 10^{19} J","1 J","1,6 × 10^{−19} J"], r:2, e:"C'est l'énergie d'une charge e sous 1 V."},
+ {q:"Un ion He^{2+} part du repos sous une tension de 1,0 kV. Il gagne :", c:["2,0 keV","1,0 keV","0,5 keV"], r:0, e:"Sa charge est 2e."},
+ {q:"Une particule part du repos. On multiplie la tension par 4. Sa vitesse finale est multipliée par :", c:["4","2","16"], r:1, e:"La vitesse varie comme la racine carrée de la tension."},
+ {q:"Proton et électron accélérés par la même tension, sans vitesse initiale. À l'arrivée, ils ont :", c:["la même vitesse","la même masse","la même énergie cinétique"], r:2, e:"|q|·U est le même ; la vitesse dépend de la masse."},
+ {q:"Vrai ou faux : la vitesse finale d'un électron accéléré depuis le repos dépend de la distance entre les plaques, pour une tension fixée.", c:["Vrai","Faux"], r:1, e:"Seule la tension intervient.", vf:true},
+ {q:"Seule la force électrostatique agit. La grandeur qui se conserve est :", c:["E_{c} + E_{p}","E_{c}","E_{p}"], r:0, e:"C'est l'énergie mécanique."},
+ {q:"Un proton de 300 eV est freiné par une tension de 500 V. Il :", c:["atteint la plaque avec 200 eV","s'arrête avant la plaque","accélère"], r:1, e:"Il lui faudrait 500 eV."},
+ {q:"La pente de la droite V(x), en valeur absolue, représente :", c:["la charge","le travail","la valeur du champ E"], r:2, e:"V = E·x + constante."},
+ {q:"On change l'origine des potentiels. Ce qui change est :", c:["le potentiel de chaque point","la tension entre deux points","le champ"], r:0, e:"Les tensions et le champ restent les mêmes."}
+],
 '1bac/sm/suivi': [
  {q:"Pour A + 3 B → C avec n₀(A) = 4,0 mmol et n₀(B) = 9,0 mmol, x_max vaut :", c:["3,0 mmol","4,0 mmol","1,3 mmol"], r:0, e:"A : 4,0/1 = 4,0 ; B : 9,0/3 = 3,0. La plus petite valeur : x_max = 3,0 mmol (B limitant)."},
  {q:"Le réactif limitant est celui qui :", c:["a la plus petite quantité initiale","donne la plus petite valeur de n₀/ν","a la plus petite masse molaire"], r:1, e:"On compare n₀/ν, pas n₀ : 2 mmol de A (ν = 1) et 3 mmol de B (ν = 3) → B est limitant."},
