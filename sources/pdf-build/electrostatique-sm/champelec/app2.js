@@ -1,0 +1,31 @@
+const { F, n, r, serie, Fc, Ec, e0 } = require('../h'); const { ex, X } = serie(); const { SC } = F;
+const data = r`**Données.** $k=9,0\times10^9$ SI ; $e=1,6\times10^{-19}\Cb$ ; $g=10\Nkg$ ; masse de l'électron $m_e=9,1\times10^{-31}\kg$. Coulomb : $F=k\dfrac{|q\,q'|}{d^2}$ ; champ : $E=k\dfrac{|q|}{d^2}$ ; $\F=q\cdot\E$.`;
+X('Vrai ou faux ?', 1, r`Répondre par vrai ou faux et justifier chaque réponse en une phrase.`,
+  [r`Un corps chargé négativement a gagné des électrons.`, r`Si on triple la distance entre deux charges, la force est divisée par $3$.`, r`Le champ créé par une charge négative est dirigé vers cette charge.`, r`Deux lignes de champ peuvent se couper.`],
+  [r`[[Vrai]] : il a un excès d'électrons.`, r`[[Faux]] : elle est divisée par $3^2=9$.`, r`[[Vrai]] : il est centripète.`, r`[[Faux]] : au point commun, $\E$ aurait deux directions différentes.`],
+  ["Pense aux échanges d'électrons et au carré de la distance.", "En un point, le champ a une seule direction.", 'spec'], {});
+X('À quelle distance ?', 2, r`Deux charges $q_A=+1,0\uC$ et $q_B=-0,40\uC$ exercent l'une sur l'autre une force de $0,36\N$.`,
+  [r`La force est-elle attractive ou répulsive ?`, r`Exprimer $d$ en fonction de $k$, $q_A$, $q_B$ et $F$.`, r`Calculer $d$.`],
+  [r`Signes contraires ⇒ [[attractive]]`, r`$F=k\dfrac{|q_Aq_B|}{d^2}$ ⇒ [[$d=\sqrt{\dfrac{k\,|q_A\,q_B|}{F}}$]]`, r`$d=\sqrt{\dfrac{9,0\times10^9\times1,0\times10^{-6}\times0,40\times10^{-6}}{0,36}}$ ⇒ [[$d=${n(Math.sqrt(9e9 * 4e-13 / .36), 2)}\,\mathrm m=10\cm$]]`],
+  ["Isole d au carré, puis prends la racine.", "Le microcoulomb vaut un millionième de coulomb.", 'coul']);
+X('Le contact de deux boules', 2, r`Deux boules métalliques identiques portent les charges $q_A=+8,0\nC$ et $q_B=-2,0\nC$. Leurs centres sont distants de $6,0\cm$. On les met en contact, puis on les replace à la même distance.`,
+  [r`Calculer la valeur de la force avant le contact.`, r`Quelle est la charge de chaque boule après le contact ?`, r`Calculer la nouvelle force. Est-elle attractive ou répulsive ?`],
+  [r`$F_1=9,0\times10^9\times\dfrac{8,0\times2,0\times10^{-18}}{(6,0\times10^{-2})^2}$ ⇒ [[$F_1=${n(Fc(8e-9, 2e-9, .06), 2)}\N$]]`, r`Charge totale : $+8,0-2,0=+6,0\nC$, partagée également ⇒ [[$q=+3,0\nC$]] chacune`, r`$F_2=9,0\times10^9\times\dfrac{(3,0\times10^{-9})^2}{(6,0\times10^{-2})^2}$ ⇒ [[$F_2\approx${n(Fc(3e-9, 3e-9, .06), 2)}\N$, répulsive]]`],
+  ["La charge totale se conserve.", "Deux boules identiques se partagent la charge en deux parts égales.", 'cont']);
+X('Le champ au milieu', 2, r`Deux charges $q_A=+4,0\nC$ et $q_B=-4,0\nC$ sont placées en $A$ et $B$ avec $AB=12\cm$. $O$ est le milieu de $[AB]$.`,
+  [r`Calculer les valeurs des champs $\E_A$ et $\E_B$ créés en $O$.`, r`Représenter ces deux vecteurs. Échelle : $1\cm$ pour $5,0\times10^3\NC$.`, r`En déduire le champ total en $O$.`, r`Que devient ce champ si $q_B=+4,0\nC$ ?`],
+  [r`$E_A=E_B=\dfrac{9,0\times10^9\times4,0\times10^{-9}}{(6,0\times10^{-2})^2}$ ⇒ [[$1,0\times10^4\NC$]]`, r`Deux flèches de [[$2\cm$, toutes les deux de $A$ vers $B$]] : $\E_A$ s'éloigne de $A$, $\E_B$ va vers $B$.`, r`Même sens : les valeurs s'ajoutent ⇒ [[$E=2,0\times10^4\NC$, de $A$ vers $B$]]`, r`$\E_B$ change de sens : les deux champs se compensent ⇒ [[$E=0$]]`],
+  ["Dessine chaque champ comme si l'autre charge n'existait pas.", "Ensuite, fais la somme vectorielle.", 'super'], { w: 74, fig: F.axe([{ x: 40, q: 1, l: 'A' }, { x: 200, q: -1, l: 'B' }, { x: 120, p: 'O' }], { W: 240, dims: [[40, 200, '12 cm']] }) });
+X('Une droite qui donne le champ', 2, r`En un même point, on place successivement plusieurs charges $q$ et on mesure la force $F$ subie. Le graphe donne $F$ en fonction de $q$.`,
+  [r`Lire la force pour $q=4,0\nC$.`, r`Calculer le coefficient directeur de la droite, en unités SI.`, r`Que représente ce coefficient ? Quelle force subirait une charge de $12\nC$ ?`],
+  [r`On lit [[$F=60\,\text{µN}$]]`, r`$a=\dfrac{60\times10^{-6}}{4,0\times10^{-9}}$ ⇒ [[$a=1,5\times10^4\NC$]]`, r`$F=q\cdot E$ ⇒ [[$a$ est la valeur du champ $E$]] ; $F=12\times10^{-9}\times1,5\times10^4$ ⇒ [[$F=1,8\times10^{-4}\N$]]`],
+  ["Convertis les nanocoulombs et les micronewtons avant de calculer.", "Compare la droite à la relation entre F, q et E.", 'pente'], { w: 64, fig: F.gr({ xmax: 6, ymax: 100, xt: 1, yt: 20, xlab: 'q (nC)', ylab: 'F (µN)', se: [{ p: [[0, 0], [6, 90]] }, { p: [[1, 15], [2, 30], [3, 45], [5, 75], [6, 90]], x: 1, line: false }] }) });
+X("L'électron et son poids", 2, r`Un électron se trouve dans un champ uniforme $E=1,0\times10^4\NC$, horizontal, dirigé vers la droite.`,
+  [r`Calculer la valeur de la force électrostatique. Donner son sens.`, r`Calculer le poids de l'électron.`, r`Calculer le rapport $\dfrac{F}{P}$. Conclure.`],
+  [r`$F=e\cdot E=1,6\times10^{-19}\times1,0\times10^4$ ⇒ [[$F=1,6\times10^{-15}\N$]], vers la [[gauche]] car $q<0$`, r`$P=m_e\,g$ ⇒ [[$P=9,1\times10^{-30}\N$]]`, r`$\dfrac FP=\dfrac{1,6\times10^{-15}}{9,1\times10^{-30}}$ ⇒ [[$\approx${n(1.6e-15 / 9.1e-30, 2)}$]] : le poids est [[négligeable]] devant la force électrostatique.`],
+  ["La charge de l'électron est négative.", "Pour comparer deux forces, calcule leur rapport.", 'unif']);
+X("Lire un électroscope", 2, r`On approche un bâton d'ébonite, chargé négativement, du plateau d'un électroscope neutre, sans le toucher. Les feuilles s'écartent.`,
+  [r`Comment les électrons se sont-ils déplacés dans l'électroscope ?`, r`Quel est le signe de la charge des feuilles ? Pourquoi s'écartent-elles ?`, r`On éloigne le bâton. Que font les feuilles ? Et si le bâton avait touché le plateau ?`],
+  [r`Repoussés par le bâton, ils sont descendus [[du plateau vers les feuilles]].`, r`Les feuilles sont [[négatives]] toutes les deux ⇒ elles se [[repoussent]].`, r`Les électrons reprennent leur place : les feuilles [[retombent]]. Après un contact, l'électroscope garde une charge négative : elles [[restent écartées]].`],
+  ["Le métal laisse circuler les électrons.", "Influence : la charge totale reste nulle. Contact : elle change.", 'elec'], { w: 60, fig: SC(190, 122, F.eles(50, 0) + F.eles(140, -1, { b: -1, nos: 1 })) });
+module.exports = { label: "Série d'application n°2", n: 2, N: 2, theme: 'app', data, ex };

@@ -265,7 +265,7 @@
      ico:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>'},
     {id:'flash', title:'Flashcards', sub:'Retourne la carte, vérifie ta mémoire', color:'#d946ef', has:k => FL(k),
      ico:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg>'},
-    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({electron:'Lame et dépôt, demi-équations à équilibrer, permanganate et ions fer', proton:'Cède ou capte H⁺, choisis deux couples, mélange un acide et une base', dissol:'Dissous, dilue, mélange : regarde les ions, la lampe et les concentrations', etat:'Seringue, récipient rigide, gaz parfait : change V, T et n et observe la pression', laplace:'Rails, tige suspendue, angle, moteur : règle le courant et le champ, observe la force', courant:'Fil, deux fils, solénoïde, bobine et boussole : change le courant et observe le champ', aimant:'Deux aimants, boussole, champ terrestre : change les champs et observe le résultat', deu:'Pars des réactifs ou des produits : observe les vitesses v₁ et v₂ et le taux d’avancement final', cin:'Choisis la grandeur mesurée et la température : observe la courbe, la tangente et t½', cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', pouillet:'Générateur, moteur, association : suis l’intensité, la puissance et le rendement', joule:'Loi de Joule, maison, ligne électrique : observe la puissance et l’énergie', trav:'Change la force, l’angle ou la pente : observe les travaux et la puissance', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', am:'Change U₀, S_m, les fréquences et τ : observe la tension modulée, le trapèze et la détection', rlc:'Change R, L, C et k : observe les régimes, la tension et les énergies', rlcf:'Change la fréquence du GBF : observe la résonance, la phase et la bande passante', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', lum:'Change λ, a et D : observe la diffraction, puis le prisme', per:'Change N, v et la position de M : observe λ, la phase, puis la diffraction', onde:'Change la tension, la masse de la corde et la position de M : observe la corde, v et le retard τ', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, énergie de liaison et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU', calo:'Mélange dans un calorimètre ou chauffage de la glace : observe la température finale, les chaleurs et les paliers'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
+    {id:'sim', title:'Simulation', sub:'Change R, C et E et observe la courbe', subOf:k => ({electron:'Lame et dépôt, demi-équations à équilibrer, permanganate et ions fer', proton:'Cède ou capte H⁺, choisis deux couples, mélange un acide et une base', dissol:'Dissous, dilue, mélange : regarde les ions, la lampe et les concentrations', etat:'Seringue, récipient rigide, gaz parfait : change V, T et n et observe la pression', accel:'Accélère un électron, lis le potentiel, freine un proton : suis le travail et les énergies', champe:'Force de Coulomb, champ de deux charges, pendule, goutte : change les charges et observe les vecteurs', laplace:'Rails, tige suspendue, angle, moteur : règle le courant et le champ, observe la force', courant:'Fil, deux fils, solénoïde, bobine et boussole : change le courant et observe le champ', aimant:'Deux aimants, boussole, champ terrestre : change les champs et observe le résultat', deu:'Pars des réactifs ou des produits : observe les vitesses v₁ et v₂ et le taux d’avancement final', cin:'Choisis la grandeur mesurée et la température : observe la courbe, la tangente et t½', cond:'Change la solution, C et la cellule ; observe σ et G', epp:'Chute, plan incliné, pendule : suis les énergies cinétique, potentielle et mécanique', pouillet:'Générateur, moteur, association : suis l’intensité, la puissance et le rendement', joule:'Loi de Joule, maison, ligne électrique : observe la puissance et l’énergie', trav:'Change la force, l’angle ou la pente : observe les travaux et la puissance', rot:'Fais tourner le disque : observe θ, ω et la vitesse v = r·ω', ab:'Choisis un couple et C : observe pH, τ et le diagramme de distribution', rl:'Change R, L, r et E : observe i(t), la tension de la bobine et τ', am:'Change U₀, S_m, les fréquences et τ : observe la tension modulée, le trapèze et la détection', rlc:'Change R, L, C et k : observe les régimes, la tension et les énergies', rlcf:'Change la fréquence du GBF : observe la résonance, la phase et la bande passante', dec:'Choisis le nucléide et la durée : observe N(t), l\'activité, τ et la demi-vie', lum:'Change λ, a et D : observe la diffraction, puis le prisme', per:'Change N, v et la position de M : observe λ, la phase, puis la diffraction', onde:'Change la tension, la masse de la corde et la position de M : observe la corde, v et le retard τ', nuc:'Énergie de liaison d\'un noyau ou bilan d\'une réaction : observe Δm, énergie de liaison et ΔE', eqx:'Choisis K et les concentrations : observe Q_r, le sens d\'évolution, x_f et τ', suivi:'Change les quantités initiales : observe x_max, le réactif limitant et les courbes n = f(x)', ec:'Change F, f, α, m et d : compare les travaux, ΔEc et la vitesse finale', dosage:'Choisis le dosage, C, V et l\'indicateur : observe la courbe pH = f(V) et la composition', gaz:'Choisis la transformation (isotherme, isobare, isochore, adiabatique) : observe le diagramme de Clapeyron, W, Q et ΔU', calo:'Mélange dans un calorimètre ou chauffage de la glace : observe la température finale, les chaleurs et les paliers'})[SM(k)] || 'Change R, C et E et observe la courbe', color:'#14b8a6', has:k => SM(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M3 20h18M4 18c3-12 6-12 8-6s5 6 8-6"/></svg>'},
     {id:'methodes', title:'Fiches méthode', sub:'Comment résoudre chaque type de question', color:'#f97316', has:k => MT(k),
      ico:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>'}
@@ -285,7 +285,7 @@
     if(tid === 'flash') flashDeck(root, FL(k));
     else if(tid === 'revision') revision(root, k, base);
     else if(tid === 'methodes') methodes(root, MT(k));
-    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, onde:simOnde, per:simPer, lum:simLum, eqx:simEq, deu:simDeux, cin:simCin, rl:simRL, rlc:simRLC, rlcf:simRLCF, am:simAM, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz, calo:simCalo, trav:simTrav, joule:simJoule, pouillet:simPouillet, aimant:simAimant, courant:simCourant, laplace:simLaplace, etat:simEtat, dissol:simDissol, proton:simProton, electron:simElectron}[SM(k)] || simRC)(root);
+    else if(tid === 'sim') ({cond:simCond, epp:simEpp, rot:simRot, ab:simAB, dec:simDec, nuc:simNuc, onde:simOnde, per:simPer, lum:simLum, eqx:simEq, deu:simDeux, cin:simCin, rl:simRL, rlc:simRLC, rlcf:simRLCF, am:simAM, suivi:simSuivi, ec:simEc, dosage:simDosage, gaz:simGaz, calo:simCalo, trav:simTrav, joule:simJoule, pouillet:simPouillet, aimant:simAimant, courant:simCourant, laplace:simLaplace, champe:simChampE, accel:simAccel, etat:simEtat, dissol:simDissol, proton:simProton, electron:simElectron}[SM(k)] || simRC)(root);
   }
 
   /* ----- Flashcards ----- */
@@ -1265,6 +1265,163 @@
       DEF.forEach((d, i) => root.querySelector('#d' + i).classList.toggle('ok', d.ok()));
     }
     $('sM').onchange = e => { st.mode = e.target.value; draw(); };
+    root.querySelectorAll('input[data-k]').forEach(i => { i.oninput = () => { st[i.dataset.k] = +i.value; draw(); }; });
+    draw();
+  }
+  function simChampE(root){
+    const st = {mode:'co', a:4, b:-4, d:4, x:0, y:3, c:40, e:1, m:2, n:3, g:2}, D = Math.PI/180;
+    const num = (v, d = 1) => (Math.abs(v) < 1e-9 ? 0 : v).toFixed(d).replace('.', ',').replace('-', '−');
+    const co = () => 90*st.a*st.b/(st.d*st.d);                         // µN ; charges en nC, d en cm ; > 0 : répulsion
+    const ch = () => [[-5, 0, st.a], [5, 0, st.b]];
+    const fE = (x, y, q) => { let u = 0, v = 0; for(const [X, Y, Q] of q){ const p = x - X, w = y - Y, r = Math.hypot(p, w)**3; if(r < 1e-6) return [0, 0]; u += Q*p/r; v += Q*w/r; } return [u*9e4, v*9e4]; };   // N/C
+    const pe = () => { const F = st.c*st.e*0.1; return {F, t:Math.atan(F/(st.m*10))/D}; };   // mN ; E en 10⁵ N/C
+    const go = () => ({F:st.n*1.6*st.g, P:32});                        // 10⁻¹⁵ N ; masse 3,2·10⁻¹⁵ kg ; E en 10⁴ N/C, > 0 vers le bas ; charge négative
+    const DEF = [
+      {q:'Coulomb : obtiens une attraction de 90 µN, avec d ≥ 3 cm.', ok:() => st.mode === 'co' && st.d >= 3 && Math.abs(co() + 90) < 0.01},
+      {q:'Deux charges positives différentes : place M au point où le champ est nul.', ok:() => st.mode === 'de' && st.a > 0 && st.b > 0 && st.a !== st.b && Math.hypot(...fE(st.x, st.y, ch())) < 1},
+      {q:'Pendule : obtiens une déviation de 45° (à 0,5° près) vers la gauche.', ok:() => st.mode === 'pe' && Math.abs(pe().t + 45) <= 0.5},
+      {q:'Goutte : maintiens immobile une goutte qui porte 5 électrons en excès.', ok:() => st.mode === 'go' && st.n === 5 && Math.abs(go().F - 32) < 0.01}
+    ];
+    const sl = (id, lab, a, b, s) => `<label id="l${id}">${lab} = <b id="v${id}"></b><input type="range" data-k="${id}" min="${a}" max="${b}" step="${s}" value="${st[id]}"></label>`;
+    root.innerHTML = `<div class="sim fade">
+      <div class="sim-ctl">
+        <label>Situation<select id="sM"><option value="co">Force entre deux charges</option><option value="de">Champ de deux charges</option><option value="pe">Pendule dans un champ uniforme</option><option value="go">Goutte entre deux plaques</option></select></label>
+        ${sl('a', 'Charge q<sub>A</sub>', -10, 10, 1)}${sl('b', 'Charge q<sub>B</sub>', -10, 10, 1)}${sl('d', 'Distance d', 2, 10, 0.5)}
+        ${sl('x', 'Abscisse de M', -9, 9, 0.5)}${sl('y', 'Ordonnée de M', -4, 4, 0.5)}
+        ${sl('c', 'Charge de la boule', -80, 80, 5)}${sl('e', 'Champ E (vers la droite si E > 0)', -4, 4, 0.5)}${sl('m', 'Masse de la boule', 1, 5, 0.5)}
+        ${sl('n', 'Électrons en excès', 0, 10, 1)}${sl('g', 'Champ E (vers le bas si E > 0)', -10, 20, 0.5)}
+      </div>
+      <div class="sim-out"><div><span id="n1"></span><br><b id="o1"></b></div><div><span id="n2"></span><br><b id="o2"></b></div><div><span id="n3"></span><br><b id="o3"></b></div></div>
+      <div class="sim-g"><div class="sim-gt" id="g1"></div><svg id="sv" viewBox="0 0 600 270"></svg></div>
+      <div class="sim-read" id="rd"></div>
+      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
+      <p class="sim-note">${fmt("Charges ponctuelles, k = 9,0·10^{9} SI. Deux charges : AB = 10 cm, O est le milieu. Pendule : g = 10 N·kg^{−1}, champ horizontal. Goutte : masse 3,2·10^{−15} kg, frottements non étudiés. Les vecteurs ne sont pas tous à la même échelle.")}</p>
+    </div>`;
+    const $ = id => root.querySelector('#' + id), out = a => a.forEach(([n, o], i) => { $('n' + (i + 1)).textContent = n; $('o' + (i + 1)).textContent = o; });
+    const sg = v => v > 1e-9 ? 1 : v < -1e-9 ? -1 : 0, col = q => q > 0 ? '#dc2626' : q < 0 ? '#2563eb' : '#94a3b8';
+    const ln = (x, y, X, Y, c = '#475569', w = 4, d = '') => `<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${d}"/>`;
+    const tx = (x, y, s, c = '', a = 'middle') => `<text x="${x}" y="${y}" class="tk" text-anchor="${a}" style="font-size:14px;${c}">${s}</text>`;
+    const ar = (x, y, k, L, c, t, w = 5) => { if(L < 2) return ''; const h = Math.min(14, L*0.6), u = Math.cos(k*D), v = -Math.sin(k*D), X = x + u*L, Y = y + v*L, a = X - u*h, b = Y - v*h; return `<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="${c}" stroke-width="${w}"/><path d="M${X},${Y}L${a - v*h*0.5},${b + u*h*0.5}L${a + v*h*0.5},${b - u*h*0.5}Z" fill="${c}"/>` + (t ? `<text x="${X + u*15}" y="${Y + v*15 + 5}" text-anchor="middle" style="fill:${c};font-weight:800;font-size:16px">${t}</text>` : ''); };
+    const ca = (x, y, q, l, r = 15) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col(q)}" stroke="#0f172a" stroke-width="1.5"/>` + (q ? ln(x - r*0.5, y, x + r*0.5, y, '#fff', 3) + (q > 0 ? ln(x, y - r*0.5, x, y + r*0.5, '#fff', 3) : '') : '') + (l ? tx(x, y + r + 17, l, `font-weight:800;fill:${col(q)}`) : '');
+    const sci = v => { if(v < 1) return '0'; const e = Math.floor(Math.log10(+v.toPrecision(2))); return num(v/10**e, 1) + '·10' + String(e).replace(/\d/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]); };
+    function lines(q){                                                 // lignes de champ ; unité : cm, 1 cm = 26 px
+      const mx = Math.max(Math.abs(q[0][2]), Math.abs(q[1][2])); if(!mx) return '';
+      const op = q[0][2]*q[1][2] < 0, src = q.filter(k => k[2] && (!op || k === (Math.abs(q[0][2]) >= Math.abs(q[1][2]) ? q[0] : q[1]))); let s = '', h = '';
+      for(const [X, Y, Q] of src){ const N = Math.max(3, Math.round(16*Math.abs(Q)/mx)), z = Q > 0 ? 1 : -1;
+        for(let k = 0; k < N; k++){ const a = (k + 0.5)*2*Math.PI/N; let x = X + 0.3*Math.cos(a), y = Y + 0.3*Math.sin(a); const p = [];
+          for(let i = 0; i < 420; i++){ p.push([300 + x*26, 135 - y*26]); let [u, v] = fE(x, y, q), n = Math.hypot(u, v) || 1; const b = x + z*u/n*0.05, c = y + z*v/n*0.05; [u, v] = fE(b, c, q); n = Math.hypot(u, v) || 1; x += z*u/n*0.1; y += z*v/n*0.1; if(Math.abs(x) > 16 || Math.abs(y) > 9 || q.some(k => k[2]*Q < 0 && Math.hypot(k[0] - x, k[1] - y) < 0.3)) break; }
+          s += `<polyline points="${p.map(k => k[0].toFixed(1) + ',' + k[1].toFixed(1)).join(' ')}" fill="none" stroke="#60a5fa" stroke-width="1.6"/>`;
+          const j = Math.min(p.length - 1, 22), A = p[Math.max(0, j - 1)], B = p[j]; if(j > 4) h += `<path transform="translate(${B[0]} ${B[1]}) rotate(${Math.atan2(B[1] - A[1], B[0] - A[0])/D + (z < 0 ? 180 : 0)})" d="M-5,-4.500L6,0L-5,4.500Z" fill="#2563eb"/>`; } }
+      return s + h;
+    }
+    const VU = {co:'abd', de:'abxy', pe:'cem', go:'ng'};
+    function draw(){
+      const M = st.mode;
+      'abdxycemng'.split('').forEach(k => { $('l' + k).style.display = VU[M].includes(k) ? '' : 'none'; $('v' + k).textContent = ('abc'.includes(k) && st[k] > 0 ? '+' : '') + num(st[k], {a:0, b:0, c:0, n:0}[k] ?? 1) + {a:' nC', b:' nC', d:' cm', x:' cm', y:' cm', c:' nC', e:'·10⁵ N·C⁻¹', m:' g', n:'', g:'·10⁴ N·C⁻¹'}[k]; });
+      if(M === 'co'){
+        const F = co(), s = sg(F), p = st.d*22, x = 300 - p/2, X = 300 + p/2, L = s ? Math.min(s > 0 ? 125 : p/2 - 20, 16 + 9*Math.sqrt(Math.abs(F))/2) : 0;
+        out([['Valeur de chaque force', num(Math.abs(F), 1) + ' µN'], ['Interaction', s ? (s > 0 ? 'répulsion' : 'attraction') : '—'], ['Champ de A en B', sci(Math.abs(st.a)*9e4/(st.d*st.d)) + ' N·C⁻¹']]);
+        $('g1').textContent = s ? 'Deux forces opposées et de même valeur' : 'Une charge est nulle : pas de force';
+        $('sv').innerHTML = ln(20, 125, 580, 125, '#cbd5e1', 1.5, '6 5') + ln(x, 190, X, 190, '#64748b', 1.5) + ln(x, 183, x, 197, '#64748b', 1.5) + ln(X, 183, X, 197, '#64748b', 1.5) + tx(300, 212, 'd = ' + num(st.d) + ' cm') + ca(x, 125, st.a, 'A') + ca(X, 125, st.b, 'B') + (L > 2 ? ar(x - s*15, 125, s > 0 ? 180 : 0, L, '#16a34a', s > 0 ? 'F' : '') + ar(X + s*15, 125, s > 0 ? 0 : 180, L, '#16a34a', s > 0 ? 'F' : '') : '');
+        $('rd').innerHTML = `<span>À la distance 2d, la force vaudrait <b>${num(Math.abs(F)/4, 1)} µN</b> (4 fois moins).</span>`;
+      } else if(M === 'de'){
+        const q = ch(), [u, v] = fE(st.x, st.y, q), E = Math.hypot(u, v), on = q.some(k => Math.hypot(k[0] - st.x, k[1] - st.y) < 0.1), X = 300 + st.x*26, Y = 135 - st.y*26, L = e => e < 1 ? 0 : 24 + 14*Math.log10(1 + e/500), one = (k, t) => { const [a, b] = fE(st.x, st.y, [k]); return ar(X, Y, Math.atan2(b, a)/D, L(Math.hypot(a, b)), '#f59e0b', t, 3); };
+        const mg = k => { const [a, b] = fE(st.x, st.y, [k]); return Math.hypot(a, b); };
+        out(on ? [['Champ E en M', '—'], ['Champ de A', '—'], ['Champ de B', '—']] : [['Champ E en M', sci(E) + ' N·C⁻¹'], ['Champ de A', sci(mg(q[0])) + ' N·C⁻¹'], ['Champ de B', sci(mg(q[1])) + ' N·C⁻¹']]);
+        $('g1').textContent = on ? 'M est sur une charge : le champ n’y est pas défini' : E < 1 ? 'Champ nul en M : les deux champs se compensent' : 'Vecteur E (vert) = somme des champs de A et de B (orange)';
+        $('sv').innerHTML = lines(q) + ca(170, 135, st.a, 'A', 12) + ca(430, 135, st.b, 'B', 12) + (on ? '' : one(q[0], '') + one(q[1], '') + ar(X, Y, Math.atan2(v, u)/D, L(E), '#16a34a', 'E', 5)) + `<circle cx="${X}" cy="${Y}" r="5" fill="#0f172a"/>` + tx(X - 13, Y - 9, 'M', 'font-weight:800');
+        $('rd').innerHTML = `<span>MA = <b>${num(Math.hypot(st.x + 5, st.y))} cm</b></span><span>MB = <b>${num(Math.hypot(st.x - 5, st.y))} cm</b></span>`;
+      } else if(M === 'pe'){
+        const c = pe(), s = sg(c.F), x = 300, l = 120, X = x + l*Math.sin(c.t*D), Y = 26 + l*Math.cos(c.t*D), z = sg(st.e), k = 2;
+        out([['Force électrostatique', num(Math.abs(c.F), 1) + ' mN'], ['Poids', num(st.m*10, 0) + ' mN'], ['Déviation θ', num(Math.abs(c.t), 1) + '°']]);
+        $('g1').textContent = s ? 'La boule s’écarte ' + (s > 0 ? 'vers la droite' : 'vers la gauche') + (st.c < 0 ? ' : F est contraire à E' : ' : F a le sens de E') : 'Pas de force électrostatique : le fil reste vertical';
+        $('sv').innerHTML = (z ? [55, 105, 155, 205].map(b => ar(z > 0 ? 70 : 530, b, z > 0 ? 0 : 180, 460, '#dbeafe', '', 3)).join('') + tx(92, 46, 'E', 'fill:#2563eb;font-weight:800;font-size:16px') : '') + `<rect x="40" y="20" width="14" height="220" rx="3" fill="${z > 0 ? '#fca5a5' : z < 0 ? '#93c5fd' : '#cbd5e1'}" stroke="#1f2937"/><rect x="546" y="20" width="14" height="220" rx="3" fill="${z > 0 ? '#93c5fd' : z < 0 ? '#fca5a5' : '#cbd5e1'}" stroke="#1f2937"/>` + (z ? [60, 130, 200].map(b => tx(26, b + 5, z > 0 ? '+' : '−', 'font-weight:800;font-size:20px') + tx(574, b + 5, z > 0 ? '−' : '+', 'font-weight:800;font-size:20px')).join('') : '') + ln(262, 26, 338, 26, '#1f2937', 4) + ln(x, 26, x, 205, '#94a3b8', 1.5, '6 5') + ln(x, 26, X, Y, '#1f2937', 2) + ar(X, Y, -90, st.m*10*k, '#16a34a', 'P') + ar(X, Y, s > 0 ? 0 : 180, Math.min(150, Math.abs(c.F)*k + (s ? 8 : 0)), '#e5484d', 'F') + ca(X, Y, st.c, '', 12);
+        $('rd').innerHTML = `<span>tan θ = <b>${num(Math.abs(c.F)/(st.m*10), 2)}</b></span><span>Si on double E, c’est tan θ qui double, pas θ.</span>`;
+      } else {
+        const c = go(), r = c.F - c.P, s = Math.abs(r) < 0.01 ? 0 : sg(r), z = sg(st.g), k = 1.8, y = 135 - s*16;
+        out([['Force électrostatique', num(Math.abs(c.F), 1) + '·10⁻¹⁵ N'], ['Poids', num(c.P, 0) + '·10⁻¹⁵ N'], ['La goutte', s ? (s > 0 ? 'monte' : 'descend') : 'est immobile']]);
+        $('g1').textContent = s ? (s > 0 ? 'La force vers le haut dépasse le poids' : 'Le poids l’emporte') : 'Équilibre : la force compense le poids';
+        $('sv').innerHTML = `<rect x="110" y="18" width="380" height="12" rx="3" fill="${z > 0 ? '#fca5a5' : z < 0 ? '#93c5fd' : '#cbd5e1'}" stroke="#1f2937"/><rect x="110" y="240" width="380" height="12" rx="3" fill="${z > 0 ? '#93c5fd' : z < 0 ? '#fca5a5' : '#cbd5e1'}" stroke="#1f2937"/>` + (z ? tx(90, 30, z > 0 ? '+' : '−', 'font-weight:800;font-size:22px') + tx(90, 253, z > 0 ? '−' : '+', 'font-weight:800;font-size:22px') + [140, 200, 400, 460].map(a => ar(a, z > 0 ? 38 : 232, z > 0 ? -90 : 90, 192, '#bfdbfe', '', 3)).join('') + tx(158, 60, 'E', 'fill:#2563eb;font-weight:800;font-size:16px') : '') + ar(300, y, -90, 32*k, '#16a34a', 'P') + ar(300, y, c.F >= 0 ? 90 : -90, Math.min(c.F > 0 ? 100 : 105, Math.abs(c.F)*k), '#e5484d', 'F') + ca(300, y, st.n ? -1 : 0, '', 11);
+        $('rd').innerHTML = `<span>q = <b>−${num(st.n*1.6, 1)}·10⁻¹⁹ C</b></span>` + (st.n ? `<span>Compare les deux flèches, puis règle E.</span>` : `<span>Goutte neutre : le champ n’a aucun effet.</span>`);
+      }
+      DEF.forEach((d, i) => root.querySelector('#d' + i).classList.toggle('ok', d.ok()));
+    }
+    $('sM').onchange = e => { st.mode = e.target.value; draw(); };
+    root.querySelectorAll('input[data-k]').forEach(i => { i.oninput = () => { st[i.dataset.k] = +i.value; draw(); }; });
+    draw();
+  }
+  function simAccel(root){
+    const st = {mode:'ac', p:'e', U:500, u:400, d:4, x:2, y:1, k:600, B:1000, f:3, q:2, E:2, l:10, a:60}, D = Math.PI/180, e = 1.6e-19;
+    const num = (v, d = 1) => (Math.abs(v) < 1e-9 ? 0 : v).toFixed(d).replace('.', ',').replace('-', '−');
+    const PA = {e:['électron', -1, 9.1e-31], p:['proton', 1, 1.67e-27], h:['noyau d’hélium', 2, 6.64e-27]};
+    const sci = v => { if(!v) return '0'; const n = Math.floor(Math.log10(+v.toPrecision(2))); return num(v/10**n, 1) + '·10' + String(n).replace(/\d/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).replace('-', '⁻'); };
+    const ac = () => { const [, z, m] = PA[st.p], E = Math.abs(z)*st.U; return {z, E, v:Math.sqrt(2*E*e/m)}; };       // eV, m/s
+    const po = () => ({E:st.u/(st.d/100), V:st.u*Math.min(st.x, st.d)/st.d});                                       // V/m, V ; x compté depuis la plaque négative
+    const fr = () => { const xs = Math.min(5, 5*st.k/st.B), x = Math.min(st.f, xs), Ep = st.B*x/5; return {xs, x, Ep, Ec:st.k - Ep, stop:st.k < st.B - 1e-9}; }; // proton, d = 5 cm
+    const tr = () => st.q*st.E*st.l*Math.cos(st.a*D)*0.1;                                                            // µJ ; q en nC, E en 10⁴ V/m, AB en cm : 1e-9·1e4·1e-2 = 1e-7 J
+    const DEF = [
+      {q:'Accélérer : donne une énergie de 1,2 keV à un noyau d’hélium.', ok:() => st.mode === 'ac' && st.p === 'h' && Math.abs(ac().E - 1200) < 0.5},
+      {q:'Potentiel : obtiens E = 1,0·10^{4} V·m^{−1} et V = 200 V en M.', ok:() => st.mode === 'po' && Math.abs(po().E - 1e4) < 1 && Math.abs(po().V - 200) < 0.5},
+      {q:'Freiner : le proton doit s’arrêter exactement à 2,5 cm de A.', ok:() => st.mode === 'fr' && Math.abs(fr().xs - 2.5) < 0.001},
+      {q:'Travail : trouve un travail nul avec une charge non nulle.', ok:() => st.mode === 'tr' && st.q !== 0 && Math.abs(tr()) < 1e-6}
+    ];
+    const sl = (id, lab, a, b, s) => `<label id="l${id}">${lab} = <b id="v${id}"></b><input type="range" data-k="${id}" min="${a}" max="${b}" step="${s}" value="${st[id]}"></label>`;
+    root.innerHTML = `<div class="sim fade">
+      <div class="sim-ctl">
+        <label>Situation<select id="sM"><option value="ac">Accélérer une particule</option><option value="po">Potentiel et équipotentielles</option><option value="fr">Proton freiné : bilan d’énergie</option><option value="tr">Travail et direction du déplacement</option></select></label>
+        <label id="lp">Particule<select id="sP">${Object.keys(PA).map(k => `<option value="${k}">${PA[k][0]}</option>`).join('')}</select></label>
+        ${sl('U', 'Tension accélératrice U', 0, 2000, 50)}
+        ${sl('u', 'Tension U', 0, 1000, 50)}${sl('d', 'Distance d entre les plaques', 2, 8, 0.5)}${sl('x', 'Distance de M à la plaque −', 0, 8, 0.25)}${sl('y', 'Hauteur de M', -3, 3, 0.5)}
+        ${sl('k', 'Énergie cinétique en A', 100, 1500, 50)}${sl('B', 'Tension de freinage', 200, 2000, 50)}${sl('f', 'Distance parcourue', 0, 5, 0.1)}
+        ${sl('q', 'Charge q', -5, 5, 1)}${sl('E', 'Champ E', 0.5, 5, 0.5)}${sl('l', 'Distance AB', 2, 14, 1)}${sl('a', 'Angle entre E et AB', 0, 180, 5)}
+      </div>
+      <div class="sim-out"><div><span id="n1"></span><br><b id="o1"></b></div><div><span id="n2"></span><br><b id="o2"></b></div><div><span id="n3"></span><br><b id="o3"></b></div></div>
+      <div class="sim-g"><div class="sim-gt" id="g1"></div><svg id="sv" viewBox="0 0 600 270"></svg></div>
+      <div class="sim-read" id="rd"></div>
+      <div class="sim-def"><b>🎯 Défis</b>${DEF.map((d, i) => `<div class="def" id="d${i}"><span class="ck"></span><span>${fmt(d.q)}</span></div>`).join('')}</div>
+      <p class="sim-note">${fmt("Champ uniforme entre les plaques, poids et frottements négligés. Particule accélérée : départ sans vitesse. V = 0 sur la plaque négative. e = 1,6·10^{−19} C ; masses : électron 9,1·10^{−31} kg, proton 1,67·10^{−27} kg, noyau d’hélium 6,64·10^{−27} kg.")}</p>
+    </div>`;
+    const $ = id => root.querySelector('#' + id), out = a => a.forEach(([n, o], i) => { $('n' + (i + 1)).textContent = n; $('o' + (i + 1)).textContent = o; });
+    const RD = '#dc2626', BL = '#2563eb', GR = '#16a34a';
+    const ln = (x, y, X, Y, c = '#475569', w = 4, d = '') => `<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${d}"/>`;
+    const tx = (x, y, s, c = '', a = 'middle') => `<text x="${x}" y="${y}" class="tk" text-anchor="${a}" style="font-size:14px;${c}">${s}</text>`;
+    const ar = (x, y, k, L, c, t, w = 5) => { if(L < 2) return ''; const h = Math.min(14, L*0.6), u = Math.cos(k*D), v = -Math.sin(k*D), X = x + u*L, Y = y + v*L, a = X - u*h, b = Y - v*h; return `<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="${c}" stroke-width="${w}"/><path d="M${X},${Y}L${a - v*h*0.5},${b + u*h*0.5}L${a + v*h*0.5},${b - u*h*0.5}Z" fill="${c}"/>` + (t ? `<text x="${X + u*15}" y="${Y + v*15 + 5}" text-anchor="middle" style="fill:${c};font-weight:800;font-size:16px">${t}</text>` : ''); };
+    const ca = (x, y, q, r = 13) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${q > 0 ? RD : q < 0 ? BL : '#94a3b8'}" stroke="#0f172a" stroke-width="1.5"/>` + (q ? ln(x - r*0.5, y, x + r*0.5, y, '#fff', 3) + (q > 0 ? ln(x, y - r*0.5, x, y + r*0.5, '#fff', 3) : '') : '');
+    const pl = (x, s, a = 30, h = 180, hole = 0) => { const c = s > 0 ? '#fca5a5' : s < 0 ? '#93c5fd' : '#cbd5e1', r = (y, k) => `<rect x="${x}" y="${y}" width="12" height="${k}" rx="3" fill="${c}" stroke="#1f2937"/>`; return hole ? r(a, h/2 - 17) + r(a + h/2 + 17, h/2 - 17) : r(a, h); };
+    const sg = (x, s, a = 30, h = 180) => s ? [0.16, 0.84].map(k => tx(x, a + h*k + 6, s > 0 ? '+' : '−', `font-weight:800;font-size:20px;fill:${s > 0 ? RD : BL}`)).join('') : '';
+    const VU = {ac:'pU', po:'udxy', fr:'kBf', tr:'qEla'};
+    function draw(){
+      const M = st.mode;
+      'pUudxykBfqEla'.split('').forEach(k => { $('l' + k).style.display = VU[M].includes(k) ? '' : 'none'; if(k !== 'p') $('v' + k).textContent = (k === 'q' && st[k] > 0 ? '+' : '') + (k === 'x' ? num(Math.min(st.x, st.d), 2) : num(st[k], 'UukBqla'.includes(k) ? 0 : 1)) + {U:' V', u:' V', d:' cm', x:' cm', y:' cm', k:' eV', B:' V', f:' cm', q:' nC', E:'·10⁴ V·m⁻¹', l:' cm', a:'°'}[k]; });
+      if(M === 'ac'){
+        const c = ac(), z = c.z > 0 ? 1 : -1, L = c.v ? 20 + Math.min(70, 11*Math.log10(1 + c.v/1e4)) : 0, on = st.U > 0;
+        out([['Énergie cinétique finale', c.E >= 1000 ? num(c.E/1000, 2) + ' keV' : num(c.E, 0) + ' eV'], ['En joules', sci(c.E*e) + ' J'], ['Vitesse finale', sci(c.v) + ' m·s⁻¹']]);
+        $('g1').textContent = on ? 'La particule part de la plaque ' + (z > 0 ? '+' : '−') + ' : la force est ' + (z > 0 ? 'dans le sens de E' : 'contraire à E') : 'Pas de tension : pas de champ, la particule reste immobile';
+        $('sv').innerHTML = (on ? [55, 90, 150, 185].map(y => ar(z > 0 ? 118 : 392, y, z > 0 ? 0 : 180, 274, '#bfdbfe', '', 3)).join('') + tx(255, 48, 'E', `fill:${BL};font-weight:800;font-size:16px`) + sg(84, z) + sg(424, -z) : '') + pl(98, on ? z : 0) + pl(398, on ? -z : 0, 30, 180, 1) + ln(125, 120, 580, 120, '#cbd5e1', 1.5, '6 5') + (on ? ar(130, 120, 0, 62, RD, 'F') + ar(470, 120, 0, L, GR, 'v') : '') + ca(130, 120, z) + (on ? ca(470, 120, z) : '') + tx(255, 240, 'U = ' + num(st.U, 0) + ' V');
+        $('rd').innerHTML = `<span>Charge : <b>${c.z > 0 ? '+' : '−'}${Math.abs(c.z) > 1 ? Math.abs(c.z) : ''}e</b></span><span>Si on multiplie U par 4, la vitesse double.</span>`;
+      } else if(M === 'po'){
+        const c = po(), w = st.d*50, x0 = 300 - w/2, X1 = x0 + w, X = X1 - Math.min(st.x, st.d)*50, Y = 125 - st.y*24, on = st.u > 0, N = 4;
+        out([['Champ E', sci(c.E) + ' V·m⁻¹'], ['Potentiel en M', num(c.V, 0) + ' V'], ['Énergie potentielle d’un proton', num(c.V, 0) + ' eV']]);
+        $('g1').textContent = on ? 'Équipotentielles (pointillés) : perpendiculaires à E' : 'Tension nulle : même potentiel partout';
+        $('sv').innerHTML = (on ? [52, 88, 162, 198].map(y => ar(x0 + 5, y, 0, w - 10, '#bfdbfe', '', 3)).join('') + sg(x0 - 27, 1, 35) + sg(X1 + 27, -1, 35) + [1, 2, 3].map(k => ln(x0 + w*k/N, 38, x0 + w*k/N, 214, '#b45309', 2, '6 5') + (w < 160 && k !== 2 ? '' : tx(x0 + w*k/N, 28, num(st.u*(N - k)/N, 0) + ' V', 'fill:#b45309;font-size:13px'))).join('') : '') + pl(x0 - 12, on ? 1 : 0, 35) + pl(X1, on ? -1 : 0, 35) + ln(X, 38, X, 214, GR, 2.5) + `<circle cx="${X}" cy="${Y}" r="6" fill="#0f172a"/>` + tx(X - 14, Y - 9, 'M', 'font-weight:800') + tx(x0 - 6, 236, num(st.u, 0) + ' V') + tx(X1 + 6, 236, '0 V') + tx(300, 260, 'd = ' + num(st.d) + ' cm');
+        $('rd').innerHTML = `<span>Quand M monte ou descend, son potentiel <b>ne change pas</b>.</span>`;
+      } else if(M === 'fr'){
+        const c = fr(), x0 = 70, w = 280, X = x0 + 16 + c.x/5*(w - 32), end = c.x >= c.xs - 1e-9, H = v => v/1500*150, bar = (x, v, k, t) => `<rect x="${x}" y="${225 - H(v)}" width="42" height="${H(v)}" fill="${k}"/>` + tx(x + 21, 244, t, `font-weight:800;fill:${k}`) + tx(x + 21, 219 - H(v), num(v, 0), 'font-size:12px');
+        out([['Énergie cinétique', num(c.Ec, 0) + ' eV'], ['Énergie potentielle', num(c.Ep, 0) + ' eV'], ['Énergie mécanique', num(st.k, 0) + ' eV']]);
+        $('g1').textContent = c.stop ? (end ? 'Le proton s’arrête, puis il repart vers A' : 'Le proton n’atteindra pas B') : end ? 'Le proton atteint la plaque B' : 'Le proton a assez d’énergie pour atteindre B';
+        $('sv').innerHTML = [55, 88, 152, 185].map(y => ar(x0 + w - 4, y, 180, w - 8, '#bfdbfe', '', 3)).join('') + sg(x0 - 27, -1) + sg(x0 + w + 27, 1) + pl(x0 - 12, -1, 30, 180, 1) + pl(x0 + w, 1) + tx(x0 - 6, 234, 'A', 'font-weight:800') + tx(x0 + w + 6, 234, 'B', 'font-weight:800') + (c.stop ? ln(x0 + 16 + c.xs/5*(w - 32), 38, x0 + 16 + c.xs/5*(w - 32), 202, '#b45309', 2, '6 5') + tx(x0 + 16 + c.xs/5*(w - 32), 256, 'arrêt : ' + num(c.xs, 2) + ' cm', 'fill:#b45309') : '') + ar(X, 120, 180, 46, RD, 'F') + (c.Ec > 1 ? ar(X, 120, 0, 18 + 40*Math.sqrt(c.Ec/1500), GR, 'v') : '') + ca(X, 120, 1, 12) + ln(405, 225, 590, 225, '#64748b', 2) + bar(412, c.Ec, RD, 'Ec') + bar(474, c.Ep, BL, 'Ep') + bar(536, st.k, GR, 'Em');
+        $('rd').innerHTML = `<span>Distance parcourue : <b>${num(c.x, 1)} cm</b></span><span>Ec + Ep = Em reste constante.</span>`;
+      } else {
+        const W = tr(), s = Math.abs(W) < 1e-6 ? 0 : W > 0 ? 1 : -1, L = st.l*16, x = 300 - L*Math.cos(st.a*D)/2, y = 160 + 0*L, X = x + L*Math.cos(st.a*D), Y = 235 - L*Math.sin(st.a*D);
+        out([['Travail de A à B', num(W, 2) + ' µJ'], ['Variation de Ep', num(-W, 2) + ' µJ'], ['Tension entre A et B', num(st.E*st.l*Math.cos(st.a*D)*100, 0) + ' V']]);
+        $('g1').textContent = !st.q ? 'Charge nulle : pas de force' : s ? (s > 0 ? 'Travail moteur : l’énergie potentielle diminue' : 'Travail résistant : l’énergie potentielle augmente') : 'Déplacement perpendiculaire à E : travail nul';
+        $('sv').innerHTML = [40, 90, 140, 190].map(b => ar(30, b, 0, 540, '#dbeafe', '', 3)).join('') + tx(560, 32, 'E', `fill:${BL};font-weight:800;font-size:16px`) + ln(x, 235, X, 235, '#94a3b8', 2, '6 5') + ln(X, 235, X, Y, '#94a3b8', 2, '6 5') + ln(x, 235, X, Y, '#7e22ce', 3) + (st.q ? ar(x, 235, st.q > 0 ? 0 : 180, 26 + Math.abs(st.q)*st.E*2.4, RD, 'F') : '') + ca(x, 235, st.q, 12) + `<circle cx="${X}" cy="${Y}" r="5" fill="#0f172a"/>` + tx(x, 263, 'A', 'font-weight:800') + tx(X + (st.a > 90 ? -14 : 14), Y - 6, 'B', 'font-weight:800');
+        $('rd').innerHTML = `<span>Déplacement utile suivant E : <b>${num(st.l*Math.cos(st.a*D), 1)} cm</b></span>`;
+      }
+      DEF.forEach((d, i) => root.querySelector('#d' + i).classList.toggle('ok', d.ok()));
+    }
+    $('sM').onchange = v => { st.mode = v.target.value; draw(); };
+    $('sP').onchange = v => { st.p = v.target.value; draw(); };
     root.querySelectorAll('input[data-k]').forEach(i => { i.oninput = () => { st[i.dataset.k] = +i.value; draw(); }; });
     draw();
   }
