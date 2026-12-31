@@ -110,6 +110,28 @@ const QCM = {
  {q:"Un conducteur ohmique porte « 100 Ω ; 1,0 W ». Son intensité maximale est :", c:["0,010 A","0,10 A","10 A"], r:1, e:"√(0,010) = 0,10 A, car I^{2} = {{P|R}} = 0,010."},
  {q:"Une batterie (E = 12 V ; r = 0,10 Ω) est rechargée avec 10 A. La tension à ses bornes est :", c:["11 V","12 V","13 V"], r:2, e:"Elle est réceptrice : U = 12 + 0,10 × 10 = 13 V."}
 ],
+'1bac/se/champcourant': [
+ {q:"Un fil parcouru par un courant crée autour de lui :", c:["un champ magnétique","un pôle nord et un pôle sud à ses deux bouts","une charge électrique"], r:0, e:"C'est ce que montre l'expérience d'Œrsted."},
+ {q:"Le champ créé par un courant est :", c:["indépendant de l'intensité","proportionnel au carré de l'intensité","proportionnel à l'intensité"], r:2, e:"En un point donné : B = k·I."},
+ {q:"Les lignes de champ d'un fil rectiligne sont :", c:["des droites parallèles au fil","des cercles centrés sur le fil","des droites dirigées vers le fil"], r:1, e:"Ces cercles sont dans des plans perpendiculaires au fil."},
+ {q:"Vrai ou faux : le champ d'un fil est dirigé vers le fil.", c:["Vrai","Faux"], r:1, e:"Il est tangent au cercle centré sur le fil.", vf:true},
+ {q:"Main droite autour d'un fil : le pouce indique", c:["le sens du courant","le sens du champ","le rayon du cercle"], r:0, e:"Les doigts s'enroulent dans le sens des lignes de champ."},
+ {q:"La valeur du champ à la distance d d'un long fil est :", c:["{{µ_{0}·I|2R}}","{{µ_{0}·I|2π·d}}","µ_{0}·n·I"], r:1, e:"On écrit d en mètres."},
+ {q:"À 2 cm d'un fil, B = 60 µT. À 6 cm, B vaut :", c:["180 µT","30 µT","20 µT"], r:2, e:"La distance est multipliée par 3, le champ est divisé par 3."},
+ {q:"Un fil est vu en coupe, courant vers nous (⊙). Au-dessus du fil, B est dirigé :", c:["vers la droite","vers la gauche","vers le haut"], r:1, e:"Les lignes tournent en sens inverse des aiguilles d'une montre."},
+ {q:"Au centre d'une bobine plate, B est porté par :", c:["un rayon","le plan de la bobine","l'axe de la bobine"], r:2, e:"Il est perpendiculaire au plan des spires."},
+ {q:"Le champ au centre d'une bobine plate est donné par :", c:["{{µ_{0}·N·I|2R}}","{{µ_{0}·N·I|L}}","{{µ_{0}·I|2π·R}}"], r:0, e:"R est le rayon des spires."},
+ {q:"On double le rayon d'une bobine plate, avec les mêmes N et I. Le champ au centre est :", c:["doublé","divisé par 2","inchangé"], r:1, e:"B est inversement proportionnel à R."},
+ {q:"Vue de face, le courant tourne en sens inverse des aiguilles d'une montre. Cette face est :", c:["une face nord","une face sud","impossible à dire"], r:0, e:"Le champ sort vers nous."},
+ {q:"À l'intérieur d'un solénoïde long, le champ est :", c:["nul","circulaire","uniforme"], r:2, e:"Les lignes y sont parallèles à l'axe."},
+ {q:"Le nombre n dans B = µ_{0}·n·I est :", c:["le nombre total de spires","le nombre de spires par mètre","le nombre de couches"], r:1, e:"n = {{N|L}}, avec L en mètres."},
+ {q:"Un solénoïde de 40 cm porte 800 spires. n vaut :", c:["20 spires par mètre","320 spires par mètre","2000 spires par mètre"], r:2, e:"{{800|0,40}} = 2000."},
+ {q:"Vrai ou faux : B dans un solénoïde long dépend de son rayon.", c:["Vrai","Faux"], r:1, e:"Seuls n et I interviennent.", vf:true},
+ {q:"On inverse le courant dans un solénoïde. Le champ :", c:["change de sens et garde sa valeur","devient nul","change de direction"], r:0, e:"Les faces nord et sud sont échangées."},
+ {q:"Au milieu de deux fils identiques parcourus par des courants de même sens, le champ est :", c:["maximal","nul","dirigé vers le fil 1"], r:1, e:"Les deux champs ont la même valeur et des sens contraires."},
+ {q:"Une aiguille est au centre d'une bobine dont l'axe est perpendiculaire à B_{H}. Elle dévie de 45°. Alors :", c:["B_{b} = 2B_{H}","B_{b} = 0","B_{b} = B_{H}"], r:2, e:"tan 45° = 1."},
+ {q:"Vrai ou faux : deux bobines parcourues dans le même sens, face à face sur le même axe, s'attirent.", c:["Vrai","Faux"], r:0, e:"La face nord de l'une regarde la face sud de l'autre.", vf:true}
+],
 '1bac/se/champmag': [
  {q:"Quand on approche deux pôles nord :", c:["ils se repoussent","ils s'attirent","il ne se passe rien"], r:0, e:"Deux pôles de même nom se repoussent."},
  {q:"On coupe un aimant droit en deux. On obtient :", c:["un pôle nord seul et un pôle sud seul","deux morceaux non aimantés","deux aimants complets"], r:2, e:"Les pôles d'un aimant sont inséparables."},

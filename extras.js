@@ -1441,6 +1441,170 @@ AIDES['1bac/se/champmag'] = {
 };
 SIMS['1bac/se/champmag'] = 'aimant';
 
+/* ===== 1ère Bac SE – Physique – Champ magnétique créé par un courant électrique ===== */
+FLASH['1bac/se/champcourant'] = [
+ {r:"Effet d'un courant sur une aiguille aimantée ?", v:"Il la fait dévier : le courant crée un champ magnétique."},
+ {r:"Lien entre B et I ?", v:"B est proportionnel à I : B = k·I."},
+ {r:"Valeur de µ_{0} ?", v:"4π × 10^{−7} SI."},
+ {r:"Lignes de champ d'un fil ?", v:"Des cercles centrés sur le fil."},
+ {r:"Champ d'un fil à la distance d ?", v:"B = {{µ_{0}·I|2π·d}}"},
+ {r:"Main droite pour un fil ?", v:"Pouce : courant ; doigts : champ."},
+ {r:"Main droite pour une bobine ?", v:"Doigts : courant ; pouce : champ."},
+ {r:"Observateur d'Ampère ?", v:"Le courant va des pieds à la tête ; il regarde M ; son bras gauche montre B."},
+ {r:"Que signifie ⊙ ?", v:"Courant ou champ dirigé vers nous."},
+ {r:"Que signifie ⊗ ?", v:"Courant ou champ dirigé vers l'arrière."},
+ {r:"Bobine plate ?", v:"N spires serrées, d'épaisseur très petite devant le rayon."},
+ {r:"Champ au centre d'une bobine plate ?", v:"B = {{µ_{0}·N·I|2R}}"},
+ {r:"Champ dans un solénoïde long ?", v:"B = µ_{0}·n·I"},
+ {r:"Que vaut n ?", v:"{{N|L}} : nombre de spires par mètre."},
+ {r:"Solénoïde long ?", v:"Longueur grande devant le rayon, en pratique L ≥ 10R."},
+ {r:"Champ à l'intérieur d'un solénoïde ?", v:"Uniforme, parallèle à l'axe."},
+ {r:"Face nord d'une bobine ?", v:"Le champ en sort ; vu de face, le courant tourne en sens inverse des aiguilles d'une montre."},
+ {r:"Face sud ?", v:"Le champ y entre ; le courant tourne dans le sens des aiguilles d'une montre."},
+ {r:"Comment échanger les faces ?", v:"On inverse le sens du courant."},
+ {r:"Deux fils, courants de même sens : champ au milieu ?", v:"Nul si les intensités sont égales."},
+ {r:"Déviation d'une aiguille dans une bobine ?", v:"tan α = {{B_{b}|B_{H}}}"},
+ {r:"Avantage d'une bobine sur un aimant ?", v:"Son champ est réglable et disparaît quand on ouvre le circuit."}
+];
+ESSENTIEL['1bac/se/champcourant'] = [
+ "Un courant crée un champ magnétique ; en un point, B est proportionnel à I.",
+ "Fil rectiligne : cercles centrés sur le fil, B = {{µ_{0}·I|2π·d}}.",
+ "Centre d'une bobine plate : B = {{µ_{0}·N·I|2R}}, suivant l'axe.",
+ "Solénoïde long : champ uniforme à l'intérieur, B = µ_{0}·{{N|L}}·I.",
+ "Main droite. Fil : pouce = courant. Bobine : pouce = champ.",
+ "Le champ sort par la face nord d'une bobine et entre par la face sud."
+];
+METHODES['1bac/se/champcourant'] = [
+ {id:"prop", titre:"Utiliser la proportionnalité entre B et I", quand:"On connaît B pour une intensité et on change l'intensité.",
+  etapes:["Calculer k = {{B|I}}.","Écrire B' = k·I'.","Vérifier que le circuit et le point n'ont pas changé."],
+  exemple:"1,5 mT pour 0,60 A donne 3,0 mT pour 1,2 A.",
+  piege:"k change si on change de point ou de bobine.", ex:"Application 1 : Ex 7 · Application 2 : Ex 1 · Entraînement 2 : Ex 1"},
+ {id:"fil", titre:"Calculer le champ d'un fil", quand:"Le conducteur est long et droit.",
+  etapes:["Repérer la distance d entre le point et le fil.","Convertir d en mètres.","Appliquer B = {{µ_{0}·I|2π·d}}.","Pour chercher I : I = {{2π·d·B|µ_{0}}}."],
+  exemple:"5,0 A à 2,0 cm : 50 µT.",
+  piege:"d est la distance perpendiculaire au fil.", ex:"Application 1 : Ex 1 · Application 2 : Ex 2 · Travail 2 : Ex 8 · Entraînement 1 : Ex 9"},
+ {id:"sens", titre:"Trouver le sens du champ d'un fil", quand:"On connaît le sens du courant, ou l'inverse.",
+  etapes:["Placer le pouce droit dans le sens du courant.","Les doigts donnent le sens des cercles.","Tracer B tangent au cercle, au point demandé."],
+  exemple:"Courant ⊙ : cercles en sens inverse des aiguilles d'une montre.",
+  piege:"Utiliser la main gauche donne le résultat contraire.", ex:"Application 1 : Ex 2 · Application 2 : Ex 5 · Travail 2 : Ex 1"},
+ {id:"plate", titre:"Calculer le champ d'une bobine plate", quand:"Les spires ont le même centre.",
+  etapes:["Relever N, R et I.","Convertir R en mètres.","Appliquer B = {{µ_{0}·N·I|2R}}.","Isoler N, R ou I si besoin."],
+  exemple:"N = 50, R = 10 cm, I = 0,80 A : 0,25 mT.",
+  piege:"R est le rayon, pas le diamètre.", ex:"Application 1 : Ex 3, 4 · Application 2 : Ex 6 · Travail 2 : Ex 7 · Entraînement 2 : Ex 12"},
+ {id:"sol", titre:"Calculer le champ d'un solénoïde", quand:"Les spires sont réparties sur une longueur L.",
+  etapes:["Calculer n = {{N|L}} avec L en mètres.","Appliquer B = µ_{0}·n·I.","Vérifier que le solénoïde est long."],
+  exemple:"400 spires sur 50 cm et 2,0 A : 2,0 mT.",
+  piege:"Le rayon n'intervient pas.", ex:"Application 1 : Ex 5 · Application 2 : Ex 3 · Travail 1 : Ex 4 · Travail 2 : Ex 3 · Entraînement 2 : Ex 4"},
+ {id:"face", titre:"Reconnaître les faces d'une bobine", quand:"On demande la face nord, une attraction ou une répulsion.",
+  etapes:["Placer les doigts de la main droite dans le sens du courant.","Le pouce donne B : il sort par la face nord.","Raisonner ensuite comme avec un aimant droit."],
+  exemple:"Courant vers le bas sur les spires visibles : face nord à droite.",
+  piege:"Regarder le courant sur la partie visible des spires.", ex:"Application 1 : Ex 6 · Travail 1 : Ex 7 · Travail 2 : Ex 9"},
+ {id:"spec", titre:"Reconnaître un circuit à son spectre", quand:"On montre des lignes de champ.",
+  etapes:["Chercher des cercles : fil rectiligne.","Chercher des lignes parallèles : intérieur d'un solénoïde.","Une seule paire de points entourés : spire."],
+  exemple:"Le spectre d'un solénoïde ressemble à celui d'un aimant droit.",
+  piege:"Deux lignes de champ ne se coupent jamais.", ex:"Application 2 : Ex 7"},
+ {id:"supe", titre:"Additionner les champs de plusieurs courants", quand:"Il y a deux fils, deux bobines ou un fil et une bobine.",
+  etapes:["Calculer chaque valeur séparément.","Tracer chaque vecteur avec la main droite.","Même sens : ajouter ; sens contraires : retrancher.","Perpendiculaires : B = √(B_{1}^{2} + B_{2}^{2})."],
+  exemple:"Deux fils de 8,0 A, même sens : champ nul au milieu.",
+  piege:"Ne pas ajouter les valeurs sans schéma.", ex:"Travail 1 : Ex 2, 9 · Travail 2 : Ex 4 · Entraînement 1 : Ex 1, 2, 8, 10 · Entraînement 2 : Ex 2, 5, 6, 7, 9"},
+ {id:"devi", titre:"Étudier la déviation d'une boussole", quand:"Un courant agit sur une aiguille soumise à B_{H}.",
+  etapes:["Chercher la direction du champ du courant.","S'il est perpendiculaire à B_{H} : tan α = {{B|B_{H}}}.","S'il a la même direction : ajouter ou retrancher les valeurs."],
+  exemple:"B = B_{H} : déviation de 45°.",
+  piege:"Quand I double, c'est tan α qui double, pas α.", ex:"Travail 1 : Ex 6, 8 · Travail 2 : Ex 2 · Entraînement 1 : Ex 3 · Entraînement 2 : Ex 11"},
+ {id:"pente", titre:"Exploiter une droite", quand:"On donne un graphe ou un tableau de mesures.",
+  etapes:["Choisir deux points de la droite.","Calculer le coefficient directeur avec son unité.","L'identifier dans la formule.","En déduire la grandeur cherchée."],
+  exemple:"B = f(I) pour un solénoïde : pente = µ_{0}·n.",
+  piege:"Convertir les mT et les µT en teslas.", ex:"Application 2 : Ex 4 · Travail 1 : Ex 1, 3 · Travail 2 : Ex 6 · Entraînement 1 : Ex 6 · Entraînement 2 : Ex 10"},
+ {id:"graph", titre:"Lire une courbe B en fonction de la position", quand:"La sonde se déplace sur un axe.",
+  etapes:["Repérer le maximum ou le palier.","Palier : champ uniforme.","Pour deux sources, lire les deux valeurs à la même abscisse et les additionner."],
+  exemple:"Au bord d'un solénoïde long, B vaut la moitié de la valeur au centre.",
+  piege:"Bien lire les unités des axes.", ex:"Entraînement 1 : Ex 5 · Entraînement 2 : Ex 3"},
+ {id:"fabr", titre:"Calculer l'enroulement d'une bobine", quand:"On donne le diamètre du fil ou sa longueur.",
+  etapes:["Spires jointives : L = N·δ, donc n = {{1|δ}}.","Longueur du fil : ℓ = N·2π·r.","Plusieurs couches : multiplier n par le nombre de couches."],
+  exemple:"Fil de 0,80 mm : 1250 spires par mètre.",
+  piege:"Ne pas confondre le rayon du tube et le diamètre du fil.", ex:"Travail 1 : Ex 5 · Entraînement 1 : Ex 4, 7"},
+ {id:"circ", titre:"Relier le champ au circuit électrique", quand:"La bobine est branchée à un générateur.",
+  etapes:["Calculer I avec la loi d'Ohm ou la loi de Pouillet.","Calculer B avec I.","Vérifier l'intensité maximale et la puissance R·I^{2}."],
+  exemple:"E = 12 V, R + r = 6,0 Ω : I = 2,0 A.",
+  piege:"La résistance dépend de la longueur du fil.", ex:"Travail 2 : Ex 5 · Entraînement 1 : Ex 11, 12 · Entraînement 2 : Ex 8"},
+ {id:"choix", titre:"Choisir la bonne formule", quand:"On ne sait pas quelle relation utiliser.",
+  etapes:["Fil droit : distance d.","Spires de même centre : rayon R.","Spires étalées sur une longueur : longueur L.","Écrire la formule littérale, puis convertir."],
+  exemple:"50 spires serrées de 10 cm de rayon : bobine plate.",
+  piege:"Une bobine courte et large n'est pas un solénoïde long.", ex:""}
+];
+AIDES['1bac/se/champcourant'] = {
+ 'application-1': [
+  ["Autour d'un fil","Convertis la distance en mètres avant de calculer.","Pour un fil, B est inversement proportionnel à la distance.","fil"],
+  ["Le sens du champ autour d'un fil","Main droite : le pouce suit le courant.","B est tangent au cercle, jamais dirigé vers le fil.","sens"],
+  ["Au centre d'une spire","Une spire est une bobine plate avec N = 1.","Enroule les doigts de la main droite dans le sens du courant : le pouce donne B.","plate"],
+  ["Une bobine plate","R est le rayon, en mètres.","Isole I dans la formule avant de remplacer.","plate"],
+  ["Un solénoïde","Le nombre n se calcule avec L en mètres.","B ne dépend pas du rayon du solénoïde.","sol"],
+  ["Les faces d'un solénoïde","Pose la main droite sur les spires, les doigts dans le sens du courant.","Le champ sort toujours par la face nord.","face"],
+  ["Le champ est proportionnel à l'intensité","Calcule d'abord le quotient de B par I.","Une situation de proportionnalité donne une droite.","prop"]
+ ],
+ 'application-2': [
+  ["Compléter les phrases","Relis l'essentiel de la leçon.","Pense au spectre de chaque circuit.","prop"],
+  ["Quelle intensité ?","Remplace 50 µT par 50 × 10^{−6} T.","Le produit B·d est constant pour une intensité donnée.","fil"],
+  ["Compter les spires","Isole n dans la formule du solénoïde.","N = n·L, avec L en mètres.","sol"],
+  ["Lire un graphe","Choisis un point de la droite facile à lire.","Compare B = k·I et B = µ_{0}·n·I.","pente"],
+  ["La boussole sous le fil","Imagine la main droite autour du fil, pouce dans le sens du courant.","Au-dessus et au-dessous du fil, B a des sens opposés.","sens"],
+  ["Comparer deux bobines plates","B est proportionnel à N et inversement proportionnel à R.","Dans un rapport, µ_{0} et I se simplifient.","plate"],
+  ["À chaque spectre son circuit","Un seul de ces spectres est formé de cercles centrés.","Champ uniforme = lignes parallèles.","spec"]
+ ],
+ 'travail-1': [
+  ["Vérifier la loi du fil rectiligne","Une droite qui passe par l'origine traduit une proportionnalité.","Compare la droite à la formule du fil : que vaut le coefficient ?","pente"],
+  ["Deux fils parallèles","Trace d'abord les deux cercles qui passent par O.","Entre deux fils parcourus dans le même sens, les champs sont opposés.","supe"],
+  ["Étudier un solénoïde","Trace la droite qui passe au plus près de tous les points.","Le coefficient directeur est égal à µ_{0}·N divisé par L.","pente"],
+  ["Le champ le long de l'axe","Le solénoïde occupe l'intervalle de 10 cm à 50 cm.","Utilise la valeur au centre dans la formule du solénoïde.","sol"],
+  ["Fabriquer un solénoïde","Dans une couche, chaque spire occupe une longueur égale au diamètre du fil.","Une deuxième couche double le nombre de spires par mètre.","fabr"],
+  ["La bobine et la boussole","Le champ de la bobine est perpendiculaire à son plan.","tan α = B_{b} sur B_{H}.","devi"],
+  ["Un solénoïde et un aimant","Main droite sur les spires visibles, doigts vers le haut.","Raisonne comme avec deux aimants.","face"],
+  ["Sous une ligne électrique","Sous un fil horizontal, le champ est horizontal et perpendiculaire au fil.","Une boussole ne dévie que si le champ ajouté n'a pas la direction de B_{H}.","devi"],
+  ["Deux bobines plates de même centre","Les deux champs sont portés par le même axe.","Champ nul : les deux valeurs sont égales.","supe"]
+ ],
+ 'travail-2': [
+  ["Retrouver le sens du courant","Utilise la main droite « à l'envers » : pars de B pour trouver I.","Pour une bobine, le pouce donne B et les doigts donnent le courant.","sens"],
+  ["Un fil vertical et quatre positions","Dessine la vue de dessus avec le fil représenté par un cercle et un point.","Additionne les vecteurs, pas les valeurs.","devi"],
+  ["Classer des solénoïdes","Seul le produit n·I compte pour comparer.","Vérifie que la longueur est en mètres.","sol"],
+  ["Le point où le champ est nul","La distance de M au fil 2 est D − x.","Produit en croix, puis résous l'équation.","supe"],
+  ["Un solénoïde dans un circuit","Loi de Pouillet : E divisé par la somme des résistances.","Cherche d'abord l'intensité qui donne le champ voulu.","circ"],
+  ["Mesurer le champ terrestre avec un solénoïde","L'aiguille prend la direction du champ résultant.","Le coefficient directeur est égal à µ_{0}·n divisé par B_{H}.","pente"],
+  ["L'influence du nombre de spires","Calcule B sur N pour chaque colonne.","Isole R dans la formule de la bobine plate.","plate"],
+  ["Mesurer un courant sans couper le fil","Le capteur est près d'un fil rectiligne : quelle formule ?","Pense à la superposition des champs.","fil"],
+  ["Deux bobines suspendues","Chaque bobine se comporte comme un petit aimant.","Faces de noms différents : attraction.","face"]
+ ],
+ 'entrainement-1': [
+  ["Trois fils aux sommets d'un triangle","Le champ d'un fil est perpendiculaire à la droite qui joint le fil au point.","Si la somme des trois est nulle, que vaut la somme de deux d'entre eux ?","supe"],
+  ["Deux fils vus sous un angle droit","Deux droites perpendiculaires à deux droites perpendiculaires sont perpendiculaires.","Pythagore pour la valeur, tangente pour l'angle.","supe"],
+  ["Annuler le champ terrestre","Deux champs se compensent s'ils ont même valeur et des sens opposés.","Le champ terrestre a aussi une composante verticale.","devi"],
+  ["De la bobine de fil au solénoïde","Chaque spire utilise une longueur de fil 2πr.","Longueur du solénoïde = nombre de spires × diamètre du fil.","fabr"],
+  ["Deux bobines pour un champ uniforme","Le maximum d'une courbe correspond au centre de la bobine.","Pour chaque abscisse, lis les deux valeurs puis ajoute-les.","graph"],
+  ["Un graphe qui ne passe pas par l'origine","Que mesure la sonde quand le courant est nul ?","Le coefficient directeur ne dépend que de la distance au fil.","pente"],
+  ["Le solénoïde d'un appareil IRM","Pars de B = µ_{0}·n·I.","Compare le nombre de spires par mètre à celui d'une seule couche.","fabr"],
+  ["Un fil dans l'axe d'un solénoïde","Une ligne de champ du fil est un cercle autour de l'axe.","45° : les deux champs ont la même valeur.","supe"],
+  ["La foudre et la boussole","30 kA = 3,0 × 10^{4} A.","Le champ d'un fil vertical est horizontal et tangent au cercle.","fil"],
+  ["Le câble coaxial","À l'intérieur de la gaine, il ne reste que le fil central.","À l'extérieur, additionne les champs de deux fils de même axe.","supe"],
+  ["Couper un solénoïde en deux","La résistance d'un fil est proportionnelle à sa longueur.","Que devient le nombre de spires par mètre après la coupure ?","circ"],
+  ["Synthèse : un compteur de lampes","Loi des nœuds : les intensités des lampes s'ajoutent.","Arrondis le nombre de spires à l'entier supérieur.","circ"]
+ ],
+ 'entrainement-2': [
+  ["Cinq phrases à corriger","Reviens à la formule et à la règle de la main droite.","Teste la phrase avec un exemple simple.","prop"],
+  ["Quatre fils aux sommets d'un carré","La distance d'un sommet au centre est la moitié de la diagonale.","Groupe les fils deux par deux, sur une même diagonale.","supe"],
+  ["À chaque courbe son circuit","Où le champ est-il maximal pour chaque circuit ?","Le palier traduit un champ uniforme.","graph"],
+  ["Deux solénoïdes emboîtés","À l'extérieur d'un solénoïde long, son champ est presque nul.","Pour chaque point, demande-toi : dans quel solénoïde est-il ?","sol"],
+  ["Faire tourner le champ","Le champ résultant a pour composantes B_{x} et B_{y}.","Projette le champ voulu sur les deux axes.","supe"],
+  ["Le tramway","Calcule d'abord la distance du point à chaque fil.","Entre les fils, les champs s'ajoutent ; à l'extérieur, ils se retranchent.","supe"],
+  ["Une boucle sur un fil","Traite séparément la boucle (N = 1) et le fil.","Main droite pour le fil : que donne-t-elle au-dessus de lui ?","supe"],
+  ["Choisir le bon solénoïde","Calcule d'abord I pour chaque solénoïde.","Vérifie deux limites : l'intensité maximale et la tension.","circ"],
+  ["Deux fils croisés","Les deux champs sont perpendiculaires à la feuille : on ajoute ou on retranche.","La distance au fil (Ox) est y ; la distance au fil (Oy) est x.","supe"],
+  ["Étalonner une sonde","Remplace B par son expression dans le solénoïde.","Coefficient directeur = a·µ_{0}·n.","pente"],
+  ["La boussole qui ne sait plus où aller","Fais une vue de dessus avec le nord en haut.","Champ nul : valeurs égales et sens contraires.","devi"],
+  ["Synthèse : la bobine sans étiquette","Le champ de la bobine est perpendiculaire à B_{H}.","Face nord : le courant vu de face tourne en sens inverse des aiguilles d'une montre.","plate"]
+ ]
+};
+SIMS['1bac/se/champcourant'] = 'courant';
+/* fin 1bac/se/champcourant */
+
 /* ===== 1ère Bac SM – Chimie – Réactions d'oxydo-réduction ===== */
 FLASH['1bac/sm/redox'] = [
  {r:"Oxydant ?", v:"Il capte des électrons : il est réduit."},
