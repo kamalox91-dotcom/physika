@@ -736,6 +736,27 @@ const CONTENT = {
     travail:[ {enonce:'docs/2bac/sm/suivi-temp/travail-1.pdf', correction:'docs/2bac/sm/suivi-temp/travail-1-correction.pdf'}, {enonce:'docs/2bac/sm/suivi-temp/travail-2.pdf', correction:'docs/2bac/sm/suivi-temp/travail-2-correction.pdf'} ],
     entrainement:[ {enonce:'docs/2bac/sm/suivi-temp/entrainement-1.pdf', correction:'docs/2bac/sm/suivi-temp/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/sm/suivi-temp/entrainement-2.pdf', correction:'docs/2bac/sm/suivi-temp/entrainement-2-correction.pdf'} ]
   },
+  '2bac/sm/evolution': {
+    cours:[ {enonce:'docs/2bac/sm/evolution/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/sm/evolution/cours-2.pdf', titre:'version activités'} ],
+    resume:[ {enonce:'docs/2bac/sm/evolution/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/sm/evolution/resume-2.pdf', titre:'formulaire illustré'} ],
+    application:[ {enonce:'docs/2bac/sm/evolution/application-1.pdf', correction:'docs/2bac/sm/evolution/application-1-correction.pdf'}, {enonce:'docs/2bac/sm/evolution/application-2.pdf', correction:'docs/2bac/sm/evolution/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/2bac/sm/evolution/travail-1.pdf', correction:'docs/2bac/sm/evolution/travail-1-correction.pdf'}, {enonce:'docs/2bac/sm/evolution/travail-2.pdf', correction:'docs/2bac/sm/evolution/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/2bac/sm/evolution/entrainement-1.pdf', correction:'docs/2bac/sm/evolution/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/sm/evolution/entrainement-2.pdf', correction:'docs/2bac/sm/evolution/entrainement-2-correction.pdf'} ]
+  },
+  '2bac/sm/piles': {
+    cours:[ {enonce:'docs/2bac/sm/piles/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/sm/piles/cours-2.pdf', titre:'version activités'} ],
+    resume:[ {enonce:'docs/2bac/sm/piles/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/sm/piles/resume-2.pdf', titre:'formulaire illustré'} ],
+    application:[ {enonce:'docs/2bac/sm/piles/application-1.pdf', correction:'docs/2bac/sm/piles/application-1-correction.pdf'}, {enonce:'docs/2bac/sm/piles/application-2.pdf', correction:'docs/2bac/sm/piles/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/2bac/sm/piles/travail-1.pdf', correction:'docs/2bac/sm/piles/travail-1-correction.pdf'}, {enonce:'docs/2bac/sm/piles/travail-2.pdf', correction:'docs/2bac/sm/piles/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/2bac/sm/piles/entrainement-1.pdf', correction:'docs/2bac/sm/piles/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/sm/piles/entrainement-2.pdf', correction:'docs/2bac/sm/piles/entrainement-2-correction.pdf'} ]
+  },
+  '2bac/sm/forcees': {
+    cours:[ {enonce:'docs/2bac/sm/forcees/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/sm/forcees/cours-2.pdf', titre:'version activités'} ],
+    resume:[ {enonce:'docs/2bac/sm/forcees/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/sm/forcees/resume-2.pdf', titre:'formulaire illustré'} ],
+    application:[ {enonce:'docs/2bac/sm/forcees/application-1.pdf', correction:'docs/2bac/sm/forcees/application-1-correction.pdf'}, {enonce:'docs/2bac/sm/forcees/application-2.pdf', correction:'docs/2bac/sm/forcees/application-2-correction.pdf'} ],
+    travail:[ {enonce:'docs/2bac/sm/forcees/travail-1.pdf', correction:'docs/2bac/sm/forcees/travail-1-correction.pdf'}, {enonce:'docs/2bac/sm/forcees/travail-2.pdf', correction:'docs/2bac/sm/forcees/travail-2-correction.pdf'} ],
+    entrainement:[ {enonce:'docs/2bac/sm/forcees/entrainement-1.pdf', correction:'docs/2bac/sm/forcees/entrainement-1-correction.pdf'}, {enonce:'docs/2bac/sm/forcees/entrainement-2.pdf', correction:'docs/2bac/sm/forcees/entrainement-2-correction.pdf'} ]
+  },
   '2bac/sm/deux-sens': {
     cours:[ {enonce:'docs/2bac/sm/deux-sens/cours-1.pdf', titre:'version illustrée'}, {enonce:'docs/2bac/sm/deux-sens/cours-2.pdf', titre:'version activités'} ],
     resume:[ {enonce:'docs/2bac/sm/deux-sens/resume-1.pdf', titre:'manuscrit'}, {enonce:'docs/2bac/sm/deux-sens/resume-2.pdf', titre:'formulaire illustré'} ],
