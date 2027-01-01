@@ -682,6 +682,28 @@ const QCM = {
  {q:"Dans un circuit RLC réel, dE_T/dt vaut :", c:["0","+(R + r)·i²","−(R + r)·i²"], r:2, e:"L'énergie totale diminue par effet Joule."},
  {q:"Pour entretenir les oscillations, on ajoute u_G = k·i avec :", c:["k = R","k = R + r","k = r"], r:1, e:"Le terme d'amortissement (R + r − k)/L doit être nul."}
 ],
+'2bac/pc/newton': [
+ {q:"Le vecteur vitesse instantanée est :", c:["perpendiculaire à la trajectoire", "tangent à la trajectoire", "toujours horizontal"], r:1, e:"Il a aussi le sens du mouvement."},
+ {q:"Le vecteur accélération est la dérivée par rapport au temps :", c:["du vecteur position", "de la somme des forces", "du vecteur vitesse"], r:2, e:"a = {{dv|dt}} pour chaque coordonnée."},
+ {q:"x(t) = 2t² + 3t (unités SI). L'accélération vaut :", c:["4 m·s⁻²", "2 m·s⁻²", "3 m·s⁻²"], r:0, e:"v = 4t + 3, donc a = 4 m·s⁻²."},
+ {q:"90 km·h⁻¹ correspondent à :", c:["9 m·s⁻¹", "25 m·s⁻¹", "324 m·s⁻¹"], r:1, e:"On divise par 3,6."},
+ {q:"Dans la base de Frenet, a_N est égale à :", c:["{{dv|dt}}", "{{v|ρ}}", "{{v²|ρ}}"], r:2, e:"a_T = {{dv|dt}} et a_N = {{v²|ρ}}."},
+ {q:"Mouvement circulaire uniforme : l'accélération est", c:["dirigée vers le centre", "nulle", "tangente au cercle"], r:0, e:"a_T = 0 et a_N = {{v²|R}}."},
+ {q:"v passe de 4 à 10 m·s⁻¹ en 3 s, avec une accélération constante. a vaut :", c:["6 m·s⁻²", "2 m·s⁻²", "3,3 m·s⁻²"], r:1, e:"a = {{10 − 4|3}}."},
+ {q:"Si a et v (vecteurs) ont des sens opposés, le mouvement est :", c:["accéléré", "uniforme", "ralenti"], r:2, e:"Le produit scalaire est négatif."},
+ {q:"Départ du repos, accélération constante. La distance parcourue est :", c:["x = ½·a·t²", "x = a·t²", "x = v·t"], r:0, e:"x₀ = 0 et v₀ = 0."},
+ {q:"La somme des forces extérieures est nulle. Le centre d'inertie est :", c:["toujours au repos", "en mouvement accéléré", "au repos ou en mouvement rectiligne uniforme"], r:2, e:"C'est la première loi de Newton."},
+ {q:"La deuxième loi de Newton s'applique dans un référentiel :", c:["galiléen", "quelconque", "lié au solide"], r:0, e:"Le référentiel terrestre est supposé galiléen."},
+ {q:"m = 2 kg et la somme des forces vaut 6 N. L'accélération vaut :", c:["12 m·s⁻²", "3 m·s⁻²", "4 m·s⁻²"], r:1, e:"a = {{6|2}}."},
+ {q:"A exerce sur B une force de 120 N. B exerce sur A une force :", c:["nulle", "plus petite si B est plus léger", "de 120 N, de sens opposé"], r:2, e:"C'est la troisième loi de Newton."},
+ {q:"Descente sans frottement d'une pente d'angle α. L'accélération est :", c:["g·cos α", "g·sin α", "m·g·sin α"], r:1, e:"La masse se simplifie."},
+ {q:"Sur un plan incliné sans autre force normale, la réaction normale vaut :", c:["m·g·cos α", "m·g", "m·g·sin α"], r:0, e:"On projette sur l'axe perpendiculaire au plan."},
+ {q:"Un solide est lancé vers le haut d'une pente, sans force motrice. Le frottement est dirigé :", c:["vers le haut de la pente", "verticalement", "vers le bas de la pente"], r:2, e:"Il est opposé au mouvement."},
+ {q:"Un câble lève une charge qui accélère vers le haut. La tension T est :", c:["égale au poids", "plus grande que le poids", "plus petite que le poids"], r:1, e:"T = m·(g + a), avec a > 0."},
+ {q:"On double la vitesse. Avec la même force de freinage, la distance de freinage est :", c:["multipliée par 4", "multipliée par 2", "inchangée"], r:0, e:"d = {{m·v₀²|2F}}."},
+ {q:"Vrai ou faux : si v = 0 à un instant, l'accélération est forcément nulle.", vf:true, c:["Vrai", "Faux"], r:1, e:"En haut d'une pente, le solide s'arrête un instant mais a ≠ 0."},
+ {q:"Vrai ou faux : un bus qui freine n'est pas un référentiel galiléen.", vf:true, c:["Vrai", "Faux"], r:0, e:"La première loi de Newton n'y est pas vérifiée."}
+],
 '2bac/pc/modulation': [
  {q:"Les ondes électromagnétiques se propagent :", c:["seulement dans l'air","dans le vide et dans certains milieux matériels","seulement dans les métaux"], r:1, e:"La lumière en est un exemple : elle traverse le vide à c = 3×10⁸ m/s."},
  {q:"L'onde émise par une antenne a, par rapport au signal électrique qui l'alimente :", c:["la même fréquence","une fréquence double","une fréquence plus faible"], r:0, e:"La fréquence se conserve à l'émission et à la réception."},

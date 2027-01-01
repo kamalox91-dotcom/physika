@@ -6725,6 +6725,123 @@ AIDES['2bac/pc/deux-sens'] = {
   ["Vrai ou faux, avec un calcul", "Calcule 10⁻ᵖᴴ et compare avec C.", "Pour une base, utilise [HO⁻].", "acide"]
  ]
 };
+// 2ème Bac PC – Lois de Newton
+SIMS['2bac/pc/newton'] = 'newt';
+FLASH['2bac/pc/newton'] = [
+ {r:"Vecteur vitesse ?", v:"La dérivée du vecteur position par rapport au temps. Il est tangent à la trajectoire."},
+ {r:"Vecteur accélération ?", v:"La dérivée du vecteur vitesse par rapport au temps, en m·s⁻²."},
+ {r:"a_T dans la base de Frenet ?", v:"a_T = {{dv|dt}} : variation de la valeur de la vitesse."},
+ {r:"a_N dans la base de Frenet ?", v:"a_N = {{v²|ρ}} : variation de la direction de la vitesse."},
+ {r:"Passer de km·h⁻¹ à m·s⁻¹ ?", v:"On divise par 3,6."},
+ {r:"Mouvement rectiligne uniforme ?", v:"Trajectoire droite, a = 0 et x = v₀·t + x₀."},
+ {r:"Mouvement rectiligne uniformément varié ?", v:"Trajectoire droite et accélération constante."},
+ {r:"v(t) si a est constante ?", v:"v = a·t + v₀."},
+ {r:"x(t) si a est constante ?", v:"x = ½·a·t² + v₀·t + x₀."},
+ {r:"Relation sans le temps ?", v:"v₂² − v₁² = 2a·(x₂ − x₁)."},
+ {r:"Comment reconnaître un mouvement ralenti ?", v:"Les vecteurs a et v ont un produit scalaire négatif."},
+ {r:"Première loi de Newton ?", v:"Somme des forces extérieures nulle ⇔ vecteur vitesse de G constant."},
+ {r:"Référentiel galiléen ?", v:"Un référentiel où la première loi de Newton est vérifiée."},
+ {r:"Deuxième loi de Newton ?", v:"La somme des forces extérieures est égale à la masse multipliée par l'accélération de G."},
+ {r:"Troisième loi de Newton ?", v:"Les forces réciproques ont la même intensité, la même droite d'action et des sens opposés."},
+ {r:"Force extérieure ?", v:"Une force exercée par un objet qui n'appartient pas au système."},
+ {r:"Composantes du poids sur une pente ?", v:"P_x = m·g·sin α le long du plan et P_y = −m·g·cos α perpendiculairement."},
+ {r:"Descente avec frottement : a ?", v:"a = g·sin α − {{f|m}}."},
+ {r:"Valeur de la réaction du plan avec frottement ?", v:"R = √(R_N² + f²)."},
+ {r:"Étapes d'un exercice de dynamique ?", v:"Système, référentiel, forces, loi, projection, équations horaires."}
+];
+ESSENTIEL['2bac/pc/newton'] = [
+ "La vitesse est la dérivée de la position, l'accélération est la dérivée de la vitesse.",
+ "Frenet : a_T = {{dv|dt}} et a_N = {{v²|ρ}}.",
+ "Accélération constante : v = a·t + v₀ et x = ½·a·t² + v₀·t + x₀.",
+ "Première loi : somme des forces nulle ⇔ vecteur vitesse de G constant.",
+ "Deuxième loi : somme des forces extérieures = m × accélération de G (référentiel galiléen).",
+ "Troisième loi : deux forces de même intensité et de sens opposés, sur deux corps différents.",
+ "Pente sans frottement : a = g·sin α et R_N = m·g·cos α."
+];
+METHODES['2bac/pc/newton'] = [
+ {id:'horaire', titre:"Exploiter une équation horaire", quand:"On donne x(t), ou on cherche v(t) et x(t).",
+  etapes:["Dériver x(t) pour trouver v(t).", "Dériver v(t) pour trouver a.", "Dans l'autre sens : chercher les primitives et utiliser v₀ et x₀."],
+  exemple:"x = 1,5t² + 2t + 1 : v = 3t + 2 et a = 3 m·s⁻².",
+  piege:"Oublier les conditions initiales.",
+  ex:"Application 1 : Ex 1 ; Travail 1 : Ex 6 ; Entraînement 2 : Ex 6"},
+ {id:'courbe', titre:"Lire une courbe v(t)", quand:"On donne la vitesse en fonction du temps.",
+  etapes:["Repérer les parties droites.", "a = {{v₂ − v₁|t₂ − t₁}} avec deux points de la même partie.", "Donner la nature : accéléré, uniforme ou ralenti.", "Calculer la distance avec x = ½·a·t² + v₀·t, t étant compté depuis le début de la phase."],
+  exemple:"De 4 à 10 m·s⁻¹ en 3 s : a = 2 m·s⁻².",
+  piege:"Oublier le signe moins quand la vitesse diminue.",
+  ex:"Application 1 : Ex 2, 4 ; Travail 2 : Ex 2 ; Entraînement 2 : Ex 2, 4"},
+ {id:'frenet', titre:"Utiliser la base de Frenet", quand:"La trajectoire est un cercle ou une courbe.",
+  etapes:["Calculer a_T = {{dv|dt}}.", "Calculer a_N = {{v²|ρ}} ; pour un cercle, ρ = R.", "Projeter la deuxième loi sur la normale : somme des forces = m·a_N."],
+  exemple:"v = 2 m·s⁻¹ et R = 0,50 m : a_N = 8 m·s⁻².",
+  piege:"Dire que l'accélération est nulle parce que v est constante.",
+  ex:"Application 2 : Ex 3 ; Travail 1 : Ex 3 ; Travail 2 : Ex 5 ; Entraînement 1 : Ex 8"},
+ {id:'horiz', titre:"Solide sur un plan horizontal ou mouvement vertical", quand:"Un solide est tiré, poussé ou levé.",
+  etapes:["Choisir le système et faire le bilan des forces.", "Écrire la deuxième loi de Newton.", "Projeter sur l'axe du mouvement pour trouver a.", "Projeter sur l'autre axe pour trouver R_N."],
+  exemple:"m = 2 kg, F = 9 N, f = 3 N : a = {{9 − 3|2}} = 3 m·s⁻².",
+  piege:"Prendre R_N = m·g quand la force est inclinée.",
+  ex:"Application 1 : Ex 3, 4 ; Travail 1 : Ex 1, 2, 5 ; Entraînement 1 : Ex 6, 9"},
+ {id:'pente', titre:"Solide sur un plan incliné", quand:"Le solide monte ou descend une pente.",
+  etapes:["Choisir un axe parallèle au plan, dans le sens du mouvement.", "Projeter le poids : m·g·sin α sur l'axe, m·g·cos α sur la normale.", "Placer le frottement dans le sens opposé au mouvement.", "Trouver a, puis v(t) et x(t)."],
+  exemple:"α = 30°, sans frottement, g = 10 m·s⁻² : a = 5 m·s⁻².",
+  piege:"Échanger sin α et cos α.",
+  ex:"Application 2 : Ex 2, 4 ; Travail 2 : Ex 1, 3 ; Entraînement 1 : Ex 1, 2, 3, 4, 7"},
+ {id:'deux', titre:"Étudier deux solides liés", quand:"Deux solides sont reliés par un fil ou se touchent.",
+  etapes:["Écrire que les deux accélérations ont la même valeur.", "Appliquer la deuxième loi à chaque solide.", "Additionner les deux relations pour éliminer la force de liaison.", "Calculer a, puis la tension ou la force de contact."],
+  exemple:"m₁ = 0,80 kg sur une table et m₂ = 0,20 kg suspendu : a = 2,0 m·s⁻² et T = 1,6 N.",
+  piege:"Écrire T = m₂·g alors que le système accélère.",
+  ex:"Travail 2 : Ex 4 ; Entraînement 1 : Ex 5 ; Entraînement 2 : Ex 5"}
+];
+AIDES['2bac/pc/newton'] = {
+ 'application-1': [
+  ["De l'équation horaire à la vitesse", "Dérive chaque terme : (t²)' = 2t.", "L'accélération est la dérivée de v(t).", "horaire"],
+  ["Lire une courbe de vitesse", "Une droite inclinée : a est constante. Une droite horizontale : a = 0.", "a = {{Δv|Δt}} dans chaque partie.", "courbe"],
+  ["Un solide tiré sur un plan horizontal", "Quatre forces : deux verticales, deux horizontales.", "Projette sur l'axe horizontal, puis sur l'axe vertical.", "horiz"],
+  ["National 2020 – rattrapage", "Pas de frottement : R est normale au plan.", "Sur AB, la somme des forces est nulle.", "horiz"]
+ ],
+ 'application-2': [
+  ["QCM justifié", "Pense à la définition de l'accélération.", "Troisième loi : les deux forces ont la même intensité.", "horiz"],
+  ["Glisser sans frottement", "Deux forces seulement : le poids et la réaction normale.", "AB = ½·a·t².", "pente"],
+  ["Accélération et base de Frenet", "v est constante, mais sa direction change.", "Durée d'un tour = {{2πR|v}}.", "frenet"],
+  ["National 2015 – rattrapage", "Projette le poids sur l'axe incliné.", "v_B² = 2·a·AB.", "pente"]
+ ],
+ 'travail-1': [
+  ["National 2014 – normale", "Lis la vitesse à t = 0, 3 et 4 s.", "Sur l'axe vertical : T − m·g = m·a.", "horiz"],
+  ["La distance d'arrêt", "108 km·h⁻¹ = 30 m·s⁻¹.", "Cherche la date où v = 0, puis remplace dans x(t).", "horiz"],
+  ["Construire un vecteur accélération", "Un triangle avec un angle de 60° et deux côtés égaux est équilatéral.", "Le triangle des vitesses est aussi équilatéral.", "frenet"],
+  ["National 2009 – normale", "a est le coefficient directeur de v(t).", "Sur la pente, ajoute la composante du poids.", "pente"],
+  ["Tirer une caisse avec une corde", "La force F a deux composantes : F·cos β et F·sin β.", "Après la rupture, seule f agit sur l'axe horizontal.", "horiz"],
+  ["La moto rattrape-t-elle la voiture ?", "x proportionnel à t : mouvement uniforme.", "Au dépassement, x₁ = x₂.", "horaire"]
+ ],
+ 'travail-2': [
+  ["National 2017 – normale", "Sur la pente : m·g·sin α − f = m·a.", "R = √(R_N² + f²).", "pente"],
+  ["Une balance dans un ascenseur", "Trois phases : a > 0, a = 0, a < 0.", "R = m·(g + a).", "courbe"],
+  ["National 2010 – normale", "Sur l'axe normal, l'accélération est nulle.", "V_B² = 2·a·AB.", "pente"],
+  ["Deux solides reliés par un fil", "La tension T a la même valeur sur les deux solides.", "Additionne les deux relations : T disparaît.", "deux"],
+  ["Une voiture dans un virage", "54 km·h⁻¹ = 15 m·s⁻¹.", "Somme des forces = m·{{v²|R}}.", "frenet"],
+  ["Choisir un référentiel", "Applique la première loi de Newton à la bille.", "Compare le mouvement vu du sol et vu du bus.", "horiz"]
+ ],
+ 'entrainement-1': [
+  ["National 2022 – rattrapage", "x en fonction de t² : le coefficient directeur vaut {{a|2}}.", "Après A, la force F n'existe plus.", "pente"],
+  ["Aller et retour sur un plan incliné", "Le frottement change de sens quand le solide redescend.", "Additionne a₁ et a₂, puis soustrais.", "pente"],
+  ["National 2011 – normale", "Sans frottement : a = g·sin α.", "Élimine le temps : v_C² − v_B² = 2·a·L.", "pente"],
+  ["Le téléski", "T a deux composantes : T·cos β et T·sin β.", "Vitesse constante : la somme des forces est nulle.", "pente"],
+  ["Deux blocs en contact", "Système {A + B} : la force de contact est intérieure.", "Applique ensuite la deuxième loi à un seul bloc.", "deux"],
+  ["Déterminer une masse avec une droite", "Écris a sous la forme : pente × F + constante.", "La pente vaut {{1|m}}.", "horiz"],
+  ["Corriger la copie d'un élève", "Vérifie le sens de chaque force sur la figure.", "x = v·t est valable seulement si v est constante.", "pente"],
+  ["Un solide attaché à un fil", "Le poids et la réaction se compensent.", "La tension est dirigée vers O.", "frenet"],
+  ["Le décollage d'une fusée", "La poussée vient des gaz éjectés.", "La masse diminue et F reste constante.", "horiz"]
+ ],
+ 'entrainement-2': [
+  ["National 2019 – normale", "Le poids et F agissent dans le sens du mouvement.", "x = ½·a·t², puis v = a·t.", "pente"],
+  ["La distance de sécurité", "90 km·h⁻¹ = 25 m·s⁻¹.", "Pour B, ajoute la distance de réaction et la distance de freinage.", "courbe"],
+  ["National 2024 – rattrapage", "Le coefficient directeur de V_x(t) donne a.", "f = m·(g·sin α − a).", "pente"],
+  ["Un plan horizontal puis une pente", "Chaque partie droite correspond à un plan.", "Sur la pente sans frottement : a = −g·sin α.", "courbe"],
+  ["Une masse suspendue tire un solide", "Compare m₂·g avec m₁·g·sin α.", "Écris une relation pour chaque solide, puis additionne.", "deux"],
+  ["Une vitesse et une accélération dans le plan", "Dérive x(t) et y(t) séparément.", "L'angle entre v et a est 45°.", "frenet"],
+  ["La tension du câble d'une grue", "T − m·g = m·a.", "Calcule la hauteur phase par phase.", "courbe"],
+  ["Un pendule pour mesurer une accélération", "La bille a la même accélération que le wagon.", "Divise les deux projections pour éliminer T.", "horiz"],
+  ["Avec ou sans frottements ?", "x = ½·a·t² : la pente de la droite vaut {{a|2}}.", "Compare a avec g·sin α.", "pente"]
+ ]
+};
 // 2ème Bac PC – Suivi temporel d'une transformation chimique – Vitesse de réaction
 SIMS['2bac/pc/suivi-temp'] = 'cin';
 FLASH['2bac/pc/suivi-temp'] = [
