@@ -6588,6 +6588,380 @@ AIDES['2bac/pc/ondes-meca'] = {
  ]
 };
 SIMS['2bac/pc/ondes-meca'] = 'onde';
+// 2ème Bac PC – Évolution spontanée d'un système chimique
+SIMS['2bac/pc/evolution'] = 'evo';
+FLASH['2bac/pc/evolution'] = [
+ {r:"Quotient de réaction de aA + bB ⇌ cC + dD ?", v:"Qr = {{[C]ᶜ[D]ᵈ|[A]ᵃ[B]ᵇ}}"},
+ {r:"Que met-on pour un solide ou le solvant dans Qr ?", v:"1 : on ne les écrit pas."},
+ {r:"Unité de Qr ?", v:"Aucune. Les concentrations sont en mol/L."},
+ {r:"Qr,i ?", v:"La valeur de Qr à l'état initial, juste après le mélange."},
+ {r:"Constante d'équilibre ?", v:"K = Qr à l'équilibre."},
+ {r:"De quoi dépend K ?", v:"Seulement de la température, pour une réaction donnée."},
+ {r:"K d'une réaction acide-base ?", v:"K = {{K_A1|K_A2}} = 10 puissance (pK_A2 − pK_A1), avec 1 : acide réactif."},
+ {r:"K de la réaction inverse ?", v:"{{1|K}}"},
+ {r:"Évolution spontanée ?", v:"Elle se fait toute seule, sans apport d'énergie."},
+ {r:"Énoncé du critère ?", v:"Qr se rapproche toujours de K."},
+ {r:"Qr,i < K ?", v:"Sens direct : Qr augmente."},
+ {r:"Qr,i > K ?", v:"Sens inverse : Qr diminue."},
+ {r:"Qr,i = K ?", v:"Équilibre : pas d'évolution."},
+ {r:"Pas de produit au départ ?", v:"Qr,i = 0 : sens direct."},
+ {r:"Effet d'un ajout ou d'une dilution ?", v:"Qr change, K ne change pas."},
+ {r:"Zinc dans une solution de Cu²⁺ ?", v:"Dépôt rouge de cuivre, la solution se décolore."},
+ {r:"Cuivre dans une solution de Ag⁺ ?", v:"Dépôt gris d'argent, la solution devient bleue."},
+ {r:"Première étape avec plusieurs solutions mélangées ?", v:"Calculer les concentrations dans le volume total."},
+ {r:"K très grande (plus de 10⁴) ?", v:"La transformation est pratiquement totale (réactifs en quantités égales)."},
+ {r:"Condition pour que le sens prévu soit possible ?", v:"Tous les réactifs de ce sens doivent être présents, même les solides."}
+];
+ESSENTIEL['2bac/pc/evolution'] = [
+ "Qr = {{produits|réactifs}}, avec les coefficients en exposants ; ni solide, ni solvant.",
+ "K = Qr à l'équilibre ; elle dépend seulement de la température.",
+ "Acide et base : K = {{K_A1|K_A2}} = 10 puissance (pK_A2 − pK_A1).",
+ "Qr,i < K : sens direct. Qr,i > K : sens inverse. Qr,i = K : équilibre.",
+ "Dans tous les cas, Qr se rapproche de K.",
+ "Un ajout ou une dilution change Qr, jamais K."
+];
+METHODES['2bac/pc/evolution'] = [
+ {id:'qr', titre:"Écrire et calculer Qr", quand:"On donne l'équation et les concentrations ou les volumes.",
+  etapes:["Calculer chaque concentration dans le volume total.", "Mettre les produits en haut, les réactifs en bas, avec les exposants.", "Ne pas écrire les solides ni le solvant.", "Faire le calcul, sans unité."],
+  exemple:"[Zn²⁺] = 0,050 et [Cu²⁺] = 0,10 mol/L : Qr = {{0,050|0,10}} = 0,50.",
+  piege:"Utiliser les concentrations des flacons au lieu de celles du mélange.",
+  ex:"Application 1 : Ex 2, 4 ; Travail 1 : Ex 1 ; Entraînement 1 : Ex 4"},
+ {id:'ka', titre:"Calculer K avec les pK_A", quand:"La réaction se fait entre un acide et une base.",
+  etapes:["Trouver l'acide réactif et la base réactif.", "K = {{K_A(acide réactif)|K_A(acide formé)}}.", "K = 10 puissance (pK_A2 − pK_A1)."],
+  exemple:"HCOOH + CH₃COO⁻ : K = 10 puissance (4,8 − 3,8) = 10.",
+  piege:"Inverser les deux pK_A.",
+  ex:"Application 2 : Ex 3 ; Travail 2 : Ex 1 ; Entraînement 1 : Ex 1, 6, 11"},
+ {id:'sens', titre:"Prévoir le sens d'évolution", quand:"On demande le sens d'évolution spontanée.",
+  etapes:["Calculer Qr,i.", "Comparer avec K.", "Qr,i < K : sens direct. Qr,i > K : sens inverse. Qr,i = K : équilibre.", "Nommer les espèces formées."],
+  exemple:"Qr,i = 1 et K = 4,5·10⁵ : sens direct.",
+  piege:"Oublier de citer la valeur de K dans la justification.",
+  ex:"Application 1 : Ex 3, 5 ; Application 2 : Ex 4, 5 ; Travail 1 : Ex 2, 6, 8"},
+ {id:'eq', titre:"Trouver la composition à l'équilibre", quand:"On connaît K et l'état initial.",
+  etapes:["Trouver le sens avec Qr,i.", "Dresser le tableau d'avancement.", "Écrire K en fonction de x_éq.", "Résoudre ; garder la solution où aucune quantité n'est négative."],
+  exemple:"({{x|10 − x}})² = 10 : {{x|10 − x}} = 3,16 et x = 7,6 mmol.",
+  piege:"Garder une solution impossible de l'équation du second degré.",
+  ex:"Travail 1 : Ex 3, 4 ; Travail 2 : Ex 8 ; Entraînement 1 : Ex 2, 7"},
+ {id:'pert', titre:"Étudier un ajout ou une dilution", quand:"On modifie un système à l'équilibre.",
+  etapes:["Calculer les concentrations juste après la modification.", "Calculer le nouveau Qr.", "Comparer avec K, qui n'a pas changé.", "Conclure sur le sens."],
+  exemple:"Un produit est ajouté : Qr > K, sens inverse.",
+  piege:"Changer la valeur de K.",
+  ex:"Travail 2 : Ex 2, 3, 5 ; Entraînement 2 : Ex 9, 10"},
+ {id:'graf', titre:"Lire un graphe de Qr", quand:"On donne Qr(t) ou Qr(x).",
+  etapes:["Qr,i est la valeur au départ.", "K est la limite de Qr(t).", "Sur Qr(x), chercher l'abscisse du point d'ordonnée K."],
+  exemple:"Trois courbes tendent vers 4,0 : K = 4,0.",
+  piege:"Lire K au début de la courbe.",
+  ex:"Application 2 : Ex 2 ; Travail 1 : Ex 3 ; Entraînement 1 : Ex 5 ; Entraînement 2 : Ex 4, 7"}
+];
+AIDES['2bac/pc/evolution'] = {
+ 'application-1': [
+  ["Vrai ou faux justifié", "Relis la définition de Qr et le critère.", "Qr tend vers K.", "sens"],
+  ["Écrire un quotient de réaction", "Produits en haut, réactifs en bas.", "Un coefficient 2 devient un exposant 2.", "qr"],
+  ["Prévoir le sens d'évolution", "Le volume total est 4V.", "Les quatre concentrations sont égales.", "qr"],
+  ["Une lame de zinc dans une solution bleue", "Zn et Cu sont solides.", "Compare 0,50 et 10³⁷.", "qr"],
+  ["National 2019 – rattrapage", "Les deux concentrations sont égales.", "Compare Qr,i avec 4,5·10⁵.", "sens"]
+ ],
+ 'application-2': [
+  ["QCM justifié", "L'équilibre correspond à Qr = K.", "Sans produit, le numérateur est nul.", "sens"],
+  ["Lire l'évolution du quotient de réaction", "Les trois courbes ont la même limite.", "Qr,i se lit à t = 0.", "graf"],
+  ["Calculer K avec les constantes d'acidité", "L'acide réactif est C₆H₅COOH.", "K = 10 puissance (4,8 − 4,2).", "ka"],
+  ["Trois mélanges à étudier", "Les volumes se simplifient.", "Compare chaque Qr,i avec 4,0.", "qr"],
+  ["National 2018 – rattrapage", "Qr,i = {{[Zn²⁺]|[Cu²⁺]}}.", "K est très grande.", "sens"]
+ ],
+ 'travail-1': [
+  ["Des volumes différents", "n = C·V pour chaque espèce.", "Pour la dernière question : Qr,i = K.", "qr"],
+  ["National 2017 – normale", "Les coefficients 2 et 3 deviennent des exposants.", "Qr,i = {{1|0,65}}.", "sens"],
+  ["Le quotient de réaction en fonction de l'avancement", "n(HCOO⁻) = x et n(HCOOH) = 10 − x.", "Prends la racine carrée des deux côtés.", "eq"],
+  ["Le fer et les ions cadmium", "Le fer et le cadmium sont solides.", "Travaille en mmol.", "eq"],
+  ["Retrouver K avec des diagrammes", "K se calcule avec un état final.", "Un dénominateur nul : Qr est infiniment grand.", "sens"],
+  ["L'argent, le fer et un piège", "Ag est solide.", "Un réactif absent bloque la réaction.", "sens"],
+  ["Changer l'écriture de l'équation", "L'équation (2) est l'inverse de l'équation (1).", "K₂ = {{1|K₁}}.", "sens"],
+  ["National 2011 – rattrapage", "Les deux concentrations sont égales.", "Compare avec 10¹⁸.", "sens"]
+ ],
+ 'travail-2': [
+  ["National 2020 – rattrapage", "Écris K puis multiplie par [H₃O⁺] en haut et en bas.", "pH = pK_A + log {{[base]|[acide]}}.", "ka"],
+  ["Une solution qui change de couleur", "[FeSCN²⁺] = K·[Fe³⁺]·[SCN⁻].", "Après dilution, deux concentrations en bas et une en haut.", "pert"],
+  ["L'acide éthanoïque et l'eau", "À l'équilibre, [H₃O⁺]² = K_A × 0,10.", "Ajouter CH₃COO⁻ augmente Qr.", "pert"],
+  ["Le cuivre et les ions argent", "Une courbe qui descend : un réactif.", "Il faut 2 ions Ag⁺ pour 1 atome Cu.", "eq"],
+  ["Lire l'équilibre, puis le déplacer", "Lis les quatre concentrations à 35 min.", "Cherche la courbe qui fait un saut.", "pert"],
+  ["Quels métaux réagissent ?", "Calcule Qr avec 10⁻⁶ et 0,10 mol/L.", "Écris {{[Zn²⁺]|[Cu²⁺]}} comme un produit de rapports.", "sens"],
+  ["National 2014 – rattrapage", "Le nickel est la borne positive : Ni²⁺ est réduit.", "Qr,i = {{[Cd²⁺]|[Ni²⁺]}}.", "sens"],
+  ["L'étain et le plomb", "{{10 + x|10 − x}} = 2,3.", "x_max = 10 mmol.", "eq"]
+ ],
+ 'entrainement-1': [
+  ["National 2012 – normale", "K = 10 puissance (9,2 − 4,8).", "Remplace x_f par τ·n₁.", "ka"],
+  ["Le même mélange, l'autre sens", "Compare Qr,i = 100 avec 20.", "La réaction réelle est l'inverse : K' = {{1|20}}.", "eq"],
+  ["Un mélange qui résiste à l'acide", "K = {{1|K_A}}.", "Après la réaction, calcule les deux quantités puis le rapport.", "eq"],
+  ["La copie d'un élève", "N'oublie pas la dilution.", "[Cu²⁺]_f = {{[Zn²⁺]_f|K}}.", "qr"],
+  ["Deux mélanges, une seule constante", "K est l'ordonnée au point x = 2,0 sur la courbe (1).", "Pour (2), cherche le point d'ordonnée K.", "graf"],
+  ["Le vinaigre et le bicarbonate", "K = 10 puissance (6,4 − 4,8).", "CO₂ est un produit : s'il part, Qr diminue.", "ka"],
+  ["Préparer un mélange qui n'évolue pas", "Le volume total se simplifie.", "Vérifie la valeur proposée en calculant Qr.", "eq"],
+  ["Dépolluer une eau", "[Fe²⁺]_f = [Cd²⁺]_i − [Cd²⁺]_f.", "Un solide ajouté ne change pas Qr.", "eq"],
+  ["L'eau de la piscine", "pH = pK_A : les deux formes sont égales.", "{{[ClO⁻]|[HClO]}} = {{K_A|[H₃O⁺]}}.", "pert"],
+  ["Une lame de zinc et deux ions", "K₃ = {{K₁|K₂}}.", "Ag⁺ réagit en premier : compte les moles.", "eq"],
+  ["National 2023 – normale", "L'acide réactif est CH₃COOH.", "Additionne les deux relations pH = pK_A + log….", "ka"]
+ ],
+ 'entrainement-2': [
+  ["National 2012 – normale", "Calcule Qr,i.", "Compare avec 5·10³⁶.", "sens"],
+  ["Graver une plaque de cuivre", "2 Fe³⁺ pour 1 Cu.", "m = ρ·S·e, avec e en cm.", "qr"],
+  ["Une constante qui n'est ni grande ni petite", "Chaque volume double : les concentrations sont divisées par 2.", "y doit être plus petit que 0,10.", "eq"],
+  ["Retrouver les quatre mélanges", "Calcule Qr,i, puis lis les départs des courbes.", "Encadre avec un essai simple.", "graf"],
+  ["Un médicament dans l'estomac et dans l'intestin", "C = {{m|M·V}}.", "{{[RCOO⁻]|[RCOOH]}} = {{K_A|[H₃O⁺]}}.", "pert"],
+  ["Classer trois acides", "Sens direct avec Qr,i = 1 : K > 1.", "Pour la dernière question, prends la racine carrée.", "ka"],
+  ["Quand une transformation est-elle totale ?", "x_f = τ·n₀.", "τ = 0,99 : calcule ({{0,99|0,01}})².", "graf"],
+  ["Déterminer K avec un pH-mètre", "Utilise le couple de l'acide éthanoïque pour exploiter le pH.", "D'après l'équation : [A⁻] = [CH₃COOH].", "ka"],
+  ["Le pH du sang pendant l'effort", "pH = 6,1 + log {{[HCO₃⁻]|[CO₂,H₂O]}}.", "HCO₃⁻ perd 3,0 et CO₂ gagne 3,0 mmol/L.", "pert"],
+  ["Un quotient qui saute", "À t = 20 min, Qr double.", "La somme des deux concentrations est connue.", "pert"],
+  ["Trouver l'état initial", "K = {{[Sn²⁺]|[Pb²⁺]}}.", "1 mol de Sn²⁺ formé pour 1 mol de Pb²⁺ consommé.", "eq"]
+ ]
+};
+// 2ème Bac PC – Transformations spontanées dans les piles et production d'énergie
+SIMS['2bac/pc/piles'] = 'pil';
+FLASH['2bac/pc/piles'] = [
+ {r:"Qu'est-ce qu'une pile ?", v:"Un générateur qui transforme de l'énergie chimique en énergie électrique."},
+ {r:"Qu'est-ce qu'une demi-pile ?", v:"Un métal plongé dans une solution qui contient ses ions."},
+ {r:"Anode ?", v:"Électrode où se fait l'oxydation ; pôle − de la pile."},
+ {r:"Cathode ?", v:"Électrode où se fait la réduction ; pôle + de la pile."},
+ {r:"Sens des électrons dans les fils ?", v:"Du pôle − vers le pôle +."},
+ {r:"Sens du courant dans le circuit extérieur ?", v:"Du pôle + vers le pôle −."},
+ {r:"Rôles du pont salin ?", v:"Fermer le circuit et garder les solutions neutres."},
+ {r:"Où vont les anions du pont salin ?", v:"Vers l'anode."},
+ {r:"Schéma conventionnel de la pile zinc-cuivre ?", v:"⊖ Zn / Zn²⁺ // Cu²⁺ / Cu ⊕"},
+ {r:"Force électromotrice ?", v:"Tension entre le pôle + et le pôle − quand la pile ne débite pas."},
+ {r:"Quantité d'électricité ?", v:"Q = I·Δt, avec Δt en secondes."},
+ {r:"Faraday ?", v:"ℱ = N_A·e = 9,65·10⁴ C/mol"},
+ {r:"Quantité d'électrons échangés ?", v:"n(e⁻) = {{I·Δt|ℱ}}"},
+ {r:"n(Zn) et n(e⁻) ?", v:"n(Zn) = {{n(e⁻)|2}}"},
+ {r:"n(Ag) et n(e⁻) ?", v:"n(Ag) = n(e⁻)"},
+ {r:"1 A·h en coulombs ?", v:"3600 C"},
+ {r:"Pile qui débite ?", v:"Système hors équilibre : Qr se rapproche de K."},
+ {r:"Pile usée ?", v:"Qr = K et I = 0."},
+ {r:"Durée de vie si la réaction est totale ?", v:"Δt_max = {{n(e⁻)_max·ℱ|I}}, calculée avec le réactif limitant."},
+ {r:"Quel métal perd de la masse ?", v:"Celui de l'anode, le pôle −."}
+];
+ESSENTIEL['2bac/pc/piles'] = [
+ "Une pile transforme de l'énergie chimique en énergie électrique, grâce à une réaction spontanée.",
+ "Anode : oxydation, pôle −. Cathode : réduction, pôle +.",
+ "Dehors, le courant va de + vers − et les électrons de − vers +.",
+ "Le pont salin ferme le circuit et garde les solutions neutres.",
+ "Q = I·Δt = n(e⁻)·ℱ, avec Δt en secondes.",
+ "Pile usée : Qr = K et I = 0."
+];
+METHODES['2bac/pc/piles'] = [
+ {id:'pole', titre:"Trouver les pôles d'une pile", quand:"On demande l'anode, la cathode ou le schéma conventionnel.",
+  etapes:["Chercher un indice : ampèremètre, voltmètre, masse, Qr,i et K.", "Le métal oxydé est l'anode : pôle −.", "L'autre électrode est la cathode : pôle +.", "Écrire le schéma avec le pôle − à gauche."],
+  exemple:"La masse du zinc diminue : ⊖ Zn / Zn²⁺ // Cu²⁺ / Cu ⊕.",
+  piege:"Dire que l'anode est le pôle + d'une pile.",
+  ex:"Application 2 : Ex 2, 3 ; Travail 1 : Ex 4, 6 ; Entraînement 2 : Ex 3, 9"},
+ {id:'eq', titre:"Écrire l'équation bilan", quand:"On connaît les deux couples et les pôles.",
+  etapes:["Anode : M → Mⁿ⁺ + n e⁻.", "Cathode : Mⁿ⁺ + n e⁻ → M.", "Multiplier pour avoir le même nombre d'électrons.", "Additionner : les électrons disparaissent."],
+  exemple:"Al → Al³⁺ + 3e⁻ (×2) et Cu²⁺ + 2e⁻ → Cu (×3) : 2Al + 3Cu²⁺ → 2Al³⁺ + 3Cu.",
+  piege:"Oublier de multiplier les demi-équations.",
+  ex:"Application 1 : Ex 3 ; Travail 2 : Ex 4, 7 ; Entraînement 1 : Ex 4"},
+ {id:'bilan', titre:"Calculer une masse ou une concentration", quand:"On donne I et Δt.",
+  etapes:["Q = I·Δt, avec Δt en secondes.", "n(e⁻) = {{Q|ℱ}}.", "Diviser par le nombre d'électrons de la demi-équation.", "m = n·M, ou ΔC = {{n|V}}."],
+  exemple:"0,10 A pendant 2,0 h : Q = 720 C, n(e⁻) = 7,5·10⁻³ mol, n(Zn) = 3,7·10⁻³ mol.",
+  piege:"Laisser la durée en heures.",
+  ex:"Application 1 : Ex 4, 5 ; Travail 1 : Ex 1, 3 ; Entraînement 2 : Ex 1, 2"},
+ {id:'duree', titre:"Calculer la durée de vie", quand:"On demande Δt_max ou la capacité.",
+  etapes:["Calculer les quantités initiales du métal et des ions réactifs.", "Trouver le réactif limitant.", "Calculer n(e⁻)_max.", "Δt_max = {{n(e⁻)_max·ℱ|I}}."],
+  exemple:"n(Cu²⁺) = 2,0·10⁻³ mol et I = 75 mA : Δt_max = 5,15·10³ s.",
+  piege:"Oublier de chercher le réactif limitant.",
+  ex:"Application 2 : Ex 4 ; Travail 1 : Ex 2 ; Travail 2 : Ex 1, 3, 5 ; Entraînement 1 : Ex 9, 10"},
+ {id:'crit', titre:"Utiliser Qr et K", quand:"On donne K et les concentrations.",
+  etapes:["Calculer Qr,i sans les solides.", "Comparer avec K pour trouver le sens.", "Le métal consommé dans ce sens est l'anode.", "Pile usée : écrire Qr = K."],
+  exemple:"Qr,i = 1 et K = 10¹⁸ : sens direct.",
+  piege:"Écrire que Qr = 0 quand la pile est usée.",
+  ex:"Travail 1 : Ex 8 ; Entraînement 1 : Ex 1, 2, 11 ; Entraînement 2 : Ex 10"},
+ {id:'usuel', titre:"Étudier une pile du commerce", quand:"Le texte donne les demi-équations.",
+  etapes:["Repérer la demi-équation qui libère des électrons : anode.", "Écrire le bilan.", "Calculer la quantité d'électrons avec les coefficients.", "Convertir : 1 mA·h = 3,6 C."],
+  exemple:"Pile à hydrogène : 1 mol de H₂ donne 2 mol d'électrons.",
+  piege:"Se tromper de nombre d'électrons : 4 pour O₂, 6 pour CH₃OH.",
+  ex:"Travail 2 : Ex 3, 5 ; Entraînement 1 : Ex 5, 6, 7 ; Entraînement 2 : Ex 5, 6"}
+];
+AIDES['2bac/pc/piles'] = {
+ 'application-1': [
+  ["Vrai ou faux justifié", "Anode : oxydation.", "Les électrons restent dans les métaux.", "pole"],
+  ["Légender une pile", "Le zinc est le pôle négatif.", "Le pôle − s'écrit à gauche.", "pole"],
+  ["Anode ou cathode ?", "Compte les charges des deux côtés.", "Le métal qui perd des électrons est oxydé.", "eq"],
+  ["De l'intensité à la masse", "Mets la durée en secondes.", "n(Cu) = {{n(e⁻)|2}}.", "bilan"],
+  ["National 2018 – rattrapage", "Les deux concentrations sont égales.", "Δt = 5 × 3600 s.", "bilan"]
+ ],
+ 'application-2': [
+  ["QCM justifié", "Pense à la définition d'une pile.", "Pile usée : équilibre.", "crit"],
+  ["Trouver les pôles avec un ampèremètre", "Le courant entre par la borne A de l'ampèremètre.", "Ag⁺ gagne un électron, Fe en perd deux.", "pole"],
+  ["Lire un schéma conventionnel", "Le pôle − est à gauche.", "Dans Qr, on n'écrit pas les métaux.", "pole"],
+  ["La durée de vie d'une pile", "Compare n(Cu²⁺) et n(Zn).", "Q_max = 2·x_max·ℱ.", "duree"],
+  ["National 2019 – rattrapage", "Qr,i = {{[Cd²⁺]|[Ni²⁺]}}.", "Ni²⁺ est réduit : le nickel se dépose.", "bilan"]
+ ],
+ 'travail-1': [
+  ["La pile zinc-argent", "Le coefficient 2 devient un exposant.", "n(Ag) = n(e⁻), mais n(Zn) = {{n(e⁻)|2}}.", "bilan"],
+  ["National 2011 – rattrapage", "Qr,i = 1.", "n(e⁻) = 2·[Ni²⁺]_i·V.", "duree"],
+  ["Suivre une concentration", "Lis [Cu²⁺] à 0 h et à 10 h.", "ΔC = 0,30 mol/L dans 50 mL.", "bilan"],
+  ["National 2020 – normale", "La masse de chrome diminue.", "Cr perd 3 électrons.", "pole"],
+  ["Avec ou sans pont salin", "Compare les deux bilans.", "Sans pont salin, le circuit est ouvert.", "eq"],
+  ["Classer quatre métaux", "Le métal du pôle − est oxydé.", "Range d'abord le zinc, puis le fer.", "pole"],
+  ["Le travail du pont salin", "Il se forme des ions positifs à l'anode.", "Un ion Zn²⁺ demande deux ions NO₃⁻.", "bilan"],
+  ["Une pile qui s'arrête trop tôt", "Travaille en mmol.", "{{1,0 + x|10 − x}} = 6,0.", "crit"]
+ ],
+ 'travail-2': [
+  ["National 2012 – normale", "Qr,i = 1.", "n(e⁻) = 2·[Cu²⁺]_i·V.", "duree"],
+  ["Deux droites pour deux métaux", "Une masse qui diminue : oxydation.", "M = {{Δm·ℱ|Q}} pour un électron.", "bilan"],
+  ["La pile bouton d'une montre", "Ag₂O reçoit 2 électrons.", "1 mA·h = 3,6 C.", "duree"],
+  ["National 2020 – rattrapage", "Regarde le sens de I sur la figure.", "Le bilan échange 6 électrons.", "eq"],
+  ["La pile saline", "Un MnO₂ reçoit 1 électron, un Zn en donne 2.", "Le réactif limitant fixe la durée.", "duree"],
+  ["Une électrode qui ne réagit pas", "Écris Qr avec Fe³⁺ au carré en bas.", "Fe³⁺ est limitant.", "crit"],
+  ["Corriger une copie", "L'anode est le pôle −.", "n(e⁻) = {{Q|ℱ}}, et Al perd 3 électrons.", "eq"]
+ ],
+ 'entrainement-1': [
+  ["National 2017 – normale", "Les exposants sont 2 et 3.", "Calcule d'abord la quantité de Cu²⁺ réduite.", "crit"],
+  ["Lire l'usure d'une pile", "K est la valeur finale de Qr.", "x est proportionnel au temps.", "crit"],
+  ["La pile au citron", "2H⁺ + 2e⁻ → H₂.", "Une journée dure 86400 s.", "bilan"],
+  ["National 2021 – rattrapage", "Le pôle ⊖ est à gauche.", "Une mole de Ni donne 2 moles d'électrons.", "duree"],
+  ["La voiture à hydrogène", "H₂ donne 2 électrons.", "Chaque cellule est traversée par le même courant.", "usuel"],
+  ["La batterie de voiture", "PbO₂ reçoit les électrons.", "Il faut 4 ions H⁺ pour 2 électrons.", "usuel"],
+  ["National 2010 – normale", "Équilibre d'abord H, puis les charges.", "V = {{m|ρ}}.", "usuel"],
+  ["Quel métal pour une pile légère ?", "1 g contient {{1|M}} mol.", "1 A·h = 3600 C.", "bilan"],
+  ["Une pile dans le corps humain", "Li donne 1 électron, I₂ en reçoit 2.", "Compare les électrons possibles.", "duree"],
+  ["Améliorer l'autonomie", "Compare n(Zn) et n(Cu²⁺).", "Seul le réactif limitant change la durée.", "duree"],
+  ["Les pôles peuvent s'inverser", "Compare chaque Qr,i avec 20.", "Sens inverse : y mmol de Cd²⁺ se forment.", "crit"]
+ ],
+ 'entrainement-2': [
+  ["National 2014 – rattrapage", "Le nickel est la borne +.", "n(Ni²⁺) réduit = {{I·Δt|2ℱ}}.", "bilan"],
+  ["Identifier un métal inconnu", "n(X) = {{n(e⁻)|z}}.", "Calcule {{M|z}} pour chaque métal.", "bilan"],
+  ["National 2024 – rattrapage", "Le courant entre par la borne A de l'ampèremètre.", "La borne COM est du côté du pôle −.", "pole"],
+  ["Une journée de téléphone", "Calcule l'aire de chaque rectangle.", "Convertis les heures en secondes et les mA en A.", "bilan"],
+  ["Une pile qui respire", "Multiplie la deuxième demi-équation par 2.", "Il faut 1 O₂ pour 2 Zn.", "usuel"],
+  ["La batterie d'un téléphone", "LiC₆ libère des électrons.", "Un ion Li⁺ pour un électron.", "usuel"],
+  ["Deux piles, un même circuit", "Le courant est le même dans les deux piles.", "Le cuivre est cathode dans (1) et anode dans (2).", "bilan"],
+  ["Concevoir une pile", "10 jours = 864000 s.", "n(Cu²⁺) = {{Q|2ℱ}}.", "duree"],
+  ["L'enquête des trois béchers", "Les électrons partent de l'anode.", "B reçoit les électrons dans les deux premières piles.", "pole"],
+  ["Réveiller une pile usée", "K = Qr à l'équilibre.", "Calcule Qr juste après l'ajout.", "crit"]
+ ]
+};
+// 2ème Bac PC – Transformations forcées – Électrolyse
+SIMS['2bac/pc/forcees'] = 'frc';
+FLASH['2bac/pc/forcees'] = [
+ {r:"Transformation forcée ?", v:"Un générateur impose le sens inverse du sens spontané."},
+ {r:"Électrolyse ?", v:"Transformation forcée produite par un courant dans une solution ionique ou un composé fondu."},
+ {r:"Que fait Qr pendant une électrolyse ?", v:"Il s'éloigne de K."},
+ {r:"Anode d'un électrolyseur ?", v:"Oxydation ; reliée au pôle + du générateur."},
+ {r:"Cathode d'un électrolyseur ?", v:"Réduction ; reliée au pôle − du générateur."},
+ {r:"Où vont les cations ?", v:"Vers la cathode."},
+ {r:"Où vont les anions ?", v:"Vers l'anode."},
+ {r:"Conversion d'énergie ?", v:"Énergie électrique → énergie chimique."},
+ {r:"Oxydation de l'eau ?", v:"2H₂O → O₂ + 4H⁺ + 4e⁻"},
+ {r:"Réduction de l'eau ?", v:"2H₂O + 2e⁻ → H₂ + 2HO⁻"},
+ {r:"Oxydation des ions chlorure ?", v:"2Cl⁻ → Cl₂ + 2e⁻"},
+ {r:"Bilan de l'électrolyse de l'eau ?", v:"2H₂O → 2H₂ + O₂"},
+ {r:"Quantité d'électrons ?", v:"n(e⁻) = {{I·Δt|ℱ}}"},
+ {r:"Masse de cuivre déposée ?", v:"m = {{I·Δt·M(Cu)|2ℱ}}"},
+ {r:"Volume de dioxygène formé ?", v:"V = {{I·Δt·V_m|4ℱ}}"},
+ {r:"Anode soluble ?", v:"Le métal de l'anode est oxydé ; la concentration de ses ions reste constante."},
+ {r:"Où placer l'objet à argenter ?", v:"À la cathode, pôle −."},
+ {r:"Épaisseur d'un dépôt ?", v:"e = {{m|ρ·S}}"},
+ {r:"Accumulateur ?", v:"Pile pendant la décharge, électrolyseur pendant la charge."},
+ {r:"Rendement ?", v:"r = {{m obtenue|m calculée}}"}
+];
+ESSENTIEL['2bac/pc/forcees'] = [
+ "L'électrolyse est une transformation forcée : Qr s'éloigne de K.",
+ "Anode : oxydation, pôle +. Cathode : réduction, pôle −.",
+ "Les cations vont vers la cathode et les anions vers l'anode.",
+ "L'eau peut réagir : on utilise les observations pour écrire les équations.",
+ "n(e⁻) = {{I·Δt|ℱ}}, puis on utilise la demi-équation.",
+ "L'objet à couvrir est la cathode ; un accumulateur en charge est un électrolyseur."
+];
+METHODES['2bac/pc/forcees'] = [
+ {id:'elec', titre:"Trouver l'anode et la cathode", quand:"On donne un schéma ou des observations.",
+  etapes:["Regarder les pôles du générateur : + à l'anode, − à la cathode.", "Sinon, utiliser les produits : un métal déposé montre la cathode.", "Un dégagement de Cl₂ ou de O₂ montre l'anode.", "Justifier avec les mots oxydation et réduction."],
+  exemple:"Du zinc se dépose sur A : A est la cathode, reliée au pôle −.",
+  piege:"Garder les signes de la pile : ici, l'anode est le pôle +.",
+  ex:"Application 1 : Ex 2, 3 ; Travail 1 : Ex 2, 5 ; Entraînement 2 : Ex 5, 6"},
+ {id:'eq', titre:"Écrire les équations", quand:"On connaît la solution et les observations.",
+  etapes:["Lister les espèces : ions, eau, électrodes.", "Anode : écrire l'oxydation du produit observé.", "Cathode : écrire la réduction.", "Égaliser les électrons et additionner."],
+  exemple:"NaCl : 2Cl⁻ + 2H₂O → Cl₂ + H₂ + 2HO⁻.",
+  piege:"Écrire la réduction de Na⁺ dans l'eau.",
+  ex:"Application 2 : Ex 3 ; Travail 1 : Ex 1, 4 ; Entraînement 1 : Ex 7"},
+ {id:'masse', titre:"Calculer une masse ou un volume", quand:"On donne I et Δt.",
+  etapes:["Q = I·Δt, avec Δt en secondes.", "n(e⁻) = {{Q|ℱ}}.", "Diviser par le nombre d'électrons pour un atome ou une molécule.", "m = n·M ou V = n·V_m."],
+  exemple:"2,0 A pendant 30 min : n(e⁻) = 3,73·10⁻² mol, m(Cu) = 1,18 g.",
+  piege:"Oublier les 4 électrons de O₂.",
+  ex:"Application 1 : Ex 4, 5 ; Application 2 : Ex 4, 5 ; Travail 2 : Ex 4, 7"},
+ {id:'duree', titre:"Calculer une durée ou une intensité", quand:"On donne la masse ou le volume.",
+  etapes:["Calculer n = {{m|M}} ou n = {{V|V_m}}.", "Trouver n(e⁻) avec la demi-équation.", "Δt = {{n(e⁻)·ℱ|I}} ou I = {{n(e⁻)·ℱ|Δt}}.", "Convertir la durée si on la demande en minutes."],
+  exemple:"1,6 g de zinc avec 0,5 A : Δt = 9,44·10³ s, environ 157 min.",
+  piege:"Oublier de multiplier n par le nombre d'électrons.",
+  ex:"Travail 1 : Ex 1, 3 ; Travail 2 : Ex 1, 5 ; Entraînement 1 : Ex 3, 8"},
+ {id:'depot', titre:"Étudier un dépôt sur un objet", quand:"On donne une surface et une épaisseur.",
+  etapes:["L'objet est la cathode.", "Masse : m = ρ·S·e, avec S en cm² et e en cm.", "Calculer n, puis n(e⁻).", "Conclure : durée ou intensité."],
+  exemple:"60 cm², 20 µm d'argent : m = 1,26 g.",
+  piege:"Oublier de convertir : 1 µm = 10⁻⁴ cm.",
+  ex:"Travail 2 : Ex 2 ; Entraînement 1 : Ex 6, 9 ; Entraînement 2 : Ex 2, 7"},
+ {id:'crit', titre:"Montrer qu'une transformation est forcée", quand:"On donne K et les concentrations.",
+  etapes:["Calculer Qr avant et après.", "Comparer avec K : trouver le sens spontané.", "Regarder le sens réel de l'évolution.", "Sens contraire : transformation forcée."],
+  exemple:"Qr passe de 50 à 2,6 avec K = 1,2·10²⁵ : Qr s'éloigne de K.",
+  piege:"Dire que le critère d'évolution est faux.",
+  ex:"Application 2 : Ex 2 ; Travail 1 : Ex 6 ; Entraînement 1 : Ex 11"}
+];
+AIDES['2bac/pc/forcees'] = {
+ 'application-1': [
+  ["Vrai ou faux justifié", "Le générateur impose le sens.", "Anode = oxydation, toujours.", "elec"],
+  ["Légender un électrolyseur", "Le dépôt de cuivre vient d'une réduction.", "Les électrons vont vers la cathode.", "elec"],
+  ["Pile ou électrolyseur ?", "Seuls les signes changent.", "La cathode reste le lieu de la réduction.", "elec"],
+  ["Un dépôt de cuivre", "30 min = 1800 s.", "n(Cu) = {{n(e⁻)|2}}.", "masse"],
+  ["National 2016 – rattrapage", "Mg²⁺ reçoit 2 électrons.", "n(Cl₂) = n(Mg).", "masse"]
+ ],
+ 'application-2': [
+  ["QCM justifié", "Un métal se dépose toujours à la cathode.", "n(e⁻) est proportionnelle à Δt.", "masse"],
+  ["Spontané ou forcé ?", "[Br⁻] est au carré.", "Un dépôt de cuivre : sens inverse.", "crit"],
+  ["Les sels fondus", "Le cation est réduit, l'anion est oxydé.", "O²⁻ perd 2 électrons : il en faut 2 pour O₂.", "eq"],
+  ["Des bulles de dihydrogène", "20 min = 1200 s.", "2 électrons pour H₂, 4 pour O₂.", "masse"],
+  ["National 2016 – normale", "Le plomb se dépose : réduction.", "n(O₂) = {{n(e⁻)|4}}.", "masse"]
+ ],
+ 'travail-1': [
+  ["L'électrolyse de l'eau", "Il se forme deux fois plus de H₂ que de O₂.", "n(e⁻) = 2·n(H₂).", "duree"],
+  ["National 2015 – normale", "Regarde la borne + sur la figure.", "L'eau est réduite : il se forme HO⁻.", "eq"],
+  ["Purifier le cuivre", "L'anode est en cuivre : elle est oxydée.", "n(e⁻) = 2·n(Cu).", "duree"],
+  ["National 2013 – rattrapage", "Le nickel se dépose, le dichlore se dégage.", "1 h = 3600 s.", "masse"],
+  ["National 2017 – rattrapage", "Argenter : réduire Ag⁺.", "Ag⁺ + e⁻ → Ag : n(Ag) = n(e⁻).", "elec"],
+  ["Le générateur s'arrête", "Le générateur fait diminuer Qr.", "Sans générateur, compare Qr avec K.", "crit"]
+ ],
+ 'travail-2': [
+  ["National 2019 – normale", "Le diiode vient de l'oxydation de I⁻.", "Δt = {{2·n(Zn)·F|I}}.", "duree"],
+  ["Argenter une cuillère", "1 µm = 10⁻⁴ cm.", "m = ρ·S·e, puis n(Ag) = n(e⁻).", "depot"],
+  ["National 2012 – rattrapage", "Le dibrome se forme à l'anode.", "Cu²⁺ reçoit 2 électrons.", "elec"],
+  ["Anode en graphite ou anode en cuivre ?", "Anode en cuivre : elle libère Cu²⁺.", "ΔC = {{n(Cu)|V}}.", "masse"],
+  ["National 2018 – normale", "n(Pb) = {{m|M}}.", "n(Br₂) = n(Pb).", "duree"],
+  ["Fabriquer l'aluminium", "Al³⁺ reçoit 3 électrons, C en donne 4.", "E = U·I·Δt.", "masse"],
+  ["Deux électrolyseurs en série", "En série, le courant est le même.", "n(e⁻) = n(Ag).", "masse"],
+  ["Un rendement plus petit que 100 %", "Calcule d'abord la masse pour 100 %.", "Les électrons qui restent forment H₂.", "masse"]
+ ],
+ 'entrainement-1': [
+  ["National 2011 – normale", "Ag⁺ + e⁻ → Ag.", "45 min = 2700 s.", "masse"],
+  ["Un chlorure inconnu", "n(Cl₂) = {{V|24}}.", "M = {{m|n}}.", "masse"],
+  ["National 2022 – rattrapage", "Le courant arrive à l'anode.", "Il faut 3 électrons pour un atome d'or.", "duree"],
+  ["Recharger une batterie de voiture", "PbSO₄ + 2e⁻ → Pb + SO₄²⁻.", "45 A·h = 45 × 3600 C.", "duree"],
+  ["Deux métaux, l'un après l'autre", "La pente change quand tout l'argent est déposé.", "La pente vaut {{I·M|z·ℱ}}.", "masse"],
+  ["National 2026 – rattrapage", "Le pôle − envoie des électrons sur la lame.", "V = s·e et m = ρ·V.", "depot"],
+  ["De l'eau salée à l'eau de Javel", "n(HO⁻) = n(e⁻).", "pH = 14 + log[HO⁻].", "eq"],
+  ["L'hydrogène vert", "En série, chaque cellule produit {{1|100}} du total.", "n(e⁻) = 2·n(H₂).", "duree"],
+  ["Choisir le bon générateur", "2,0 A pour 100 cm² : calcule pour 150 cm².", "25 µm = 25·10⁻⁴ cm.", "depot"],
+  ["Une tonne de zinc", "Divise Q par 0,90.", "E = U·Q, puis divise par 3,6·10⁶.", "duree"],
+  ["Suivre Qr : décharge, puis charge", "Charge : Qr s'éloigne de K.", "Écris Qr = {{0,10 + y|0,20 − y}}.", "crit"]
+ ],
+ 'entrainement-2': [
+  ["National 2009 – rattrapage", "À l'anode : 2Cl⁻ → Cl₂ + 2e⁻.", "n(e⁻) = 2x.", "eq"],
+  ["Un courant qui change", "Calcule l'aire de chaque rectangle.", "Convertis les minutes en secondes.", "depot"],
+  ["National 2013 – normale", "Cl⁻ est oxydé, Sn²⁺ est réduit.", "80 min = 4800 s.", "masse"],
+  ["Mesurer le nombre d'Avogadro", "n(e⁻) = 2·n(Cu).", "ℱ = N_A·e.", "duree"],
+  ["On inverse les bornes", "La lame qui perd de la masse est l'anode.", "Les deux pentes ont la même valeur absolue.", "elec"],
+  ["National 2023 – rattrapage", "L'électrode (B) est reliée au pôle +.", "n(Zn) = {{n(e⁻)|2}}.", "elec"],
+  ["Chromer un pare-chocs", "0,50 µm = 0,50·10⁻⁴ cm.", "Q totale = {{Q utile|0,20}}.", "depot"],
+  ["Stocker l'énergie du soleil", "E = U·I·Δt.", "Une molécule H₂ redonne 2 électrons.", "masse"],
+  ["National 2022 – normale", "Le chrome se dépose par réduction.", "Il faut 3 électrons pour un atome de chrome.", "masse"],
+  ["Nettoyer l'eau d'une usine", "1,0 m³ = 1000 L.", "Rendement 50 % : la durée double.", "duree"],
+  ["Charger un téléphone", "Le lithium entre dans le graphite avec un électron.", "4,0 A·h = 4,0 × 3600 C.", "duree"]
+ ]
+};
 // 2ème Bac PC – Transformations chimiques s'effectuant dans les deux sens
 SIMS['2bac/pc/deux-sens'] = 'deu';
 FLASH['2bac/pc/deux-sens'] = [
